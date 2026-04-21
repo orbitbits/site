@@ -1,0 +1,39 @@
+.legal {
+  margin-top: 50px;
+  &-card .card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+  &-card:hover .card {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: #0fb2a4;
+  }
+
+  &-context {
+    font-family: var(--font-family-secondary), serif !important;
+    a {
+      color: var(--color-text);
+      &:hover {
+        color: var(--color-links);
+      }
+    }
+    &__header {
+      justify-content: center;
+      margin-bottom: 150px !important;
+    }
+    &__content {
+      justify-content: center;
+    }
+    &__article {
+      max-width: 980px; // largura de leitura ideal
+      margin: 0 auto;
+    }
+    &__article p {
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+  }
+}

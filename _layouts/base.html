@@ -1,0 +1,45 @@
+{%- include assign.liquid -%}
+
+{%- if contents.maintenance.enable == false -%}
+
+  {%- if page.url == "/" -%}
+    {%- assign body_class = "body-default" -%}
+  {%- elsif page.url contains "seedctl" -%}
+    {%- assign body_class = "body-seedctl" -%}
+  {%- endif -%}
+
+<!doctype html>
+<html lang="{{ contents.lang }}" data-theme="static">
+  {% include head.html %}
+  <body id="top" class="d-flex flex-column min-vh-100 {{ body_class }}">
+    <div class="container">
+      {% include preloader.html %}
+
+      {% if page.url == "/" %}
+        {% include navbar.html data="default" class="navbar-default" %}
+      {% elsif page.url contains "seedctl" %}
+        {% include navbar.html data="seedctl" class="navbar-seedctl" %}
+      {% endif %}
+
+      {{ content }}
+    </div>
+
+    {%- if page.url contains "seedctl" -%}
+      {% include footer.html class="footer-seedctl" theme="dark" %}
+    {%- else -%}
+      {% include footer.html class="footer-default" theme="dark" %}
+    {%- endif -%}
+
+    {%- include scripts/global.html -%}
+
+    {%- if page.url == "/" -%}
+      {%- include scripts/home.html -%}
+    {% elsif page.url contains "seedctl" %}
+      {%- include scripts/seedctl.html -%}
+    {%- endif -%}
+
+  </body>
+</html>
+{%- else -%}
+  {%- include maintenance.html -%}
+{%- endif -%}

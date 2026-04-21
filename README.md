@@ -1,6 +1,9 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-dark-v2.svg" alt="Evolvbits Logo" width="120"/>
-</div>
+<p align="center">
+  <a href="https://evolvbits.github.io">
+    <img src="https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-dark.svg" alt="EvolvBits" width="170"/><br>
+  </a>
+  <strong>Tools that scale with you.</strong><br>
+</p> 
 
 ## Introduction
 

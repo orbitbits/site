@@ -1,0 +1,233 @@
+brand: "/assets/images/seedctl-brand.png"
+nav:
+  - href: "/seedctl/#top"
+    label: SeedCTL
+    aria_label: SeedCTL
+    title: SeedCTL
+    icon: si si-seed
+    url: true
+  - href: "/seedctl/#cli"
+    label: CLI
+    aria_label: CLI Experience
+    title: CLI Experience
+    icon: bi bi-terminal
+  - href: "/seedctl/#features"
+    label: Features
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid
+  - href: "/seedctl/#security"
+    label: Security
+    aria_label: Security
+    title: Security
+    icon: bi bi-shield-check
+  - href: "/seedctl/#coins"
+    label: Coins
+    aria_label: Coins
+    title: Coins
+    icon: bi bi-coin
+  - href: /seedctl/documentation/
+    label: Documentation
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+  - href: https://github.com/evolvbits/seedctl
+    label: GitHub
+    aria_label: GitHub
+    title: GitHub
+    icon: bi bi-github
+    external: true
+hero:
+  eyebrow: OFFLINE-FIRST • DETERMINISTIC • AUDITABLE
+  title: Terminal-native wallet generation for serious key management.
+  copy: SeedCTL gives you reproducible multichain derivation workflows with explicit entropy handling, path transparency and CLI-first operational control.
+  ctas:
+    - text: Download
+      href: https://github.com/evolvbits/seedctl/releases
+      class: btn btn-primary
+      external: true
+    - text: Explore Project
+      href: https://github.com/evolvbits/seedctl
+      class: btn btn-standard
+      external: true
+    - text: Open Documentation
+      href: /seedctl/documentation/
+      class: btn btn-ghost
+    - text: See CLI Preview
+      href: "/seedctl/#cli"
+      class: btn btn-ghost
+  badges:
+    - offline capable
+    - no telemetry
+    - bip39 + passphrase
+    - deterministic recovery
+
+cli:
+  id: cli
+  eyebrow: CLI EXPERIENCE
+  title: Designed like a real terminal workflow
+  carousel:
+    - eyebrow: "WALKTHROUGH PRINT"
+      thumb: /assets/images/seedctl-cli.png
+      alt: "SeedCTL CLI startup screen"
+      aria_label: "Terminal"
+      active: true
+    - eyebrow: WALKTHROUGH VIDEO
+      video: /assets/videos/seedctl-bitcoin-dice-manual.mp4
+      thumb: /assets/images/video-placeholder.svg
+      play_button: Watch demo
+      aria_label: Watch SeedCTL demo
+      active: false
+
+features:
+  id: features
+  eyebrow: WHY SEEDCTL
+  title: Built for paranoid-by-default operations
+  items:
+    - title: Deterministic by design
+      text: Manual entropy mode reproduces identical outputs from identical inputs.
+    - title: Hybrid entropy option
+      text: Combine dice entropy with system RNG for defense in depth on fresh generation.
+    - title: Path transparency
+      text: Derivation mode/style/path are explicit, making cross-wallet verification practical.
+    - title: Air-gap friendly
+      text: Core workflow does not require network connectivity to generate keys and addresses.
+
+how_it_works:
+  eyebrow: HOW IT WORKS
+  title: From entropy input to reproducible wallet outputs
+  items:
+    - step: "01"
+      title: Entropy Input
+      text: Choose deterministic manual dice input or hybrid mode with system RNG.
+      icon: entropy
+    - step: "02"
+      title: Mnemonic & Passphrase
+      text: Generate/import BIP39 mnemonic and apply optional passphrase.
+      icon: mnemonic
+    - step: "03"
+      title: Derivation Selection
+      text: Select network, derivation style/path and address index range.
+      icon: derivation
+    - step: "04"
+      title: Verification
+      text: Compare outputs, paths and addresses for independent reproducibility checks.
+      icon: check
+
+entropy_modes:
+  eyebrow: ENTROPY MODES
+  title: Deterministic vs Hybrid mode
+  items:
+    - title: Deterministic Mode
+      tag: reproducibility-first
+      icon: triangle
+      points:
+        - Manual dice sequence (1-6)
+        - No hidden runtime randomness
+        - Best for recovery and audit
+    - title: Hybrid Mode
+      tag: fresh-generation-first
+      icon: circle
+      points:
+        - Dice entropy + system RNG
+        - Defense in depth for new wallets
+        - Not intended for deterministic replay
+
+threat_model:
+  eyebrow: THREAT MODEL
+  title: What SeedCTL mitigates and what it does not
+  cards:
+    - title: Mitigates
+      icon: shield
+      points:
+        - Opaque key generation process
+        - Single-source entropy dependence
+        - Derivation path ambiguity
+        - Lack of reproducibility checkpoints
+    - title: Does Not Mitigate
+      icon: warning
+      points:
+        - Compromised OS or malware
+        - Keyloggers and screen capture
+        - Malicious firmware/hardware
+        - Unsafe operational practices
+
+security_intro:
+  id: security
+  eyebrow: SECURITY
+  title: Security is a process, not a toggle.
+
+security_panels:
+  - eyebrow: OPERATIONAL SNAPSHOT
+    title: Deterministic process with visible checkpoints
+    points:
+      - Entropy flow is explicit in manual and hybrid modes.
+      - Derivation style and path remain visible during generation.
+      - Same inputs produce the same output for verification.
+      - Structured for audit and cold-storage workflows.
+  - eyebrow: SECURITY MODEL
+    title: What SeedCTL guarantees, and what remains your responsibility
+    points:
+      - Core generation can run without network dependency.
+      - Deterministic mode avoids hidden runtime randomness.
+      - You must protect the execution environment and secret storage.
+      - You must verify network, path, and passphrase before funding addresses.
+    cta:
+      text: Open Security Guide
+      href: /seedctl/documentation/#security
+      class: btn btn-primary
+
+coins:
+  id: coins
+  eyebrow: MULTICHAIN COVERAGE
+  title: One workflow, ten major networks
+  items:
+    - name: Bitcoin
+      logo: bitcoin-btc-logo.png
+      alt: Bitcoin logo
+      text: BIP84 / BIP49 / BIP44
+    - name: Ethereum
+      logo: ethereum-eth-logo.png
+      alt: Ethereum logo
+      text: EVM standard + ledger
+    - name: BNB Chain
+      logo: bnb-bnb-logo.png
+      alt: BNB logo
+      text: EVM derivation
+    - name: XRP Ledger
+      logo: xrp-xrp-logo.png
+      alt: XRP logo
+      text: BIP44 m/44'/144'
+    - name: Tron
+      logo: tron-trx-logo.png
+      alt: Tron logo
+      text: Standard / ledger / custom
+    - name: Solana
+      logo: solana-sol-logo.png
+      alt: Solana logo
+      text: Ed25519 BIP44 path
+    - name: Litecoin
+      logo: litecoin-ltc-logo.png
+      alt: Litecoin logo
+      text: SegWit bech32
+    - name: Polygon
+      logo: polygon-matic-logo.png
+      alt: Polygon logo
+      text: EVM compatible
+    - name: Cardano
+      logo: cardano-ada-logo.png
+      alt: Cardano logo
+      text: CIP-1852 / Shelley
+    - name: Monero
+      logo: monero-xmr-logo.png
+      alt: Monero logo
+      text: Standard + subaddress model
+
+footer:
+  brand_title: SeedCTL
+  description: Deterministic multichain wallet generation for security-focused operators.
+  notice_title: Usage Notice
+  notices:
+    - SeedCTL is non-custodial software and does not store, recover, or transmit your secrets.
+    - You are fully responsible for host integrity, secure backups, and key lifecycle operations.
+    - Always test recovery on a safe environment before holding funds.
