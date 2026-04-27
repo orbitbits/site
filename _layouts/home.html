@@ -28,18 +28,16 @@ script: [home.js, mouse.js]
       <h1 class="home__hero__title text-center">{{ home_data.headline }}</h1>
       <p class="home__hero__subtitle text-center">{{ home_data.subheadline }}</p>
       <div class="home__hero__actions">
-        <a
-          class="btn home__btn home__btn--primary"
-          href="{{ home_data.cta_primary.href | relative_url }}"
-        >
+        {%- if home_data.cta_primary.href -%}
+        <a class="btn home__btn home__btn--primary" href="{{ home_data.cta_primary.href | relative_url }}">
           {{ home_data.cta_primary.label }}
         </a>
-        <a
-          class="btn home__btn home__btn--secondary"
-          href="{{ home_data.cta_secondary.href | relative_url }}"
-        >
-          {{ home_data.cta_secondary.label }}
-        </a>
+        {%- endif -%}
+        {%- if home_data.cta_secondary.href -%}
+          <a class="btn home__btn home__btn--secondary" href="{{ home_data.cta_secondary.href | relative_url }}">
+            {{ home_data.cta_secondary.label }}
+          </a>
+        {%- endif -%}
       </div>
     </section>
 
