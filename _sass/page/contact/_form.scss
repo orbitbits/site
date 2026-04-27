@@ -1,0 +1,106 @@
+@use "../../abstracts" as *;
+
+[data-key="contact"] {
+  .contact {
+    .form-wrap {
+      padding: 1.6rem;
+    }
+
+    .textarea,
+    .input {
+      border: 1px solid rgba(35, 213, 171, 0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #e6edf3;
+      transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+
+      &::placeholder {
+        color: rgba(170, 180, 191, 0.55);
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(35, 213, 171, 0.2);
+        border-color: rgba(35, 213, 171, 0.7);
+        background: rgba(35, 213, 171, 0.04);
+        outline: none;
+        color: #f4faf9;
+      }
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #aab4bf;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .textarea {
+      width: 100%;
+      border-radius: 8px;
+      border-bottom-left-radius: 0px !important;
+      border-bottom-right-radius: 0px !important;
+      padding: 16px;
+      resize: vertical;
+      min-height: 140px !important;
+      max-height: 400px !important;
+      font-family: var(--font-family-tertiary);
+    }
+
+    .tab-btn {
+      border-radius: 6px;
+      font-weight: 500;
+      color: #9aa8b8;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      transition: all 0.2s ease;
+
+      &.tab-selected {
+        background: linear-gradient(135deg, #23d5ab 0%, #128e71 100%);
+        color: #00110e !important;
+        border-color: #23d5ab !important;
+      }
+
+      &:hover:not(.tab-selected) {
+        background: rgba(35, 213, 171, 0.08);
+        color: #c8efe8;
+        border-color: rgba(35, 213, 171, 0.3) !important;
+      }
+    }
+
+    .submit-btn {
+      min-width: 140px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      background: #23d5ab;
+      border: none;
+      color: #00110e;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-3px);
+        background: #23d5ab;
+        color: #00110e;
+        box-shadow: 0 10px 35px #23d5ab;
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        background: color-mix(in srgb, #23d5ab 70%, transparent);
+        color: #242424;
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+  }
+}

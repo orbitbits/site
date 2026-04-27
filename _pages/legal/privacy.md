@@ -1,5 +1,5 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Privacy Policy
 description: Privacy policy describing how EvolvBits collects, uses, and protects information.
 eyebrow: Privacy
@@ -9,13 +9,11 @@ published: true
 permalink: /legal/privacy/
 ---
 
-{% assign contents = site.data.default %}
+{% include assign.liquid %}
 
 # Privacy Policy
 
-Last updated: March 2026
-
-{{ contents.title.static }} respects your privacy.
+{{ site_title }} respects your privacy.
 
 This Privacy Policy explains how we handle information when you visit our website.
 
@@ -65,7 +63,7 @@ Depending on your jurisdiction, you may have rights to:
 
 To make a request, contact:
 
-[{{ contents.email }}](mailto:{{ contents.email }})
+[{{ email }}](mailto:{{email }})
 
 ## 7. Changes to This Policy
 
@@ -77,4 +75,4 @@ The latest version will always be available on this page.
 
 For privacy-related inquiries:
 
-[{{ contents.email }}](mailto:{{ contents.email }})
+[{{ email }}](mailto:{{ email }})

@@ -1,0 +1,101 @@
+[data-key="blog"] {
+
+  // === Navbar ===
+
+  .navbar-default {
+    box-shadow: none !important;
+    border-bottom: none !important;
+    backdrop-filter: unset !important;
+    transition: all 0.3s ease;
+    background-color: rgba(10,15,20,.62) !important;
+  }
+
+  .main--blog {
+    padding-top: 0px !important;
+  }
+
+  .blog {
+    &::before {
+      z-index: -1;
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, color-mix(in srgb, #ffffff, transparent 85%), rgba(255, 251, 251, 0.0196078431) 45%),radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.36), transparent 36%),#fff;
+    }
+
+    &__header {
+      background-color: #04080d;
+      color: #23d5ab;
+      padding: 4% 12%;
+      margin-bottom: 30px;
+
+      .lead {
+        color: #23d5ab;
+      }
+    }
+
+    &__title {
+      color: #23d5ab;
+    }
+
+    &__card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, hsla(0, 0%, 93%, 0.08), transparent 40%) !important;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.1) !important;
+
+        .blog-card__banner {
+          transform: scale(1.05);
+        }
+      }
+
+      &-body, &-footer, &-description {
+        background: hsla(0,0%,100%,.03);
+      }
+
+      &-day {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #23d5ab;
+      }
+
+      &-month {
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: #23d5ab;
+        margin-top: 2px;
+      }
+
+      &-banner {
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      &-date-badge {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        background: #ffffff;
+        padding: 8px 12px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        z-index: 2;
+      }
+    }
+
+    &__card-badge-tag {
+      background: color-mix(in srgb, #23d5ab, transparent 94%);
+      color: #23d5ab;
+      border: 1px solid color-mix(in srgb, #23d5ab, transparent 1%);
+      font-weight: bold;
+    }
+  }
+}

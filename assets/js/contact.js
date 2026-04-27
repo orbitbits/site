@@ -4,67 +4,56 @@
 {%- include assign.liquid -%}
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const form = document.getElementById("contactForm");
-  const endpoint = "{{ contents.contact.google.app_web }}";
+  if (!form) return;
+
+  const endpoint = "{{ google.apps_script.app_web }}";
+  const MIN_CHARS = {{ contact_data.form.message.characters.min | default: 50 }};
+  const formStart = Date.now();
 
   const inputName = document.getElementById("inputName");
   const inputEmail = document.getElementById("inputEmail");
   const textarea = document.getElementById("textMessage");
-
   const counter = document.getElementById("messageCounter");
   const progressBar = document.getElementById("messageProgressBar");
   const submitButton = document.getElementById("submitButton");
-
-  const MIN_CHARS = {{ contents.contact.message.characters.min }};
-
-  const formStart = Date.now();
 
   function showToast(message, type = "success") {
     const toastEl = document.getElementById("formToast");
     const toastMessage = document.getElementById("formToastMessage");
     toastMessage.textContent = message;
-    // remove todas as cores possíveis
-    toastEl.classList.remove(
-      "text-bg-success",
-      "text-bg-danger",
-      "text-bg-warning",
-      "text-bg-info",
-      "text-bg-dark"
-    );
-    if (type === "success") {
-      toastEl.classList.add("text-bg-success");
-    } else {
-      toastEl.classList.add("text-bg-danger");
-    }
-    const toast = new bootstrap.Toast(toastEl, {
-      delay: 4000
-    });
-    toast.show();
+    toastEl.classList.remove("text-bg-success", "text-bg-danger");
+    toastEl.classList.add(type === "success" ? "text-bg-success" : "text-bg-danger");
+    new bootstrap.Toast(toastEl, { delay: 4000 }).show();
   }
 
   function setFormDisabled(state) {
-
     inputName.disabled = state;
     inputEmail.disabled = state;
     textarea.disabled = state;
-
-    if (state) {
-      submitButton.disabled = true;
-    } else {
-      updateUI();
-    }
-
+    submitButton.disabled = state;
   }
 
   function updateUI() {
     const length = textarea.value.trim().length;
     const remaining = Math.max(MIN_CHARS - length, 0);
-    const progress = Math.min(length / MIN_CHARS * 100, 100);
-    counter.textContent =
-      `Minimum ${MIN_CHARS} characters (${remaining} remaining)`;
+    const progress = Math.min((length / MIN_CHARS) * 100, 100);
+    counter.textContent = `Minimum ${MIN_CHARS} characters (${remaining} remaining)`;
     progressBar.style.width = progress + "%";
     submitButton.disabled = length < MIN_CHARS;
+  }
+
+  async function getUserLocation() {
+    try {
+      const response = await fetch("https://ipapi.co/json/");
+      const data = await response.json();
+      if (data && !data.error) {
+        return `${data.city}, ${data.region}, ${data.country_name}`;
+      }
+    } catch (e) {
+      console.error("Location error:", e);
+    }
+    return "Location Unavailable";
   }
 
   textarea.addEventListener("input", updateUI);
@@ -72,73 +61,123 @@ document.addEventListener("DOMContentLoaded", () => {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const message = textarea.value.trim();
 
-    if (message.length < MIN_CHARS) {
-      showToast(
-        `Message must contain at least ${MIN_CHARS} characters.`,
-        "error"
-      );
-      return;
-    }
-
-    const token =
-      document.querySelector('[name="cf-turnstile-response"]').value;
+    // Capture the Captcha Token
+    const turnstileToken = document.querySelector('[name="cf-turnstile-response"]');
+    const recaptchaToken = document.querySelector('[name="g-recaptcha-response"]');
+    const token = (turnstileToken ? turnstileToken.value : null) || (recaptchaToken ? recaptchaToken.value : null);
 
     if (!token) {
       showToast("Verify captcha", "error");
       return;
     }
 
-    const formData = new FormData(form);
-    formData.append("turnstileToken", token);
-    // proteção tempo mínimo
-    formData.append("form_duration", Date.now() - formStart);
+    // --- CORRECTION HERE: Converting FormData to Object ---
+    const fd = new FormData(form);
+    const data = Object.fromEntries(fd.entries());
+
+    data["turnstileToken"] = token;
+    data["g-recaptcha-response"] = token;
+    data["page_url"] = window.location.href;
+    data["location_info"] = await getUserLocation();
+    data["form_duration"] = Date.now() - formStart;
+
     setFormDisabled(true);
-    submitButton.textContent =
-      "{{ contents.contact.message.status }}";
+    submitButton.textContent = "{{ contact_data.form.message.status }}";
 
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        body: formData
+        mode: "no-cors", // Crucial for avoiding Google redirect errors.
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data) // Sending as a JSON String
       });
 
-      // de .text() para .json()
-      const result = await response.json();
+      // Because we're using 'no-cors', we can't read the response JSON (it's a Google limitation)
+      // But if the fetch didn't fall into the catch block, it was sent.
+      showToast("{{ contact_data.form.message.success.content }}", "success");
+      form.reset();
+      updateUI();
 
-      // verifica a propriedade 'result' do objeto
-      if (result.result === 'success') {
-        showToast(
-          "{{ contents.contact.message.success.content }}",
-          "success"
-        );
-        form.reset();
-        updateUI();
-
-        if (window.turnstile) {
-          turnstile.reset();
-        }
-
-      } else {
-        // Exibe a mensagem de erro que veio do script ou a padrão
-        showToast(
-          result.debug || result.message || "{{ contents.contact.message.error.content }}",
-          "error"
-        );
-      }
+      if (window.turnstile) turnstile.reset();
+      if (window.grecaptcha) grecaptcha.reset();
 
     } catch (err) {
       console.error(err);
-      showToast(
-        "{{ contents.contact.message.network.error }}",
-        "error"
-      );
+      showToast("{{ contact_data.form.message.network.error }}", "error");
     } finally {
       setFormDisabled(false);
-      submitButton.textContent =
-        "{{ contents.contact.button.text }}";
+      submitButton.textContent = "{{ contact_data.form.button.text }}";
       updateUI();
     }
   });
+
+  // --- form textarea preview
+
+  const writeTab = document.getElementById("write-tab");
+  const previewTab = document.getElementById("preview-tab");
+  const preview = document.getElementById("preview");
+  const editor = document.getElementById("textMessage");
+  const codeBtn = document.getElementById("codeBtn");
+
+  if (!writeTab) return; // avoids errors on other pages.
+
+  writeTab.onclick = () => {
+    writeTab.classList.add("tab-selected");
+    previewTab.classList.remove("tab-selected");
+    editor.classList.remove("d-none");
+    preview.classList.add("d-none");
+  };
+
+  if (typeof marked !== "undefined") {
+    const renderer = new marked.Renderer();
+    renderer.paragraph = ({ text }) => text + ' ';
+    renderer.heading   = ({ text }) => text + ' ';
+    renderer.strong    = ({ text }) => text;
+    renderer.em        = ({ text }) => text;
+    renderer.link      = ({ text }) => text;
+    renderer.list      = ({ body }) => body;
+    renderer.listitem  = ({ text }) => text + ' ';
+    renderer.blockquote = ({ text }) => text;
+    renderer.code = ({ text, lang }) => {
+      return `<pre><code class="language-${lang || ''}">${text}</code></pre>`;
+    };
+    renderer.codespan = ({ text }) => `<code>${text}</code>`;
+    marked.use({ renderer });
+  }
+
+  previewTab.onclick = () => {
+    previewTab.classList.add("tab-selected");
+    writeTab.classList.remove("tab-selected");
+    editor.classList.add("d-none");
+    preview.classList.remove("d-none");
+
+    if (typeof marked !== "undefined") {
+      preview.innerHTML = marked.parse(editor.value);
+      if (typeof hljs !== "undefined") {
+        preview.querySelectorAll("pre code").forEach(block => {
+          hljs.highlightElement(block);
+        });
+      }
+    } else {
+      preview.innerHTML = "<em>Markdown preview is unavailable.</em><br><br>" + editor.value.replace(/\n/g, '<br>');
+    }
+  };
+
+  codeBtn.onclick = () => {
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const text = editor.value;
+
+    const selected = text.substring(start, end);
+    const newText = "```\n" + selected + "\n```";
+
+    editor.value = text.substring(0, start) + newText + text.substring(end);
+
+    editor.focus();
+    editor.selectionStart = start + 4;
+    editor.selectionEnd = end + 4;
+  };
 });

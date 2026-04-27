@@ -1,4 +1,9 @@
 # [ important!!! ] the base hostname & protocol for your site, e.g. http://example.com
+# If you change domains, for example, .com, run the script:
+#   sh ./tools/shell/update_url_docs.sh
+# to change the URL of all files listed in the .sh file.
+# You can specify the URL to change in the "FROM" and "TO" variables of the .sh script.
+#
 url: "https://evolvbits.github.io"
 
 # the subpath of your site, e.g. /products
@@ -8,22 +13,46 @@ title: EvolvBits
 description: Tools that scale with you.
 plugins:
   - jekyll-sitemap
-  - jekyll-coffeescript
+  - jekyll-feed
 markdown: kramdown
+kramdown:
+  auto_ids: true
+  input: GFM
+  syntax_highlighter: rouge
+  # syntax_highlighter_opts:
+  #   line_numbers: true
 sass:
   sass_dir: _sass
   style: compressed
-kramdown:
-  input: GFM
-  syntax_highlighter: rouge
 include:
   - _pages
+defaults:
+  - scope:
+      path: "_pages/legal"
+    values:
+      layout: base
+      permalink: /legal/:basename/
+      is_legal_page: true
+
+permalink: "/blog/:title/"
+
+collections:
+  docs:
+    output: true
+    # permalink: /products/docs/:name/
 exclude:
-  - node_modules
-  - .bundle-cache
+  - __TUTORIALS__
+  - temp/
+  - tmp/
+  - node_modules/
+  - tools/
+  - .bundle-cache/
   - Gemfile
   - Gemfile.lock
   - package-lock.json
   - package.json
   - README.md
-  - tools
+  - README.txt
+  - Rakefile
+  - CODE_OF_CONDUCT.md
+  - ANNOTATIONS.txt

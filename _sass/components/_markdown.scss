@@ -1,0 +1,241 @@
+%markdown {
+
+  blockquote {
+    padding: 0px 5px;
+    padding-top: 2px;
+    border-left: 10px solid #23d5ab;
+    background-color: color-mix(in srgb, #23d5ab, transparent 70%);
+    color:  #000000;
+    border-radius: 5px;
+  }
+
+  li {
+    list-style: disc !important;
+  }
+
+  .task-list {
+    margin-left: 0;
+    padding-left: 18px;
+
+    &-item {
+      list-style-type: none !important;
+
+      &-checkbox {
+        position: relative;
+        margin-right: 9px;
+        margin-left: -15px;
+        appearance: none;
+        border: 8px solid #d3d3d3;
+        vertical-align: text-top;
+        z-index: -1;
+
+        &:checked::after {
+          border-color: #1f1f1f;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: -7px;
+          left: -3px;
+          width: 6px;
+          height: 10px;
+          border: solid transparent;
+          border-top-width: medium;
+          border-top-color: transparent;
+          border-right-width: medium;
+          border-right-color: transparent;
+          border-bottom-width: medium;
+          border-bottom-color: transparent;
+          border-left-width: medium;
+          border-left-color: transparent;
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+        }
+      }
+    }
+  }
+
+  /* table */
+  .doc-content {
+    table {
+      margin-bottom: 30px;
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+      color: #000000;
+      border: 1px solid #128e71;
+
+      thead {
+        display: table-header-group;
+        vertical-align: middle;
+        unicode-bidi: isolate;
+        border: 1px solid #128e71;
+        color: #ffffff;
+      }
+
+      th {
+        background-color: #7eddc6;
+        border: 1px solid #128e71;
+        color: black;
+      }
+
+      tr {
+        border: 1px solid #128e71;
+      }
+
+      td {
+        border: 1px solid #128e71;
+      }
+
+      th,
+      td {
+        padding: 8px 10px;
+      }
+
+      tbody {
+        display: table-row-group;
+        vertical-align: middle;
+        unicode-bidi: isolate;
+        border-color: inherit;
+
+        tr:nth-child(odd) {
+          background-color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+          background-color: rgba(18, 142, 113, 0.081);
+        }
+      }
+    }
+
+    /* Reset table in highlight */
+    .rouge-table {
+      margin-bottom: 0px !important;
+      width: unset !important;
+      border-collapse: unset !important;
+      border: none !important;
+      background-color: unset !important;
+      margin: 0 !important;
+      td, th, tr {
+        border: none !important;
+        background-color: unset !important;
+      }
+      td {
+        padding: 0px 5px !important;
+      }
+      tr {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  }
+
+  /* tabs */
+  .tabs {
+    &-wrap {
+      background: #fdfdfd;
+      border-radius: 0.1rem;
+      padding: 0.6rem;
+      margin: 1rem 0;
+      color: #000000;
+      border: 1px solid #cfcfcf;
+    }
+
+    &-nav {
+      display: flex;
+      gap: .25rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #757575;
+      padding-bottom: .4rem;
+      margin-bottom: .6rem;
+    }
+  }
+
+  .tab {
+    &-btn {
+      background: none;
+      border: none;
+      color: #128e71;
+      padding: .4rem .8rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-family: inherit;
+      font-size: .95rem;
+      font-weight: 600;
+
+      &:hover {
+        color: #000000;
+      }
+
+      &.active {
+        color: #303030;
+        border-bottom-color: #303030;
+        font-weight: 600;
+      }
+    }
+
+    &-panel {
+      display: none;
+
+      &.active {
+        display: block;
+        animation: fadeIn .18s ease;
+      }
+    }
+  }
+
+  details {
+    background: #f5f5f5;
+    border: 1px solid #128e71;
+    padding: .8rem 1rem;
+    margin: 1rem 0;
+    transition: all .25s ease;
+    width: 100%;
+    color: #000000;
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #128e71;
+      list-style: none;
+      position: relative;
+      padding-left: 1.2rem;
+
+      &::before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        transition: transform .2s ease;
+      }
+    }
+
+    &[open] summary::before {
+      transform: rotate(90deg) !important;
+    }
+
+    &[open] {
+      background: #f5f5f5;
+      border-color: #128e71;
+    }
+
+    p:last-child {
+      margin-bottom: 0px;
+    }
+  }
+
+  .details-content-wrapper {
+    margin-top: 30px;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0
+    }
+
+    to {
+      opacity: 1
+    }
+  }
+
+}

@@ -38,55 +38,6 @@ initActiveSections(".topbar nav a");
 initActiveSections(".sidebar a");
 // ─────────────────────────────────────────────────────────────────────────────
 
-const revealEls = document.querySelectorAll(".reveal");
-const parallaxEls = document.querySelectorAll("[data-parallax]");
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-      }
-    });
-  },
-  { threshold: 0.14 },
-);
-
-revealEls.forEach((el) => observer.observe(el));
-
-let ticking = false;
-const prefersReduced = window.matchMedia(
-  "(prefers-reduced-motion: reduce)",
-).matches;
-const isMobile = window.matchMedia("(max-width: 991.98px)").matches;
-const disableParallax = prefersReduced || isMobile;
-
-function onScroll() {
-  if (disableParallax) return;
-  if (ticking) return;
-
-  window.requestAnimationFrame(() => {
-    const y = window.scrollY;
-    parallaxEls.forEach((el) => {
-      const ratio = Number(el.dataset.parallax || 0.16);
-      const movement = y * ratio;
-      el.style.transform = `translate3d(0, ${movement}px, 0)`;
-    });
-    ticking = false;
-  });
-
-  ticking = true;
-}
-
-if (!disableParallax) {
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-} else {
-  parallaxEls.forEach((el) => {
-    el.style.transform = "translate3d(0, 0, 0)";
-  });
-}
-
 // VIDEO CAROUSEL
 class VideoPlayer extends HTMLElement {
   connectedCallback() {
@@ -190,3 +141,30 @@ class VideoPlayer extends HTMLElement {
 }
 
 customElements.define("video-player", VideoPlayer);
+
+// ─── Copy to clipboard ───────────────────────────────────────────────────────
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest(".copy-btn");
+  if (!btn) return;
+
+  const wrapper = btn.closest(".command-wrapper");
+  if (!wrapper) return;
+
+  const codeEl = wrapper.querySelector(".command-block");
+  if (!codeEl) return;
+
+  const text = codeEl.textContent
+    .replace(/\$/g, "")
+    .replace(/PS>/g, "")
+    .trim();
+
+  navigator.clipboard.writeText(text).then(() => {
+    const originalSvg = btn.innerHTML;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>`;
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.innerHTML = originalSvg;
+      btn.classList.remove("copied");
+    }, 2000);
+  });
+});

@@ -1,0 +1,64 @@
+@use "../../abstracts" as *;
+
+[data-key="seedctl"] {
+  .how-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .how-card,
+  .mode-card,
+  .threat-card {
+    border: 1px solid rgba(121, 247, 255, 0.15);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(13, 23, 31, 0.9), rgba(9, 15, 21, 0.95));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    padding: 18px;
+    h3 { font-size: 1rem; }
+  }
+
+  .how-card {
+    .step { margin: 0 0 8px; color: #ff961f; font-weight: 700; font-size: 0.82rem; }
+    p { margin: 10px 0 0; color: #b0c8cf; font-size: 0.88rem; line-height: 1.55; }
+  }
+
+  .mode-card,
+  .threat-card {
+    ul { margin: 12px 0 0; color: #b0c8cf; line-height: 1.55; }
+  }
+
+  .card-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border: 1px solid rgba(121, 247, 255, 0.25);
+    border-radius: 6px; color: #79f7ff; background: rgba(121, 247, 255, 0.05);
+    margin: 0 0 10px;
+    transition: all 0.2s ease;
+    svg { width: 78px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  }
+
+  .how-card, .mode-card, .threat-card {
+    &:hover .card-icon {
+      border-color: rgba(121, 247, 255, 0.5);
+      background: rgba(121, 247, 255, 0.08);
+      box-shadow: 0 0 8px rgba(121, 247, 255, 0.2);
+    }
+  }
+
+  .mode-grid,
+  .threat-grid {
+    margin-top: 54px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mode-tag {
+    margin: 14px 0 0; display: inline-block;
+    border: 1px solid rgba(255, 150, 31, 0.5);
+    background: rgba(255, 150, 31, 0.14);
+    color: #ffd8ab; padding: 5px 8px; border-radius: 6px;
+    font-size: 0.76rem; text-transform: lowercase;
+  }
+}

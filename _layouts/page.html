@@ -1,0 +1,28 @@
+---
+layout: base
+key: page
+---
+
+{% include assign.liquid %}
+
+<!-- Preloader -->
+{% include preloader.html type="spinner" %}
+
+<!-- Navbar -->
+{%- if page.url contains "legal" or page.url == "/legal/" -%}
+  {% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.dark %}
+{%- else -%}
+  {% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+{%- endif -%}
+
+<main class="flex-shrink-0 main">
+  {% assign page_max_width = page.width | default: "100%" %}
+  <div class="container page">
+    <div class="page__wrap" style="max-width: {{ page_max_width }}; margin: 0 auto;">
+      {{ content }}
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+{% include footer.html menu="default" brand=base_data.brand.light %}

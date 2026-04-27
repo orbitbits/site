@@ -1,0 +1,18 @@
+
+// Spin to preloader effects (circle)
+@keyframes preloader-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Spin to preloader effects (cube grid)
+@keyframes preloader-cube {
+  0%, 70%, 100% { transform: scale3D(1, 1, 1); }
+  35% { transform: scale3D(0, 0, 1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

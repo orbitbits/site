@@ -1,0 +1,123 @@
+---
+layout: base
+title: Documentation
+key: doc
+script: [doc.js]
+---
+
+{% include assign.liquid %}
+
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+
+<div class="doc">
+
+  <!-- Sidebar -->
+  <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+
+    <!-- Resize Handle -->
+    <div id="sidebar-resize" class="sidebar__resize-handle" aria-hidden="true"></div>
+
+    <div class="sidebar__inner">
+      <p class="sidebar__heading">
+        <i class="bi bi-journals me-2" aria-hidden="true"></i>Contents
+      </p>
+
+      <div id="sidebar-toc-container" class="sidebar__content">
+        <ul class="nav flex-column" id="toc-list-doc" role="list">
+          {% assign headers = content | split: '<h' %}
+          {% for header in headers %}
+            {% if forloop.first %}{% continue %}{% endif %}
+            {% assign h_level = header | slice: 0, 1 %}
+            {% if "2345" contains h_level %}
+              {% capture h_id %}{{ header | split: 'id="' | last | split: '"' | first }}{% endcapture %}
+              {% capture h_text_raw %}{{ header | split: '</h' | first }}{% endcapture %}
+              {% assign h_text = h_text_raw | split: '>' | last | strip_html | strip %}
+
+              <li class="nav-item level-h{{ h_level }}">
+                <a class="nav-link py-1" href="#{{ h_id }}">
+                  {{ h_text }}
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <div class="main__inner">
+
+      <!-- Top nav bar: toggle + breadcrumb -->
+      <div class="main__top-nav d-flex align-items-center mb-0 mt-3">
+        <button id="sidebar-toggle" class="sidebar__toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="sidebar">
+          <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+          <span class="sidebar__toggle-text visually-hidden-focusable">Table of Contents</span>
+        </button>
+        <nav aria-label="breadcrumb" class="ms-3 pt-1">
+          <ol class="breadcrumb mb-0">
+            {% assign product_url = page.permalink | remove: 'documentation/' %}
+            <li class="breadcrumb-item"><a href="{{ product_url }}">{{ page.title | escape }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Documentation</li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Page header -->
+      <header class="main__header">
+        {%- if page.logo -%}
+          <div class="text-center mb-3">
+            <a class="main__logo-link" href="../">
+              <img class="main__logo" src="{{ page.logo }}" alt="{{ page.title }} logo" width="160"/>
+            </a>
+          </div>
+        {%- else -%}
+          <h1 class="main__title">{{ page.title | escape }}</h1>
+        {%- endif -%}
+
+        {% if page.description %}
+          <p class="main__description{% if page.logo %} text-center{% endif %}">
+            {{ page.description | escape }}
+          </p>
+        {% endif %}
+
+        <div class="main__meta">
+          {% if page.version %}
+            <span class="main__badge main__badge--version">
+              <i class="bi bi-tag me-1" aria-hidden="true"></i>{{ page.version }}
+            </span>
+          {% endif %}
+          {% if page.last_updated %}
+            <span class="main__badge main__badge--updated">
+              <i class="bi bi-clock me-1" aria-hidden="true"></i>{{ page.last_updated }}
+            </span>
+          {% endif %}
+        </div>
+
+        {%- if page.logo -%}
+          <h1 class="main__title mt-4">Documentation</h1>
+        {%- endif -%}
+      </header>
+
+      <!-- Doc content -->
+      <article class="content" aria-label="Documentation content">
+        {{ content }}
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+</div>
+
+<!-- Sidebar Overlay (Mobile) -->
+<div class="sidebar__overlay" id="sidebar-overlay" aria-hidden="true"></div>

@@ -1,0 +1,26 @@
+@use "../../abstracts" as *;
+
+.navbar-default {
+  &__brand {
+    &-wrapper {
+      gap: 0.3rem;
+    }
+    &-text {
+      font-family: var(--font-family-primary);
+      font-size: 1rem;
+      &-link {
+        color: #f7f7f7 !important;
+        transition: all .5s ease;
+        opacity: 1;
+      }
+    }
+    &-image {
+      padding: .1em;
+      transition: 0.3s ease-in-out;
+      display: block;
+      &:hover {
+        transform: scale(1.06) rotate(-6deg) !important;
+      }
+    }
+  }
+}

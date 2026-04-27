@@ -1,6 +1,56 @@
-{%- assign contents = site.data.default -%}
-{%- assign seedctl = site.data.seedctl -%}
-{%- assign seedctl_doc = site.data.seedctl_doc -%}
-{%- assign seedctl_url = "/seedctl/" -%}
-{%- assign seedctl_documentation = "/seedctl/documentation/" -%}
+{% comment %} DATA FILES {% endcomment %}
+{%- assign base_data = site.data.base -%}
+{%- assign seedctl_data = site.data.seedctl -%}
+{%- assign contact_data = site.data.contact -%}
+{%- assign products_data = site.data.products -%}
+{%- assign maintenance_data = site.data.maintenance -%}
+{%- assign page_data = site.data.page -%}
+{%- assign home_data = site.data.home -%}
+{%- assign blog_data = site.data.blog -%}
+
+{% comment %} BASE DATA {% endcomment %}
+{%- assign site_title = base_data.title.text -%}
+{%- assign description = base_data.description -%}
+{%- assign email = base_data.email -%}
+{%- assign author_name = base_data.author.name -%}
+{%- assign author_url = base_data.author.url -%}
+{%- assign socials = base_data.socials.links -%}
+{%- assign fonts = base_data.google.fonts -%}
+{%- assign google = base_data.google -%}
+{%- assign cloudflare = base_data.cloudflare -%}
+{%- assign icons = base_data.bootstrap.icons.css -%}
+{%- assign cookies = base_data.cookies -%}
+
+{% comment %} MAINTENANCE {% endcomment %}
+{%- assign maintenance = site.data.maintenance -%}
+
+{% comment %} PAGES {% endcomment %}
+{%- assign legal_page = site.data.page.legal -%}
+
+{% comment %} URLS {% endcomment %}
+{%- assign url_full = site.url | prepend: baseurl -%}
+{%- assign home_url = '/' | relative_url -%}
+{%- assign legal_url = '/legal' | relative_url -%}
+{%- assign legal_privacy_url = '/legal/privacy/' | relative_url -%}
+{%- assign legal_terms_url = '/legal/terms/' | relative_url -%}
+{%- assign brand_url = '/assets/images/' | relative_url -%}
+{%- assign seedctl_url = '/products/seedctl/' | relative_url -%}
+{%- assign docs_url = 'documentation/' -%}
+{%- assign products_url = '/products/' | relative_url -%}
+{%- assign blog_url = '/blog/' | relative_url -%}
+{%- assign blog_image_url = '/assets/images/blog/' | relative_url -%}
+{%- assign blog_authors_avatar_url = '/assets/images/blog/authors/' | relative_url -%}
+
+
+{% comment %} CSS / JS {% endcomment %}
+{%- assign bootstrap_css = '/assets/vendors/bootstrap-5.3.8/css/bootstrap.min.css' | relative_url -%}
+{%- assign bootstrap_js = '/assets/vendors/bootstrap-5.3.8/js/bootstrap.bundle.min.js' | relative_url -%}
+{%- assign fuse_js = '/assets/vendors/fuse.min.js' | relative_url -%}
+{%- assign blog_search = '/assets/json/blog_search.json' | relative_url -%}
+{%- assign css = '/assets/css/styles.css' | relative_url -%}
+{%- assign js = '/assets/js/global.js' | relative_url -%}
+
+{% comment %} VARIABLES {% endcomment %}
+{%- assign related_posts = site.data.blog.post.related_posts -%}
 {%- assign current_year = site.time | date: "%Y" -%}
+

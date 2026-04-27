@@ -1,0 +1,18 @@
+versions:
+  - name: seedctl
+    version: 0.2.2
+  - name: smog
+    version: 0.3.1
+  - name: tilder
+    version: 0.1.0
+highlights:
+  - title: "Workflow simplification"
+    text: "Automating repetitive tasks and reducing everyday operational effort."
+  - title: "Problem-oriented tooling"
+    text: "Focused on solving concrete real-world bottlenecks."
+  - title: "Productivity leverage"
+    text: "Helping users spend less time on setup and more time on results."
+roadmap:
+  - "Simple utility packs for everyday personal and professional tasks"
+  - "Templates and starters for small teams and independent users"
+  - "New automation modules adaptable to different kinds of workflows"

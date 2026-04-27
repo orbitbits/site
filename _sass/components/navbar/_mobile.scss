@@ -1,0 +1,309 @@
+@use "../../abstracts" as *;
+
+.navbar-default {
+  &__mobile {
+    &__menu-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      &.is-open i {
+        transform: rotate(90deg) scale(1.05);
+      }
+      i {
+        display: inline-block;
+        transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+        color: #f7f7f7;
+      }
+    }
+  }
+}
+
+#nvMenuMobile,
+#nvSearchMobile {
+  --bs-offcanvas-bg: rgba(10,15,20,.62);
+  background-color: rgba(10,15,20,.62) !important;
+  color: #f7f7f7;
+}
+
+.menu-mobile {
+  backdrop-filter: saturate(180%) blur(20px);
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .nav-item {
+      border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 90%);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 1rem 1.25rem;
+      color: #f7f7f7 !important;
+      width: 100%;
+      text-decoration: none !important;
+
+      &:hover,
+      &:focus {
+        background: color-mix(in srgb, #f7f7f7, transparent 92%);
+        color: #23d5ab !important;
+      }
+
+      .menu-icons {
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        color: #23d5ab;
+      }
+    }
+  }
+
+  &__collapse-toggle {
+    background: none;
+    border: none;
+    font-size: 1.05rem;
+    padding: 1rem 1.25rem;
+    color: #f7f7f7;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .menu-mobile__chevron {
+      transition: transform 0.25s ease;
+      font-size: 0.9rem;
+    }
+
+    &[aria-expanded="true"] .menu-mobile__chevron {
+      transform: rotate(-180deg);
+    }
+  }
+
+  &__submenu {
+    padding-left: 0.5rem;
+    border-left: 2px solid color-mix(in srgb, #23d5ab, transparent 60%);
+    margin-left: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  &__subitem {
+    font-size: 0.98rem;
+    color: #f7f7f7 !important;
+    text-decoration: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.25rem;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: color-mix(in srgb, #f7f7f7, transparent 90%);
+    }
+  }
+
+  &__search {
+    margin-top: 65px !important;
+    height: 130px !important;
+
+    .navbar-default__search-bar__input--mobile {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 10%) !important;
+      border-radius: 0;
+      font-size: 1.1rem;
+      color: #f7f7f7;
+      padding: 0.5rem 0;
+      box-shadow: none;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        border-bottom-color: #f7f7f7;
+      }
+
+      &::placeholder {
+        color: color-mix(in srgb, #23d5ab, transparent 50%);
+      }
+    }
+  }
+
+  &__btn-close {
+    background: none;
+    border: none;
+    align-self: flex-end;
+    color: #23d5ab;
+    font-size: 1.1rem;
+    &:hover {
+      background: transparent !important;
+      color: #23d5ab;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.68rem 1.25rem;
+    background-color: transparent !important;
+  }
+
+  &__brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f7f7f7 !important;
+    text-decoration: none !important;
+    font-family: var(--font-family-primary);
+    &:hover {
+      color: #23d5ab !important;
+    }
+  }
+}
+
+#nvMenuMobile {
+  z-index: 9999 !important;
+  background-color: rgba(10,15,20,.62) !important;
+  --bs-offcanvas-width: min(85vw, 340px);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-default {
+    backdrop-filter: none !important;
+    transition: none !important;
+    background: rgba(10,15,20,.62) !important;
+    border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 85%);
+
+    * {
+      transition: none !important;
+    }
+  }
+
+  .menu-mobile {
+    .offcanvas-body {
+      overflow-x: hidden !important;
+      overflow-y: auto;
+      position: relative;
+      padding: 0 !important;
+    }
+  }
+
+  .nv-mobile-panels {
+    display: flex;
+    width: 200%;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateX(0);
+
+    &.is-shifted {
+      transform: translateX(-50%);
+    }
+  }
+
+  .nv-mobile-panel {
+    width: 50%;
+    flex: 0 0 50%;
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .nv-mobile-panel--sub {
+    display: none;
+    &.is-active {
+      display: block;
+    }
+  }
+
+  .nv-mobile-panel__back {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 88%);
+    font-weight: 700;
+    color: #f7f7f7;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+
+    i {
+      font-size: 1rem;
+    }
+
+    &:hover,
+    &:active {
+      background-color: color-mix(in srgb, #f7f7f7, transparent 92%);
+    }
+  }
+
+  .menu-mobile__slide-toggle {
+    background: transparent;
+    border: none;
+    padding: 1rem 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #f7f7f7;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 90%);
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    i.menu-icons {
+      color: #23d5ab;
+      font-size: 1.1rem;
+    }
+
+    &:hover,
+    &:active {
+      background-color: color-mix(in srgb, #f7f7f7, transparent 92%);
+      color: #23d5ab;
+    }
+  }
+
+  .menu-mobile__subitem {
+    padding: 0.85rem 1.25rem 0.85rem 1.5rem;
+    display: flex;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+    color: #f7f7f7 !important;
+    border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 93%);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .menu-icons {
+      color: #23d5ab;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    span.fw-bold {
+      color: #f7f7f7;
+    }
+
+    small {
+      color: color-mix(in srgb, #f7f7f7, transparent 40%) !important;
+    }
+  }
+}

@@ -1,39 +1,59 @@
-.legal {
-  margin-top: 50px;
-  &-card .card {
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      border-color 0.2s ease;
-  }
-  &-card:hover .card {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-    border-color: #0fb2a4;
+[data-key="legal"] {
+
+  .preloader {
+    background-color: rgba(22, 22, 22, 0.8) !important;
   }
 
-  &-context {
-    font-family: var(--font-family-secondary), serif !important;
-    a {
-      color: var(--color-text);
-      &:hover {
-        color: var(--color-links);
+  // === Navbar ===
+  .navbar-default {
+    backdrop-filter: blur(8px) !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 236, 236, 0.95),
+      rgba(246, 246, 246, 0.72)
+    ) !important;
+    border-bottom: 1px solid rgba(186, 186, 186, 0.15) !important;
+    .navbar-default__brand-text-link {
+      color: #1d1d1f !important;
+    }
+    .navbar-default__nav-right {
+      a {
+        color: #252525 !important;
+        &:hover {
+          color: #000000 !important;
+        }
+        &:after {
+          background-color: #000000 !important;
+        }
       }
     }
-    &__header {
-      justify-content: center;
-      margin-bottom: 150px !important;
-    }
-    &__content {
-      justify-content: center;
-    }
-    &__article {
-      max-width: 980px; // largura de leitura ideal
-      margin: 0 auto;
-    }
-    &__article p {
-      line-height: 1.7;
-      margin-bottom: 1.2rem;
+  }
+
+  // Legal
+  .legal {
+    &-card {
+      .card {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      h5, i {
+        color: #252525;
+      }
+
+      &:hover {
+        h5, i {
+          color: #000000;
+        }
+        .card {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+          background-color: rgba(0, 0, 0, 0.029);
+          border-color: #252525;
+        }
+      }
     }
   }
 }

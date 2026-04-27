@@ -1,0 +1,136 @@
+default:
+  - label: Home
+    href: "/"
+    aria_label: Home
+    title: Home
+    icon: "bi bi-house-fill"
+    enable: true
+  - label: Products
+    href: "/products/"
+    aria_label: Products
+    title: Discover our products
+    icon: "bi bi-box-seam-fill"
+    enable: true
+  - label: Learn
+    aria_label: Learn
+    title: Learn
+    icon: "bi bi-collection-fill"
+    enable: false
+    submenu:
+      - label: Blog & News
+        href: "/blog/"
+        desc: News and tutorials.
+        icon: bi bi-newspaper
+        enable: false
+  - label: About
+    href: "#about"
+    aria_label: About
+    title: About
+    icon: bi bi-stars
+    enable: true
+  - label: Contact
+    href: "/contact/"
+    aria_label: Contact
+    title: Contact
+    icon: bi bi-chat-square-text
+    enable: true
+
+seedctl:
+  - label: SeedCTL
+    href: "/products/seedctl/#top"
+    aria_label: SeedCTL
+    title: SeedCTL
+    icon: bi bi-flower2
+    url: true
+  - label: CLI
+    href: "/products/seedctl/#cli"
+    aria_label: CLI Experience
+    title: CLI Experience
+    icon: bi bi-terminal
+  - label: Features
+    href: "/products/seedctl/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/products/seedctl/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Security
+    href: "/products/seedctl/#security"
+    aria_label: Security
+    title: Security
+    icon: bi bi-shield-check
+  - label: Coins
+    href: "/products/seedctl/#coins"
+    aria_label: Coins
+    title: Coins
+    icon: bi bi-coin
+  - label: Documentation
+    href: /products/seedctl/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+  - label: Source Code
+    href: https://github.com/evolvbits/seedctl
+    aria_label: Source Code
+    title: Source Code
+    icon: bi bi-code-square
+    external: true
+
+smog:
+  - label: Smog
+    href: "/products/smog/#top"
+    aria_label: Smog
+    title: Smog
+    icon: bi bi-cloud
+    url: true
+  - label: How it works
+    href: "/products/smog/#how-it-works"
+    aria_label: How it works
+    title: How it works
+    icon: bi bi-question-lg
+  - label: Features
+    href: "/products/smog/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/products/smog/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Documentation
+    href: /products/smog/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+
+tilder:
+  - label: Tilder
+    href: "/products/tilder/#top"
+    aria_label: Tilder
+    title: Tilder
+    icon: bi bi-house-heart
+    url: true
+  - label: How it works
+    href: "/products/tilder/#how-it-works"
+    aria_label: How it works
+    title: How it works
+    icon: bi bi-question-lg
+  - label: Features
+    href: "/products/tilder/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/products/tilder/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Documentation
+    href: /products/tilder/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text

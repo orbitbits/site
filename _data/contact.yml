@@ -1,0 +1,27 @@
+title: Talk to EvolvBits
+text: |
+  Use the form below to send your message. Anyone can contact us: users, creators, partners, or curious visitors.
+form:
+  enable: true
+  email:
+    help: We'll never share your email with anyone else.
+  message:
+    characters:
+      min: 50
+    status: Sending...
+    success:
+      content: Your message has been sent successfully!
+    error:
+      content: Something went wrong while sending your message.
+    network:
+      error: Network error
+  button:
+    text: Send!
+
+direct:
+  title: Direct Contact
+  text: You can also contact us directly by email or social channels.
+
+socials:
+  title:
+  text:

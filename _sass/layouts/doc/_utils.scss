@@ -1,0 +1,103 @@
+@use "../../abstracts" as *;
+
+[data-key="doc"] {
+  .theme-toggle-btn {
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    color: #555;
+    width: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      background: #f5f5f5;
+      color: #000;
+      border-color: #bbb;
+    }
+
+    &:active { transform: scale(0.95); }
+  }
+
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: #363636;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    z-index: 1030;
+
+    i { font-size: 1.1rem; }
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      background: #252525;
+    }
+
+    &:active { transform: scale(0.95); }
+
+    &.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 991.98px) {
+      bottom: 80px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .sidebar__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+    z-index: 2035;
+
+    &.active { opacity: 1; visibility: visible; }
+  }
+
+  // ── Animations ──────────────────────────────────────────────────────────────
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .main         { animation: fadeInUp 0.3s ease-out; }
+  .sidebar__inner { animation: slideInLeft 0.25s ease-out; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main, .sidebar__inner, .back-to-top, .sidebar, .sidebar__toggle {
+      animation: none;
+      transition: none;
+    }
+  }
+}

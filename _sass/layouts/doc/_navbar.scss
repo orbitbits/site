@@ -1,0 +1,22 @@
+@use "../../abstracts" as *;
+
+[data-key="doc"] {
+  .navbar-default {
+    backdrop-filter: blur(10px) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+
+    .navbar-default__brand-text-link {
+      color: #1d1d1f !important;
+    }
+
+    .navbar-default__nav-right {
+      a {
+        color: #333 !important;
+        &:hover   { color: #000 !important; }
+        &::after  { background-color: #000 !important; }
+      }
+    }
+  }
+}

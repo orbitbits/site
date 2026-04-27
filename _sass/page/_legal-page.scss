@@ -1,0 +1,65 @@
+
+[data-key="legal-page"] {
+
+  .preloader {
+    background-color: rgba(22, 22, 22, 0.8) !important;
+  }
+
+  // === Navbar ===
+  .navbar-default {
+    backdrop-filter: blur(8px) !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 236, 236, 0.95),
+      rgba(246, 246, 246, 0.72)
+    ) !important;
+    border-bottom: 1px solid rgba(186, 186, 186, 0.15) !important;
+    .navbar-default__brand-text-link {
+      color: #1d1d1f !important;
+    }
+    .navbar-default__nav-right {
+      a {
+        color: #252525 !important;
+        &:hover {
+          color: #000000 !important;
+        }
+        &:after {
+          background-color: #000000 !important;
+        }
+      }
+    }
+  }
+
+  // Legal page
+  .legal-page {
+    font-family: var(--font-family-secondary), serif !important;
+    a {
+      color: #128e71 !important;
+      &:hover {
+        color: #000000 !important;
+      }
+    }
+    li {
+      list-style-type: disc !important;
+      margin-left: 1.2rem;
+    }
+    &__header {
+      justify-content: center;
+      margin-bottom: 150px !important;
+    }
+    &__content {
+      justify-content: center;
+    }
+    &__article {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    &__article p {
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+  }
+}
+
+
+

@@ -1,0 +1,55 @@
+$bg-color: #fff;
+$text-color: #000000;
+$color-primary: #b2fff9;
+
+%btn-standard {
+  border: 1px solid $text-color;
+  border-radius: 8px;
+  color: $text-color !important;
+
+  background: linear-gradient(
+    100deg,
+    $color-primary 0%,
+    $color-primary 70%,
+    $bg-color 85%,
+    $bg-color 100%
+  );
+
+  background-size: 200% 100%;
+  background-position: right;
+
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  transition:
+    background-position 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+%btn-standard:hover {
+  background-position: left;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  border-color: #000000cf;
+}
+
+[data-key="seedctl"] {
+  .btn-standard {
+    @extend %btn-standard;
+    display: inline-block;
+    padding: 10px 22px;
+    font-family: var(--font-family-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background-position: left;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      border-color: #000000cf;
+    }
+  }
+}

@@ -1,0 +1,179 @@
+@use "../../abstracts" as *;
+
+[data-key="seedctl"] {
+  $item-carousel-size: 594.95px;
+  $seedctl-ink: #060b10;
+  $seedctl-ice: #79f7ff;
+  $seedctl-ice-soft: #a8c5cc;
+  $seedctl-amber: #ff961f;
+
+  .navbar-default {
+    font-family: var(--font-family-primary);
+  }
+
+  @mixin transition($items...) {
+    transition: $items;
+  }
+
+  @mixin panel-gradient($top: rgba(13, 23, 31, 0.9), $bottom: rgba(9, 15, 21, 0.95)) {
+    background: linear-gradient(180deg, $top, $bottom);
+  }
+
+  background: radial-gradient(
+    circle at 18% -8%,
+    rgba(121, 247, 255, 0.04),
+    transparent 35%),
+    radial-gradient(
+      circle at 82% 8%,
+      rgba(255, 150, 31, 0.04),
+      transparent 30%
+    ), $seedctl-ink;
+
+  overflow-x: hidden;
+  color: #d8ebef;
+  font-family: var(--font-family-tertiary);
+  position: relative;
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid $seedctl-ice;
+    outline-offset: 3px;
+  }
+
+  .main, main {
+    margin: 0px !important;
+
+    p {
+      font-family: var(--font-family-primary) !important;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .seed {
+      position: absolute;
+      width: clamp(220px, 32vw, 520px);
+      aspect-ratio: 3 / 4;
+      left: clamp(-80px, -8vw, -10px);
+      top: clamp(40px, 10vw, 160px);
+      border-radius: 55% 45% 60% 40% / 60% 40% 60% 40%;
+      background:
+        radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 255, 255, 0.06),
+          transparent 45%
+        ),
+        linear-gradient(
+          160deg,
+          rgba(121, 247, 255, 0.2),
+          rgba(6, 11, 16, 0.05) 55%,
+          rgba(255, 150, 31, 0.12) 100%
+        );
+      box-shadow:
+        inset 0 0 0 1px rgba(121, 247, 255, 0.1),
+        0 16px 40px rgba(2, 6, 10, 0.35),
+        0 0 30px rgba(121, 247, 255, 0.1);
+      opacity: 0.2;
+      transform: rotate(-18deg);
+      filter: blur(0.2px);
+      mix-blend-mode: screen;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 12% 18% 18% 22%;
+        border-radius: 55% 45% 60% 40% / 60% 40% 60% 40%;
+        border: 1px solid rgba(121, 247, 255, 0.12);
+        opacity: 0.5;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 2px;
+        height: 68%;
+        left: 48%;
+        top: 16%;
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.25),
+          rgba(121, 247, 255, 0.1),
+          transparent
+        );
+        opacity: 0.4;
+      }
+
+      &--ghost {
+        left: auto;
+        right: clamp(-120px, -10vw, -20px);
+        top: clamp(220px, 22vw, 420px);
+        width: clamp(180px, 26vw, 420px);
+        opacity: 0.12;
+        transform: rotate(22deg);
+      }
+    }
+
+    p, li {
+      color: $seedctl-ice-soft;
+      font-family: inherit;
+      font-size: 1.04em;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      color: #eef8fb;
+      font-family: var(--font-family-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(56px, 9vw, 110px) 0;
+
+      &__head {
+        max-width: 850px;
+        p { color: #8edee6; }
+        h2 {
+          margin-top: 8px;
+          font-size: clamp(1.5rem, 4vw, 2.8rem);
+          font-family: var(--font-family-secondary);
+          font-weight: 700;
+          color: #e6f3f7;
+        }
+        &::after {
+          content: "";
+          display: block;
+          width: 70px;
+          height: 2px;
+          margin-top: 16px;
+          background: linear-gradient(90deg, $seedctl-amber, $seedctl-ice);
+          opacity: 0.5;
+        }
+      }
+    }
+
+    .container-xxl {
+      max-width: 1200px;
+    }
+  }
+
+  .command-block {
+
+  }
+}

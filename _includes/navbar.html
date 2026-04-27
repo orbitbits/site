@@ -1,67 +1,148 @@
-<nav class="fixed-top {{ include.class }}">
-  <div class="container navbar-inner">
-    <div class="nav-left">
-      <a href="{{ '/' | relative_url }}" class="brand">
-        {% if include.class == 'navbar-legal' or include.class == 'navbar-maintenance' %}
-          {% include img.html
-            path=contents.brand.dark
-            width="28"
-            alt=contents.title.static
-          %}
-        {% else %}
-          {% include img.html
-            path=contents.brand.light
-            width="28"
-            alt=contents.title.static
-          %}
+{% include assign.liquid %}
+
+<!-- Navbar - border-bottom shadow-sm -->
+<nav class="navbar navbar-default {{ include.class }}">
+  <div class="container">
+    <div class="navbar-default__brand-wrapper d-flex align-items-center me-auto">
+      <div class="navbar-default__brand-logo">
+        <a class="navbar-default__brand-link" href="{{ home_url }}">
+          <img id="brand"
+            class="navbar-default__brand-image"
+            src="{{ include.brand }}"
+            data-light="{{ base_data.brand.light | default: base_data.brand.light }}"
+            data-dark="{{ base_data.brand.dark | default: base_data.brand.light }}"
+            alt="{{ site_title }}"
+            width="32"
+            loading="lazy">
+        </a>
+      </div>
+      <div class="navbar-default__brand-text">
+        <a class="navbar-default__brand-text-link brand__text" href="{{ home_url }}">
+          {{ site_title }}
+        </a>
+      </div>
+    </div>
+
+    {% if maintenance.enable == false %}
+      <div class="d-none d-lg-flex navbar-default__nav-right">
+        <!-- Search button (desktop) -->
+        {% if page.permalink == '/blog/' %}
+          <div class="navbar-default__search-wrap">
+            <button id="search-btn" class="navbar-default__search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        {% endif  %}
+
+        {% include nav-items.html menu=include.menu %}
+
+
+
+        <!-- Search bar — slides over nav-right when open (desktop) -->
+        {% if page.permalink == '/blog/' %}
+          <div class="navbar-default__search-bar" id="navbar-search-bar">
+            <i class="bi bi-search navbar-default__search-bar__icon"></i>
+            <input
+              type="text"
+              id="blog-search-input"
+              class="navbar-default__search-bar__input"
+              placeholder="Search articles by title or tags."
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button class="navbar-default__search-bar__close" id="navbar-search-close" aria-label="Close search">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
         {% endif %}
-        <span class="brand-text">
-          {{ contents.title.first }}<span class="brand-highlight"
-            >{{ contents.title.second }}</span
-          >
-        </span>
-      </a>
-    </div>
-    {%- if contents.maintenance.enable == false -%}
-    <div class="nav-right d-none d-lg-flex">
-      {% assign links = site.data[include.data].nav %}
-      {% for item in links %}
-        {%- if item.url == true -%}
-          <a href="{{ item.href | relative_url }}">
-            <i class="{{ item.icon }}">&nbsp;</i>{{ item.label }}
-          </a>
-        {%- else -%}
-        <a href="{{ item.href | relative_url }}"
-          ><i class="{{ item.icon }}">&nbsp;</i>{{ item.label }}</a
-        >
-        {%- endif -%}
-      {% endfor %}
-    </div>
-    <div class="nav-mobile d-lg-none ">
-      <button
-        class="menu-btn"
-        data-bs-toggle="offcanvas"
-        data-bs-target="#ebMenu"
-      >
+      </div>
+
+      <!-- Doc Theme Toggle -->
+      {% if page.layout == 'doc' %}
+        <div class="ms-3 d-none d-lg-flex navbar-default__theme-toggle">
+          <i id="theme-icon" class="bi bi-sun-fill navbar-default__theme-icon"></i>
+          <select id="theme-select" class="form-select form-select-sm navbar-default__theme-select" aria-label="Theme Select">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
+          </select>
+        </div>
+      {% endif %}
+
+    {% endif %}
+
+    <!-- Nav mobile -->
+    <div class="d-lg-none navbar-default__mobile">
+      {% if page.permalink == '/blog/' %}
+        <button class="btn navbar-default__search-mobile-btn"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#nvSearchMobile"
+                aria-controls="nvSearchMobile">
+          <i class="bi bi-search"></i>
+        </button>
+      {% endif  %}
+      <button class="btn navbar-default__mobile__menu-btn" data-bs-toggle="offcanvas" data-bs-target="#nvMenuMobile">
         <i class="bi bi-list"></i>
       </button>
     </div>
-    {%- endif -%}
   </div>
+
+
+  {% if page.permalink == '/blog/' %}
+  <!-- Dropdown hint — rendered outside .container for full-width (desktop only) -->
+  <div class="navbar-default__search-dropdown d-none d-lg-block" id="navbar-search-dropdown">
+    <div class="container">
+      <p>Search freely by keyword</p>
+    </div>
+  </div>
+  {% endif %}
 </nav>
 
-<!-- mobile menu -->
-<div
-  class="offcanvas offcanvas-top navbar-menu-mobile {{ include.class }}-menu-mobile"
-  tabindex="-1"
-  id="ebMenu"
->
-  <div class="offcanvas-body">
-    <ul class="mobile-list">
-      {% assign links = site.data[include.data].nav %}
-      {% for item in links %}
-      <li class="{% if item.label == 'CLI' %}d-none d-lg-block{% endif %}"><a href="{{ item.href | relative_url }}"><i class="{{ item.icon }}">&nbsp;</i>{{ item.label }}</a></li>
-      {% endfor %}
-    </ul>
+<!-- Menu items mobile -->
+<div class="offcanvas offcanvas-end d-lg-none menu-mobile" tabindex="-1" id="nvMenuMobile">
+  {% comment %} Offcanvas header: only close button (brand already appears in the main navbar) {% endcomment %}
+  <div class="offcanvas-header menu-mobile__header">
+    <button type="button" class="btn menu-mobile__btn-close ms-auto" data-bs-dismiss="offcanvas" aria-label="Close">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <div class="offcanvas-body p-0">
+    {% if maintenance.enable == false %}
+      <div class="nv-mobile-panels" id="nv-mobile-panels">
+        <!-- Main Panel -->
+        <div class="nv-mobile-panel nv-mobile-panel--main">
+          <ul class="list-unstyled menu-mobile__list">
+            {% include nav-items.html menu=include.menu context='mobile' panel='main' %}
+          </ul>
+        </div>
+        <!-- Sub Panels generated from items that have submenus -->
+        {% include nav-items.html menu=include.menu context='mobile' panel='sub' %}
+      </div>
+    {% endif %}
   </div>
 </div>
+
+
+<!-- Search mobile offcanvas -->
+{% if page.permalink == '/blog/' %}
+<div class="offcanvas offcanvas-top d-lg-none menu-mobile menu-mobile__search" tabindex="-1" id="nvSearchMobile" aria-labelledby="nvSearchMobileLabel">
+  <div class="offcanvas-header">
+    <h6 class="offcanvas-title" id="nvSearchMobileLabel">
+      <i class="bi bi-search me-2"></i>Search
+    </h6>
+    <button class="btn menu-mobile__btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <div class="offcanvas-body">
+    <input
+      type="text"
+      id="blog-search-input-mobile"
+      class="form-control navbar-default__search-bar__input--mobile"
+      placeholder="Search articles by title or tags."
+      autocomplete="off"
+      spellcheck="false"
+    >
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,17 @@
+search:
+  not_found: No articles were found for this search.
+
+post:
+  read_time:
+    enable: true
+    equal_1_min: "1 min read"
+    equal_more: "{n} min read"
+    equal_more_plural: "{n} min read"
+  updated:
+    title: Post updated on
+  related_posts:
+    enable: true
+    title: Related posts
+  disqus:
+    enable: false
+    shortname: "evolvbits"

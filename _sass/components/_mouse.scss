@@ -1,0 +1,112 @@
+
+// Mouse theme
+.snake-bits {
+  --bit-size: 10px;
+  --bit-opacity: 0.4;
+  --bit-rotate: 0deg;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--bit-size);
+  height: var(--bit-size);
+  border-radius: 2px;
+  opacity: var(--bit-opacity);
+  z-index: 5;
+
+  border: 1px solid rgba(112, 252, 222, 0.78);
+  background: rgba(112, 252, 222, 0.22);
+
+  box-shadow:
+    0 0 8px rgba(35, 213, 171, 0.4),
+    0 0 20px rgba(35, 213, 171, 0.18);
+
+  transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
+  will-change: transform;
+}
+
+.snake-bits::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 1px;
+  background: rgba(217, 255, 248, 0.86);
+}
+
+
+.snake-bits-explosion {
+  --bit-size: 10px;
+  --bit-opacity: 0.4;
+  --bit-rotate: 0deg;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--bit-size);
+  height: var(--bit-size);
+  border-radius: 2px;
+  opacity: var(--bit-opacity);
+  z-index: 5;
+
+  border: 1px solid rgba(112, 252, 222, 0.78);
+  background: rgba(112, 252, 222, 0.22);
+
+  box-shadow:
+    0 0 8px rgba(35, 213, 171, 0.4),
+    0 0 20px rgba(35, 213, 171, 0.18);
+
+  transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
+  will-change: transform;
+}
+
+.snake-bits-explosion::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 1px;
+  background: rgba(217, 255, 248, 0.86);
+}
+
+#swarm-bits {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.swarm-bits {
+  --bit-size: 10px;
+  --bit-opacity: 0.4;
+  --bit-rotate: 0deg;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--bit-size);
+  height: var(--bit-size);
+  border-radius: 2px;
+  opacity: var(--bit-opacity);
+  z-index: 5;
+
+  border: 1px solid rgba(112, 252, 222, 0.78);
+  background: rgba(112, 252, 222, 0.22);
+
+  box-shadow:
+    0 0 8px rgba(35, 213, 171, 0.4),
+    0 0 20px rgba(35, 213, 171, 0.18);
+
+  transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
+  will-change: transform;
+}
+
+.swarm-bits::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 1px;
+  background: rgba(217, 255, 248, 0.86);
+}
+
+.snake-bits,
+.snake-bits-explosion {
+  pointer-events: none !important;
+}

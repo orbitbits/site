@@ -1,0 +1,36 @@
+badge: "Open tools for everyone"
+headline: "Practical tools for people, teams, and organizations."
+subheadline: "EvolvBits provides accessible tools that simplify routines, automate tasks, solve real problems, and improve productivity across different contexts."
+cta_primary:
+  label: "Explore Products"
+  href: "/products/"
+cta_secondary:
+  label: "Contact Us"
+  href: "/contact/"
+pillars:
+  - title: "Fast"
+    text: "Tools optimized for quick setup and immediate practical use."
+    icon: "bi bi-terminal"
+  - title: "Modular"
+    text: "Composable building blocks that work independently or together."
+    icon: "bi bi-gear-wide-connected"
+  - title: "Easy to use"
+    text: "Designed for low friction, clear behavior, and maintainable adoption."
+    icon: "bi bi-hand-thumbs-up"
+  - title: "Ecosystem compatible"
+    text: "Built to integrate with varied stacks, workflows, and environments."
+    icon: "bi bi-boxes"
+about:
+  intro: "EvolvBits builds a unified ecosystem of tools for all types of users, from beginners to technical professionals."
+  mission: "Provide practical, lightweight, and composable tools that respect people's time and solve real problems."
+  philosophy:
+    - "Software should solve real problems."
+    - "Tools should stay lightweight and focused."
+    - "Components should be composable."
+    - "Developer time should always be respected."
+  collaboration:
+    text: "We welcome ideas, feedback, and contributions from anyone interested in improving tools and documentation."
+    steps:
+      - "Share feedback or suggestions"
+      - "Report issues or improvement ideas"
+      - "Contribute directly if you want to collaborate technically"

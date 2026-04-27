@@ -1,15 +1,214 @@
 {
-  "cSpell.words": [
-    "seedctl",
-    "SeedCTL",
-    "Canin",
-    "EvolvBits",
-    "subheadline",
-    "selecionar",
-    "texto",
-    "napi",
-    "webp",
-    "avif",
-    "mozjpeg"
-  ]
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.profiles.linux": {
+    "zsh": {
+      "path": "/usr/bin/zsh",
+      "args": ["-l"]
+    }
+  },
+  "editor.rulers": [80],
+  "[html]": {
+    "editor.rulers": [100]
+  },
+  "editor.fontSize": 14,
+  "editor.semanticHighlighting.enabled": false,
+  "editor.hover.delay": 800, // Visual Studio Code diagnostics (popup tips)
+  "editor.hover.sticky": true,
+  "editor.hover.enabled": "on",
+  "editor.tabSize": 2,
+  "editor.wordWrap": "on",
+  "editor.stickyScroll.enabled": false,
+  "workbench.tree.enableStickyScroll": false,
+  "editor.stickyScroll.scrollWithEditor": false,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "editor.inlayHints.enabled": "on", // disable type annotactions
+  "editor.inlayHints.fontSize": 12,
+  "editor.inlayHints.padding": true,
+  "editor.inlayHints.fontFamily": "Open Sans Medium",
+  "editor.guides.indentation": true,
+  "window.titleBarStyle": "custom",
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.enablePreviewFromCodeNavigation": true,
+  "terminal.integrated.fontFamily": "DejaVuSansMono Nerd Font",
+  "editor.fontFamily": "JetBrains Mono, monospace",
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontWeight": "500",
+  "editor.lineHeight": 1.8,
+  "editor.fontWeight": "400",
+  "files.autoSave": "onFocusChange",
+  "files.associations": {
+    "*.css": "scss",
+    "*.html": "liquid",
+    "*.md": "markdown",
+    "*.scss": "scss",
+    "*.JS": "liquid-javascript",
+    "LICENSE": "plaintext",
+    "CNAME": "plaintext",
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "editor.renderControlCharacters": false,
+  "editor.minimap.enabled": true,
+  "editor.scrollbar.vertical": "hidden",
+  "editor.scrollbar.horizontal": "hidden",
+  "breadcrumbs.enabled": false,
+  "files.autoSaveDelay": 4000,
+  "files.trimTrailingWhitespace": true,
+  "css.lint.emptyRules": "ignore",
+  "terminal.integrated.tabs.enabled": true,
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.cursorStyle": "underline",
+  "editor.bracketPairColorization.enabled": false,
+  "editor.guides.highlightActiveBracketPair": false,
+  "editor.guides.bracketPairs": false,
+  "editor.matchBrackets": "always",
+  "editor.renderLineHighlight": "gutter",
+  "editor.showUnused": true,
+  // "editor.suggestSelection": "first",
+  "editor.suggest.showSnippets": true,
+  "git.autofetch": true,
+  "todo-tree.highlights.defaultHighlight": {
+    "icon": "alert",
+    "type": "text",
+    "foreground": "#ff1e00",
+    "background": "#ffffff",
+    "opacity": 90,
+    "iconColour": "#ffffff"
+  },
+  "todo-tree.highlights.customHighlight": {
+    "TODO": {
+      "icon": "check",
+      "type": "line"
+    },
+    "FIXME": {
+      "foreground": "#000000",
+      "iconColour": "#eeff00",
+      "gutterIcon": true
+    }
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "enabled": true,
+    "rules": {
+      "*.mutable": {
+        "underline": false,
+        "bold": true
+      }
+    }
+  },
+  "files.exclude": {
+    "**/.vscode": false,
+    "**/.bundle-cache": true,
+  },
+  "git.openRepositoryInParentFolders": "never",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "workbench.iconTheme": "vscode-jetbrains-icon-theme-2023-dark",
+  "workbench.startupEditor": "newUntitledFile",
+  "explorer.compactFolders": false,
+  "explorer.fileNesting.enabled": true,
+  "workbench.activityBar.location": "default",
+
+  // ========== RUBY LSP ==========
+  "rubyLsp.formatter": "rubocop",
+  "rubyLsp.rubyExecutablePath": "/usr/bin/ruby",
+  "rubyLsp.rubyVersionManager": {
+    "identifier": "none"
+  },
+
+  // ========== RUBOCOP ==========
+  "rubocop.mode": "enableViaGemfile",
+  "rubocop.autocorrect": true,
+  "rubocop.safeAutocorrect": true,
+
+  // ========== EDITOR ==========
+  "[ruby]": {
+    "editor.defaultFormatter": "rubocop.vscode-rubocop",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "workbench.editor.empty.hint": "hidden",
+  "[markdown]": {
+    "diffEditor.ignoreTrimWhitespace": true
+  },
+  "chat.unifiedAgentsBar.enabled": true,
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilotcli:claude-sonnet-4.6",
+  "workbench.editor.editorActionsLocation": "titleBar",
+  "workbench.activityBar.compact": true,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "txt": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "actionButtons": {
+      "defaultColor": "#fff",
+      "loadNpmCommands":false,
+      "reloadButton":"$(sync) NPM:",
+      "inheritGlobalCommands": false,
+      "commands": [
+        {
+          "name": "$(package) Install",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm install",
+        },
+        {
+          "name": "$(play) Serve",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run serve",
+        },
+        {
+          "name": "$(gear) Build",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run build",
+        },
+        {
+          "name": "$(file-add) Create Page",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run new:page",
+        },
+        {
+          "name": "$(edit) Create Draft",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run new:draft",
+        },
+        {
+          "name": "$(send) Post draft",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run post:draft",
+        },
+        {
+          "name": "$(cloud-upload) Auto Deploy",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run auto-deploy",
+        },
+        {
+          "name": "$(git-commit) Auto Commit",
+          "color": "white",
+          "singleInstance": true,
+          "command": "npm run auto-commit",
+        }
+      ]
+    },
+    "cSpell.customDictionaries": {
+      "custom-dictionary-workspace": {
+        "name": "custom-dictionary-workspace",
+        "path": "${workspaceFolder:evolvbits.github.io-dev}/.cspell/custom-dictionary-workspace.txt",
+        "addWords": true,
+        "scope": "workspace"
+      }
+    }
 }

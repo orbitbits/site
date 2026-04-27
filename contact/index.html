@@ -1,0 +1,91 @@
+---
+layout: base
+key: contact
+title: Contact
+width: 960px
+script: [mouse.js]
+---
+
+{% include assign.liquid %}
+
+<!-- Preloader -->
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+<!-- Navbar -->
+{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+
+{% comment %} MOUSE EFFECTS {% endcomment %}
+<div id="snake-bits"></div>
+
+<main class="flex-shrink-0 main">
+  {% assign page_max_width = page.width | default: "100%" %}
+  <div class="container contact">
+    <div class="content header text-md-start" reveal>
+      <div class="row align-items-center mb-5">
+        <div class="col-12 col-md-8">
+          <h1 class="title">
+             {{ contact_data.title | default: "Contact" }}
+          </h1>
+          <p class="text">
+            {{ contact_data.text | default: "Use the form below to send your message. Anyone can contact us: users, creators, partners, or curious visitors." }}
+          </p>
+        </div>
+      </div>
+
+      {% include cube-cluster.html count=9 %}
+    </div>
+    <div class="boxes">
+      <div class="row">
+        <div class="col-lg-5 col-12">
+          <div class="h-lg-100 direct">
+            <div class="row direct__group">
+              <p class="direct__title">
+                {{ contact_data.direct.title | default: "Direct Contact" }}
+              </p>
+              <p class="direct__text">
+                {{ contact_data.direct.text | default: "You can also contact us directly by email or social channels." }}
+              </p>
+              <a class="direct-email" href="mailto:{{ base_data.email }}">
+                <span class="direct-dot" aria-hidden="true"></span>
+                <span>{{ base_data.email }}</span>
+              </a>
+            </div>
+            <div class="row direct__group">
+              <p class="direct__title">
+                {{ contact_data.socials.title | default: "Social Media" }}
+              </p>
+              <p class="direct__text">
+                {{ contact_data.socials.text | default: "Follow updates and announcements on official profiles." }}
+              </p>
+              <ul class="socials mb-2">
+                {% for item in socials %}
+                <li class="socials-list">
+                  <a
+                    class="socials-link no-external-icon"
+                    href="{{ item.url }}"
+                    title="{{ item.title }}"
+                    target="_blank"
+                  >
+                    <i class="{{ item.icon }}"></i>
+                    <span>&nbsp;{{ item.title }}</span>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {%- if contact_data.form.enable -%}
+          <div class="col-lg-7 col-12">
+            <div class="h-lg-100  my-4 my-lg-0 form-wrap">{% include contact-form.html %}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+{% include footer.html menu="default" brand=base_data.brand.light %}

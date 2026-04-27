@@ -1,7 +1,17 @@
-# Authors
+# AUTHORS
 
-## Creator
-William C. Canin — Founder of EvolvBits
+## Founder / CEO
+
+William C. Canin — <[https://williamcanin.github.io](https://williamcanin.github.io)>
+
+## Developers Frontend
+
+William C. Canin — <[https://williamcanin.github.io](https://williamcanin.github.io)>
+
+## Developers Backend
+
+William C. Canin — <[https://williamcanin.github.io](https://williamcanin.github.io)>
 
 ## Contributors
+
 Contributors are listed in the Git commit history.

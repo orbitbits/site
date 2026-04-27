@@ -1,5 +1,5 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Acceptable Use Policy (AUP)
 description: Rules governing acceptable use of EvolvBits services and resources.
 eyebrow: Acceptable Use
@@ -9,15 +9,15 @@ published: true
 permalink: /legal/acceptable-use/
 ---
 
-{% assign contents = site.data.default %}
+{% include assign.liquid %}
 
 ## Purpose
 
-This Acceptable Use Policy (AUP) defines acceptable and prohibited uses of {{ contents.title.static }} services, software, and online resources.
+This Acceptable Use Policy (AUP) defines acceptable and prohibited uses of {{ site_title }} services, software, and online resources.
 
 ## Prohibited Activities
 
-You may not use {{ contents.title.static }} resources to:
+You may not use {{ site_title }} resources to:
 
 - Violate any applicable laws or regulations
 - Distribute malware or malicious software
@@ -27,10 +27,10 @@ You may not use {{ contents.title.static }} resources to:
 
 ## Abuse and Misuse
 
-Activities that attempt to exploit or misuse {{ contents.title.static }} infrastructure, services, or open-source projects may result in restriction or removal of access.
+Activities that attempt to exploit or misuse {{ site_title }} infrastructure, services, or open-source projects may result in restriction or removal of access.
 
 ## Reporting Abuse
 
-If you encounter abuse involving {{ contents.title.static }} resources, please report it to:
+If you encounter abuse involving {{ site_title }} resources, please report it to:
 
-[{{ contents.email }}](mailto:{{ contents.email }})
+[{{ email }}](mailto:{{ email }})

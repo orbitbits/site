@@ -1,0 +1,9 @@
+// Plugin imager
+// --------------------------------------------------------------------
+.imager__plugin {
+  text-align: center;
+  &-img {
+    border-radius: 10px !important;
+    margin: 1rem !important;
+  }
+}

@@ -1,48 +1,66 @@
 @use "../components/index";
 
-.maintenance {
-  margin-top: 80px;
-  background: linear-gradient(100deg,#b2fff9,#ffffff);
-  &-main {
-    text-align: center !important;
-  }
+[data-key="maintenance"] {
 
-  &-avatar {
-    width: 220px !important;
-  }
-
-  &-title {
-    margin-top: 20px !important;
-    font-family: var(font-family-secondary);
-    font-weight: bold;
-    letter-spacing: 15px !important;
-  }
-
-  &-subtitle {
-    font-family: var(font-family-primary);
-    font-weight: 300;
-  }
-
-  &-socials {
-    span {
-      text-align: center;
-      font-size: .9rem;
-    }
-    &__links {
-      transition: color .2s ease;
-      font-size: 1.5rem;
-      color: var(--text-color) !important;
-      &:hover {
-        color: var(--color-links) !important;
-      }
-      &::after {
-        content: unset !important;
-      }
+  // === Navbar ===
+  .navbar-default {
+    box-shadow: none !important;
+    border-bottom: none !important;
+    backdrop-filter: unset !important;
+    transition: all 0.3s ease;
+    background-color: transparent !important;
+    .navbar-default__brand-text-link {
+      color: #212121 !important;
     }
   }
 
   &::before {
-    @extend %grainy;
+    content: "";
+    z-index: -1;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 15% 20%, color-mix(in srgb, #23d5ab, transparent 85%), rgba(255, 251, 251, 0.0196078431) 45%),radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.36), transparent 36%),#fff;
   }
 
+  .maintenance {
+    &__avatar {
+      width: 225px;
+    }
+
+    &__title {
+      color: #23d5ab;
+      font-family: var(--font-family-secondary);
+      font-weight: bold;
+      letter-spacing: .6rem;
+    }
+
+    &__subtitle {
+      color: color-mix(in srgb, #000000, transparent 45%);
+    }
+
+    &__socials {
+      span {
+        text-align: center;
+        margin: 10px 0px;
+        font-weight: 400;
+        font-family: var(--font-family-tertiary);
+      }
+
+      &-links {
+        font-size: 2.5rem;
+        &[target="_blank"] {
+          &::after {
+            content: unset !important;
+          }
+        }
+        i {
+          color: #23d5ab;
+          transition: color .5s ease;
+          &:hover {
+            color: #000000;
+          }
+        }
+      }
+    }
+  }
 }

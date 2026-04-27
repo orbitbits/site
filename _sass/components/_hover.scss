@@ -1,0 +1,12 @@
+%underline-animation {
+  &:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: .1em;
+    background-color: #23d5ab;
+    transition: width 0.3s ease;
+  }
+}

@@ -1,0 +1,46 @@
+@use "../../abstracts" as *;
+
+[data-key="contact"] {
+  .contact {
+    .actions {
+      margin-top: 1.8rem;
+    }
+
+    .progressbar-wrap {
+      width: 100% !important;
+      background: hsla(166, 72%, 49%, 0.419) !important;
+      height: 0.25rem;
+      border-radius: 0px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progressbar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffffff, #ededed);
+      transition: width 0.3s ease;
+      border-radius: 0px !important;
+    }
+
+    .counter {
+      font-size: 0.82rem;
+      color: #6f7f8f;
+    }
+
+    .btn-code {
+      border: 1px solid rgba(35, 213, 171, 0.35) !important;
+      color: #23d5ab !important;
+      background: transparent;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba(35, 213, 171, 0.12) !important;
+        border-color: rgba(35, 213, 171, 0.6) !important;
+        color: #b8ffef !important;
+        transform: scale(1.04);
+      }
+    }
+  }
+}

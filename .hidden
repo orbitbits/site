@@ -1,10 +1,10 @@
-temp
 _site
 node_modules
 tools
 CNAME
-LICENSE.txt
+LICENSE
 Gemfile
 Gemfile.lock
 package.json
 package-lock.json
+Rakefile

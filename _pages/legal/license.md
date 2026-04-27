@@ -1,21 +1,21 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Website license
 description: Proprietary license governing the EvolvBits site source code, design, and assets.
 eyebrow: License
-updated_at: February 27, 2026
+updated_at: March 13, 2026
 intro: |
   This license governs the use of the EvolvBits site source code, including all HTML templates, stylesheets, scripts, layout files, configuration files, data files, static assets, and design elements contained in this repository.
 published: true
 permalink: /legal/license/
 ---
 
-{% assign organization = site.data.default.organization %}
+{% include assign.liquid %}
 
 ## 1. Ownership
 
 The Website and all of its constituent files, code, and content are the exclusive intellectual property of
-[{{ organization.author.name }}]({{ organization.author.url }}){:target="\_blank"}. No ownership rights are transferred to any party under any circumstances.
+[{{ author_name }}]({{ author_url }}){:target="\_blank"}. No ownership rights are transferred to any party under any circumstances.
 
 ## 2. Restrictions
 
@@ -43,19 +43,12 @@ The Website is provided "as is", without warranty of any kind, express or implie
 
 ## 5. Limitation of Liability
 
-In no event shall {{ organization.author.name }} be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including but not limited to loss of data, loss of profits, or business interruption) arising out of or in connection with the use or inability to use the Website, even if advised of the possibility of such damages.
+In no event shall {{ author_name }} be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including but not limited to loss of data, loss of profits, or business interruption) arising out of or in connection with the use or inability to use the Website, even if advised of the possibility of such damages.
 
 ## 6. Termination
 
 Any rights granted or implied under this license terminate automatically and immediately upon any violation of the restrictions set out in Section 2. Upon termination, you must cease all use of the Website and destroy any copies of the Website source code or assets in your possession.
 
-## 7. Permissions
-
-To request permission for any use not covered by Section 3, contact the copyright holder through the official project repository:
-
-- **GitHub:** [github.com/evolvbits/evolvbits.github.io](https://github.com/evolvbits/evolvbits.github.io){:target="\_blank" rel="noreferrer"}
-- **GitLab:** [gitlab.com/evolvbits/evolvbits.gitlab.io](https://gitlab.com/evolvbits/evolvbits.gitlab.io){:target="\_blank" rel="noreferrer"}
-
 ---
 
-Copyright (c) 2026 {{ organization.author.name }}. All rights reserved.
+Copyright (c) 2026 {{ author_name }}. All rights reserved.

@@ -1,0 +1,47 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-family-primary);
+}
+
+a {
+  color: #23d5ab !important;
+  transition: color .5s ease;
+  &:hover {
+    color: #f7f7f7 !important;
+  }
+  &[target="_blank"] {
+    &::after {
+      content: "🢅";
+      font-size: .9em;
+      margin-left: 0.25em;
+      vertical-align: middle;
+    }
+  }
+}
+
+.brand__text__bits {
+  transition: color 0.3s ease;
+}
+
+.brand__text {
+  transition: color 0.3s ease;
+  &:hover {
+    .brand__text__bits {
+      color: #23d5ab !important;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body, a {
+    transition: none !important;
+  }
+}

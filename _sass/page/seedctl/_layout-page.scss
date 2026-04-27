@@ -1,0 +1,16 @@
+@use "../../abstracts" as *;
+
+[data-key="seedctl"] {
+  .layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+    padding: 22px clamp(14px, 4vw, 42px) 44px;
+  }
+
+  @media (max-width: 1080px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+}

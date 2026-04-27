@@ -1,0 +1,8 @@
+legal:
+  enable: true
+error:
+  image: https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-light.svg
+  title: "The page you’re looking for can’t be found."
+  description:
+  button:
+    text: Back to Home

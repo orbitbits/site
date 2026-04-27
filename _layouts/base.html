@@ -1,45 +1,39 @@
 {%- include assign.liquid -%}
 
-{%- if contents.maintenance.enable == false -%}
+<!doctype html>
+<html lang="{{ base_data.lang }}" data-theme="light">
 
-  {%- if page.url == "/" -%}
-    {%- assign body_class = "body-default" -%}
-  {%- elsif page.url contains "seedctl" -%}
-    {%- assign body_class = "body-seedctl" -%}
+  <!-- Head -->
+  {% include head.html %}
+
+  <!-- Maintenance classes - Bootstrap -->
+  {%- if maintenance.enable == true -%}
+    {%- assign key = "maintenance" -%}
+  {%- else -%}
+    {%- assign key = page.key | default: layout.key -%}
   {%- endif -%}
 
-<!doctype html>
-<html lang="{{ contents.lang }}" data-theme="static">
-  {% include head.html %}
-  <body id="top" class="d-flex flex-column min-vh-100 {{ body_class }}">
-    <div class="container">
-      {% include preloader.html %}
+  <body id="top" class="d-flex flex-column min-vh-100" data-key="{{ key }}">
 
-      {% if page.url == "/" %}
-        {% include navbar.html data="default" class="navbar-default" %}
-      {% elsif page.url contains "seedctl" %}
-        {% include navbar.html data="seedctl" class="navbar-seedctl" %}
-      {% endif %}
-
-      {{ content }}
-    </div>
-
-    {%- if page.url contains "seedctl" -%}
-      {% include footer.html class="footer-seedctl" theme="dark" %}
+    <!-- Content / Maintenance -->
+    {%- if maintenance.enable == true -%}
+      {%- include maintenance.html -%}
     {%- else -%}
-      {% include footer.html class="footer-default" theme="dark" %}
+      {{ content }}
     {%- endif -%}
 
-    {%- include scripts/global.html -%}
+    {% comment %}
+    Para verificar se a variável "cookies_consent" existe ou está `false` ou `true`, acesse (Firefox):
 
-    {%- if page.url == "/" -%}
-      {%- include scripts/home.html -%}
-    {% elsif page.url contains "seedctl" %}
-      {%- include scripts/seedctl.html -%}
-    {%- endif -%}
+    Shift+F9 -> Armazenamento Local -> http://127.0.0.1:400
 
+    Pode excluir ou modificar a variável "cookies_consent" para testar se está funcionando.
+    {% endcomment %}
+    {% include cookie_banner.html %}
+
+    <!-- Scripts global -->
+    {%- include scripts.html -%}
   </body>
+
 </html>
-{%- else -%}
-  {%- include maintenance.html -%}
-{%- endif -%}
+

@@ -1,0 +1,22 @@
+@use "../../abstracts" as *;
+
+.navbar-default {
+  z-index: 2050 !important;
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, rgba(10,15,20,.62), transparent 10%) !important;
+  border-bottom: 1px solid color-mix(in srgb, #23d5ab, transparent 85%);
+
+  a {
+    text-decoration: none !important;
+    &[target="_blank"]{
+      &::after {
+        content: unset !important;
+      }
+    }
+  }
+
+  &__nav-right {
+    position: relative;
+  }
+}

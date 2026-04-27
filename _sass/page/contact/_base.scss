@@ -1,0 +1,35 @@
+@use "../../abstracts" as *;
+
+[data-key="contact"] {
+  .contact {
+    position: relative;
+    overflow-x: hidden;
+    padding: 6rem 0% 4rem;
+
+    &::before {
+      content: "";
+      z-index: -1;
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(35, 213, 171, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 0%,  rgba(35, 213, 171, 0.05),  transparent 36%),
+        #0b0f14;
+    }
+
+    &::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(35, 213, 171, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 213, 171, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.5;
+      transform: translateZ(0);
+      will-change: opacity;
+    }
+  }
+}

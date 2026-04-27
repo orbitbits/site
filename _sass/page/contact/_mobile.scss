@@ -1,0 +1,13 @@
+@use "../../abstracts" as *;
+
+[data-key="contact"] {
+  @media (max-width: 768px) {
+    .contact {
+      padding: 20px;
+
+      .textarea {
+        min-height: 120px !important;
+      }
+    }
+  }
+}

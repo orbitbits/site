@@ -1,0 +1,15 @@
+{% assign cube_total = include.count | default: 9 %}
+<div class="cube-cluster"{% if include.parallax %} data-cube-cluster{% endif %} aria-hidden="true">
+  {% for _cube in (1..cube_total) %}
+    <div class="cube">
+      <span class="cube__solid">
+        <span class="cube__face cube__face--front"></span>
+        <span class="cube__face cube__face--back"></span>
+        <span class="cube__face cube__face--right"></span>
+        <span class="cube__face cube__face--left"></span>
+        <span class="cube__face cube__face--top"></span>
+        <span class="cube__face cube__face--bottom"></span>
+      </span>
+    </div>
+  {% endfor %}
+</div>

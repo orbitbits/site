@@ -1,0 +1,7 @@
+.no-external-icon {
+  &[target="_blank"] {
+    &::after {
+      content: unset !important;
+    }
+  }
+}

@@ -1,11 +1,11 @@
-// {
-//   "version": "0.2.0",
-//   "configurations": [
-//     {
-//       "name": "Deploy",
-//       "type": "node-terminal",
-//       "request": "launch",
-//       "command": "./tools/deploy.sh"
-//     }
-//   ]
-// }
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "ruby_lsp",
+      "name": "Debug Jekyll",
+      "request": "launch",
+      "program": "bundle exec jekyll serve"
+    }
+  ]
+}

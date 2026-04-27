@@ -1,19 +1,20 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Credits
 description: Third-party technologies and resources used by the EvolvBits website.
 eyebrow: Credits
 updated_at: March 5, 2026
-intro: EvolvBits uses several open-source technologies and resources that help power the website and development workflow. We acknowledge and thank the creators and maintainers of these projects.
+intro: |
+  EvolvBits uses several open-source technologies and resources that help power the website and development workflow. We acknowledge and thank the creators and maintainers of these projects.
 published: true
 permalink: /legal/credits/
 ---
 
-{% assign contents = site.data.default %}
+{% include assign.liquid %}
 
 ## Open Source Technologies
 
-The {{ contents.title.static }} website is built using the following open-source technologies.
+The {{ site_title }} website is built using the following open-source technologies.
 
 ### Static Site Generator
 
@@ -39,7 +40,7 @@ The {{ contents.title.static }} website is built using the following open-source
 
 ## Fonts
 
-The {{ contents.title.static }} website uses open-source fonts distributed under the SIL Open Font License.
+The {{ site_title }} website uses open-source fonts distributed under the SIL Open Font License.
 
 * **Sora**
 * **Inter**
@@ -54,6 +55,6 @@ These third-party technologies are distributed under their respective open-sourc
 * MIT License
 * SIL Open Font License
 
-{{ contents.title.static }} does not claim ownership of these projects. All rights remain with their respective authors and maintainers.
+{{ site_title }} does not claim ownership of these projects. All rights remain with their respective authors and maintainers.
 
 For more information about each project, please refer to their official documentation and repositories.

@@ -1,0 +1,140 @@
+@use "../../abstracts" as *;
+
+.navbar-default {
+  &__search-wrap {
+    margin: 0 !important;
+    margin-right: 40px !important;
+  }
+
+  &__search-btn {
+    position: absolute;
+    color: #f7f7f7;
+    background: none !important;
+    border: none !important;
+    background-color: color-mix(in srgb, rgba(10,15,20,.62), transparent 20%) !important;
+    border-radius: 5px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
+    margin: 0 !important;
+    margin-top: -3px !important;
+    transition: all .5s ease;
+    &:hover {
+       background: none !important;
+    }
+  }
+
+  &__search-mobile-btn {
+    background: none;
+    border: none;
+    color: #f7f7f7;
+    &:hover, &:active, &:focus {
+      color: #23d5ab;
+    }
+  }
+
+  &__search-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    inset: 0;
+    background: color-mix(in srgb, rgba(10,15,20,.62), transparent 20%);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px 0 16px;
+    z-index: 2049;
+
+    // estado fechado
+    transform: translateX(105%);
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+
+    &.open {
+      transform: translateX(0);
+      pointer-events: all;
+    }
+
+    &__icon {
+      color: #f7f7f7;
+      opacity: 0.8;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    &__input {
+      flex: 1;
+      border: none;
+      border-bottom: 2px solid color-mix(in srgb, #f7f7f7, transparent 85%);
+      outline: none;
+      background: transparent;
+      padding: 0.3rem 0;
+      font-size: 1rem;
+      color: #f7f7f7;
+      caret-color: #f7f7f7;
+      transition: border-bottom-color 0.3s ease;
+      min-width: 0;
+
+      &::placeholder {
+        color: color-mix(in srgb, #f7f7f7, transparent 50%);
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        border-bottom-color: #23d5ab;
+      }
+    }
+
+    &__close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      color: #000000;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease;
+
+      &:hover {
+        background: color-mix(in srgb, rgba(10,15,20,.62), transparent 82%);
+      }
+    }
+  }
+
+  &__search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: color-mix(in srgb, rgba(10,15,20,.62), transparent 10%);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid color-mix(in srgb, #f7f7f7, transparent 85%);
+    padding: 12px 0;
+    z-index: -1;
+
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+
+    p {
+      font-size: 0.875rem;
+      color: color-mix(in srgb, #f7f7f7, transparent 35%);
+      margin: 0;
+    }
+
+    &.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+  }
+}

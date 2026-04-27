@@ -1,14 +1,27 @@
-tmp/
-temp/
+# Use the global `.gitignore` file according to your operating system:
+# - macOS taken from: https://github.com/github/gitignore/blob/main/Global/macOS.gitignore
+# - Windows taken from: https://github.com/github/gitignore/blob/main/Global/Windows.gitignore
+
+# Linux
+*~
+*.bak
+
+# Windows
+*.Identifier
+
+# Ruby / RubyGems / Jekyll / Bundle
+.yardoc/
 _site/
 .bundle-cache/
 .ruby-lsp/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata/
+*.gem
+
+# NodeJs
 node_modules/
 
-~*
-*.Identifier
-.bak
-*.gem
+# This project
+tmp/
+ANNOTATIONS.txt

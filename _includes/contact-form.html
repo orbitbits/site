@@ -1,0 +1,95 @@
+{% include assign.liquid %}
+
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="formToast" class="toast align-items-center border-0">
+    <div class="d-flex">
+      <div id="formToastMessage" class="toast-body">
+        Message sent
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast">
+      </button>
+    </div>
+  </div>
+</div>
+
+<form id="contactForm"
+  class="form"
+  autocomplete="off"
+  data-contact-email="{{ email }}">
+  <div class="row g-3">
+
+    <div class="col-12 col-md-6 name-wrapper">
+      <label for="contactName" class="form-label name-label">Full Name</label>
+      <input type="text" class="form-control input name-input" id="inputName" name="name" required>
+    </div>
+
+    <div class="col-12 col-md-6 email-wrapper">
+      <label for="contactEmail" class="form-label email-label">Your Email</label>
+      <input type="email" class="form-control input email-input" id="inputEmail" name="email" required>
+      <div id="emailHelp" class="form-text form__help">
+        {{ contact_data.form.email.help | default: "We'll never share your email with anyone else." }}
+      </div>
+    </div>
+
+    <div class="col-12 editor-section">
+      <div class="d-flex justify-content-between align-items-end mb-2">
+        <label for="contactMessage" class="form-label textarea-label m-0">Message</label>
+
+        <div class="editor-controls d-flex gap-2">
+          <div class="btn-group tabs" role="group">
+            <button id="write-tab" type="button" class="btn btn-sm btn-outline-secondary tab-btn tab-selected">Write</button>
+            <button id="preview-tab" type="button" class="btn btn-sm btn-outline-secondary tab-btn">Preview</button>
+          </div>
+          <button type="button" id="codeBtn" class="btn btn-sm btn-outline-secondary btn-code" data-bs-toggle="tooltip" title="Insert Code">
+            <i class="bi bi-code-slash"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-wrapper position-relative">
+        <textarea
+          class="form-control rounded-3 textarea"
+          id="textMessage"
+          name="message"
+          rows="6"
+          placeholder="How can we help you?"
+          required></textarea>
+
+        <div id="preview"
+          class="d-none p-3 rounded-3 preview"
+          style="min-height: 165px;">
+        </div>
+
+        <!-- Integrated thin progress bar at bottom of textarea wrapper -->
+        <div class="progressbar-wrap position-absolute bottom-0 start-0 w-100">
+          <div id="messageProgressBar" class="progressbar"></div>
+        </div>
+      </div>
+      <small id="messageCounter" class="counter mt-2 d-block text-end"></small>
+    </div>
+
+
+    <div class="row actions">
+      <div class="col-12 col-md-8 justify-content-md-start">
+        <input type="text" name="website" style="display:none">
+        <input type="hidden" name="form_start" id="formStart">
+        {% if google.recaptcha.pubkey %}
+          <div class="g-recaptcha" data-sitekey="{{ google.recaptcha.pubkey }}"></div>
+        {% elsif cloudflare.site_key %}
+          <div class="cf-turnstile" data-sitekey="{{ cloudflare.site_key }}" data-appearance="interaction-only"></div>
+        {% endif %}
+      </div>
+      <div class="col-12 col-md-4 text-md-end submit-wrapper">
+        <button id="submitButton" type="submit" class="btn my-2 submit-btn">
+          {{ contact_data.form.button.text | default: "Send!" }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</form>
+

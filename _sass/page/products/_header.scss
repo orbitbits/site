@@ -1,0 +1,63 @@
+@use "../../abstracts" as *;
+
+[data-key="products"] {
+  .main {
+    .header {
+      background: linear-gradient(to bottom, #04080d, transparent);
+      color: #23d5ab;
+      padding: 6rem 12% 4rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 40vh;
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(35, 213, 171, 0.3), transparent);
+      }
+
+      .lead { color: #aab4bf; max-width: 600px; font-size: 1.15rem; }
+    }
+
+    .cube-cluster {
+      position: absolute;
+      right: clamp(-12px, 3vw, 48px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(240px, 30vw, 420px);
+      height: clamp(240px, 30vw, 420px);
+      opacity: 0.52;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at 40% 50%, #000 62%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at 40% 50%, #000 62%, transparent 100%);
+
+      @media (max-width: 991px) {
+        opacity: 0.18;
+        right: -50px;
+      }
+    }
+
+    .cube {
+      &:nth-child(1) { top: 8%;  left: 16%; --cube-size: 72px; --cube-lift: 20px; --cube-delay: -0.2s; }
+      &:nth-child(2) { top: 34%; left: 58%; --cube-size: 46px; --cube-lift: 14px; --cube-delay: -1.2s; }
+      &:nth-child(3) { top: 62%; left: 24%; --cube-size: 92px; --cube-lift: 24px; --cube-delay: -2.4s; }
+      &:nth-child(4) { top: 18%; left: 76%; --cube-size: 62px; --cube-lift: 18px; --cube-delay: -3.1s; }
+      &:nth-child(5) { top: 48%; left: 6%;  --cube-size: 34px; --cube-lift: 12px; --cube-delay: -1.8s; }
+      &:nth-child(6) { top: 76%; left: 66%; --cube-size: 58px; --cube-lift: 16px; --cube-delay: -4.2s; }
+      &:nth-child(7) { top: 22%; left: 38%; --cube-size: 54px; --cube-lift: 15px; --cube-delay: -0.8s; }
+      &:nth-child(8) { top: 56%; left: 84%; --cube-size: 42px; --cube-lift: 11px; --cube-delay: -2.9s; }
+      &:nth-child(9) { top: 2%;  left: 48%; --cube-size: 52px; --cube-lift: 13px; --cube-delay: -4.8s; }
+    }
+
+    .title {
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(35, 213, 171, 0.3);
+      margin-bottom: 0.5rem;
+    }
+  }
+}

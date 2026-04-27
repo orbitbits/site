@@ -1,5 +1,5 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Security Policy
 description: Security practices and vulnerability reporting guidelines for EvolvBits projects.
 eyebrow: Security
@@ -9,17 +9,17 @@ published: true
 permalink: /legal/security/
 ---
 
-{% assign contents = site.data.default %}
+{% include assign.liquid %}
 
 ## Reporting Security Vulnerabilities
 
-If you discover a security vulnerability in an {{ contents.title.static }} project or service, please report it responsibly.
+If you discover a security vulnerability in an {{ site_title }} project or service, please report it responsibly.
 
 Do not disclose the vulnerability publicly until it has been reviewed and addressed.
 
 Security reports can be sent to:
 
-[{{ contents.email }}](mailto:{{ contents.email }})
+[{{ email }}](mailto:{{ email }})
 
 ## Responsible Disclosure
 
@@ -36,8 +36,8 @@ We will review all legitimate security reports and work to resolve issues as qui
 
 This policy applies to:
 
-- Official {{ contents.title.static }} repositories
-- {{ contents.title.static }} website
-- {{ contents.title.static }} services
+- Official {{ site_title }} repositories
+- {{ site_title }} website
+- {{ site_title }} services
 
 Third-party dependencies should be reported to their respective maintainers.

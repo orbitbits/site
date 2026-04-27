@@ -1,0 +1,149 @@
+---
+layout: base
+key: post
+script: [post.js, disqus.js]
+---
+
+{% include assign.liquid %}
+
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+{% include navbar.html menu="default" class="navbar--post sticky-top" brand=base_data.brand.light %}
+
+<main class="flex-shrink-0 pb-5 main main-post">
+  <div class="post__hero-abstract"></div>
+
+  <div class="container position-relative post" id="layout-wrapper">
+    <div class="row justify-content-center transition-row">
+
+      <article class="col-12 transition-col shadow-lg border-0 p-4 p-lg-5 post__article" id="main-content">
+
+        <header class="mb-5 border-bottom pb-4">
+
+          <div class="row mb-3 post__metadata">
+            <div class="col-5 text-center col-md-3 post__metadata-date">
+              <i class="bi bi-calendar3 me-2"></i>
+              <time>{{ page.date | date: "%B %-d, %Y" }}</time>
+            </div>
+            {%- if blog_data.post.read_time.enable -%}
+              <div class="col-7 text-end col-md-9 post__metadata-read-time">
+                <i class="bi bi-clock me-1 text-muted"></i>
+                <span class="text-muted">{{ content | reading_time }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <h1 class="display-4 fw-bold mb-3 post__title">{{ page.title | escape }}</h1>
+
+          {% if page.description %}
+            <p class="lead text-muted">{{ page.description | escape }}</p>
+          {% endif %}
+        </header>
+
+        <div class="lh-lg post-content">
+          {{ content }}
+        </div>
+
+        {% include share.html %}
+
+        <section class="bg-white border rounded-2 p-4 mt-5 shadow-sm post__author">
+          <div class="d-flex align-items-center flex-column flex-md-row text-center text-md-start">
+            {% if page.author.avatar %}
+              {% assign author_name = page.author.avatar | default: 'your_avatar.jpg' %}
+              {% assign path_author = blog_authors_avatar_url | append: author_name %}
+              <img src="{{ path_author }}" class="rounded-circle mb-3 mb-md-0 me-md-4 border border-3">
+            {% endif %}
+            <div>
+              <h4 class="fw-bold mb-1">{{ page.author.name }}</h4>
+              <p class="text-muted small mb-3">{{ page.author.description }}</p>
+              <div class="socials">
+                <ul class="list-unstyled d-flex mb-2">
+                  {% for item in page.author.socials %}
+                    <li class="me-3">
+                      <a class="socials-links"
+                        href="{{ item.url }}"
+                        title="{{ item.title }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >
+                        <i class="{{ item.icon }}"></i>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {% include disqus.html %}
+
+      </article>
+
+      <!-- Sidebar -->
+      {% include post-sidebar.html html=content %}
+
+    </div>
+  </div>
+
+  <section class="container-fluid mt-5 pb-5 posts__related">
+    <div class="mb-4">
+      <h6 class="fw-bold text-uppercase my-5 posts__related-title">Related Posts</h6>
+    </div>
+
+    <div id="related-carousel" class="posts__related-carousel pb-3">
+      {% assign related = site.posts | where_exp: "p", "p.url != page.url" %}
+      {% for post in related limit:6 %}
+        <a href="{{ post.url | relative_url }}" class="text-decoration-none posts__related-card-link">
+          <div class="rounded-3 border shadow-sm transition-all d-flex flex-column h-100 overflow-hidden posts__related-card">
+            {% if post.banner %}
+              {% assign banner_path = blog_image_url | append: post.banner  %}
+              <div class="posts__related-card-image">
+                {% include image.html
+                style="height: 180px; object-fit: cover;"
+                class="w-100"
+                path=banner_path
+                alt=post.title
+                %}
+              </div>
+            {% else %}
+              <div class="posts__related-card-image bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                <i class="bi bi-image" style="font-size: 3rem; color: #dee2e6;"></i>
+              </div>
+            {% endif %}
+
+            <div class="p-4 d-flex flex-column flex-grow-1 posts__related-card-content">
+              <h5 class="fw-bold border-0 mb-2 posts__related-card-title">{{ post.title }}</h5>
+              <p class="text-muted mb-4 flex-grow-1 posts__related-card-description">{{ post.description }}</p>
+              <div class="mb-3 d-flex flex-wrap badge rounded-pill posts__related-card-tags">
+                {% for tag in post.tags limit:2 %}
+                  <span class="fw-bold me-3 badge rounded-pill posts__related-card-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+
+              <div class="mt-auto d-flex align-items-center text-muted posts__related-card-author">
+                {% if post.author.avatar %}
+                  {% assign path_author = blog_authors_avatar_url | append: post.author.avatar %}
+                  <img src="{{ path_author }}" class="rounded-circle me-2">
+                {% endif %}
+                <span class="fw-semibold text-dark me-auto posts__related-card-author-name">
+                  {% if post.author.name %}{{ post.author.name }}{% elsif post.author %}{{ post.author }}{% else %}{{ site.author }}{% endif %}
+                </span>
+                <time class="small posts__related-card-date">{{ post.date | date: "%b %-d, %Y" }}</time>
+              </div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div id="related-dots" class="text-center mt-3 posts__related-dots"></div>
+  </section>
+
+
+
+</main>
+
+{% include footer.html menu="default" brand=base_data.brand.light %}

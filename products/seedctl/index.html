@@ -1,0 +1,473 @@
+---
+layout: base # Do not change
+key: seedctl # Do not change
+title: SeedCTL
+logo: https://raw.githubusercontent.com/evolvbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-brand-transparent.svg
+description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.
+tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
+published: true
+permalink: /products/seedctl/ # Do not change
+script: [seedctl.js]
+---
+
+{% include assign.liquid %}
+
+{% include preloader.html type="spinner" %}
+
+{% include navbar.html menu="seedctl" class="sticky-top" brand=base_data.brand.light %}
+
+<main class="main">
+  <div class="backdrop" aria-hidden="true">
+    <span class="seed" data-parallax="0.06"></span>
+    <span class="seed seed--ghost" data-parallax="0.03"></span>
+  </div>
+  <section class="hero">
+    <div class="container-xxl">
+      <div class="hero-stage">
+        <div class="hero-abstract hero-abstract--a" data-parallax="0.22"></div>
+        <div class="hero-abstract hero-abstract--b" data-parallax="0.1"></div>
+        <div class="hero-bg" data-parallax="0.12"></div>
+        <div class="hero-overlay"></div>
+        <img class="hero-logo-mark" src="{{ page.logo }}" alt="SeedCTL brand mark" data-parallax="0.26" loading="lazy">
+        <div class="hero-content reveal">
+          <p class="eyebrow">{{ seedctl_data.hero.eyebrow }}</p>
+          <h1>{{ seedctl_data.hero.title }}</h1>
+          <p class="hero-copy">{{ seedctl_data.hero.copy }}</p>
+          <div class="hero-cta">
+            {% for cta in seedctl_data.hero.ctas %}
+            <a
+              class="{{ cta.class }}{% if cta.external %} external-link is-external{% endif %}"
+              href="{% if cta.external %}{{ cta.href }}{% else %}{{ cta.href | relative_url }}{% endif %}"
+              {%
+              if
+              cta.external
+              %}target="_blank"
+              rel="noopener noreferrer"
+              {%
+              endif
+              %}
+              >{{ cta.text }}</a
+            >
+            {% endfor %}
+          </div>
+          <ul class="hero-badges">
+            {% for badge in seedctl_data.hero.badges %}
+            <li>{{ badge }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="{{ seedctl_data.cli.id }}" class="d-none d-lg-block section cli-section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.cli.eyebrow }}</p>
+        <h2>{{ seedctl_data.cli.title }}</h2>
+      </div>
+      <div class="cli-showcase">
+        <div class="container-fluid px-0">
+          <div
+            id="seedctlCliCarousel"
+            class="carousel slide cli-carousel"
+            data-bs-ride="false"
+            data-bs-interval="false"
+            data-bs-touch="false"
+          >
+            <div class="carousel-indicators">
+              {% for item in seedctl_data.cli.carousel %} {% if item.active == true
+              %} {%- assign active_class = "active" -%} {%- assign aria_current
+              = "true" -%} {% else %} {%- assign active_class = "inactive" -%}
+              {%- assign aria_current = "false" -%} {% endif %}
+              <button
+                type="button"
+                data-bs-target="#seedctlCliCarousel"
+                data-bs-slide-to="{{ forloop.index0 }}"
+                class="{{ active_class }}"
+                aria-current="{{ aria_current }}"
+                aria-label="{{ item.aria_label }}"
+              ></button>
+              {% endfor %}
+            </div>
+
+            <div class="carousel-inner">
+              {% for item in seedctl_data.cli.carousel %}
+                {% if item.video %}
+                  <div class="carousel-item {% if item.active == true %} active {% endif %}">
+                    <section class="video-section">
+                      <article class="video-card">
+                        <p class="eyebrow">{{ item.eyebrow }}</p>
+                        <video-player
+                          data-video="{{ item.video }}"
+                          data-thumb="{{ item.thumb | relative_url }}"
+                          data-label="{{ item.aria_label }}"
+                          data-button="{{ item.play_button }}">
+                        </video-player>
+                      </article>
+                    </section>
+                  </div>
+                {% else %}
+                  <div class="carousel-item {% if item.active == true %} active {% endif %}">
+                    <article class="terminal-card">
+                      <p class="eyebrow">{{ item.eyebrow }}</p>
+                      <div class="terminal-content">
+                        <div class="terminal-bar">
+                          <span class="dot red"></span>
+                          <span class="dot yellow"></span>
+                          <span class="dot green"></span>
+                          <span class="terminal-title">
+                            seedctl — interactive session
+                          </span>
+                        </div>
+                        {% include image.html path=item.thumb alt=item.alt %}
+                      </div>
+                    </article>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <!-- carousel-inner -->
+
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#seedctlCliCarousel"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#seedctlCliCarousel"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="{{ seedctl_data.features.id }}" class="section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.features.eyebrow }}</p>
+        <h2>{{ seedctl_data.features.title }}</h2>
+      </div>
+      <div class="features-grid">
+        {% for feature in seedctl_data.features.items %}
+        <article class="feature-card reveal">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.how_it_works.eyebrow }}</p>
+        <h2>{{ seedctl_data.how_it_works.title }}</h2>
+      </div>
+      <div class="how-grid">
+        {% for item in seedctl_data.how_it_works.items %}
+        <article class="how-card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {% case item.icon %} {% when 'entropy' %}
+              <path d="M12 3v18"></path>
+              <path d="M7 8h10"></path>
+              <path d="M7 16h10"></path>
+              <path d="M5 12h14"></path>
+              {% when 'mnemonic' %}
+              <path d="M6 17V7"></path>
+              <path d="M10 17V7"></path>
+              <path d="M14 17V7"></path>
+              <path d="M18 17V7"></path>
+              {% when 'derivation' %}
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path>
+              <path d="M12 12l8-4.5"></path>
+              <path d="M12 12L4 7.5"></path>
+              {% when 'check' %}
+              <path d="M5 13l4 4L19 7"></path>
+              {% endcase %}
+            </svg>
+          </span>
+          <p class="step">{{ item.step }}</p>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.entropy_modes.eyebrow }}</p>
+        <h2>{{ seedctl_data.entropy_modes.title }}</h2>
+      </div>
+      <div class="mode-grid">
+        {% for mode in seedctl_data.entropy_modes.items %}
+        <article class="mode-card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {% if mode.icon == 'triangle' %}
+              <path d="M12 4l8 15H4z"></path>
+              {% else %}
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+              {% endif %}
+            </svg>
+          </span>
+          <h3>{{ mode.title }}</h3>
+          <ul>
+            {% for point in mode.points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+          <p class="mode-tag">{{ mode.tag }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.threat_model.eyebrow }}</p>
+        <h2>{{ seedctl_data.threat_model.title }}</h2>
+      </div>
+      <div class="threat-grid">
+        {% for card in seedctl_data.threat_model.cards %}
+        <article class="threat-card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {% if card.icon == 'shield' %}
+              <path
+                d="M12 3l7 3v6c0 5.2-3.2 9.6-7 11-3.8-1.4-7-5.8-7-11V6z"
+              ></path>
+              {% else %}
+              <path d="M12 4l9 16H3z"></path>
+              <path d="M12 9v5"></path>
+              <circle cx="12" cy="17" r="1"></circle>
+              {% endif %}
+            </svg>
+          </span>
+          <h3>{{ card.title }}</h3>
+          <ul>
+            {% for point in card.points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="{{ seedctl_data.security_intro.id }}" class="section security-wrap">
+    <div class="container-xxl">
+      <div class="section__head reveal security-intro">
+        <p class="eyebrow">{{ seedctl_data.security_intro.eyebrow }}</p>
+        <h2>{{ seedctl_data.security_intro.title }}</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section security">
+    <div class="container-xxl">
+      <div class="security-grid">
+        {% for panel in seedctl_data.security_panels %}
+        <article class="security-panel reveal">
+          <div class="security-panel-content">
+            <p class="eyebrow">{{ panel.eyebrow }}</p>
+            <h2>{{ panel.title }}</h2>
+            <ul>
+              {% for point in panel.points %}
+              <li>{{ point }}</li>
+              {% endfor %}
+            </ul>
+            {% if panel.cta %}<a
+              class="{{ panel.cta.class }}{% if panel.cta.external %} external-link is-external{% endif %} btn-standard"
+              href="{% if panel.cta.external %}{{ panel.cta.href }}{% else %}{{ panel.cta.href | relative_url }}{% endif %}"
+              {%
+              if
+              panel.cta.external
+              %}target="_blank"
+              rel="noopener noreferrer"
+              {%
+              endif
+              %}
+              >{{ panel.cta.text }}</a
+            >{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="{{ seedctl_data.coins.id }}" class="section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.coins.eyebrow }}</p>
+        <h2>{{ seedctl_data.coins.title }}</h2>
+      </div>
+      <div class="coins-grid">
+        {% for coin in seedctl_data.coins.items %}
+        <article class="coin-card reveal">
+          {%- assign path_imgs = '/assets/images/products/seedctl/' | append: coin.logo -%} {%
+          include image.html path=path_imgs alt=coin.alt %}
+          <h3>{{ coin.name }}</h3>
+          <p>{{ coin.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section install-section">
+    <div class="container-xxl">
+      <div class="section__head reveal">
+        <p class="eyebrow">{{ seedctl_data.install.eyebrow }}</p>
+        <h2>{{ seedctl_data.install.title }}</h2>
+        <p class="install-copy">{{ seedctl_data.install.copy }}</p>
+      </div>
+      <div class="install-grid">
+        <article class="install-card reveal">
+          <div class="install-card-header">
+            {%- include linux-logo.html -%}
+            <h3>Linux</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="linux-install-tab" data-bs-toggle="tab" data-bs-target="#linux-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="linux-uninstall-tab" data-bs-toggle="tab" data-bs-target="#linux-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="linux-install" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL {{ url_full }}/seedctl/installer/linux.sh)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="linux-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL {{ url_full }}/seedctl/installer/linux.sh) --uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="install-card reveal">
+          <div class="install-card-header">
+            {%- include microsoft-logo.html -%}
+            <h3>Windows</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="windows-install-tab" data-bs-toggle="tab" data-bs-target="#windows-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="windows-uninstall-tab" data-bs-toggle="tab" data-bs-target="#windows-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="windows-install" role="tabpanel">
+              <div class="command-wrapper">
+                {% comment %}
+                Options:
+                  iex (irm {{ url_full }}/seedctl/installer/windows.ps1)
+                  iex (irm {{ url_full }}/seedctl/installer/windows.ps1) -Uninstall
+                  & ([scriptblock]::Create((irm 'https://evolvbits.github.io/seedctl/installer/windows.ps1')))
+                  & ([scriptblock]::Create((irm 'https://evolvbits.github.io/seedctl/installer/windows.ps1'))) -Uninstall
+                {% endcomment %}
+                <code class="command-block">iex (irm {{ url_full }}/seedctl/installer/windows.ps1)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="windows-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">& ([scriptblock]::Create((irm '{{ url_full }}/seedctl/installer/windows.ps1'))) -Uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="release-archive reveal">
+        <div class="release-archive-content">
+          <p class="eyebrow">{{ seedctl_data.release_archive.eyebrow }}</p>
+          <h3>{{ seedctl_data.release_archive.title }}</h3>
+          <p>{{ seedctl_data.release_archive.copy }}</p>
+        </div>
+        <a class="btn btn-outline" href="{{ seedctl_data.release_archive.link_href }}" target="_blank" rel="noopener noreferrer">
+          {{ seedctl_data.release_archive.link_text }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer  -->
+  <section class="footer-seedctl">
+    <div class="container-xxl">
+      <div class="row g-4">
+        <div class="col-12 col-lg-5 footer__brand">
+          <img class="footer__brand-img" src="{{ page.logo }}" alt="SeedCTL brand mark">
+          <h2>{{ seedctl_data.footer.brand_title }}</h2>
+          <p>{{ seedctl_data.footer.description }}</p>
+        </div>
+
+        <div class="col-12 col-lg-7 footer__notice">
+          <h3>{{ seedctl_data.footer.notice_title }}</h3>
+          <ul>
+            {% for item in seedctl_data.footer.notices %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include footer.html menu="default" brand=base_data.brand.light %}

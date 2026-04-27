@@ -1,26 +1,43 @@
 ---
 layout: base
+key: error
 ---
 
-{%- include assign.liquid -%}
+{% include assign.liquid %}
 
-<main class="flex-grow-1 d-flex align-items-center justify-content-center error">
-  <div class="row">
-    <div class="col-sm text-center">
-        {%- if contents.error.image -%}
-          {% include img.html
-            class="error-image"
-            path=contents.error.image
-            alt="Error 404"
-          %}
-        {%- endif -%}
-        {%- if contents.error.title -%}
-          <h1 class="error-title">{{ contents.error.title | escape }}</h1>
-        {%- endif -%}
-        {%- if contents.error.description -%}
-          <h2 class="error-description">{{ contents.error.description | markdownify }}</h2>
-        {%- endif -%}
-      <a class="btn btn-back-to-home" href="{{ '/' | relative_url }}">Back to Home</a>
+<!-- Preloader -->
+{% include preloader.html class="preloader-error" type="spinner" %}
+
+<!-- Navbar -->
+{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.dark %}
+
+<main class="flex-shrink-0 flex-grow-1 main main--error">
+  <div class="error">
+    <div class="container-fluid error__header reveal">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          {%- if page_data.error.image -%}
+            <img class="error__image reveal" src="{{ page_data.error.image }}" alt="Image Error 404" data-parallax="0.26">
+          {%- else -%}
+            <h1 style="font-size: 4rem" class="fw-bold reveal">Error 404</h1>
+          {%- endif -%}
+          {%- if page_data.error.title -%}
+            <h2 class="display-5 fw-bold error__title reveal">{{ page_data.error.title | escape }}</h2>
+          {%- endif -%}
+          {%- if page_data.error.description -%}
+            <h3 class="error__description reveal">{{ page_data.error.description | markdownify }}</h3>
+          {%- endif -%}
+        </div>
+        <div class="row mb-5 text-center">
+          <div class="col-12">
+            <a class="btn error__button reveal" href="{{ home_url }}">{{ page_data.error.button.text }}</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </main>
+
+<!-- Footer -->
+{% include footer.html menu="default" brand=base_data.brand.light %}
+

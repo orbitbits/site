@@ -1,0 +1,18 @@
+.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+// .main {
+//   padding-top: 40px !important;
+// }
+
+.offcanvas-backdrop.show {
+  opacity: .85 !important;
+  background-color: rgba(10, 15, 20, 0.9);
+  backdrop-filter: blur(4px);
+}
+
+.offcanvas-backdrop {
+  z-index: 1040 !important;
+}

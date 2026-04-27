@@ -1,42 +1,3 @@
-brand: "/assets/images/seedctl-brand.png"
-nav:
-  - href: "/seedctl/#top"
-    label: SeedCTL
-    aria_label: SeedCTL
-    title: SeedCTL
-    icon: si si-seed
-    url: true
-  - href: "/seedctl/#cli"
-    label: CLI
-    aria_label: CLI Experience
-    title: CLI Experience
-    icon: bi bi-terminal
-  - href: "/seedctl/#features"
-    label: Features
-    aria_label: Features
-    title: Features
-    icon: bi bi-grid
-  - href: "/seedctl/#security"
-    label: Security
-    aria_label: Security
-    title: Security
-    icon: bi bi-shield-check
-  - href: "/seedctl/#coins"
-    label: Coins
-    aria_label: Coins
-    title: Coins
-    icon: bi bi-coin
-  - href: /seedctl/documentation/
-    label: Documentation
-    aria_label: Documentation
-    title: Documentation
-    icon: bi bi-file-earmark-text
-  - href: https://github.com/evolvbits/seedctl
-    label: GitHub
-    aria_label: GitHub
-    title: GitHub
-    icon: bi bi-github
-    external: true
 hero:
   eyebrow: OFFLINE-FIRST • DETERMINISTIC • AUDITABLE
   title: Terminal-native wallet generation for serious key management.
@@ -51,7 +12,7 @@ hero:
       class: btn btn-standard
       external: true
     - text: Open Documentation
-      href: /seedctl/documentation/
+      href: /products/seedctl/documentation/
       class: btn btn-ghost
     - text: See CLI Preview
       href: "/seedctl/#cli"
@@ -68,13 +29,13 @@ cli:
   title: Designed like a real terminal workflow
   carousel:
     - eyebrow: "WALKTHROUGH PRINT"
-      thumb: /assets/images/seedctl-cli.png
+      thumb: /assets/images/products/seedctl/seedctl-cli.png
       alt: "SeedCTL CLI startup screen"
       aria_label: "Terminal"
       active: true
     - eyebrow: WALKTHROUGH VIDEO
-      video: /assets/videos/seedctl-bitcoin-dice-manual.mp4
-      thumb: /assets/images/video-placeholder.svg
+      video: /assets/videos/products/seedctl/seedctl-bitcoin-dice-manual.mp4
+      thumb: /assets/images/products/seedctl/video-placeholder.svg
       play_button: Watch demo
       aria_label: Watch SeedCTL demo
       active: false
@@ -174,7 +135,7 @@ security_panels:
       - You must verify network, path, and passphrase before funding addresses.
     cta:
       text: Open Security Guide
-      href: /seedctl/documentation/#security
+      href: /products/seedctl/documentation/#security-policy
       class: btn btn-primary
 
 coins:
@@ -222,6 +183,18 @@ coins:
       logo: monero-xmr-logo.png
       alt: Monero logo
       text: Standard + subaddress model
+
+install:
+  eyebrow: GET STARTED
+  title: Get SeedCTL running in seconds
+  copy: One-command installation for Linux and Windows. No build tools required — the installer handles dependencies and sets up your PATH automatically.
+
+release_archive:
+  eyebrow: RELEASE ARCHIVE
+  title: Access all versions and binaries
+  copy: Access all historical versions, changelogs, and pre-compiled binaries on GitHub.
+  link_text: View all releases
+  link_href: https://github.com/evolvbits/seedctl/releases
 
 footer:
   brand_title: SeedCTL

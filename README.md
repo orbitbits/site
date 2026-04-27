@@ -1,9 +1,9 @@
-<p align="center">
-  <a href="https://evolvbits.github.io">
-    <img src="https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-dark.svg" alt="EvolvBits" width="170"/><br>
-  </a>
-  <strong>Tools that scale with you.</strong><br>
-</p> 
+<!-- markdownlint-disable MD033 -->
+<!-- markdownlint-disable MD041 -->
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-dark.svg" alt="Evolvbits Logo" width="120"/>
+</div>
 
 ## Introduction
 
@@ -40,12 +40,13 @@ npm run serve
 
 **4. Build for deploy:**
 
-```shell
+```sh
 npm run build
 ```
 
 > For more commands, access the `help` command:
-> ```shell
+>
+> ```sh
 > npm run help
 > ```
 
@@ -56,6 +57,44 @@ npm run build
 The configuration for your project will be in the `_data` directory, where you have to edit the values.
 
 The `_config.yml` file also has some settings you may want to adjust.
+
+## Developer configuration
+
+1 - DO NOT use `Solargraph`, use `Ruby-Lsp` with `RuboCop`
+
+2 - Manager gems in workflow:
+
+**Gems:**
+
+```sh
+gem uninstall solargraph solargraph-rails
+# gem install rubocop-performance (optional user)
+```
+
+3 - Configure environment variables for the graphical environment (systemd) to recognize, so you don't need to start the project using `code /project/path`.
+
+```sh
+cat > ~/.config/environment.d/ruby.conf << EOF
+GEM_HOME=$(ruby -e 'puts Gem.user_dir')
+GEM_PATH=$(ruby -e 'puts Gem.user_dir')
+PATH=$(ruby -e 'puts Gem.user_dir')/bin:/usr/local/bin:/usr/bin:/usr/local/sbin
+EOF
+```
+
+4 - Import and verify
+
+```sh
+systemctl --user import-environment GEM_HOME GEM_PATH PATH
+systemctl --user show-environment | grep GEM
+```
+
+5 - Log out from the graphical environment
+
+### Generate documentation gems
+
+```sh
+yard gems
+```
 
 ---
 

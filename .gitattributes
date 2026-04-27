@@ -1,2 +1,16 @@
-# Forces all text files in the repository to use LF.
+# Force LF
 * text=auto eol=lf
+
+# Editor / docs
+.vscode/** linguist-vendored
+docs/** linguist-vendored
+
+# Ignore build artifacts if any
+_site/** linguist-vendored
+
+# Ignore tooling scripts
+tools/** linguist-vendored
+*.sh linguist-vendored
+
+# Ignore configurations that pollute the statistics.
+*.yml linguist-vendored

@@ -1,39 +1,71 @@
 {%- include assign.liquid -%}
 
 <!-- SEO -->
+{% assign share_image = page.image | default: base_data.brand.share %}
 <meta
   name="description"
-  content="{{ include.description | default: contents.description | strip_html | truncate: 160 }}"
+  content="{{ page.description | default: description | strip_html | truncate: 160 | escape }}"
 />
-<meta name="author" content="{{ contents.organization.author.name }}" />
+<meta name="author" content="{{ author_name }}"/>
 <meta
   property="og:title"
-  content="{{ include.title | default: contents.title.static }}"
+  content="{{ page.title | default: site_title | escape }}"
 />
-<meta property="og:locale" content="contents.lang" />
-<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale" content="{{ base_data.lang }}"/>
+<meta property="og:locale:alternate" content="en_US"/>
 <meta
   property="og:description"
-  content="{{ include.description | default: contents.description | strip_html | truncate: 160 }}"
+  content="{{ page.description | default: description | strip_html | truncate: 160 | escape }}"
 />
-<link rel="canonical" href="{{ page.url | prepend: site.url }}" />
-<meta property="og:url" content="{{ page.url | prepend: site.url }}" />
-<meta property="og:site_name" content="{{ contents.title.static }}" />
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="{{ page.url | prepend: site.url }}"/>
+<meta property="og:url" content="{{ page.url | prepend: site.url }}"/>
+<meta property="og:site_name" content="{{ site_title }}"/>
+{% if page.date %}
+<meta property="og:type" content="article"/>
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}"/>
+<meta property="article:author" content="{{ author_url }}"/>
+{% else %}
+<meta property="og:type" content="website"/>
+{% endif %}
+<meta property="og:image" content="{{ share_image | absolute_url }}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="{{ share_image | absolute_url }}"/>
+<meta name="twitter:title" content="{{ page.title | default: site_title | escape }}"/>
+
+{% for item in socials %}
+  {% if item.url contains "x.com" %}
+    {% assign username = item.url | remove: "https://x.com/" %}
+    {% if username != blank %}
+      <meta name="twitter:site" content="@{{ username }}"/>
+      <meta name="twitter:creator" content="@{{ username }}">
+    {% endif %}
+  {% endif %}
+{% endfor %}
 <meta
   property="twitter:title"
-  content="{{ include.title | default: contents.title.static }}"
+  content="{{ page.title | default: site_title | escape }}"
 />
 <meta name="robots" content="{{ include.robots | default: 'index, follow' }}" />
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    {% if page.date %}
+    "@type": "BlogPosting",
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
+    "author": {
+      "@type": "Person",
+      "name": "{{ author_name }}",
+      "url": "{{ author_url }}"
+    },
+    {% else %}
     "@type": "WebSite",
-    "description": "{{ include.description | default: contents.description | strip_html | truncate: 160 | escape }}",
-    "headline": "{{ include.title | default: contents.title.static | escape }}",
-    "name": "{{ contents.title.static }}",
+    {% endif %}
+    "description": "{{ page.description | default: description | strip_html | truncate: 160 | escape }}",
+    "headline": "{{ page.title | default: site_title | escape }}",
+    "name": "{{ site_title }}",
     "url": "{{ page.url | prepend: site.url }}"
   }
 </script>
 <!-- End SEO -->
+

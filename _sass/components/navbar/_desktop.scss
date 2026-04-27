@@ -1,0 +1,80 @@
+@use "../../abstracts" as *;
+@use "../hover" as *;
+
+.navbar-default {
+  &__nav {
+    &-right {
+      padding-top: 3px !important;
+      a, i {
+        transition: color .5s ease;
+      }
+      a {
+        margin: 0px 10px;
+        position: relative;
+        padding-bottom: 3px;
+        text-decoration: none !important;
+        transition: color .5s ease;
+        @extend %underline-animation;
+        &:hover {
+          &:after { width: 100%; }
+        }
+      }
+
+      .nav-link {
+        color: #f7f7f7 !important;
+        &:hover {
+          color: #23d5ab !important;
+        }
+      }
+
+      .navbar-default__dropdown {
+        border-radius: 5px !important;
+        padding: 1px 0px !important;
+        backdrop-filter: blur(10px);
+        margin: 0 8px;
+
+        &:hover:after {
+          width: 0 !important;
+        }
+
+        &-item {
+          transition: all 0.2s ease;
+          white-space: normal;
+          background-color: color-mix(in srgb, rgba(10,15,20,.62), transparent 90%);
+          &:after {
+            background-color: #23d5ab;
+          }
+          &__icon-box {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+            i {
+              color: #23d5ab !important;
+            }
+          }
+          &:hover {
+            background-color: rgba(186, 186, 186, 0.1);
+            .icon-box { transform: scale(1.1); }
+            i {
+              color: #000000 !important;
+            }
+          }
+        }
+        &-menu {
+          animation: fadeIn 0.3s ease-out;
+        }
+        &-toggle {
+          &::after {
+            font-size: .8rem;
+            background-color: transparent !important;
+          }
+        }
+      }
+    }
+  }
+}

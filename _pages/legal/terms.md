@@ -1,29 +1,28 @@
 ---
-layout: legal_context
+layout: legal_page
 title: Terms of Service
 description: Terms governing access to and use of the EvolvBits website and related services.
 eyebrow: Terms
-updated_at: March 4, 2026
+updated_at: April 24, 2026
 intro: |
   These Terms of Service govern your access to and use of the EvolvBits website, including all content, resources, and related services provided through this site.
 published: true
 permalink: /legal/terms/
 ---
 
-{% assign contents = site.data.default %}
+{% include assign.liquid %}
 
 # Terms of Service
 
-Welcome to {{ contents.title.static }}.
+Welcome to {{ site_title }}.
 
 By accessing or using this website, you agree to the following Terms of Service.
 
 ---
 
-## 1. About {{ contents.title.static }}
+## 1. About {{ site_title }}
 
-{{ contents.title.static }} is an open-source technology organization.
-This website provides information about projects, repositories, and related resources.
+{{ site_title }} is a technology organization that includes both open-source and closed-source projects.
 
 ---
 
@@ -39,11 +38,17 @@ You agree to:
 
 ## 3. Intellectual Property
 
-All branding elements, including the {{ contents.title.static }} name and logo, are protected by trademark and copyright laws.
+All branding elements, including the {{ site_title }} name and logo, are protected by trademark law.
 
-Open-source projects referenced on this website are governed by their respective licenses.
+All original content on this website, including texts, graphics, and design, is protected by copyright law.
 
-Use of the {{ contents.title.static }} name or logo is subject to our Trademark Policy.
+Open-source projects presented on this website are distributed under their respective open-source licenses, as defined in their repositories.
+
+Closed-source projects presented on this website remain proprietary software and are subject to their own license terms.
+
+Nothing on this website grants any license or right to use any trademark, copyright, or proprietary material without explicit permission from the owner or the applicable license.
+
+Use of the {{ site_title }} name or logo is subject to our Trademark Policy.
 
 ---
 
@@ -65,7 +70,7 @@ We do not guarantee uninterrupted availability or error-free operation.
 
 ## 6. Limitation of Liability
 
-{{ contents.title.static }} shall not be liable for any damages arising from the use or inability to use this website.
+{{ site_title }} shall not be liable for any damages arising from the use or inability to use this website.
 
 ---
 
@@ -80,4 +85,4 @@ Continued use of the website constitutes acceptance of any changes.
 
 For questions regarding these Terms, contact:
 
-[{{ contents.email }}](mailto:{{ contents.email }})
+[{{ email }}](mailto:{{ email }})

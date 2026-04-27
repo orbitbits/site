@@ -1,0 +1,411 @@
+---
+layout: base # Do not change
+key: tilder # Do not change
+title: Tilder
+logo: https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/.github/logo/compact/tilder.svg
+description: A declarative home-state manager for your $HOME.
+tags: ["Rust", "CLI", "Declarative", "Dotfiles", "Synchronization", "Reproducible"]
+published: false
+permalink: /products/tilder/ # Do not change
+script: [tilder.js]
+---
+
+{% include assign.liquid %}
+
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+{% include navbar.html menu="tilder" class="sticky-top" brand=base_data.brand.light %}
+
+<main class="main">
+
+    <!-- Hero Section -->
+    <section id="top">
+      <div class="hero-parallax-bg" id="heroBg"></div>
+      <div class="hero-grid" id="heroGrid"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-icon">⚙️</span>
+          <span>Built in Rust</span>
+        </div>
+
+        {%- for item in products_data.versions -%}
+          {%- if item.name == "tilder" -%}
+            <div class="hero-latest">Latest version: <strong>{{ item.version }}</strong></div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div class="hero-title-wrapper">
+          <h1 class="hero-title">
+            <span class="hero-title-main">tilder</span>
+          </h1>
+          <p class="hero-tagline">
+            A declarative home-state manager<br>for your <code class="hero-code">$HOME</code>.
+          </p>
+        </div>
+
+        <div class="hero-subtitle-row">
+          <p class="hero-description">
+            Stop managing dotfiles manually. Start managing your entire home environment declaratively. Define how your system should look, and let Tilder make it happen — automatically, reproducibly, everywhere.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#install" class="btn-primary">
+            <span>Install Now</span>
+            <span>↓</span>
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            <span>How it Works</span>
+          </a>
+          <a href="https://github.com/evolvbits/tilder/" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+            <span>⭐ GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Terminal Preview -->
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-title">Terminal — tilder</span>
+          <div class="terminal-buttons">
+            <div class="t-dot r"></div>
+            <div class="t-dot y"></div>
+            <div class="t-dot g"></div>
+          </div>
+        </div>
+        <div class="terminal-body">
+          <pre><code><span class="text--muted">$</span> tilder apply</code></pre>
+          <pre><code class="text--info">→ Scanning home directory...</code></pre>
+          <pre><code class="text--info">→ Syncing .config/nvim/... [OK]</code></pre>
+          <pre><code class="text--info">→ Syncing .bashrc... [OK]</code></pre>
+          <pre><code class="text--info">→ Syncing .ssh/keys... [OK]</code></pre>
+          <pre><code class="text--success">✓ Home state converged. 12 files updated.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <span class="stat-val">∞</span>
+        <span class="stat-label">Machines</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">100%</span>
+        <span class="stat-label">Reproducible</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">0</span>
+        <span class="stat-label">Drift</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">Rust</span>
+        <span class="stat-label">Built With</span>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title reveal">ONE CONFIG.<br>EVERYWHERE.</h2>
+      <p class="section-desc reveal reveal-delay-1">
+        Tilder reads your home state definition and automatically converges your system to match — across all your machines.
+      </p>
+
+      <div class="how-grid">
+        <div class="steps-list reveal">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-text">
+              <h3>Define Your State</h3>
+              <p>Write a simple declarative config that describes how your <code class="code--rust">$HOME</code> should look. Specify files, directories, symlinks, and their desired contents.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-text">
+              <h3>Push to Repository</h3>
+              <p>Commit your state file to a private or public repository. Tilder pulls your configuration from anywhere — GitHub, GitLab, or local storage.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-text">
+              <h3>Apply Everywhere</h3>
+              <p>Run <code class="code--rust">tilder apply</code> on any machine. Tilder compares your current home state with your desired state and makes the necessary changes.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-text">
+              <h3>Stay In Sync</h3>
+              <p>Enable auto-sync to continuously maintain your state. Every change is tracked, every machine stays aligned — automatically.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilder-visual reveal reveal-delay-2">
+          <div class="tilder-config-file">
+            <div class="config-header">
+              <span class="config-icon">📄</span>
+              <span>tilder.yaml</span>
+            </div>
+            <div class="config-body">
+              <pre class="code-block" data-code="tilder-example"></pre>
+            </div>
+          </div>
+          <div class="tilder-devices">
+            <div class="device-item">
+              <span class="device-icon">💻</span>
+              <span>Laptop</span>
+              <span class="device-status status-ok">✓ Synced</span>
+            </div>
+            <div class="device-item">
+              <span class="device-icon">🖥️</span>
+              <span>Desktop</span>
+              <span class="device-status status-ok">✓ Synced</span>
+            </div>
+            <div class="device-item">
+              <span class="device-icon">🖥️</span>
+              <span>Server</span>
+              <span class="device-status status-ok">✓ Synced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <div id="features">
+      <div class="features-inner">
+        <div class="section-tag reveal">Features</div>
+        <h2 class="section-title reveal">NOT JUST<br>DOTFILES.</h2>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <span class="feature-icon">🏠</span>
+            <h3>Complete Home State</h3>
+            <p>Manage your entire home directory — config files, shell configurations, SSH keys, gpg keys, desktop environments, and more. Everything in one place.</p>
+            <div class="feature-tag">Core</div>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon">🔄</span>
+            <h3>Cross-Machine Sync</h3>
+            <p>Keep your development environment identical across laptop, desktop, and servers. No more "works on my machine" problems.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-2">
+            <span class="feature-icon">📦</span>
+            <h3>Version Controlled</h3>
+            <p>Your home state is just a Git commit away. Rollback to any previous state, branch for different environments, collaborate with others.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <span class="feature-icon">🔒</span>
+            <h3>Secure by Default</h3>
+            <p>Sensitive files like SSH keys and GPG keys are handled with extra care. Per-file permissions, encrypted storage support, and secret management integration.</p>
+            <div class="feature-tag">Security</div>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon">⚡</span>
+            <h3>Blazing Fast</h3>
+            <p>Written in Rust for maximum performance. Incremental updates mean only changed files are processed. Your home syncs in seconds, not minutes.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-2">
+            <span class="feature-icon">🧪</span>
+            <h3>Dry-Run Mode</h3>
+            <p>Preview changes before applying them. <code class="code--rust">tilder plan</code> shows exactly what will happen without modifying anything.</p>
+          </div>
+
+          <div class="feature-card reveal">
+            <span class="feature-icon">🌐</span>
+            <h3>Template Variables</h3>
+            <p>Machine-specific configuration with template variables. Same config works everywhere with automatic per-machine customization.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-1">
+            <span class="feature-icon">🔌</span>
+            <h3>Plugin System</h3>
+            <p>Extend Tilder with plugins for package managers, shell integrations, and more. Built-in support for common tools.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-2">
+            <span class="feature-icon">📊</span>
+            <h3>Drift Detection</h3>
+            <p>Continuous monitoring detects when your home state drifts from your definition. Get notified or auto-fix automatically.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Install -->
+    <section id="install">
+      <div class="section-tag reveal">Install</div>
+      <h2 class="section-title reveal">GET ROOST<br>RUNNING.</h2>
+      <p class="section-desc section-desc--centered reveal reveal-delay-1">
+        Install from the official repository. No cloning, no compiling — unless you want to.
+      </p>
+
+      <div class="install-os-tabs reveal">
+        <button class="os-tab active" data-os="linux">Linux</button>
+        {% comment %} <button class="os-tab" data-os="source">Source</button> {% endcomment %}
+        <button class="os-tab" data-os="uninstall">Uninstall</button>
+      </div>
+
+      <div class="install-cmd-wrap reveal">
+        <div class="install-cmd">
+          <code id="installCode">bash &lt;(curl -fsSL https://evolvbits.github.io/tilder/linux.sh)</code>
+          <button id="copyBtn" class="copy-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="options-table reveal">
+        <div class="opt-row">
+          <div class="opt-cell header">Command</div>
+          <div class="opt-cell header">Description</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder apply</div>
+          <div class="opt-cell desc">Apply your home state from config</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder plan</div>
+          <div class="opt-cell desc">Show what would be changed without applying</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder status</div>
+          <div class="opt-cell desc">Show current home state drift status</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder sync</div>
+          <div class="opt-cell desc">Pull latest config and apply changes</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder init</div>
+          <div class="opt-cell desc">Initialize a new home state configuration</div>
+        </div>
+      </div>
+
+      <div class="install-releases reveal">
+        <div class="release-box">
+          <div class="release-icon">🔐</div>
+          <div class="release-content">
+            <h3>Verified Releases</h3>
+            <p>All binaries are signed and can be verified for authenticity. See SECURITY.md for verification instructions.</p>
+            <a href="https://github.com/evolvbits/tilder/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">
+              Verify Releases
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="install-releases reveal">
+        <div class="release-box">
+          <div class="release-icon">📦</div>
+          <div class="release-content">
+            <h3>Release Archive</h3>
+            <p>Access all historical versions, changelogs, and pre-compiled binaries on GitHub.</p>
+            <a href="https://github.com/evolvbits/tilder/releases" target="_blank" rel="noopener noreferrer">
+              View all releases
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation -->
+    <section id="documentation">
+      <div class="section-tag reveal">Documentation</div>
+      <h2 class="section-title reveal">LEARN ROOST.</h2>
+      <p class="section-desc section-desc--centered reveal reveal-delay-1">
+        Everything you need to master declarative home management.
+      </p>
+
+      <div class="doc-grid reveal">
+        <a href="/products/tilder/documentation/" class="doc-card">
+          <div class="doc-card-icon">📖</div>
+          <h3>Getting Started</h3>
+          <p>Installation, basic configuration, and your first sync.</p>
+        </a>
+        <a href="/products/tilder/documentation/" class="doc-card">
+          <div class="doc-card-icon">⚙️</div>
+          <h3>Configuration</h3>
+          <p>Deep dive into tilder.yaml syntax and options.</p>
+        </a>
+        <a href="https://github.com/evolvbits/tilder/blob/main/ENVIRONMENT.md" class="doc-card" target="_blank" rel="noopener">
+          <div class="doc-card-icon">🌿</div>
+          <h3>Environment</h3>
+          <p>Environment variables and UI customization.</p>
+        </a>
+        <a href="https://github.com/evolvbits/tilder/blob/main/CHANGELOG.md" class="doc-card" target="_blank" rel="noopener">
+          <div class="doc-card-icon">📋</div>
+          <h3>Changelog</h3>
+          <p>Release notes and version history.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div id="cta">
+      <div class="cta-bg-text">HOME</div>
+      <div class="cta-inner">
+        <div>
+          <div class="section-tag reveal">Why Tilder?</div>
+          <h2 class="section-title section-title--large reveal">YOUR HOME.<br>DECLARED.</h2>
+          <p class="section-desc section-desc--spaced reveal reveal-delay-1">
+            Stop manually copying dotfiles. Stop wondering which machine has the right config. Start managing your home declaratively — and never look back.
+          </p>
+          <div class="cta-actions reveal reveal-delay-2">
+            <a href="#install" class="btn-primary"><span>Install Tilder</span><span>→</span></a>
+            <a href="/products/tilder/documentation/" class="btn-secondary"><span>Read Docs</span></a>
+            <a href="https://github.com/evolvbits/tilder" class="btn-secondary" target="_blank" rel="noopener noreferrer"><span>View Source</span></a>
+          </div>
+        </div>
+        <div class="cta-right reveal reveal-delay-1">
+          <div class="risk-item">
+            <span class="risk-icon">🤷</span>
+            <div class="risk-text">
+              <strong>Manual Sync</strong>
+              <span>Copying files by hand, forgetting what goes where, and wasting time on setup every time you get a new machine.</span>
+            </div>
+          </div>
+          <div class="risk-item">
+            <span class="risk-icon">🔀</span>
+            <div class="risk-text">
+              <strong>Config Drift</strong>
+              <span>Different versions of configs on different machines. Never sure which one is "correct" anymore.</span>
+            </div>
+          </div>
+          <div class="risk-item">
+            <span class="risk-icon">💥</span>
+            <div class="risk-text">
+              <strong>Loss of Work</strong>
+              <span>Losing a machine means losing your carefully crafted environment. Starting from scratch, every single time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer-tilder-sub" class="footer-tilder-sub">
+      <span class="footer-tilder-sub__logo">
+        <a href="#">
+          <span class="footer-logo-text">tilder</span>
+        </a>
+      </span>
+      <ul class="footer-tilder-sub__links">
+        <li><a href="https://github.com/{{ base_data.github.user }}/tilder/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+        <li><a href="https://github.com/{{ base_data.github.user }}/tilder/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+        <li><a href="https://github.com/{{ base_data.github.user }}/tilder/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
+      </ul>
+    </footer>
+</main>
+
+{% include footer.html menu="default" brand=base_data.brand.light %}

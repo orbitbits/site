@@ -1,0 +1,177 @@
+---
+layout: base
+key: products
+title: Products
+description: See all our products on this page.
+script: [products.js, mouse.js]
+---
+
+{% include assign.liquid %}
+
+{% comment %} MOUSE EFFECTS {% endcomment %}
+<div id="snake-bits"></div>
+
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+
+<main class="main">
+  <div class="products">
+    <section class="header">
+      <div class="row align-items-center mb-5 reveal">
+        <div class="col-12 col-md-7">
+          <h1 class="display-3 fw-bold title">High-End Solutions</h1>
+          <p class="lead">We bridge the gap between complex automation and intuitive user experience. Explore our range of professional tools.</p>
+          <div class="mx-auto mx-md-0 border-top border-3 w-25 pt-2 card-border-description mb-4"></div>
+        </div>
+      </div>
+
+      {% include cube-cluster.html count=8 %}
+    </section>
+
+    <section class="container mb-5 py-5">
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 reveal">
+          <div class="philosophy-card">
+            <i class="bi bi-shield-lock"></i>
+            <h3>Security First</h3>
+            <p>Every tool we build is designed with a uncompromising focus on data integrity and user privacy.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="philosophy-card">
+            <i class="bi bi-cpu"></i>
+            <h3>Native Performance</h3>
+            <p>Leveraging powerful languages like Rust to ensure speed, efficiency, and reliability in every binary.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="philosophy-card">
+            <i class="bi bi-magic"></i>
+            <h3>Seamless UX</h3>
+            <p>Complexity should be under the hood. Our interfaces are crafted for effortless interaction and clarity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="container section section-anchor px-lg-5">
+      <div class="hero hero--inline text-md-start reveal">
+        <span class="hero__badge reveal">Portfolio</span>
+        <h2 class="hero__title reveal">Public tools & Initiatives</h2>
+        <p class="hero__subtitle ms-md-0 reveal">
+          A curated collection of our tools, practical utilities, and technical experiments.
+        </p>
+      </div>
+    </section>
+
+  <section class="container content px-lg-5">
+    <div class="row g-4 mb-5">
+
+      {% assign all_pages = site.pages | sort: "title" %}
+      {% for item in all_pages %}
+        {% if item.path contains "products/" and item.published == true %}
+          {% unless item.url == "/products/" or item.url == "/products/index.html" %}
+
+            <div class="col-lg-6 col-xl-4 reveal">
+              <div class="card h-100 border-0 p-3">
+                <a href="{{ item.url | relative_url }}" class="text-decoration-none text-dark">
+                  <div class="card-body">
+
+                    <div class="row align-items-center mb-3 reveal">
+                      <div class="col-4">
+                        <div class="card-logo-wrapper">
+                          {% if item.logo %}
+                            <img src="{{ item.logo | relative_url }}" alt="{{ item.title }}" class="img-fluid card-logo card-logo--{{ item.slug }}">
+                          {% else %}
+                            <i class="bi bi-box-seam text-muted fs-1"></i>
+                          {% endif %}
+                        </div>
+                      </div>
+
+                      <div class="col-8 reveal">
+                        <h3 class="h5 fw-bold mb-1">
+                            {{ item.title }}
+                        </h3>
+                        <p class="small mb-0 lh-sm">
+                          {{ item.description | default: "Click to learn more about this product." | truncate: 80 }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="row mt-3">
+                      <div class="col-12">
+                        <div class="d-flex flex-wrap gap-1">
+                          {% for tag in item.tags %}
+                          <span class="badge rounded-pill card-badge">
+                            {{ tag }}
+                          </span>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="text-end">
+                      <i class="bi bi-arrow-up-right-circle fs-5 card-arrow-icon"></i>
+                    </div>
+
+                  </div>
+                </a>
+
+                <a href="{{ item.url | append: docs_url | relative_url }}" class="text-decoration-none">
+                  <div class="card-footer text-end reveal">
+                    <div class="d-flex text-end align-items-center reveal">
+                      <i class="bi bi-journal-code me-1 "></i>Documentation
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="container section reveal">
+    <div class="roadmap">
+      <h3 class="reveal">Roadmap</h3>
+      <ul class="reveal">
+        {% for item in products_data.roadmap %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="row align-items-center g-6">
+      <div class="col-12 col-lg-6">
+        <h2 class="section__title reveal">How we help everyone</h2>
+        <p class="section__lead reveal">
+          We focus on practical outcomes: less manual effort, clearer tools, and
+          better daily productivity for different types of users.
+        </p>
+      </div>
+      <div class="col-12 col-lg-6">
+        <ul class="list">
+          {% for highlight in products_data.highlights %}
+          <li class="list__item">
+            <h3>{{ highlight.title }}</h3>
+            <p>{{ highlight.text }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+{% include footer.html menu="default" brand=base_data.brand.light %}

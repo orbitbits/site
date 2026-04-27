@@ -1,0 +1,160 @@
+@use "../../abstracts" as *;
+
+[data-key="seedctl"] {
+  .hero {
+    min-height: 94svh;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    place-items: center;
+
+    li { list-style: none !important; }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      overflow: clip;
+      border-radius: 22px;
+      box-shadow: 0 16px 40px rgba(2, 6, 10, 0.5);
+      min-height: 680px;
+    }
+
+    @media (max-width: 760px) {
+      .hero-stage { border-radius: 16px; }
+    }
+
+    h1 {
+      max-width: 18ch;
+      color: white;
+      font-size: clamp(2rem, 6vw, 4.8rem);
+      font-family: var(--font-family-secondary);
+      font-weight: 700;
+    }
+
+    &-bg {
+      position: absolute;
+      inset: -8%;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      background: url("../images/products/seedctl/seedctl-banner.png") center/cover no-repeat;
+      filter: saturate(0.8) contrast(1.02) brightness(0.88);
+    }
+
+    .hero-abstract {
+      position: absolute;
+      border-radius: 999px;
+      opacity: 0.35;
+      filter: blur(2px);
+      mix-blend-mode: screen;
+      pointer-events: none;
+
+      &--a {
+        width: clamp(160px, 24vw, 320px);
+        height: clamp(160px, 24vw, 320px);
+        left: -6%; top: 14%;
+        background: radial-gradient(circle, rgba(121, 247, 255, 0.2), rgba(121, 247, 255, 0.02) 70%);
+      }
+
+      &--b {
+        width: clamp(180px, 26vw, 380px);
+        height: clamp(180px, 26vw, 380px);
+        right: -8%; top: 48%;
+        background: radial-gradient(circle, rgba(255, 150, 31, 0.2), rgba(255, 150, 31, 0.02) 70%);
+      }
+    }
+
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(6, 11, 16, 0.45), rgba(6, 11, 16, 0.94)),
+        repeating-linear-gradient(0deg, rgba(121, 247, 255, 0.015) 0, rgba(121, 247, 255, 0.015) 1px, transparent 1px, transparent 4px);
+    }
+
+    &-logo-mark {
+      position: absolute;
+      right: clamp(1px, 7vw, 0px);
+      top: 57%;
+      width: clamp(120px, 18vw, 280px);
+      opacity: 0.2;
+      z-index: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    &-content {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      padding: 30px;
+    }
+
+    &-copy {
+      margin: 18px 0 0;
+      max-width: 66ch;
+      line-height: 1.65;
+      color: #b8d4d9;
+    }
+
+    &-cta {
+      margin-top: 28px;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+
+    &-badges {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex; flex-wrap: wrap; gap: 8px;
+
+      li {
+        border: 1px solid rgba(121, 247, 255, 0.2);
+        background: rgba(10, 19, 26, 0.7);
+        padding: 6px 10px;
+        border-radius: 6px;
+        color: #b0c8cf;
+        font-size: 0.8rem;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      min-width: 200px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+      &:hover { transform: translateY(-1px); }
+
+      &-primary {
+        background: linear-gradient(130deg, #ff961f 0%, #ffb64e 100%);
+        color: #261300 !important;
+        box-shadow: 0 8px 20px rgba(255, 150, 31, 0.25) !important;
+        &:hover { box-shadow: 0 12px 28px rgba(255, 150, 31, 0.3) !important; }
+      }
+      &-ghost {
+        border-color: rgba(121, 247, 255, 0.25);
+        background: rgba(121, 247, 255, 0.06);
+        color: #d8ebef !important;
+        &:hover { background: rgba(121, 247, 255, 0.1); }
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #ff961f;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-family: var(--font-family-primary);
+    }
+  }
+}

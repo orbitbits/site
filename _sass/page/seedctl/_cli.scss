@@ -1,0 +1,112 @@
+@use "../../abstracts" as *;
+
+[data-key="seedctl"] {
+  .cli-showcase {
+    margin-top: 26px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .cli-carousel {
+    padding: 0;
+
+    .carousel-inner {
+      padding: 0 clamp(16px, 6vw, 80px);
+    }
+
+    .carousel-item {
+      padding: 4px 0 24px;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 64px;
+    }
+
+    .carousel-indicators {
+      margin-bottom: 0;
+
+      [data-bs-target] {
+        width: 36px;
+        height: 3px;
+        border-radius: 999px;
+        background-color: rgba(121, 247, 255, 0.35);
+      }
+
+      .active { background-color: #79f7ff; }
+    }
+  }
+
+  .terminal-card,
+  .video-card {
+    border: 1px solid rgba(161, 250, 255, 0.25);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(20, 31, 40, 0.9) 0%, rgba(10, 16, 22, 0.95) 100%);
+    box-shadow: 0 2px 12px rgba(121, 247, 255, 0.04);
+    backdrop-filter: blur(6px);
+    padding: 20px 18px;
+    transition: all 0.3s ease-in-out;
+    &:hover {
+      box-shadow: 0 4px 20px rgba(121, 247, 255, 0.08);
+      border-color: #79f7ff;
+    }
+  }
+
+  .terminal {
+    &-content {
+      position: relative;
+      margin-top: 12px;
+      border: 4px solid #050a0f;
+      border-radius: 10px;
+      width: 100%;
+      flex: 1;
+      overflow: hidden;
+      background: #1e1e1e;
+
+      // The image.html include wraps in <figure> and <picture> — constrain all of them
+      figure, picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+    &-card {
+      min-height: 594.95px;
+      height: 594.95px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    &-bar {
+      display: flex; gap: 8px; padding: 10px 12px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(121, 247, 255, 0.12);
+      background: rgba(4, 9, 13, 0.85);
+    }
+  }
+
+  .video-card {
+    height: 594.95px;
+    display: flex;
+    flex-direction: column;
+    background: #0b1a22;
+  }
+
+  .dot {
+    width: 10px; height: 10px; border-radius: 999px; display: inline-block;
+    &.red { background: #ff5f56; }
+    &.yellow { background: #ffbd2e; }
+    &.green { background: #27c93f; }
+  }
+
+  .terminal-title { margin-left: 8px; color: #bfd0d6; font-size: 0.78rem; }
+}
