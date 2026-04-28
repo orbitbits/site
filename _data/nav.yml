@@ -52,11 +52,11 @@ seedctl:
     aria_label: Features
     title: Features
     icon: bi bi-grid-3x3-gap-fill
-  # - label: Install
-  #   href: "/products/seedctl/#install"
-  #   aria_label: Install
-  #   title: Install
-  #   icon: bi bi-cloud-download
+  - label: Install
+    href: "/products/seedctl/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
   - label: Security
     href: "/products/seedctl/#security"
     aria_label: Security

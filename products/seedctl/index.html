@@ -342,7 +342,7 @@ script: [seedctl.js]
     </div>
   </section>
 
-  {% comment %} <section id="install" class="section install-section">
+  <section id="install" class="section install-section">
     <div class="container-xxl">
       <div class="section__head reveal">
         <p class="eyebrow">{{ seedctl_data.install.eyebrow }}</p>
@@ -404,13 +404,13 @@ script: [seedctl.js]
           <div class="tab-content">
             <div class="tab-pane fade show active" id="windows-install" role="tabpanel">
               <div class="command-wrapper">
-                <!--
+                {% comment %}
                 Options:
                   iex (irm {{ url_full }}/seedctl/installer/windows.ps1)
                   iex (irm {{ url_full }}/seedctl/installer/windows.ps1) -Uninstall
                   & ([scriptblock]::Create((irm 'https://evolvbits.github.io/seedctl/installer/windows.ps1')))
                   & ([scriptblock]::Create((irm 'https://evolvbits.github.io/seedctl/installer/windows.ps1'))) -Uninstall
-                -->
+                {% endcomment %}
                 <code class="command-block">iex (irm {{ url_full }}/seedctl/installer/windows.ps1)</code>
                 <button class="copy-btn" aria-label="Copy command">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -445,7 +445,7 @@ script: [seedctl.js]
         </a>
       </div>
     </div>
-  </section> {% endcomment %}
+  </section>
 
   <!-- footer  -->
   <section class="footer-seedctl">
