@@ -18,7 +18,6 @@ commit() {
     git commit -m "$(date +Date:%Y-%m-%d-Time:%H:%M:%S)"
   else
     info "Nothing to commit"
-    exit 0
   fi
 }
 
