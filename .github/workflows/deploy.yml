@@ -11,6 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # --- Ruby ---
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
       # --- NodeJs ---
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -20,13 +27,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      # --- Ruby ---
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-          bundler-cache: true
 
       # --- Build site ---
       - name: Build site
