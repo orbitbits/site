@@ -33,7 +33,7 @@ default:
     aria_label: Contact
     title: Contact
     icon: bi bi-chat-square-text
-    enable: false
+    enable: true
 
 seedctl:
   - label: SeedCTL
