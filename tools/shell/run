@@ -12,16 +12,24 @@ command -v git >/dev/null || { error "git is required"; exit 1; }
 
 if [ "$(id -u)" -eq 0 ]; then error "Do not run as root or sudo"; exit 1; fi
 
+commit() {
+  if ! git diff-index --quiet HEAD --; then
+    git add .
+    git commit -m "$(date +Date:%Y-%m-%d-Time:%H:%M:%S)"
+  else
+    info "Nothing to commit"
+    exit 0
+  fi
+}
+
 # --- Menu ----
 case "${1:-}" in
+  commit)
+    commit
+    ;;
   push)
-    if ! git diff-index --quiet HEAD --; then
-      git add .
-      git commit -m "$(date +Date:%Y-%m-%d-Time:%H:%M:%S)"
-      git push
-    else
-      info "Nothing to commit"
-    fi
+    commit
+    git push
     ;;
   update-url-docs)
     # shellcheck disable=SC1091
@@ -34,6 +42,7 @@ case "${1:-}" in
 Usage: $0 <COMMAND>
 
 COMMAND:
+  commit ---------------- Automatic commit (Perform the commit with date and time)
   push ------------------ Automatic push on git (Perform the commit with date and time)
   update-url-docs ------- Update the website URL in the documentation files.
 EOF

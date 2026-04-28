@@ -20,6 +20,7 @@
     "build": "npm-run-all clean:cache jekyll:build minify:files",
     "serve": "npm run clean:cache && npm run jekyll:serve",
     "help": "node tools/js/help.mjs",
+    "commit": "cross-env sh tools/shell/run commit",
     "push": "cross-env sh tools/shell/run push",
     "ruby:fmt": "rubocop -A"
   },

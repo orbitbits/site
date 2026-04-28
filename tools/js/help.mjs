@@ -39,6 +39,8 @@ function showMenu() {
   minify:files ------------- Minimize all files (Note: The 'build' command already does this)
   clean:cache -------------- Remove cache Jekyll
   clean:all ---------------- Remove ALL dependencies and builds from the website
+  commit ------------------- Automatic commit (Perform the commit with date and time)
+  push --------------------- Automatic push on git (Perform the commit with date and time)
   help --------------------- Print this menu
 
   ${kleur.gray(`© ${projectName} 2026 - ${projectHomePage}`)}
