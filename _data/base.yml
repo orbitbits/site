@@ -87,7 +87,7 @@ google:
   apps_script:
     app_web: "https://script.google.com/macros/s/AKfycbwVMkZ3PSZ0gaQVT4zEoa71o2jAxk4XvcMg6zOmpACaymI7-rDg_ehFhuK776Lc1zWIJA/exec"
   recaptcha:
-    pubkey: "6Lci194rAAAAAIeSbPaHjMbtf_ShFc44cPAKskY4"
+    pubkey: # ""
 
 # Cloudflare
 cloudflare:
