@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+
+# --- UI---
+info()    { printf "\033[0;36m-> %s\033[0m\n" "$1"; }
+error()   { printf "\033[0;31mx %s\033[0m\n" "$1"; }
+success() { printf "\033[0;32m* %s\033[0m\n" "$1"; }
+
+# --- Checks ---
+[ "$(uname -s)" != "Linux" ] && { error "Linux only"; exit 1; }
+
+command -v git >/dev/null || { error "git is required"; exit 1; }
+
+if [ "$(id -u)" -eq 0 ]; then error "Do not run as root or sudo"; exit 1; fi
+
+# --- Menu ----
+case "${1:-}" in
+  push)
+    if ! git diff-index --quiet HEAD --; then
+      git add .
+      git commit -m "$(date +Date:%Y-%m-%d-Time:%H:%M:%S)"
+      git push
+    else
+      info "Nothing to commit"
+    fi
+    ;;
+  update-url-docs)
+    # shellcheck disable=SC1091
+    . tools/shell/update_url_docs.lib
+    ;;
+  *)
+    error "Unknown command: $1"
+    cat << EOF
+
+Usage: $0 <COMMAND>
+
+COMMAND:
+  push ------------------ Automatic push on git (Perform the commit with date and time)
+  update-url-docs ------- Update the website URL in the documentation files.
+EOF
+    exit 1
+    ;;
+esac

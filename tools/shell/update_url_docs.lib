@@ -1,0 +1,48 @@
+#!/usr/bin/env sh
+
+FROM="https://evolvbits.github.io"
+TO="https://evolvbits.com"
+
+replace_urls() {
+  file=$1
+
+  if [ ! -f "$file" ]; then
+    echo "Error: File '$file' not found!"
+    return 1
+  fi
+
+  cp "$file" "$file.bak" || return 1
+
+  sed -i "s|$FROM|$TO|g" "$file"
+
+  echo "File processed: $file"
+}
+
+printf "=== URL Replacement in Files ===\n"
+printf "From: %s\n" "$FROM"
+printf "To: %s\n" "$TO"
+
+echo "Files to be processed:"
+for f in \
+  "README.md" \
+  "CODE_OF_CONDUCT.md" \
+  "CONTRIBUTING.md" \
+  "TRADEMARK_POLICY.md"
+do
+  printf " - %s\n" "$f"
+done
+
+echo ""
+
+for file in \
+  "README.md" \
+  "CODE_OF_CONDUCT.md" \
+  "CONTRIBUTING.md" \
+  "TRADEMARK_POLICY.md"
+do
+  replace_urls "$file"
+done
+
+echo ""
+echo "Processing complete!"
+echo "Backups of the original files were created with the .bak extension."
