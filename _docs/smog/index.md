@@ -177,9 +177,9 @@ These variables are optional and can be set for a better user experience. See `s
 For each published version, the distribution bundle includes a `SHA256SUMS` file in the public binary channel.
 
 ```sh
-# Example for version 0.1.0
-curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v0.1.0/smog-0.1.0-linux-x86_64
-curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v0.1.0/SHA256SUMS
+# Example for version {% include version name="smog" %}
+curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/smog-{{version}}-linux-x86_64
+curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/SHA256SUMS
 
 sha256sum -c SHA256SUMS
 ```

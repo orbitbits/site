@@ -33,13 +33,7 @@ script: [smog.js]
         <div class="col-lg-7">
           <div class="hero-copy">
             <div class="hero-badge">Data Sanitization Utility</div>
-
-            {%- for item in products_data.versions -%}
-              {%- if item.name == "smog" -%}
-                <div class="hero-latest">Latest version: <strong>{{ item.version }}</strong></div>
-              {%- endif -%}
-            {%- endfor -%}
-
+              <div class="hero-latest">Latest version: <strong>{% include version name="smog" %}</strong></div>
             <div class="hero-brand reveal">
               <a class="hero-mark-frame" href="#footer-smog-sub" aria-label="Jump to footer">
                 <img class="hero-logo" src="{{ page.logo }}" width="150" alt="smog" data-parallax="0.26">
