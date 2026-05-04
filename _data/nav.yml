@@ -37,38 +37,38 @@ default:
 
 seedctl:
   - label: SeedCTL
-    href: "/products/seedctl/#top"
+    href: "/seedctl/#top"
     aria_label: SeedCTL
     title: SeedCTL
     icon: bi bi-flower2
     url: true
   - label: CLI
-    href: "/products/seedctl/#cli"
+    href: "/seedctl/#cli"
     aria_label: CLI Experience
     title: CLI Experience
     icon: bi bi-terminal
   - label: Features
-    href: "/products/seedctl/#features"
+    href: "/seedctl/#features"
     aria_label: Features
     title: Features
     icon: bi bi-grid-3x3-gap-fill
   - label: Install
-    href: "/products/seedctl/#install"
+    href: "/seedctl/#install"
     aria_label: Install
     title: Install
     icon: bi bi-cloud-download
   - label: Security
-    href: "/products/seedctl/#security"
+    href: "/seedctl/#security"
     aria_label: Security
     title: Security
     icon: bi bi-shield-check
   - label: Coins
-    href: "/products/seedctl/#coins"
+    href: "/seedctl/#coins"
     aria_label: Coins
     title: Coins
     icon: bi bi-coin
   - label: Documentation
-    href: /products/seedctl/documentation/
+    href: /seedctl/documentation/
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
@@ -81,56 +81,56 @@ seedctl:
 
 smog:
   - label: Smog
-    href: "/products/smog/#top"
+    href: "/smog/#top"
     aria_label: Smog
     title: Smog
     icon: bi bi-cloud
     url: true
   - label: How it works
-    href: "/products/smog/#how-it-works"
+    href: "/smog/#how-it-works"
     aria_label: How it works
     title: How it works
     icon: bi bi-question-lg
   - label: Features
-    href: "/products/smog/#features"
+    href: "/smog/#features"
     aria_label: Features
     title: Features
     icon: bi bi-grid-3x3-gap-fill
   - label: Install
-    href: "/products/smog/#install"
+    href: "/smog/#install"
     aria_label: Install
     title: Install
     icon: bi bi-cloud-download
   - label: Documentation
-    href: /products/smog/documentation/
+    href: /smog/documentation/
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
 
 tilder:
   - label: Tilder
-    href: "/products/tilder/#top"
+    href: "/tilder/#top"
     aria_label: Tilder
     title: Tilder
     icon: bi bi-house-heart
     url: true
   - label: How it works
-    href: "/products/tilder/#how-it-works"
+    href: "/tilder/#how-it-works"
     aria_label: How it works
     title: How it works
     icon: bi bi-question-lg
   - label: Features
-    href: "/products/tilder/#features"
+    href: "/tilder/#features"
     aria_label: Features
     title: Features
     icon: bi bi-grid-3x3-gap-fill
   - label: Install
-    href: "/products/tilder/#install"
+    href: "/tilder/#install"
     aria_label: Install
     title: Install
     icon: bi bi-cloud-download
   - label: Documentation
-    href: /products/tilder/documentation/
+    href: /tilder/documentation/
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text

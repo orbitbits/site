@@ -6,8 +6,8 @@ title: "Tilder"
 author: William C. Canin
 date: 2026-05-03 21:44:39 -0300
 update_date:
-published: false
-permalink: /products/tilder/license/ # Do not change
+published: true
+permalink: /tilder/license/ # Do not change
 ---
 
 # License

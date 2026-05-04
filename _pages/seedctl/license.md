@@ -7,7 +7,7 @@ author: William C. Canin
 date: 2026-05-03 21:44:39 -0300
 update_date:
 published: true
-permalink: /products/seedctl/license/ # Do not change
+permalink: /seedctl/license/ # Do not change
 ---
 
 # License

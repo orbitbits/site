@@ -73,7 +73,7 @@ script: [products.js, mouse.js]
 
       {% assign all_pages = site.pages | sort: "title" %}
       {% for item in all_pages %}
-        {% if item.path contains "products/" and item.published == true %}
+        {% if item.category == "products" and item.published == true %}
           {% unless item.url == "/products/" or item.url == "/products/index.html" %}
 
             <div class="col-lg-6 col-xl-4 reveal">
