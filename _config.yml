@@ -41,6 +41,7 @@ collections:
     output: true
     # permalink: /products/docs/:name/
 exclude:
+  - installers/ # IMPORTANT!!!
   - __TUTORIALS__
   - temp/
   - tmp/
