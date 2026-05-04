@@ -44,6 +44,18 @@ npm run serve
 npm run build
 ```
 
+**5. Commit automatic:**
+
+```sh
+npm run commit
+```
+
+**6. Deploy automatic:**
+
+```sh
+npm run push
+```
+
 > For more commands, access the `help` command:
 >
 > ```sh
