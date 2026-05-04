@@ -1,5 +1,6 @@
 ---
 layout: doc
+menu: smog
 logo: https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
 title: Smog
 description: Turn data into unreadable noise.

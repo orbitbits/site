@@ -9,6 +9,7 @@ module Paginae
       <<~YAML
         ---
         layout: doc # Do not change
+        menu: # _data/nav.yml -> [name key]
         title: "#{title}"
         logo: # "https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/#{slug}-git.svg"
         description: "Description of your post"

@@ -1,0 +1,42 @@
+[data-key="license"] {
+
+  .preloader {
+    background-color: rgba(22, 22, 22, 0.8) !important;
+  }
+
+  // === Navbar ===
+  .navbar-default {
+    backdrop-filter: blur(8px) !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(236, 236, 236, 0.95),
+      rgba(246, 246, 246, 0.72)
+    ) !important;
+    border-bottom: 1px solid rgba(186, 186, 186, 0.15) !important;
+    .navbar-default__brand-text-link {
+      color: #1d1d1f !important;
+    }
+    .navbar-default__nav-right {
+      a {
+        color: #252525 !important;
+        &:hover {
+          color: #000000 !important;
+        }
+        &:after {
+          background-color: #000000 !important;
+        }
+      }
+    }
+  }
+
+  .license {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    a {
+      color: #128e71 !important;
+      &:hover {
+        color: #000000 !important;
+      }
+    }
+  }
+}

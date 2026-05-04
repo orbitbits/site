@@ -1,5 +1,6 @@
 ---
 layout: doc
+menu: seedctl
 logo: https://raw.githubusercontent.com/evolvbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-text.svg
 title: SeedCTL
 description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.

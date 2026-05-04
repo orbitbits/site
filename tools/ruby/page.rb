@@ -9,6 +9,7 @@ module Paginae
       <<~YAML
         ---
         layout: page # Do not change
+        menu: # _data/nav.yml -> [name key]
         width: # 960px
         title: "#{title}"
         author: # "Your Name"
