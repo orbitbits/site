@@ -2,12 +2,12 @@ User-agent: *
 Allow: /
 Allow: /blog/
 Allow: /products/
-Allow: /products/seedctl/
-Allow: /products/seedctl/documentation/
-Allow: /products/smog/
-Allow: /products/smog/documentation/
-Allow: /products/tilder/
-Allow: /products/tilder/documentation/
+Allow: /seedctl/
+Allow: /seedctl/documentation/
+Allow: /smog/
+Allow: /smog/documentation/
+Allow: /tilder/
+Allow: /tilder/documentation/
 Allow: /contact/
 Allow: /legal/
 
