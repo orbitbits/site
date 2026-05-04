@@ -13,7 +13,13 @@ permalink: /seedctl/documentation/
 
 {% include assign.liquid %}
 
-<!-- markdownlint-disable MD033 -->
+[![Build and Release (Linux & Windows)](https://github.com/evolvbits/seedctl/actions/workflows/release.yml/badge.svg)](https://github.com/evolvbits/seedctl/actions/workflows/release.yml)
+![Release](https://img.shields.io/github/v/release/evolvbits/seedctl?label=latest&color=blue)
+[![License](https://img.shields.io/badge/license-source--available-orange)](https://evolvbits.github.io/seedctl/license/)
+![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
+![Offline](https://img.shields.io/badge/works-offline-important)
+![Deterministic](https://img.shields.io/badge/deterministic-yes-success)
+![No network](https://img.shields.io/badge/network-none-lightgrey)
 
 ## Introduction
 
@@ -492,13 +498,13 @@ To uninstall, simply **delete the binary**, or if you want a **complete cleanup*
 For [Linux](https://www.kernel.org/){:target="_blank"}:
 
 ```sh
-bash <(curl -fsSL {{ url_full }}/seedctl/installer/linux.sh) --uninstall
+bash <(curl -fsSL {{ url_full }}/seedctl/linux.sh) --uninstall
 ```
 
 Para [Windows](https://www.microsoft.com/windows/){:target="_blank"}:
 
 ```batch
-& ([scriptblock]::Create((irm '{{ url_full }}/seedctl/installer/windows.ps1'))) -Uninstall
+& ([scriptblock]::Create((irm '{{ url_full }}/seedctl/windows.ps1'))) -Uninstall
 ```
 
 ---
