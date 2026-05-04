@@ -8,7 +8,7 @@ date: 2026-04-16 19:50:02 -0300
 tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 update_date:
 published: true
-permalink: /products/smog/documentation/
+permalink: /smog/documentation/
 ---
 
 [![CI](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-ci.json)](https://github.com/evolvbits/smog/actions)
