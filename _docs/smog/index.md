@@ -70,7 +70,7 @@ The objective is not file removal, but data neutralization through entropy‑dri
 You can install without downloading anything by running the script directly from the official repository:
 
 ```sh
-bash <(curl -fsSL {{ site.url }}/smog/installer/linux.sh)
+bash <(curl -fsSL {{ site.url }}/smog/linux.sh)
 ```
 
 ### Arch Linux Installation (AUR)
@@ -189,14 +189,14 @@ sha256sum -c SHA256SUMS
 Uninstalling is as easy as installing, just use the `--uninstall` flag:
 
 ```sh
-bash <(curl -fsSL {{ site.url }}/smog/installer/linux.sh) --uninstall
+bash <(curl -fsSL {{ site.url }}/smog/linux.sh) --uninstall
 ```
 
 ## Community
 
 - [Contributing](https://github.com/evolvbits/smog/blob/main/CONTRIBUTING.md){:target="_blank"}
 - [Trademark Policy](https://github.com/evolvbits/smog/blob/main/TRADEMARK_POLICY.md){:target="_blank"}
-- [License](https://github.com/evolvbits/smog/blob/main/LICENSE){:target="_blank"}
+- [License](https://evolvbits.github.io/smog/license/)
 
 ---
 

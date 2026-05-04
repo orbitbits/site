@@ -83,13 +83,13 @@ This software displays highly sensitive material (mnemonic, passphrase, keys). U
 For [Linux](https://www.kernel.org/){:target="_blank"}, do the following:
 
 ```sh
-bash <(curl -fsSL {{ url_full }}/seedctl/installer/linux.sh)
+bash <(curl -fsSL {{ url_full }}/seedctl/linux.sh)
 ```
 
 Para [Windows](https://www.microsoft.com/windows/){:target="_blank"}:
 
 ```batch
-iex (irm {{ url_full }}/seedctl/installer/windows.ps1)
+iex (irm {{ url_full }}/seedctl/windows.ps1)
 
 ```
 
