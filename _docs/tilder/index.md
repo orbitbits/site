@@ -7,7 +7,7 @@ description: "Declare your home."
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
 update_date:
-published: true
+published: false
 permalink: /products/tilder/documentation/
 ---
 
