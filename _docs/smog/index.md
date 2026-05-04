@@ -178,7 +178,7 @@ For each published version, the distribution bundle includes a `SHA256SUMS` file
 
 ```sh
 # Example for version {% include version name="smog" %}
-curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/smog-{{version}}-linux-x86_64
+curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/smog-{% include version name="smog" %}-linux-x86_64
 curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/SHA256SUMS
 
 sha256sum -c SHA256SUMS
