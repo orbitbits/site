@@ -33,9 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ── OS Tab / Install ── */
   const cmds = {
-    linux:     'bash <(curl -fsSL https://evolvbits.github.io/tilder/linux.sh)',
+    linux:     'curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh',
     source:    'cargo build --release',
-    uninstall: 'bash <(curl -fsSL https://evolvbits.github.io/tilder/linux.sh) --uninstall',
+    uninstall: 'curl -fsSL https://evolvbits.github.io/tilder/linux.sh  | sh -s -- --uninstall',
   };
 
   function setOS(os, btn) {
@@ -70,15 +70,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // Files
-  const pre_code_block = {
-  "tilder-example": `<span class="text--info">files:</span>
-  - path: .config/nvim
-    type: directory
-  - path: .bashrc
-    source: repo:bashrc
-  - path: .ssh/keys
-    type: private
-    perms: "0600"`
+  // const pre_code_block = {
+  // "tilder-example": `<span class="text--info">files:</span>
+  // - path: .config/nvim
+  //   type: directory
+  // - path: .bashrc
+  //   source: repo:bashrc
+  // - path: .ssh/keys
+  //   type: private
+  //   perms: "0600"`
+  // };
+    const pre_code_block = {
+  "tilder-example": `[core]
+repo = "~/.dotfiles"
+
+[git]
+auto_commit = true`
   };
 
   document.querySelectorAll('.code-block').forEach(el => {

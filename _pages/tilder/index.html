@@ -6,7 +6,7 @@ title: Tilder
 logo: https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/.github/logo/compact/tilder.svg
 description: A declarative home-state manager for your $HOME.
 tags: ["Rust", "CLI", "Declarative", "Dotfiles", "Synchronization", "Reproducible"]
-published: false
+published: true
 permalink: /tilder/ # Do not change
 script: [tilder.js]
 ---
@@ -28,22 +28,18 @@ script: [tilder.js]
 
       <div class="hero-content">
         <div class="hero-badge">
-          <span class="hero-badge-icon">⚙️</span>
-          <span>Built in Rust</span>
+          <span class="hero-badge-icon">📦</span>
+          Latest version: <strong>{%- include version name="tilder" -%}</strong>
         </div>
 
-        {%- for item in products_data.versions -%}
-          {%- if item.name == "tilder" -%}
-            <div class="hero-latest">Latest version: <strong>{{ item.version }}</strong></div>
-          {%- endif -%}
-        {%- endfor -%}
+
 
         <div class="hero-title-wrapper">
           <h1 class="hero-title">
             <span class="hero-title-main">tilder</span>
           </h1>
           <p class="hero-tagline">
-            A declarative home-state manager<br>for your <code class="hero-code">$HOME</code>.
+            Declarative CLI for managing <code class="hero-code">$HOME</code> directory configs on Linux.
           </p>
         </div>
 
@@ -78,12 +74,11 @@ script: [tilder.js]
           </div>
         </div>
         <div class="terminal-body">
-          <pre><code><span class="text--muted">$</span> tilder apply</code></pre>
-          <pre><code class="text--info">→ Scanning home directory...</code></pre>
-          <pre><code class="text--info">→ Syncing .config/nvim/... [OK]</code></pre>
-          <pre><code class="text--info">→ Syncing .bashrc... [OK]</code></pre>
-          <pre><code class="text--info">→ Syncing .ssh/keys... [OK]</code></pre>
-          <pre><code class="text--success">✓ Home state converged. 12 files updated.</code></pre>
+          <pre><code><span class="text--muted">$</span> tilder add ~/.config/nvim/init.lua</code></pre>
+          <pre><code class="text--white">ACTION    FILE</code></pre>
+          <pre><code class="text--white">Added     .config/nvim/init.lua</code></pre>
+          <pre><code class="text--white">&nbsp;</code></pre>
+          <pre><code class="text--success">1 file added</code></pre>
         </div>
       </div>
     </section>
@@ -152,7 +147,7 @@ script: [tilder.js]
           <div class="tilder-config-file">
             <div class="config-header">
               <span class="config-icon">📄</span>
-              <span>tilder.yaml</span>
+              <span>~/.config/tilder/config.toml</span>
             </div>
             <div class="config-body">
               <pre class="code-block" data-code="tilder-example"></pre>
@@ -221,7 +216,7 @@ script: [tilder.js]
           <div class="feature-card reveal reveal-delay-2">
             <span class="feature-icon">🧪</span>
             <h3>Dry-Run Mode</h3>
-            <p>Preview changes before applying them. <code class="code--rust">tilder plan</code> shows exactly what will happen without modifying anything.</p>
+            <p>Preview changes before applying them. <code class="code--rust">tilder [TARGET] --dry-run</code> shows exactly what will happen without modifying anything.</p>
           </div>
 
           <div class="feature-card reveal">
@@ -248,7 +243,7 @@ script: [tilder.js]
     <!-- Install -->
     <section id="install">
       <div class="section-tag reveal">Install</div>
-      <h2 class="section-title reveal">GET ROOST<br>RUNNING.</h2>
+      <h2 class="section-title reveal">GET TILDER<br>RUNNING.</h2>
       <p class="section-desc section-desc--centered reveal reveal-delay-1">
         Install from the official repository. No cloning, no compiling — unless you want to.
       </p>
@@ -261,7 +256,7 @@ script: [tilder.js]
 
       <div class="install-cmd-wrap reveal">
         <div class="install-cmd">
-          <code id="installCode">bash &lt;(curl -fsSL https://evolvbits.github.io/tilder/linux.sh)</code>
+          <code id="installCode">curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh</code>
           <button id="copyBtn" class="copy-btn">Copy</button>
         </div>
       </div>
@@ -272,24 +267,29 @@ script: [tilder.js]
           <div class="opt-cell header">Description</div>
         </div>
         <div class="opt-row">
-          <div class="opt-cell flag">tilder apply</div>
-          <div class="opt-cell desc">Apply your home state from config</div>
+          <div class="opt-cell flag">tilder init</div>
+          <div class="opt-cell desc">Initialize a new home state configuration</div>
         </div>
         <div class="opt-row">
-          <div class="opt-cell flag">tilder plan</div>
+          <div class="opt-cell flag">tilder apply --dry-run</div>
           <div class="opt-cell desc">Show what would be changed without applying</div>
+        </div>
+        <div class="opt-row">
+          <div class="opt-cell flag">tilder apply</div>
+          <div class="opt-cell desc">Apply your initial configuration state when you are sure</div>
         </div>
         <div class="opt-row">
           <div class="opt-cell flag">tilder status</div>
           <div class="opt-cell desc">Show current home state drift status</div>
         </div>
         <div class="opt-row">
+          <div class="opt-cell flag">tilder doctor</div>
+          <div class="opt-cell desc">Check the health of the Tilder environment and detect issues</div>
+        </div>
+        
+        <div class="opt-row">
           <div class="opt-cell flag">tilder sync</div>
           <div class="opt-cell desc">Pull latest config and apply changes</div>
-        </div>
-        <div class="opt-row">
-          <div class="opt-cell flag">tilder init</div>
-          <div class="opt-cell desc">Initialize a new home state configuration</div>
         </div>
       </div>
 
@@ -323,31 +323,31 @@ script: [tilder.js]
     <!-- Documentation -->
     <section id="documentation">
       <div class="section-tag reveal">Documentation</div>
-      <h2 class="section-title reveal">LEARN ROOST.</h2>
+      <h2 class="section-title reveal">LEARN TILDER.</h2>
       <p class="section-desc section-desc--centered reveal reveal-delay-1">
         Everything you need to master declarative home management.
       </p>
 
       <div class="doc-grid reveal">
         <a href="/products/tilder/documentation/" class="doc-card">
-          <div class="doc-card-icon">📖</div>
-          <h3>Getting Started</h3>
-          <p>Installation, basic configuration, and your first sync.</p>
+          <div class="doc-card-icon" style="text-align: center !important;">📖</div>
+          <h3 style="text-align: center !important;">Getting Started</h3>
+          <p style="text-align: center !important;">Installation, basic configuration, and your first sync.</p>
         </a>
         <a href="/products/tilder/documentation/" class="doc-card">
-          <div class="doc-card-icon">⚙️</div>
-          <h3>Configuration</h3>
-          <p>Deep dive into tilder.yaml syntax and options.</p>
+          <div class="doc-card-icon" style="text-align: center !important;">⚙️</div>
+          <h3 style="text-align: center !important;">Configuration</h3>
+          <p style="text-align: center !important;">Deep dive into <code>~/.config/tilder/config.toml</code> syntax and options.</p>
         </a>
-        <a href="https://github.com/evolvbits/tilder/blob/main/ENVIRONMENT.md" class="doc-card" target="_blank" rel="noopener">
+<!--         <a href="https://github.com/evolvbits/tilder/blob/main/ENVIRONMENT.md" class="doc-card" target="_blank" rel="noopener">
           <div class="doc-card-icon">🌿</div>
           <h3>Environment</h3>
           <p>Environment variables and UI customization.</p>
-        </a>
+        </a> -->
         <a href="https://github.com/evolvbits/tilder/blob/main/CHANGELOG.md" class="doc-card" target="_blank" rel="noopener">
-          <div class="doc-card-icon">📋</div>
-          <h3>Changelog</h3>
-          <p>Release notes and version history.</p>
+          <div style="text-align: center !important;" class="doc-card-icon">📋</div>
+          <h3 style="text-align: center !important;">Changelog</h3>
+          <p style="text-align: center !important;">Release notes and version history.</p>
         </a>
       </div>
     </section>
