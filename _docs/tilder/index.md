@@ -7,7 +7,7 @@ description: "Declarative CLI for managing HOME directory configs on Linux."
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
 update_date:
-published: true
+published: false
 permalink: /tilder/documentation/
 ---
 
