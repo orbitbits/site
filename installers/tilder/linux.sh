@@ -16,6 +16,8 @@
 # Install the latest (no argument)
 # curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh
 #
+# Uninstall
+# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall
 #
 set -e
 export PATH="/usr/local/bin:$PATH"
@@ -31,6 +33,9 @@ ARCH="$(uname -m)"
 
 INSTALLATION_DIR="/usr/local/bin"
 MAN_DIR="/usr/share/man/man1"
+LICENSE_DIR="/usr/share/licenses/$NAME"
+LICENSE_URL="https://raw.githubusercontent.com/${REPO}/refs/heads/main/LICENSE"
+SHA256SUMS_URL="https://github.com/${REPO}/releases/download/v${version}/SHA256SUMS"
 
 MAN_BASE_URL="https://raw.githubusercontent.com/${REPO}/main/docs/man/dist"
 MAN_PAGES="
@@ -100,11 +105,10 @@ verify_checksum() {
     warning "sha256sum not found, skipping verification"
     return 0
   fi
+  
+  TMP_SHA=$(mktemp 2>/dev/null || echo "/tmp/SHA256SUMS.$$")
 
-  SHA_URL="https://github.com/${REPO}/releases/download/v${version}/SHA256SUMS"
-  TMP_SHA=$(mktemp 2>/dev/null || echo "/tmp/tilder.$$")
-
-  if ! download_file "$SHA_URL" "$TMP_SHA"; then
+  if ! download_file "$SHA256SUMS_URL" "$TMP_SHA"; then
     warning "Checksum file not found, skipping verification"
     return 0
   fi
@@ -127,6 +131,22 @@ verify_checksum() {
   finish "Checksum verified"
 }
 
+# ----- License -----
+license() {
+  TMP_LICENSE=$(mktemp 2>/dev/null || echo "/tmp/license.$$")
+
+  $SUDO mkdir -p "$LICENSE_DIR"
+
+  if ! download_file "$LICENSE_URL" "$TMP_LICENSE"; then
+    warning "LICENSE file not found"
+    return 0
+  fi
+
+  $SUDO mv "$TMP_LICENSE" "$LICENSE_DIR/LICENSE"
+
+  finish "LICENSE installed"
+}
+
 # ----- Man pages -----
 install_man_pages() {
   info "Installing man pages"
@@ -135,7 +155,7 @@ install_man_pages() {
 
   for page in $MAN_PAGES; do
     url="$MAN_BASE_URL/$page"
-    TMP_MAN=$(mktemp)
+    TMP_MAN=$(mktemp 2>/dev/null || echo "/tmp/page.$$")
 
     printf "  → %s\n" "$page"
 
@@ -220,12 +240,20 @@ case "$ARG" in
   done
 
   finish "Man pages removed"
+
+  $SUDO rm -f "$LICENSE_DIR/LICENSE"
+  
+  finish "LICENSE removed"
+
   exit 0
   ;;
 
 "")
 	data="$(fetch_url "$API_LATEST")" || exit 1
   VERSION_TAG=$(printf "%s" "$data" | sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p')
+  ;;
+--license)
+  license
   ;;
 
 *)
@@ -257,7 +285,7 @@ finish "Download complete"
 verify_checksum "$TMPFILE" "$VERSION_TAG"
 
 # ----- Install (atomic) -----
-TMP_INSTALL=$(mktemp)
+TMP_INSTALL=$(mktemp 2>/dev/null || echo "/tmp/tilder-install.$$")
 
 cp "$TMPFILE" "$TMP_INSTALL"
 chmod +x "$TMP_INSTALL"
@@ -277,5 +305,8 @@ finish "Installation OK"
 
 # ----- Man pages -----
 install_man_pages
+
+# ----- LICENSE -----
+license
 
 finish "Done!"
