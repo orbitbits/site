@@ -32,18 +32,20 @@ ARCH="$(uname -m)"
 INSTALLATION_DIR="/usr/local/bin"
 MAN_DIR="/usr/share/man/man1"
 
-MAN_BASE_URL="https://raw.githubusercontent.com/${REPO}/main/docs/man"
+MAN_BASE_URL="https://raw.githubusercontent.com/${REPO}/main/docs/man/dist"
 MAN_PAGES="
 tilder.1
+tilder-config.1
+tilder-commands.1
 tilder-security.1
 "
 
 # ----- UI -----
 title() { printf "\033[0;35m[ %s ]\033[0m\n" "$1"; }
-info() { printf "\033[0;36m→ %s\033[0m\n" "$1"; }
-finish() { printf "\033[0;32m✔ %s\033[0m\n" "$1"; }
-warning() { printf "\033[0;33m⚠ %s\033[0m\n" "$1"; }
-error() { printf "\033[0;31m✖ %s\033[0m\n" "$1"; }
+info() { printf "\033[0;36m-> %s\033[0m\n" "$1"; }
+finish() { printf "\033[0;32m* %s\033[0m\n" "$1"; }
+warning() { printf "\033[0;33m! %s\033[0m\n" "$1"; }
+error() { printf "\033[0;31mx %s\033[0m\n" "$1"; }
 
 # ----- Fetch (retry) -----
 fetch_url() {
