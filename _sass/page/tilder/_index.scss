@@ -1,1035 +1,1076 @@
 @use "sass:color";
-@use "../../components";
+
+$tilder-bg: #0f1115;
+$tilder-bg-soft: #161920;
+$tilder-surface: #1b1f27;
+$tilder-surface-strong: #222732;
+$tilder-line: rgba(233, 238, 244, 0.08);
+$tilder-line-strong: rgba(233, 238, 244, 0.14);
+$tilder-text: #edf2f7;
+$tilder-text-muted: #9ea7b3;
+$tilder-text-soft: #cfd6df;
+$tilder-primary: #91d34f;
+$tilder-primary-strong: #75b33d;
+$tilder-primary-soft: rgba(145, 211, 79, 0.14);
+$tilder-primary-glow: rgba(145, 211, 79, 0.28);
+$tilder-shadow: rgba(0, 0, 0, 0.34);
+$tilder-code: #d8f1b8;
+$tilder-info: #98c1ff;
+$tilder-success: #9ce4a9;
+$tilder-danger: #ff8d8d;
+$border-radius-boxes: .5rem;
+
+@mixin tilder-surface-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+    $tilder-surface;
+  border: 1px solid $tilder-line;
+  box-shadow: 0 22px 48px $tilder-shadow;
+}
+
+@mixin tilder-link {
+  color: $tilder-text-soft;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    color: $tilder-primary;
+  }
+}
 
 [data-key="tilder"] {
+  background:
+    radial-gradient(circle at top left, rgba(145, 211, 79, 0.08), transparent 30%),
+    linear-gradient(180deg, #0c0f13 0%, #0f1115 40%, #101319 100%);
+  color: $tilder-text;
+  font-family: var(--font-family-primary);
 
-  @mixin tilder-link-style {
-    color: $tilder-links !important;
-    transition: color .3s ease !important;
-    text-decoration: none !important;
+  .main {
+    padding-top: 0 !important;
+  }
+
+  .navbar-default {
+    background: color-mix(in srgb, $tilder-bg 80%, transparent) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(18px);
+
+    .navbar-default__brand-text-link {
+      color: $tilder-text !important;
+    }
+
+    .navbar-default__nav-right a {
+      color: $tilder-text-muted !important;
+
+      &:hover {
+        color: $tilder-primary !important;
+
+        &::after {
+          background-color: $tilder-primary !important;
+        }
+      }
+
+      &::after {
+        background-color: transparent !important;
+      }
+    }
+  }
+
+  .navbar-default.scrolled {
+    background: color-mix(in srgb, $tilder-bg 92%, transparent) !important;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid $tilder-primary;
+    outline-offset: 4px;
+  }
+
+  .tilder-page {
+    overflow: clip;
+  }
+
+  .tilder-section {
+    padding: 6rem 0;
+    position: relative;
+  }
+
+  .tilder-section--muted {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0)),
+      rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .tilder-section__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: $tilder-primary;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .tilder-section__title {
+    margin-bottom: 1rem;
+    color: $tilder-text;
+    font-family: var(--font-family-secondary);
+    font-size: clamp(2.3rem, 5vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .tilder-section__desc {
+    max-width: 46rem;
+    margin-inline: auto;
+    color: $tilder-text-muted;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .tilder-code,
+  code {
+    background: rgba(145, 211, 79, 0.1);
+    color: $tilder-code;
+    border-radius: 0.55rem;
+    padding: 0.14rem 0.45rem;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.92em;
+  }
+
+  .tilder-code {
+    padding: 0.14rem 1rem;
+  }
+
+  .tilder-btn {
+    border-radius: .35rem;
+    padding: 0.9rem 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease,
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      color 0.22s ease;
+
+    i {
+      font-size: 1rem;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .tilder-btn--primary {
+    background: linear-gradient(135deg, $tilder-primary 0%, $tilder-primary-strong 100%);
+    border-color: rgba(255, 255, 255, 0.04);
+    color: #091005 !important;
+    box-shadow: 0 20px 38px rgba(145, 211, 79, 0.18);
+
+    &:hover {
+      background: linear-gradient(
+        135deg,
+        color.scale($tilder-primary, $lightness: 8%) 0%,
+        color.scale($tilder-primary-strong, $lightness: 8%) 100%
+      );
+      color: #091005 !important;
+    }
+  }
+
+  .tilder-btn--secondary {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: $tilder-text !important;
+
+    &:hover {
+      border-color: rgba(145, 211, 79, 0.36);
+      color: $tilder-text !important;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  .tilder-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: $tilder-text-muted !important;
+
     &:hover {
       color: $tilder-primary !important;
+      border-color: rgba(145, 211, 79, 0.22);
+      background: rgba(145, 211, 79, 0.06);
     }
+  }
+
+  .tilder-hero {
+    min-height: 100svh;
+    padding: 8.5rem 0 5.5rem;
+    isolation: isolate;
+  }
+
+  .tilder-hero__bg,
+  .tilder-hero__grid,
+  .tilder-hero__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .tilder-hero__bg {
+    z-index: -3;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(145, 211, 79, 0.15), transparent 24%),
+      radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.06), transparent 18%),
+      radial-gradient(circle at 72% 78%, rgba(145, 211, 79, 0.12), transparent 26%);
+  }
+
+  .tilder-hero__grid {
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 100%);
+  }
+
+  .tilder-hero__glow {
+    z-index: -1;
+    filter: blur(80px);
+    opacity: 0.65;
+  }
+
+  .tilder-hero__glow--one {
+    background: radial-gradient(circle, rgba(145, 211, 79, 0.25), transparent 60%);
+    transform: translate3d(-18%, -10%, 0);
+    animation: tilder-float-one 12s ease-in-out infinite;
+  }
+
+  .tilder-hero__glow--two {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 58%);
+    transform: translate3d(42%, 4%, 0);
+    animation: tilder-float-two 14s ease-in-out infinite;
+  }
+
+  .tilder-hero__content {
+    max-width: 40rem;
+  }
+
+  .tilder-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: .2rem;
+    background: rgba(145, 211, 79, 0.08);
+    border: 1px solid rgba(145, 211, 79, 0.16);
+    color: $tilder-primary;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
     span {
-      color: $tilder-links !important;
+      color: white !important;
+    }
+  }
+
+  .tilder-hero__brand {
+    display: inline-flex;
+    align-items: center;
+    // gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tilder-hero__mark {
+    width: clamp(3.2rem, 8vw, 6.8rem);
+    height: auto;
+    filter: drop-shadow(0 12px 22px rgba(145, 211, 79, 0.18));
+  }
+
+  .tilder-hero__brand-name {
+    font-family: var(--font-family-tilder);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 0.95;
+    font-weight: bold;
+    letter-spacing: -0.02em;
+    color: $tilder-text;
+  }
+
+  .tilder-display {
+    max-width: 11ch;
+    margin-bottom: 1.35rem;
+    font-family: var(--font-family-tilder);
+    font-size: clamp(3rem, 6vw, 5.7rem);
+    line-height: 1.1;
+    letter-spacing: -0.07em;
+    color: $tilder-text;
+  }
+
+  .tilder-lead {
+    margin-bottom: 1.8rem;
+    color: $tilder-text-muted;
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+
+  .tilder-hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .tilder-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: .7rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: $tilder-text-soft;
+    font-size: 0.92rem;
+
+    i {
+      color: $tilder-primary;
+    }
+  }
+
+  .tilder-hero__metrics {
+    margin-top: 2.5rem;
+  }
+
+  .tilder-metric {
+    height: 100%;
+    padding: 1rem;
+    border-radius: $border-radius-boxes;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .tilder-metric__value {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: $tilder-text;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .tilder-metric__label {
+    display: block;
+    color: $tilder-text-muted;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .tilder-hero__visual {
+    position: relative;
+  }
+
+  .tilder-terminal {
+    @include tilder-surface-card;
+    border-radius: $border-radius-boxes;
+    overflow: hidden;
+  }
+
+  .tilder-terminal__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .tilder-terminal__lights {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .tilder-terminal__light {
+    width: 0.72rem;
+    height: 0.72rem;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .tilder-terminal__light--danger {
+    background: #ff6b6b;
+  }
+
+  .tilder-terminal__light--warning {
+    background: #ffd166;
+  }
+
+  .tilder-terminal__light--success {
+    background: $tilder-primary;
+  }
+
+  .tilder-terminal__title {
+    color: $tilder-text-muted;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.84rem;
+  }
+
+  .tilder-terminal__body {
+    min-height: 25rem;
+    padding: 1.3rem;
+    background:
+      radial-gradient(circle at top right, rgba(145, 211, 79, 0.06), transparent 28%),
+      rgba(8, 11, 15, 0.8);
+  }
+
+  .tilder-terminal__screen {
+    min-height: 22rem;
+    color: $tilder-text-soft;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.92rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+
+  .tilder-terminal__line {
+    display: block;
+  }
+
+  .tilder-terminal__line.is-command {
+    color: $tilder-text;
+  }
+
+  .tilder-terminal__line.is-strong {
+    color: $tilder-text;
+  }
+
+  .tilder-terminal__line.is-muted {
+    color: $tilder-text-muted;
+  }
+
+  .tilder-terminal__line.is-info {
+    color: $tilder-info;
+  }
+
+  .tilder-terminal__line.is-success {
+    color: $tilder-success;
+  }
+
+  .tilder-terminal__prompt {
+    color: $tilder-primary;
+  }
+
+  .tilder-terminal__cursor {
+    display: inline-block;
+    width: 0.62ch;
+    color: $tilder-primary;
+    animation: tilder-blink 1s step-end infinite;
+  }
+
+  .tilder-mini-card {
+    @include tilder-surface-card;
+    height: 100%;
+    border-radius: $border-radius-boxes;
+    padding: 1.2rem;
+
+    h2 {
+      margin: 0 0 0.55rem;
+      color: $tilder-text;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+  }
+
+  .tilder-mini-card__icon {
+    width: 2.7rem;
+    height: 2.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.95rem;
+    border-radius: 0.85rem;
+    background: $tilder-primary-soft;
+    color: $tilder-primary;
+    font-size: 1.2rem;
+  }
+
+  .tilder-ribbon {
+    padding: 0 0 1rem;
+  }
+
+  .tilder-ribbon__item {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.2rem;
+    border-radius: $border-radius-boxes;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    i {
+      color: $tilder-primary;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: $tilder-text;
+      font-size: 0.97rem;
+    }
+
+    span {
+      color: $tilder-text-muted;
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+  }
+
+  .tilder-steps {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tilder-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.35rem;
+    border-radius: $border-radius-boxes;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.55rem;
+      color: $tilder-text;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    i {
+      color: $tilder-primary;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.7;
+    }
+  }
+
+  .tilder-step__index {
+    color: rgba(145, 211, 79, 0.5);
+    font-family: var(--font-family-secondary);
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .tilder-panel {
+    @include tilder-surface-card;
+    border-radius: $border-radius-boxes;
+    overflow: hidden;
+  }
+
+  .tilder-panel--compact .tilder-panel__body {
+    padding-top: 1rem;
+  }
+
+  .tilder-panel__header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    color: $tilder-text-soft;
+    font-size: 0.95rem;
+
+    i {
+      color: $tilder-primary;
+    }
+  }
+
+  .tilder-panel__body {
+    padding: 1.15rem;
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.7;
+    }
+  }
+
+  .code-block {
+    margin: 0;
+    color: $tilder-text-soft;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    background: transparent;
+  }
+
+  .tilder-note {
+    display: flex;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 1.1rem;
+    background: rgba(145, 211, 79, 0.08);
+    border: 1px solid rgba(145, 211, 79, 0.18);
+
+    i {
+      color: $tilder-primary;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: $tilder-text;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.65;
+    }
+  }
+
+  .tilder-feature {
+    @include tilder-surface-card;
+    height: 100%;
+    border-radius: $border-radius-boxes;
+    padding: 1.6rem;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(145, 211, 79, 0.22);
+      box-shadow: 0 28px 54px rgba(0, 0, 0, 0.28);
+    }
+
+    h3 {
+      margin-bottom: 0.7rem;
+      color: $tilder-text;
+      font-size: 1.14rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.75;
+    }
+  }
+
+  .tilder-feature__icon {
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    background: rgba(145, 211, 79, 0.08);
+    color: $tilder-primary;
+    font-size: 1.25rem;
+  }
+
+  .tilder-install {
+    @include tilder-surface-card;
+    border-radius: $border-radius-boxes;
+    padding: 1.35rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .tilder-install__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .os-tab {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: .35rem;
+    background: rgba(255, 255, 255, 0.03);
+    color: $tilder-text-muted;
+    padding: 0.72rem 1.1rem;
+    font-weight: 700;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      color: $tilder-text;
+      border-color: rgba(145, 211, 79, 0.24);
+    }
+
+    &.active {
+      background: $tilder-primary-soft;
+      border-color: rgba(145, 211, 79, 0.26);
+      color: $tilder-primary;
+    }
+  }
+
+  .tilder-install__command {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.05rem;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    code {
+      padding: 0;
+      background: transparent;
+      color: $tilder-text;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: .35rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: $tilder-text-soft;
+    padding: 0.7rem 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    &:hover {
+      color: $tilder-text;
+      border-color: rgba(145, 211, 79, 0.22);
+      background: rgba(145, 211, 79, 0.08);
+    }
+
+    &.copied {
+      color: #0b1405;
+      background: $tilder-primary;
+      border-color: transparent;
+    }
+  }
+
+  .tilder-command-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .tilder-command-list__item {
+    @include tilder-surface-card;
+    border-radius: $border-radius-boxes;
+    padding: 1.15rem 1.2rem;
+
+    code {
+      display: inline-block;
+      margin-bottom: 0.55rem;
+      padding: 0;
+      background: transparent;
+      color: $tilder-text;
+      font-size: 0.98rem;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.65;
+    }
+  }
+
+  .tilder-side-card {
+    @include tilder-surface-card;
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    border-radius: $border-radius-boxes;
+    padding: 1.2rem;
+
+    h3 {
+      margin: 0 0 0.45rem;
+      color: $tilder-text;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.7;
+    }
+  }
+
+  .tilder-side-card__icon {
+    width: 2.7rem;
+    height: 2.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    background: rgba(145, 211, 79, 0.08);
+    color: $tilder-primary;
+    font-size: 1.18rem;
+    flex-shrink: 0;
+  }
+
+  .tilder-doc-card {
+    @include tilder-surface-card;
+    @include tilder-link;
+    display: block;
+    height: 100%;
+    border-radius: $border-radius-boxes;
+    padding: 1.55rem;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(145, 211, 79, 0.2);
+    }
+
+    h3 {
+      margin-bottom: 0.65rem;
+      color: $tilder-text;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.7;
+    }
+  }
+
+  .tilder-doc-card__icon {
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    background: rgba(145, 211, 79, 0.08);
+    color: $tilder-primary;
+    font-size: 1.25rem;
+  }
+
+  .tilder-cta {
+    @include tilder-surface-card;
+    border-radius: 1.6rem;
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+  }
+
+  .tilder-cta__stack {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tilder-alert-card {
+    display: flex;
+    gap: 0.95rem;
+    padding: 1rem 1.05rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    i {
+      color: $tilder-primary;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: $tilder-text;
+    }
+
+    p {
+      margin: 0;
+      color: $tilder-text-muted;
+      line-height: 1.65;
+    }
+  }
+
+  .footer-tilder-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 3rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .footer-tilder-sub__logo a {
+    @include tilder-link;
+    color: $tilder-text;
+    font-family: var(--font-family-secondary);
+    font-size: 1.8rem;
+    letter-spacing: -0.06em;
+  }
+
+  .footer-tilder-sub__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      @include tilder-link;
+      color: $tilder-text-muted;
+      font-size: 0.92rem;
+    }
+  }
+
+  .footer {
+    background: $tilder-bg-soft !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+
+    a {
+      color: $tilder-text-muted !important;
+
       &:hover {
         color: $tilder-primary !important;
       }
     }
   }
 
-  $tilder-primary: #6e5a5a;
-  $tilder-links: #fecc87;
-  $tilder-primary-light: #8a7a7a;
-  $tilder-primary-dark: #524242;
-  $tilder-accent: #acacac;
-  $tilder-accent-light: #d4d4d4;
-  $tilder-bg: #0d0d0d;
-  $tilder-bg-light: #1a1a1a;
-  $tilder-text: #e8e8e8;
-  $tilder-text-muted: #8a8a8a;
-  $tilder-rust: #dea584;
-
-  background: $tilder-bg;
-  color: $tilder-text;
-  font-family: var(--font-family-primary);
-
-  // --- A11Y: prefers-reduced-motion ---
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
-  // --- A11Y: Focus visible ---
-  a:focus-visible,
-  button:focus-visible,
-  [role="button"]:focus-visible,
-  select:focus-visible,
-  input:focus-visible {
-    outline: 2px solid $tilder-rust;
-    outline-offset: 3px;
-  }
-
-  // === Navbar ===
-  .navbar-default {
-    background: color-mix(in srgb, $tilder-bg 85%, transparent) !important;
-    border-bottom: 1px solid rgba($tilder-accent, 0.08) !important;
-
-    .navbar-default__brand-text-link {
-      color: $tilder-accent-light !important;
-      &:hover {
-        color: #fff !important;
-      }
-    }
-
-    .navbar-default__nav-right {
-      a {
-        color: $tilder-text-muted !important;
-        text-decoration: none !important;
-        &:hover {
-          color: $tilder-rust !important;
-          &::after {
-            background-color: $tilder-rust !important;
-          }
-        }
-        &::after {
-          background-color: transparent !important;
-        }
-      }
-    }
-  }
-
-  .main {
-    padding-top: 0 !important;
-    .btn-primary, .btn-secondary {
-      color: $tilder-links !important;
-      &:hover {
-        color: $tilder-accent-light !important;
-      }
-    }
-  }
-
-  // ── Hero Section ───────────────────────────────────
-  .hero-parallax-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse at 20% 20%, rgba($tilder-primary, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 80%, rgba($tilder-accent, 0.04) 0%, transparent 40%),
-      radial-gradient(ellipse at 50% 50%, rgba($tilder-primary-dark, 0.06) 0%, transparent 60%);
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image:
-      linear-gradient(rgba($tilder-accent, 0.015) 1px, transparent 1px),
-      linear-gradient(90deg, rgba($tilder-accent, 0.015) 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 8rem 1rem 4rem;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    background: rgba($tilder-rust, 0.15);
-    border: 1px solid rgba($tilder-rust, 0.3);
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: $tilder-rust;
-    margin-bottom: 1rem;
-  }
-
-  .hero-badge-icon {
-    font-size: 1rem;
-  }
-
-  .hero-latest {
-    font-size: 0.9rem;
-    color: $tilder-text-muted;
-    margin-bottom: 1rem;
-
-    strong {
-      color: $tilder-accent-light;
-    }
-  }
-
-  .hero-title {
-    margin-bottom: 1.5rem;
-  }
-
- .hero-title-main {
-    font-size: clamp(4rem, 15vw, 12rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    background: linear-gradient(180deg, #fff 0%, $tilder-accent 60%, $tilder-primary-light 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-tagline {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    color: $tilder-text;
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-
-  .hero-code {
-    background: rgba($tilder-primary, 0.3);
-    color: $tilder-accent-light;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    font-family: var(--font-family-monospace);
-    font-size: 0.9em;
-  }
-
-  .hero-description {
-    font-size: 1.1rem;
-    color: $tilder-text-muted;
-    max-width: 650px;
-    margin: 0 auto 2rem;
-    line-height: 1.7;
-  }
-
-  .hero-subtitle-row {
-    margin-bottom: 2rem;
-  }
-
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-
-  // ── Hero Terminal ─────────────────────────────────
-  .hero-terminal {
-    max-width: 700px;
-    margin: 0 auto;
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    margin-bottom: -0.5rem;
-  }
-
-  .terminal-bar {
-    display: flex;
-    align-items: center;
-    padding: 0.75rem 1rem;
-    background: rgba($tilder-accent, 0.03);
-    border-bottom: 1px solid rgba($tilder-accent, 0.06);
-  }
-
-  .terminal-title {
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 0.8rem;
-    color: $tilder-text-muted;
-  }
-
-  .terminal-buttons {
-    display: flex;
-    gap: 6px;
-  }
-
-  .t-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-
-    &.r { background: #ff5f56; }
-    &.y { background: #ffbd2e; }
-    &.g { background: #27ca40; }
-  }
-
-  .terminal-body {
-    padding: 1.25rem 1rem;
-    text-align: left;
-
-    pre {
-      margin: 0;
-      background: transparent;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-
-    code {
-      background: transparent;
-      color: inherit;
-    }
-
-    .text--muted { color: $tilder-text-muted; }
-    .text--info { color: #6cb6ff; }
-    .text--success { color: #7ee787; }
-  }
-
-  // ── Code Utils ───────────────────────────────────────
-  .code--rust {
-    background: rgba($tilder-rust, 0.15);
-    color: $tilder-rust;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-family: var(--font-family-monospace);
-    font-size: 0.85em;
-  }
-
-  // ── Section Desc Modifiers ───────────────────────────
-  .section-desc--centered {
-    margin: 0 auto 0 auto;
-  }
-
-  .section-desc--spaced {
-    margin-bottom: 32px;
-  }
-
-  // ── Section Title Modifiers ──────────────────────────
-  .section-title--large {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-  }
-
-  // ── CTA Actions ──────────────────────────────────────
-  .cta-actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  // ── Buttons ───────────────────────────────────────
-  .btn-primary {
-    background: linear-gradient(135deg, $tilder-primary, $tilder-primary-dark);
-    border: none;
-    color: #fff;
-    padding: 0.875rem 1.75rem;
-    font-weight: 600;
-    border-radius: 8px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: linear-gradient(135deg, color.scale($tilder-primary, $lightness: 8%), $tilder-primary);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba($tilder-primary, 0.4);
-      text-decoration: none;
-    }
-  }
-
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid rgba($tilder-accent, 0.4);
-    color: $tilder-text;
-    padding: 0.875rem 1.75rem;
-    font-weight: 600;
-    border-radius: 8px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: rgba($tilder-accent, 0.1);
-      border-color: $tilder-accent;
-      color: #fff;
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-  }
-
-  // ── Stats Strip ───────────────────────────────────
-  .stats-strip {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    padding: 2rem 1rem;
-    background: rgba($tilder-accent, 0.03);
-    border-top: 1px solid rgba($tilder-accent, 0.08);
-    border-bottom: 1px solid rgba($tilder-accent, 0.08);
-    flex-wrap: wrap;
-  }
-
-  .stat-item {
-    text-align: center;
-  }
-
-  .stat-val {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-    color: $tilder-accent-light;
-  }
-
-  .stat-label {
-    font-size: 0.8rem;
-    color: $tilder-text-muted;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  // ── Section Common ─────────────────────────────────
-  .section-tag {
-    text-align: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: $tilder-rust;
-    margin-bottom: 0.75rem;
-  }
-
-  .section-title {
-    text-align: center;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    color: #fff;
-  }
-
-  .section-desc {
-    text-align: center;
-    font-size: 1.1rem;
-    color: $tilder-text-muted;
-    max-width: 600px;
-    margin: 0 auto 3rem;
-    line-height: 1.7;
-  }
-
-  // ── How It Works ───────────────────────────────────
-  #how-it-works {
-    padding: 6rem 1rem;
-    position: relative;
-  }
-
-  .how-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    align-items: start;
-
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .step-item {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-  }
-
-  .step-num {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: rgba($tilder-rust, 0.3);
-    line-height: 1;
-    min-width: 3rem;
-  }
-
-  .step-text h3 {
-    font-size: 1.2rem;
-    color: #fff;
-    margin-bottom: 0.5rem;
-  }
-
-  // ── Code Utils ───────────────────────────────────────
-  .code--rust {
-    background: rgba($tilder-rust, 0.15);
-    color: $tilder-rust;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-family: var(--font-family-monospace);
-    font-size: 0.85em;
-  }
-
-  .step-text p {
-    color: $tilder-text-muted;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .step-text code {
-    background: rgba($tilder-rust, 0.15);
-    color: $tilder-rust;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.85em;
-  }
-
-  // ── Tilder Visual ───────────────────────────────────
-  .tilder-visual {
-    position: relative;
-  }
-
-  .tilder-config-file {
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.15);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-  }
-
-  .config-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    background: rgba($tilder-accent, 0.05);
-    border-bottom: 1px solid rgba($tilder-accent, 0.1);
-    color: $tilder-text-muted;
-    font-size: 0.9rem;
-  }
-
-  .config-body {
-    padding: 1rem;
-
-    pre {
-      margin: 0;
-      background: transparent;
-      font-size: 0.85rem;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-
-    }
-
-    code {
-      background: transparent;
-
-    }
-
-    .text--info { color: #6cb6ff; }
-  }
-
-
-  .tilder-devices {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .device-item {
-    flex: 1;
-    min-width: 140px;
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.1);
-    border-radius: 10px;
-    padding: 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .device-icon {
-    font-size: 1.5rem;
-  }
-
-  .device-status {
-    font-size: 0.75rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-
-    &.status-ok {
-      background: rgba(126, 231, 135, 0.15);
-      color: #7ee787;
-    }
-  }
-
-  // ── Features ───────────────────────────────────────
-  #features {
-    padding: 6rem 0;
-    background: rgba($tilder-accent, 0.015);
-  }
-
-  .features-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .feature-card {
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.06);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: all 0.3s ease;
-    position: relative;
-
-    &:hover {
-      transform: translateY(-3px);
-      border-color: rgba($tilder-rust, 0.25);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-  }
-
-  .feature-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .feature-card h3 {
-    font-size: 1.2rem;
-    color: #fff;
-    margin-bottom: 0.75rem;
-  }
-
-  .feature-card p {
-    color: $tilder-text-muted;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .feature-tag {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    background: rgba($tilder-rust, 0.15);
-    color: $tilder-rust;
-  }
-
-  .feature-card code {
-    background: rgba($tilder-rust, 0.15);
-    color: $tilder-rust;
-    padding: 0.15rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.85em;
-  }
-
-  // ── Install ────────────────────────────────────────
-  #install {
-    padding: 6rem 1rem;
-  }
-
-  .install-os-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .os-tab {
-    background: transparent;
-    border: 1px solid rgba($tilder-accent, 0.3);
-    color: $tilder-text-muted;
-    padding: 0.75rem 1.5rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      border-color: $tilder-accent;
-      color: $tilder-text;
-    }
-
-    &.active {
-      background: $tilder-primary;
-      border-color: $tilder-primary;
-      color: #fff;
-    }
-  }
-
-  .install-cmd-wrap {
-    max-width: 850px;
-    margin: 0 auto 2rem;
-  }
-
-  .install-cmd {
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.15);
-    border-radius: 10px;
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-
-    code {
-      background: transparent;
-      color: $tilder-accent-light;
-      font-size: 0.95rem;
-      word-break: break-all;
-    }
-  }
-
-  .copy-btn {
-    background: rgba($tilder-accent, 0.1);
-    border: none;
-    color: $tilder-text-muted;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-
-    &:hover {
-      background: $tilder-primary;
-      color: #fff;
-    }
-  }
-
-  .options-table {
-    max-width: 800px;
-    margin: 0 auto 3rem;
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .opt-row {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    border-bottom: 1px solid rgba($tilder-accent, 0.08);
-
-    &:last-child {
-      border-bottom: none;
-    }
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .opt-cell {
-    padding: 1rem 1.25rem;
-
-    &.header {
-      background: rgba($tilder-accent, 0.05);
-      font-weight: 600;
-      color: #fff;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    &.flag {
-      color: $tilder-rust;
-      font-family: var(--font-family-monospace);
-      font-size: 0.9rem;
-    }
-
-    &.desc {
-      color: $tilder-text-muted;
-    }
-
-    &.default {
-      color: $tilder-text-muted;
-      text-align: center;
-    }
-  }
-
-  .install-releases {
-    max-width: 800px;
-    margin: 0 auto 2rem;
-  }
-
-  .release-box {
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.1);
-    border-radius: 12px;
-    padding: 1.5rem;
-    a {
-      @include tilder-link-style;
-    }
-  }
-
-  .release-icon {
-    font-size: 2rem;
-    flex-shrink: 0;
-  }
-
-  .release-content {
-    h3 {
-      font-size: 1.1rem;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    p {
-      color: $tilder-text-muted;
-      margin-bottom: 0.75rem;
-    }
-
-    a {
-      color: $tilder-rust;
-      text-decoration: none;
-      font-weight: 500;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  // ── Documentation ─────────────────────────────────
-  #documentation {
-    padding: 6rem 1rem;
-    background: rgba($tilder-accent, 0.015);
-  }
-
-  .doc-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    max-width: 1000px;
-    margin: 3rem auto 0;
-  }
-
-  .doc-card {
-    background: $tilder-bg-light;
-    border: 1px solid rgba($tilder-accent, 0.1);
-    border-radius: 12px;
-    padding: 1.5rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-
-    &:hover {
-      transform: translateY(-4px);
-      border-color: rgba($tilder-rust, 0.3);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      text-decoration: none;
-    }
-  }
-
-  .doc-card-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-
-  .doc-card h3 {
-    font-size: 1.1rem;
-    color: #fff;
-    margin-bottom: 0.5rem;
-  }
-
-  .doc-card p {
-    color: $tilder-text-muted;
-    margin: 0;
-    font-size: 0.9rem;
-  }
-
-  // ── CTA ───────────────────────────────────────────
-  #cta {
-    padding: 8rem 1rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-bg-text {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(10rem, 25vw, 20rem);
-    font-weight: 700;
-    color: rgba($tilder-accent, 0.03);
-    pointer-events: none;
-    white-space: nowrap;
-  }
-
-  .cta-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 1000px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-
-    @media (max-width: 900px) {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-  }
-
-  .cta-right {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .risk-item {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    background: rgba($tilder-accent, 0.03);
-    border: 1px solid rgba($tilder-accent, 0.08);
-    border-radius: 10px;
-    padding: 1rem;
-  }
-
-  .risk-icon {
-    font-size: 1.5rem;
-    flex-shrink: 0;
-  }
-
-  .risk-text {
-    strong {
-      display: block;
-      color: #fff;
-      margin-bottom: 0.25rem;
-    }
-
-    span {
-      color: $tilder-text-muted;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-  }
-
-  // === Footer default ===
-  .footer {
-    background: $tilder-bg-light !important;
-    border-top: 1px solid rgba($tilder-accent, 0.08) !important;
-    a {
-      color: $tilder-text-muted !important;
-      text-decoration-color: transparent !important;
-      text-underline-offset: 3px !important;
-      text-decoration: underline !important;
-      transition: all 0.2s ease;
-
-      &:hover {
-        color: $tilder-rust !important;
-        text-decoration-color: $tilder-rust !important;
-      }
-    }
-    .brand {
-      text-decoration: none !important;
-    }
-  }
-
-  .footer-tilder-sub {
-    padding: 3rem 1rem;
-    border-top: 1px solid rgba($tilder-accent, 0.08);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    transition: color .3s ease-in-out;
-    * a, a span {
-      color: $tilder-text-muted !important;
-      text-decoration: none !important;
-      &:hover {
-        color: $tilder-rust !important;
-        text-decoration-color: $tilder-rust !important;
-      }
-    }
-  }
-
-  .footer-logo-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: $tilder-accent-light;
-    letter-spacing: -0.02em;
-  }
-
-  .footer-tilder-sub__links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    a {
-      color: $tilder-text-muted;
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: $tilder-rust;
-      }
-    }
-  }
-
-  // ── Animations ───────────────────────────────────
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   .reveal {
     opacity: 0;
     transform: translateY(30px);
-    animation: fadeInUp 0.6s ease forwards;
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
   }
 
-  .reveal-delay-1 { animation-delay: 0.15s; }
-  .reveal-delay-2 { animation-delay: 0.3s; }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 {
+    transition-delay: 0.12s;
+  }
+
+  .reveal-delay-2 {
+    transition-delay: 0.24s;
+  }
+
+  @keyframes tilder-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes tilder-float-one {
+    0%,
+    100% {
+      transform: translate3d(-18%, -10%, 0);
+    }
+
+    50% {
+      transform: translate3d(-10%, -4%, 0);
+    }
+  }
+
+  @keyframes tilder-float-two {
+    0%,
+    100% {
+      transform: translate3d(42%, 4%, 0);
+    }
+
+    50% {
+      transform: translate3d(34%, 12%, 0);
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .tilder-hero {
+      min-height: auto;
+      padding-top: 7rem;
+    }
+
+    .tilder-terminal__body,
+    .tilder-terminal__screen {
+      min-height: 20rem;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .tilder-section {
+      padding: 4.5rem 0;
+    }
+
+    .tilder-hero__brand {
+      gap: 0.75rem;
+    }
+
+    .tilder-display {
+      max-width: 100%;
+      font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .tilder-install__command {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .copy-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .tilder-step {
+      grid-template-columns: 1fr;
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
     .reveal {
       opacity: 1;
       transform: none;
-      animation: none;
     }
   }
-
-  // ── Responsive ────────────────────────────────────
-  @media (max-width: 768px) {
-    .hero-content {
-      padding: 6rem 1rem 3rem;
-    }
-
-    .stats-strip {
-      gap: 2rem;
-    }
-
-    .stat-val {
-      font-size: 1.5rem;
-    }
-
-    #how-it-works,
-    #features,
-    #install,
-    #documentation,
-    #cta {
-      padding: 4rem 1rem;
-    }
-
-    .step-item {
-      margin-bottom: 1.5rem;
-    }
-
-    .step-num {
-      font-size: 2rem;
-      min-width: 2rem;
-    }
-  }
-
 }

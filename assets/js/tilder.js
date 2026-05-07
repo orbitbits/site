@@ -4,92 +4,243 @@
 {% include assign.liquid %}
 
 document.addEventListener("DOMContentLoaded", () => {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ── Scroll handling (Optimized) ── */
-  const nav = document.getElementById('mainNav');
-  const heroBg   = document.getElementById('heroBg');
-  const heroGrid = document.getElementById('heroGrid');
+  const nav = document.getElementById("mainNav");
+  const heroBg = document.getElementById("heroBg");
+  const heroGrid = document.getElementById("heroGrid");
   let ticking = false;
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) {
+        return;
+      }
+
       window.requestAnimationFrame(() => {
         const y = window.scrollY;
-        if (nav) nav.classList.toggle('scrolled', y > 40);
-        if (heroBg)   heroBg.style.transform   = `translateY(${y * 0.35}px)`;
-        if (heroGrid) heroGrid.style.transform  = `translateY(${y * 0.18}px)`;
+
+        if (nav) {
+          nav.classList.toggle("scrolled", y > 40);
+        }
+
+        if (!prefersReducedMotion) {
+          if (heroBg) {
+            heroBg.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+          }
+
+          if (heroGrid) {
+            heroGrid.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
+          }
+        }
+
         ticking = false;
       });
+
       ticking = true;
-    }
-  }, { passive: true });
+    },
+    { passive: true },
+  );
 
-  /* ── Reveal on scroll ── */
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
-  }, { threshold: 0.12 });
-  reveals.forEach(el => io.observe(el));
+  const reveals = document.querySelectorAll(".reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
 
-  /* ── OS Tab / Install ── */
-  const cmds = {
-    linux:     'curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh',
-    source:    'cargo build --release',
-    uninstall: 'curl -fsSL https://evolvbits.github.io/tilder/linux.sh  | sh -s -- --uninstall',
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 },
+  );
+
+  reveals.forEach((element) => revealObserver.observe(element));
+
+  const installCommands = {
+    linux: "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh",
+    uninstall: "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall",
   };
 
-  function setOS(os, btn) {
-    document.querySelectorAll('.os-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('installCode').innerHTML = cmds[os];
+  const installCode = document.getElementById("installCode");
+  const osTabs = document.querySelectorAll(".os-tab");
+
+  function setOS(os, button) {
+    osTabs.forEach((tab) => tab.classList.remove("active"));
+
+    if (button) {
+      button.classList.add("active");
+    }
+
+    if (installCode) {
+      installCode.textContent = installCommands[os];
+    }
   }
 
-  document.querySelectorAll('.os-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const os = btn.dataset.os;
-      setOS(os, btn);
+  osTabs.forEach((button) => {
+    button.addEventListener("click", () => {
+      setOS(button.dataset.os, button);
     });
   });
 
-  /* ── Button copy commands ── */
-  function copyInstall() {
-    const text = document.getElementById('installCode').textContent;
-    navigator.clipboard.writeText(text).catch(() => {});
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = 'Copied!';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
-  }
+  const copyBtn = document.getElementById("copyBtn");
 
-  const copyBtn = document.getElementById('copyBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      copyInstall();
+  if (copyBtn && installCode) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(installCode.textContent);
+      } catch (_error) {
+        return;
+      }
+
+      const label = copyBtn.querySelector("span");
+
+      copyBtn.classList.add("copied");
+
+      if (label) {
+        label.textContent = "Copied";
+      } else {
+        copyBtn.textContent = "Copied";
+      }
+
+      window.setTimeout(() => {
+        copyBtn.classList.remove("copied");
+
+        if (label) {
+          label.textContent = "Copy";
+        } else {
+          copyBtn.textContent = "Copy";
+        }
+      }, 1800);
     });
   }
 
-
-  // Files
-  // const pre_code_block = {
-  // "tilder-example": `<span class="text--info">files:</span>
-  // - path: .config/nvim
-  //   type: directory
-  // - path: .bashrc
-  //   source: repo:bashrc
-  // - path: .ssh/keys
-  //   type: private
-  //   perms: "0600"`
-  // };
-    const pre_code_block = {
-  "tilder-example": `[core]
+  const preCodeBlocks = {
+    "tilder-example": `[core]
 repo = "~/.dotfiles"
 
 [git]
-auto_commit = true`
+auto_commit = true`,
   };
 
-  document.querySelectorAll('.code-block').forEach(el => {
-    el.innerHTML = pre_code_block[el.dataset.code];
+  document.querySelectorAll(".code-block").forEach((element) => {
+    element.textContent = preCodeBlocks[element.dataset.code] ?? "";
   });
 
+  const terminalScreen = document.getElementById("tilderTerminalScreen");
+  const terminalFrames = [
+    { type: "command", text: "tilder init" },
+    { type: "output", text: "Created repo at ~/.dotfiles", className: "is-muted" },
+    { type: "output", text: "Created config at ~/.config/tilder/config.toml", className: "is-muted" },
+    { type: "spacer" },
+    { type: "command", text: "tilder add .config/nvim" },
+    { type: "output", text: "ACTION    FILE", className: "is-strong" },
+    { type: "output", text: "Added     .config/nvim/init.lua", className: "is-info" },
+    { type: "output", text: "Added     .config/nvim/lua/plugins.lua", className: "is-info" },
+    { type: "output", text: "2 files added", className: "is-success" },
+    { type: "spacer" },
+    { type: "command", text: "tilder status --counter" },
+    { type: "output", text: "Managed: 24  Linked: 24  Missing: 0", className: "is-strong" },
+    { type: "spacer" },
+    { type: "command", text: "tilder repo" },
+    { type: "output", text: "/home/user/.dotfiles", className: "is-muted" },
+  ];
+
+  const sleep = (duration) =>
+    new Promise((resolve) => {
+      window.setTimeout(resolve, duration);
+    });
+
+  function appendLine(text, className = "") {
+    if (!terminalScreen) {
+      return null;
+    }
+
+    const line = document.createElement("span");
+    line.className = `tilder-terminal__line ${className}`.trim();
+    line.textContent = text;
+    terminalScreen.appendChild(line);
+    terminalScreen.scrollTop = terminalScreen.scrollHeight;
+    return line;
+  }
+
+  async function typeCommand(text) {
+    if (!terminalScreen) {
+      return;
+    }
+
+    const line = document.createElement("span");
+    line.className = "tilder-terminal__line is-command";
+
+    const prompt = document.createElement("span");
+    prompt.className = "tilder-terminal__prompt";
+    prompt.textContent = "$ ";
+
+    const typed = document.createElement("span");
+    const cursor = document.createElement("span");
+    cursor.className = "tilder-terminal__cursor";
+    cursor.textContent = "▋";
+
+    line.append(prompt, typed, cursor);
+    terminalScreen.appendChild(line);
+
+    for (const char of text) {
+      typed.textContent += char;
+      terminalScreen.scrollTop = terminalScreen.scrollHeight;
+      await sleep(40);
+    }
+
+    cursor.remove();
+  }
+
+  async function runTerminalDemo() {
+    if (!terminalScreen) {
+      return;
+    }
+
+    if (prefersReducedMotion) {
+      terminalScreen.innerHTML = "";
+      appendLine("$ tilder init", "is-command");
+      appendLine("Created repo at ~/.dotfiles", "is-muted");
+      appendLine("Created config at ~/.config/tilder/config.toml", "is-muted");
+      appendLine("", "");
+      appendLine("$ tilder add .config/nvim", "is-command");
+      appendLine("ACTION    FILE", "is-strong");
+      appendLine("Added     .config/nvim/init.lua", "is-info");
+      appendLine("Added     .config/nvim/lua/plugins.lua", "is-info");
+      appendLine("2 files added", "is-success");
+      appendLine("", "");
+      appendLine("$ tilder status --counter", "is-command");
+      appendLine("Managed: 24  Linked: 24  Missing: 0", "is-strong");
+      return;
+    }
+
+    while (true) {
+      terminalScreen.innerHTML = "";
+
+      for (const frame of terminalFrames) {
+        if (frame.type === "spacer") {
+          appendLine("");
+          await sleep(180);
+          continue;
+        }
+
+        if (frame.type === "command") {
+          await typeCommand(frame.text);
+          await sleep(320);
+          continue;
+        }
+
+        appendLine(frame.text, frame.className);
+        await sleep(220);
+      }
+
+      await sleep(2200);
+    }
+  }
+
+  runTerminalDemo();
 });
