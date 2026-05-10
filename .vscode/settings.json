@@ -21,7 +21,7 @@
   "workbench.tree.enableStickyScroll": false,
   "editor.stickyScroll.scrollWithEditor": false,
   "terminal.integrated.stickyScroll.enabled": false,
-  "editor.inlayHints.enabled": "on", // disable type annotactions
+  "editor.inlayHints.enabled": "on", // disable type annotations
   "editor.inlayHints.fontSize": 12,
   "editor.inlayHints.padding": true,
   "editor.inlayHints.fontFamily": "Open Sans Medium",
@@ -203,6 +203,15 @@
         }
       ]
     },
+    // ===== SPELL CHECK =====
+    "cSpell.language": "en,pt_BR",
+    "cSpell.ignorePaths": [
+      "**/.config/Code/User/*.json",
+      "TODO.txt",
+      "settings.json",
+      "extensions.json",
+      "CHANGELOG.md"
+    ],
     "cSpell.customDictionaries": {
       "custom-dictionary-workspace": {
         "name": "custom-dictionary-workspace",

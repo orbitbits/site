@@ -134,3 +134,11 @@ tilder:
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
+
+teste:
+  - label: teste
+    href: "/products/teste/#top"
+    aria_label: teste
+    title: teste
+    icon: si si-xx
+    url: true

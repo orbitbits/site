@@ -69,7 +69,7 @@ module Paginae
         ---
         layout: base # Do not change
         key: #{slug} # Do not change
-        category: products
+        category: products # Do not change
         banner: /assets/images/products/#{slug}/banner.png
         title: #{title}
         logo: # https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/ ...

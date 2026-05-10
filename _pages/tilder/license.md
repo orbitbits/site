@@ -9,7 +9,8 @@ update_date:
 published: false
 permalink: /tilder/license/ # Do not change
 ---
+<!-- markdownlint-disable MD034 -->
 
-# License
+## License
 
-{% rawfile https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/LICENSE.md %}
+{% rawfile "https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/LICENSE.md" %}

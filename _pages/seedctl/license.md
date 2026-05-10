@@ -9,7 +9,8 @@ update_date:
 published: true
 permalink: /seedctl/license/ # Do not change
 ---
+<!-- markdownlint-disable MD034 -->
 
-# License
+## License
 
-{% rawfile https://raw.githubusercontent.com/evolvbits/seedctl/refs/heads/main/LICENSE %}
+{% rawfile "https://raw.githubusercontent.com/evolvbits/seedctl/refs/heads/main/LICENSE" %}

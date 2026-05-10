@@ -9,10 +9,12 @@ onclick
 listitem
 evenodd
 tilder
+rawfile
 codespan
 scriptblock
 clickjacking
 imgs
+copilotcli
 noopener
 topbar
 noreferrer
