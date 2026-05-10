@@ -69,7 +69,7 @@ script: [products.js, mouse.js]
     </section>
 
   <section class="container content px-lg-5">
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-5 product-grid">
 
       {% assign all_pages = site.pages | sort: "title" %}
       {% for item in all_pages %}
@@ -77,58 +77,46 @@ script: [products.js, mouse.js]
           {% unless item.url == "/products/" or item.url == "/products/index.html" %}
 
             <div class="col-lg-6 col-xl-4 reveal">
-              <div class="card h-100 border-0 p-3">
-                <a href="{{ item.url | relative_url }}" class="text-decoration-none text-dark">
-                  <div class="card-body">
-
-                    <div class="row align-items-center mb-3 reveal">
-                      <div class="col-4">
-                        <div class="card-logo-wrapper">
-                          {% if item.logo %}
-                            <img src="{{ item.logo | relative_url }}" alt="{{ item.title }}" class="img-fluid card-logo card-logo--{{ item.slug }}">
-                          {% else %}
-                            <i class="bi bi-box-seam text-muted fs-1"></i>
-                          {% endif %}
-                        </div>
-                      </div>
-
-                      <div class="col-8 reveal">
-                        <h3 class="h5 fw-bold mb-1">
-                            {{ item.title }}
-                        </h3>
-                        <p class="small mb-0 lh-sm">
-                          {{ item.description | default: "Click to learn more about this product." | truncate: 80 }}
-                        </p>
-                      </div>
+              <article class="product-card h-100">
+                <a href="{{ item.url | relative_url }}" class="product-card__main text-decoration-none">
+                  <div class="product-card__brand">
+                    <div class="product-card__logo-wrapper">
+                      {% if item.logo %}
+                        <img src="{{ item.logo | relative_url }}" alt="{{ item.title }}" class="img-fluid product-card__logo card-logo--{{ item.slug }}">
+                      {% else %}
+                        <i class="bi bi-box-seam product-card__fallback-icon"></i>
+                      {% endif %}
                     </div>
+                    <span class="product-card__launch">
+                      <i class="bi bi-arrow-up-right"></i>
+                    </span>
+                  </div>
 
-                    <div class="row mt-3">
-                      <div class="col-12">
-                        <div class="d-flex flex-wrap gap-1">
-                          {% for tag in item.tags %}
-                          <span class="badge rounded-pill card-badge">
-                            {{ tag }}
-                          </span>
-                          {% endfor %}
-                        </div>
-                      </div>
-                    </div>
+                  <div class="product-card__content">
+                    <h3 class="product-card__title">
+                      {{ item.title }}
+                    </h3>
+                    <p class="product-card__description">
+                      {{ item.description | default: "Click to learn more about this product." | truncate: 80 }}
+                    </p>
+                  </div>
 
-                    <div class="text-end">
-                      <i class="bi bi-arrow-up-right-circle fs-5 card-arrow-icon"></i>
-                    </div>
-
+                  <div class="product-card__tags">
+                    {% for tag in item.tags %}
+                    <span class="badge rounded-pill card-badge">
+                      {{ tag }}
+                    </span>
+                    {% endfor %}
                   </div>
                 </a>
 
-                <a href="{{ item.url | append: docs_url | relative_url }}" class="text-decoration-none">
-                  <div class="card-footer text-end reveal">
-                    <div class="d-flex text-end align-items-center reveal">
-                      <i class="bi bi-journal-code me-1 "></i>Documentation
-                    </div>
-                  </div>
+                <a href="{{ item.url | append: docs_url | relative_url }}" class="product-card__docs text-decoration-none">
+                  <span class="product-card__docs-label">
+                    <i class="bi bi-journal-code"></i>Documentation
+                  </span>
+                  <i class="bi bi-arrow-right product-card__docs-icon"></i>
                 </a>
-              </div>
+              </article>
             </div>
 
           {% endunless %}
