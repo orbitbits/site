@@ -81,7 +81,7 @@ script: [products.js, mouse.js]
                 <a href="{{ item.url | relative_url }}" class="product-card__main text-decoration-none">
                   <div class="product-card__brand">
                     <div class="product-card__logo-wrapper">
-                      {% if item.logo %}
+                      {% if item.banner %}
                         <img src="{{ item.banner | relative_url }}" alt="{{ item.title }}" class="img-fluid product-card__logo card-logo--{{ item.slug }}">
                       {% else %}
                         <i class="bi bi-box-seam product-card__fallback-icon"></i>

@@ -30,7 +30,7 @@ module Paginae
     end
 
     def self.build_paths(slug)
-      base = Paginae::CONFIG['PRODUCTS_DIR']
+      base = Paginae::CONFIG['PAGES_DIR']
 
       {
         folder: File.join(base, slug),
@@ -69,12 +69,15 @@ module Paginae
         ---
         layout: base # Do not change
         key: #{slug} # Do not change
+        category: products
+        banner: /assets/images/products/#{slug}/banner.png
         title: #{title}
-        logo:
+        logo: # https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/ ...
         description:
         tags: [tag1, tag2, tag3]
         published: true
         permalink: /products/#{slug}/ # Do not change
+        script: [#{slug}.js]
         ---
 
         {% include assign.liquid %}
