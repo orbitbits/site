@@ -706,7 +706,7 @@ $border-radius-boxes: .5rem;
 
   .tilder-install__tabs {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 0.7rem;
     margin-bottom: 1rem;
   }
@@ -735,40 +735,68 @@ $border-radius-boxes: .5rem;
     }
   }
 
+  #installCode {
+    margin-top: 0 !important;
+    padding-bottom: 20px !important;
+  }
+
   .tilder-install__command {
     display: flex;
     gap: 1rem;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 1.05rem;
+    padding: .7rem 1rem;
+    padding-bottom: 0rem !important;
     border-radius: 1rem;
     background: rgba(0, 0, 0, 0.22);
     border: 1px solid rgba(255, 255, 255, 0.06);
 
-    code {
+    pre {
       padding: 0;
       background: transparent;
-      color: $tilder-text;
       font-size: 0.95rem;
-      word-break: break-word;
+      word-wrap: break-word;
+      overflow-x: auto !important;
+      width: 100%;
+      scrollbar-color: #d1d1d1 transparent;
+
+      &::-webkit-scrollbar {
+        height: 5px !important;
+      }
+      &::-webkit-scrollbar-track {
+         background: #d1d1d1 !important;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #d1d1d1 !important;
+        border-radius: 0 !important;
+      }
+      &::-webkit-scrollbar-button {
+        display: none;
+      }
+
+      code {
+        background: transparent !important;
+        color: #fff !important;
+      }
     }
   }
 
   .copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    // display: inline-flex;
+    // align-items: end;
+    // gap: 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: .35rem;
     background: rgba(255, 255, 255, 0.04);
     color: $tilder-text-soft;
     padding: 0.7rem 0.95rem;
     font-weight: 700;
-    white-space: nowrap;
+    // white-space: nowrap;
     transition:
       color 0.2s ease,
       background-color 0.2s ease,
       border-color 0.2s ease;
+    margin-left: auto;
 
     &:hover {
       color: $tilder-text;
@@ -1043,10 +1071,10 @@ $border-radius-boxes: .5rem;
       font-size: clamp(2.5rem, 12vw, 4rem);
     }
 
-    .tilder-install__command {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    // .tilder-install__command {
+    //   flex-direction: column;
+    //   align-items: flex-start;
+    // }
 
     .copy-btn {
       width: 100%;

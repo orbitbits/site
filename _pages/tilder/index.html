@@ -6,7 +6,7 @@ title: Tilder
 logo: https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/.github/brand/logo/compact/tilder-variation-4.svg
 description: A declarative home-state manager for your $HOME.
 tags: ["Rust", "CLI", "Declarative", "Dotfiles", "Synchronization", "Reproducible"]
-published: false
+published: true
 permalink: /tilder/ # Do not change
 script: [tilder.js]
 ---
@@ -365,14 +365,13 @@ script: [tilder.js]
               <button class="os-tab active" data-os="linux" type="button">Linux</button>
               {% comment %} <button class="os-tab" data-os="source" type="button">Source</button> {% endcomment %}
               <button class="os-tab" data-os="uninstall" type="button">Uninstall</button>
-            </div>
-
-            <div class="tilder-install__command">
-              <code id="installCode">curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh</code>
               <button id="copyBtn" class="copy-btn" type="button">
                 <i class="bi bi-copy" aria-hidden="true"></i>
                 <span>Copy</span>
               </button>
+            </div>
+            <div class="tilder-install__command">
+              <pre id="installCode"><code>curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh</code></pre>
             </div>
           </div>
 
