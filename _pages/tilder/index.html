@@ -361,8 +361,9 @@ script: [tilder.js]
       <div class="row g-4 align-items-start">
         <div class="col-lg-7">
           <div class="tilder-install reveal">
+            <div class="logo-os">{%- include linux-logo.html -%} <span>Universal Linux Installation</span></div>
             <div class="tilder-install__tabs" role="tablist" aria-label="Installation commands">
-              <button class="os-tab active" data-os="linux" type="button">Linux</button>
+              <button class="os-tab active" data-os="linux" type="button">Install</button>
               {% comment %} <button class="os-tab" data-os="source" type="button">Source</button> {% endcomment %}
               <button class="os-tab" data-os="uninstall" type="button">Uninstall</button>
               <button id="copyBtn" class="copy-btn" type="button">

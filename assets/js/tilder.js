@@ -143,10 +143,10 @@ auto_commit = true`,
     { type: "output", text: "2 files added", className: "is-success" },
     { type: "spacer" },
     { type: "command", text: "tilder status --counter" },
-    { type: "output", text: "Managed: 24  Linked: 24  Missing: 0", className: "is-strong" },
+    { type: "output", text: "Managed: 24\nLinked: 24\nMissing: 0", className: "is-strong" },
     { type: "spacer" },
-    { type: "command", text: "tilder repo" },
-    { type: "output", text: "/home/user/.dotfiles", className: "is-muted" },
+    { type: "command", text: "tilder doctor" },
+    { type: "output", text: "Checking environment...\nRepository   OK\nConfig       OK\nGit          OK\nPermissions  OK\nDisk         OK (6K)\nSymlinks     OK\n", className: "is-strong" },
   ];
 
   const sleep = (duration) =>

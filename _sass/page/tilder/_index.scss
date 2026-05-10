@@ -702,6 +702,15 @@ $border-radius-boxes: .5rem;
     border-radius: $border-radius-boxes;
     padding: 1.35rem;
     margin-bottom: 1.2rem;
+    .logo-os {
+      padding: 15px 0px;
+      svg {
+        width: 50px;
+      }
+      span {
+      font-size: 1.3rem;
+    }
+    }
   }
 
   .tilder-install__tabs {
