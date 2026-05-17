@@ -7,6 +7,9 @@ script: [doc.js]
 
 {% include assign.liquid %}
 
+{% assign docs = site.docs | where: "menu", page.menu | sort: "part" %}
+{% assign sections = docs | map: "section" | uniq %}
+
 {% include preloader.html type="spinner" %}
 
 {% include progress-container.html %}
@@ -27,24 +30,63 @@ script: [doc.js]
       </p>
 
       <div id="sidebar-toc-container" class="sidebar__content">
-        <ul class="nav flex-column" id="toc-list-doc" role="list">
-          {% assign headers = content | split: '<h' %}
-          {% for header in headers %}
-            {% if forloop.first %}{% continue %}{% endif %}
-            {% assign h_level = header | slice: 0, 1 %}
-            {% if "2345" contains h_level %}
-              {% capture h_id %}{{ header | split: 'id="' | last | split: '"' | first }}{% endcapture %}
-              {% capture h_text_raw %}{{ header | split: '</h' | first }}{% endcapture %}
-              {% assign h_text = h_text_raw | split: '>' | last | strip_html | strip %}
 
-              <li class="nav-item level-h{{ h_level }}">
-                <a class="nav-link py-1" href="#{{ h_id }}">
-                  {{ h_text }}
-                </a>
-              </li>
-            {% endif %}
+        <!-- Navegação entre partes -->
+        <ul class="nav flex-column" role="list">
+          {% for section in sections %}
+            <li class="nav-item mt-2">
+              <span class="sidebar__section-title px-2 text-uppercase fw-semibold"
+                    style="font-size:.7rem; opacity:.6; display:block;">
+                {{ section }}
+              </span>
+              <ul class="nav flex-column">
+                {% assign section_docs = docs | where: "section", section %}
+                {% for doc in section_docs %}
+                  <li class="nav-item">
+                    <a class="nav-link py-1{% if doc.url == page.url %} active fw-semibold{% endif %}"
+                       href="{{ doc.url | relative_url }}">
+                      {{ doc.title }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </li>
           {% endfor %}
         </ul>
+
+        <!-- TOC da página atual -->
+        {% assign headers = content | split: '<h' %}
+        {% assign has_headers = false %}
+        {% for header in headers %}
+          {% unless forloop.first %}
+            {% assign h_level = header | slice: 0, 1 %}
+            {% if "2345" contains h_level %}
+              {% assign has_headers = true %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+
+        {% if has_headers %}
+          <hr class="my-3">
+          <p class="sidebar__heading mt-0">
+            <i class="bi bi-list-ul me-2" aria-hidden="true"></i>On this page
+          </p>
+          <ul class="nav flex-column" id="toc-list-doc" role="list">
+            {% for header in headers %}
+              {% if forloop.first %}{% continue %}{% endif %}
+              {% assign h_level = header | slice: 0, 1 %}
+              {% if "2345" contains h_level %}
+                {% capture h_id %}{{ header | split: 'id="' | last | split: '"' | first }}{% endcapture %}
+                {% capture h_text_raw %}{{ header | split: '</h' | first }}{% endcapture %}
+                {% assign h_text = h_text_raw | split: '>' | last | strip_html | strip %}
+                <li class="nav-item level-h{{ h_level }}">
+                  <a class="nav-link py-1" href="#{{ h_id }}">{{ h_text }}</a>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+
       </div>
     </div>
   </nav>
@@ -68,46 +110,89 @@ script: [doc.js]
         </nav>
       </div>
 
-      <!-- Page header -->
-      <header class="main__header">
-        {%- if page.logo -%}
-          <div class="text-center mb-3">
-            <a class="main__logo-link" href="../">
-              <img class="main__logo" src="{{ page.logo }}" alt="{{ page.title }} logo" width="160"/>
-            </a>
+      <!-- Page header (só no index, part == 1) -->
+      {% if page.part == 1 %}
+        <header class="main__header">
+          {%- if page.logo -%}
+            <div class="text-center mb-3">
+              <a class="main__logo-link" href="../">
+                <img class="main__logo" src="{{ page.logo }}" alt="{{ page.title }} logo" width="160"/>
+              </a>
+            </div>
+          {%- else -%}
+            <h1 class="main__title">{{ page.title | escape }}</h1>
+          {%- endif -%}
+
+          {% if page.description %}
+            <p class="main__description{% if page.logo %} text-center{% endif %}">
+              {{ page.description | escape }}
+            </p>
+          {% endif %}
+
+          <div class="main__meta">
+            {% if page.version %}
+              <span class="main__badge main__badge--version">
+                <i class="bi bi-tag me-1" aria-hidden="true"></i>{{ page.version }}
+              </span>
+            {% endif %}
+            {% if page.last_updated %}
+              <span class="main__badge main__badge--updated">
+                <i class="bi bi-clock me-1" aria-hidden="true"></i>{{ page.last_updated }}
+              </span>
+            {% endif %}
           </div>
-        {%- else -%}
-          <h1 class="main__title">{{ page.title | escape }}</h1>
-        {%- endif -%}
 
-        {% if page.description %}
-          <p class="main__description{% if page.logo %} text-center{% endif %}">
-            {{ page.description | escape }}
-          </p>
-        {% endif %}
-
-        <div class="main__meta">
-          {% if page.version %}
-            <span class="main__badge main__badge--version">
-              <i class="bi bi-tag me-1" aria-hidden="true"></i>{{ page.version }}
-            </span>
-          {% endif %}
-          {% if page.last_updated %}
-            <span class="main__badge main__badge--updated">
-              <i class="bi bi-clock me-1" aria-hidden="true"></i>{{ page.last_updated }}
-            </span>
-          {% endif %}
-        </div>
-
-        {%- if page.logo -%}
-          <h1 class="main__title mt-4">Documentation</h1>
-        {%- endif -%}
-      </header>
+          {%- if page.logo -%}
+            <h1 class="main__title mt-4">Documentation</h1>
+          {%- endif -%}
+        </header>
+      {% endif %}
 
       <!-- Doc content -->
       <article class="content" aria-label="Documentation content">
         {{ content }}
       </article>
+
+      <!-- Paginação prev/next -->
+      {% assign current_index = 0 %}
+      {% for doc in docs %}
+        {% if doc.url == page.url %}
+          {% assign current_index = forloop.index0 %}
+        {% endif %}
+      {% endfor %}
+
+      {% assign prev_index = current_index | minus: 1 %}
+      {% assign next_index = current_index | plus: 1 %}
+      {% assign docs_last = docs | size | minus: 1 %}
+
+      <nav class="doc-pagination d-flex justify-content-between mt-5 pt-4 border-top"
+           aria-label="Page navigation">
+
+        {% if prev_index >= 0 %}
+          {% assign prev_doc = docs[prev_index] %}
+          <a href="{{ prev_doc.url | relative_url }}" class="doc-pagination__link doc-pagination__link--prev">
+            <span class="doc-pagination__label">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Previous
+            </span>
+            <span class="doc-pagination__title">{{ prev_doc.title }}</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+
+        {% if next_index <= docs_last %}
+          {% assign next_doc = docs[next_index] %}
+          <a href="{{ next_doc.url | relative_url }}" class="doc-pagination__link doc-pagination__link--next text-end">
+            <span class="doc-pagination__label">
+              Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </span>
+            <span class="doc-pagination__title">{{ next_doc.title }}</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+
+      </nav>
 
     </div>
   </main>

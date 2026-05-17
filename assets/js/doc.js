@@ -1,3 +1,8 @@
+---
+---
+
+{% include assign.liquid %}
+
 document.addEventListener('DOMContentLoaded', function () {
 
   // --- Doc Sidebar Top automatic ---
@@ -285,4 +290,125 @@ document.addEventListener('DOMContentLoaded', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  // ----- Search in documentation -----
+  (function () {
+    const btn = document.getElementById('search-default-btn');
+    const overlay = document.getElementById('search-overlay');
+    const input = document.getElementById('search-overlay-input');
+    const closeBtn = document.getElementById('search-overlay-close');
+
+    if (!btn || !overlay || !input) return;
+
+    let fuseInstance = null;
+    let searchData = [];
+
+    async function loadData() {
+      if (searchData.length) return;
+      try {
+        const menu = document.querySelector('meta[name="doc-menu"]')?.content;
+        const res = await fetch('{{ doc_search }}');
+        const all = await res.json();
+
+        // Filtra apenas os docs do projeto atual
+        searchData = menu ? all.filter(d => d.menu === menu) : all;
+
+        fuseInstance = new Fuse(searchData, {
+          keys: ['title', 'content', 'section'],
+          includeMatches: true,
+          includeScore: true,
+          threshold: 0.3,
+          ignoreLocation: true,
+          minMatchCharLength: 2,
+        });
+      } catch (e) {
+        console.error('Search data failed to load', e);
+      }
+    }
+
+    function openSearch() {
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      setTimeout(() => input.focus(), 80);
+      loadData();
+    }
+
+    function closeSearch() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      input.value = '';
+      clearResults();
+    }
+
+    function clearResults() {
+      const existing = document.getElementById('search-results-dropdown');
+      if (existing) existing.remove();
+    }
+
+    function getExcerpt(content, matches, pad = 100) {
+      const m = matches?.find(x => x.key === 'content');
+      if (!m || !m.indices.length) return content.slice(0, 160) + '…';
+      const [start, end] = m.indices[0];
+      const from = Math.max(0, start - pad);
+      const to = Math.min(content.length, end + pad);
+      let excerpt = (from > 0 ? '…' : '') + content.slice(from, to) + (to < content.length ? '…' : '');
+      const word = content.slice(start, end + 1);
+      excerpt = excerpt.replace(
+        new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'),
+        match => `<mark>${match}</mark>`
+      );
+      return excerpt;
+    }
+
+    function renderResults(results) {
+      clearResults();
+      const wrap = document.createElement('ul');
+      wrap.id = 'search-results-dropdown';
+      wrap.className = 'navbar-default__search-results';
+      wrap.setAttribute('role', 'listbox');
+
+      if (!results.length) {
+        wrap.innerHTML = `<li class="navbar-default__search-results-empty">No results found.</li>`;
+      } else {
+        results.slice(0, 8).forEach(({ item, matches }) => {
+          const li = document.createElement('li');
+          li.className = 'navbar-default__search-results-item';
+          li.setAttribute('role', 'option');
+          li.innerHTML = `
+            <a href="${item.url}" class="navbar-default__search-results-link">
+              <div class="navbar-default__search-results-title">${item.title}</div>
+              <div class="navbar-default__search-results-meta">${item.menu ?? ''} · ${item.section ?? ''}</div>
+              <div class="navbar-default__search-results-excerpt">${getExcerpt(item.content, matches)}</div>
+            </a>`;
+          wrap.appendChild(li);
+        });
+      }
+
+      overlay.appendChild(wrap);
+    }
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      if (!q) { clearResults(); return; }
+      if (!fuseInstance) return;
+      renderResults(fuseInstance.search(q));
+    });
+
+    btn.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', closeSearch);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSearch();
+    });
+
+    document.addEventListener('click', e => {
+      if (overlay.classList.contains('is-open') &&
+          !overlay.contains(e.target) &&
+          e.target !== btn) {
+        closeSearch();
+      }
+    });
+  })();
 });

@@ -6,6 +6,7 @@ imager
 Rakefile
 itemscope
 onclick
+jekyll
 listitem
 evenodd
 tilder

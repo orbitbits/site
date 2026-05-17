@@ -39,7 +39,8 @@ permalink: "/blog/:title/"
 collections:
   docs:
     output: true
-    # permalink: /products/docs/:name/
+    permalink: /:path/
+
 exclude:
   - installers/ # IMPORTANT!!!
   - __TUTORIALS__
