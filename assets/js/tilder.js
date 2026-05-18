@@ -61,62 +61,53 @@ document.addEventListener("DOMContentLoaded", () => {
   reveals.forEach((element) => revealObserver.observe(element));
 
   const installCommands = {
-    linux: "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh",
-    uninstall: "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall",
+    "linux-install":   "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh",
+    "linux-uninstall": "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall",
+    "macos-install":   "curl -fsSL https://evolvbits.github.io/tilder/macos.sh | sh",
+    "macos-uninstall": "curl -fsSL https://evolvbits.github.io/tilder/macos.sh | sh -s -- --uninstall",
   };
 
-  const installCode = document.getElementById("installCode");
-  const osTabs = document.querySelectorAll(".os-tab");
+  document.querySelectorAll(".tab-pane").forEach((panel) => {
+    const osTabs = panel.querySelectorAll(".os-tab");
+    const installCode = panel.querySelector(".install-code");
+    const copyBtn = panel.querySelector(".copy-btn");
 
-  function setOS(os, button) {
-    osTabs.forEach((tab) => tab.classList.remove("active"));
+    osTabs.forEach((button) => {
+      button.addEventListener("click", () => {
+        osTabs.forEach((tab) => tab.classList.remove("active"));
+        button.classList.add("active");
 
-    if (button) {
-      button.classList.add("active");
-    }
-
-    if (installCode) {
-      installCode.textContent = installCommands[os];
-    }
-  }
-
-  osTabs.forEach((button) => {
-    button.addEventListener("click", () => {
-      setOS(button.dataset.os, button);
+        if (installCode) {
+          installCode.textContent = installCommands[button.dataset.os] ?? "";
+        }
+      });
     });
-  });
 
-  const copyBtn = document.getElementById("copyBtn");
+    if (copyBtn && installCode) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(installCode.textContent);
+        } catch {
+          return;
+        }
 
-  if (copyBtn && installCode) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(installCode.textContent);
-      } catch (_error) {
-        return;
-      }
-
-      const label = copyBtn.querySelector("span");
-
-      copyBtn.classList.add("copied");
-
-      if (label) {
-        label.textContent = "Copied";
-      } else {
-        copyBtn.textContent = "Copied";
-      }
-
-      window.setTimeout(() => {
-        copyBtn.classList.remove("copied");
+        const label = copyBtn.querySelector("span");
+        copyBtn.classList.add("copied");
 
         if (label) {
-          label.textContent = "Copy";
-        } else {
-          copyBtn.textContent = "Copy";
+          label.textContent = "Copied";
         }
-      }, 1800);
-    });
-  }
+
+        window.setTimeout(() => {
+          copyBtn.classList.remove("copied");
+
+          if (label) {
+            label.textContent = "Copy";
+          }
+        }, 1800);
+      });
+    }
+  });
 
   const preCodeBlocks = {
     "tilder-example": `[core]

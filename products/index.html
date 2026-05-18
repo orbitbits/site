@@ -71,7 +71,7 @@ script: [products.js, mouse.js]
   <section class="container content px-lg-5">
     <div class="row g-4 mb-5 product-grid">
 
-      {% assign all_pages = site.pages | sort: "title" %}
+      {% assign all_pages = site.pages | sort: "order" %}
       {% for item in all_pages %}
         {% if item.category == "products" and item.published == true %}
           {% unless item.url == "/products/" or item.url == "/products/index.html" %}

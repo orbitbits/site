@@ -2,6 +2,7 @@
 layout: base # Do not change
 key: tilder # Do not change
 category: products # Do not change
+order: 1
 banner: /assets/images/products/tilder/banner.png
 title: Tilder
 logo: https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/.github/brand/logo/compact/tilder-variation-4.svg
@@ -362,18 +363,51 @@ script: [tilder.js]
       <div class="row g-4 align-items-start">
         <div class="col-lg-7">
           <div class="tilder-install reveal">
-            <div class="logo-os">{%- include linux-logo.html -%} <span>Universal Linux Installation</span></div>
-            <div class="tilder-install__tabs" role="tablist" aria-label="Installation commands">
-              <button class="os-tab active" data-os="linux" type="button">Install</button>
-              {% comment %} <button class="os-tab" data-os="source" type="button">Source</button> {% endcomment %}
-              <button class="os-tab" data-os="uninstall" type="button">Uninstall</button>
-              <button id="copyBtn" class="copy-btn" type="button">
-                <i class="bi bi-copy" aria-hidden="true"></i>
-                <span>Copy</span>
-              </button>
-            </div>
-            <div class="tilder-install__command">
-              <pre id="installCode"><code>curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh</code></pre>
+            <ul class="nav nav-tabs" id="osInstallTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="linux-tab" data-bs-toggle="tab" data-bs-target="#linux-panel" type="button" role="tab" aria-controls="linux-panel" aria-selected="true">
+                  {%- include linux-logo.html -%} <span>Linux Installation</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="macos-tab" data-bs-toggle="tab" data-bs-target="#macos-panel" type="button" role="tab" aria-controls="macos-panel" aria-selected="false">
+                  {%- include apple-logo.html -%} <span>macOS Installation</span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="osInstallTabsContent">
+
+              <!-- Linux panel -->
+              <div class="tab-pane fade show active" id="linux-panel" role="tabpanel" aria-labelledby="linux-tab">
+                <div class="tilder-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="linux-install" type="button">Install</button>
+                  <button class="os-tab" data-os="linux-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tilder-install__command">
+                  <pre class="install-code"><code>curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh</code></pre>
+                </div>
+              </div>
+
+              <!-- macOS panel -->
+              <div class="tab-pane fade" id="macos-panel" role="tabpanel" aria-labelledby="macos-tab">
+                <div class="tilder-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="macos-install" type="button">Install</button>
+                  <button class="os-tab" data-os="macos-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tilder-install__command">
+                  <pre class="install-code"><code>curl -fsSL https://evolvbits.github.io/tilder/macos.sh | sh</code></pre>
+                </div>
+              </div>
+
             </div>
           </div>
 
