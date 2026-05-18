@@ -59,6 +59,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s ease;
+      background: color-mix(in srgb, rgba(255, 255, 255, 0.95), transparent 10%) !important;
       // z-index: 99990;
 
       &.is-open {
@@ -70,6 +71,7 @@
     &__search-overlay-icon {
       font-size: 15px;
       flex-shrink: 0;
+      color: #888;
     }
 
     &__search-overlay-input {
@@ -78,19 +80,32 @@
       padding: 7px 14px;
       font-size: 14px;
       outline: none;
+      background-color: rgb(245, 245, 245);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #0e0e0e !important;
+      &:focus {
+        border-color: #d1d1d1;
+      }
     }
 
     &__search-kbd {
       font-size: 11px;
       padding: 2px 6px;
       border-radius: 4px;
+      background-color: #ffffff;
+      border: 1px solid #b4b4b4;
+      color: #888;
     }
 
     &__search-overlay-close {
-      cursor: pointer;
+      background: none;
+      border: none;
+      color: #1d1d1d;
       font-size: 16px;
       padding: 4px 6px;
       border-radius: 6px;
+      cursor: pointer;
+      &:hover { color: #6b6b6b; }
     }
 
     &__search-results {
@@ -101,10 +116,17 @@
       border-radius: 8px;
       list-style: none;
       padding: 4px;
-      margin: 0;
+      margin: 2px 8px;
+      margin-top: 0px !important;
       max-height: 420px;
       overflow-y: auto;
+      background-color: #f4f4f4 !important;
+      border: 1px solid #dddddd;
       // z-index: 99995;
+    }
+
+    &__search-results-item {
+      &:hover { background-color: #eaeaea; }
     }
 
     &__search-results-item a {
@@ -112,6 +134,11 @@
       padding: 10px 12px;
       border-radius: 6px;
       text-decoration: none;
+      color: #0b5d48 !important;
+      &:hover {
+        background-color: #eaeaea;
+        color: #161616 !important;
+      }
     }
 
     &__search-results-title {
@@ -123,14 +150,16 @@
     &__search-results-meta {
       font-size: 11px;
       margin-bottom: 3px;
+      color: #3f3f3f;
     }
 
     &__search-results-excerpt {
       font-size: 12px;
       line-height: 1.4;
-
+      color: #3f3f3f;
       mark {
         border-radius: 2px;
+        background: rgba(255, 200, 50, .2);
         padding: 0 2px;
       }
     }
@@ -139,6 +168,7 @@
       padding: 12px;
       font-size: 13px;
       text-align: center;
+      color: #3f3f3f;
     }
     // ------- End Search
   }

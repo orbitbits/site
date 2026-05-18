@@ -38,7 +38,7 @@
       }
 
       &__search-overlay-input {
-        background: rgb(23, 22, 22);
+        background-color: rgb(23, 22, 22);
         border: 1px solid rgba(255,255,255,.15);
         color: #fff !important;
         &:focus {
@@ -47,8 +47,8 @@
       }
 
       &__search-kbd {
-        border: 1px solid rgba(255,255,255,.15);
-        background: rgba(255,255,255,.06);
+        border: 1px solid #414141;
+        background-color: rgba(255,255,255,.06);
         color: #888;
       }
 
@@ -60,21 +60,27 @@
       }
 
       &__search-results {
-        background: $bg-color !important;
+        background-color: $bg-color !important;
         border: 1px solid rgba(255,255,255,.1);
       }
 
+      &__search-results-item {
+        &:hover {
+          background-color: rgba(255,255,255,.06);
+        }
+      }
+
       &__search-results-item a {
-        color: inherit;
-        &:hover { background: rgba(255,255,255,.06); }
+        color: #2aecbb !important;
+        &:hover { background-color: rgba(255,255,255,.06); }
       }
 
       &__search-results-meta {
-        color: #666;
+        color: #e6e6e6;
       }
 
       &__search-results-excerpt {
-        color: #888;
+        color: #e6e6e6;
 
         mark {
           background: rgba(255, 200, 50, .2);
@@ -83,8 +89,7 @@
       }
 
       &__search-results-empty {
-        color: #666;
-        text-align: center;
+        color: #e6e6e6;
       }
 
       .navbar-default__brand-text-link { color: #f0f0f0 !important; }

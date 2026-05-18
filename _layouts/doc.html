@@ -103,9 +103,9 @@ script: [doc.js]
         </button>
         <nav aria-label="breadcrumb" class="ms-3 pt-1">
           <ol class="breadcrumb mb-0">
-            {% assign product_url = page.permalink | remove: 'documentation/' %}
-            <li class="breadcrumb-item"><a href="{{ product_url }}">{{ page.title | escape }}</a></li>
+            {% assign product_url = page.permalink %}
             <li class="breadcrumb-item active" aria-current="page">Documentation</li>
+            <li class="breadcrumb-item"><a href="{{ product_url }}">{{ page.title | escape }}</a></li>
           </ol>
         </nav>
       </div>
