@@ -249,5 +249,15 @@
     .progress-container {
       &__bar { background-color: $fg-color !important; }
     }
+
+    // Pagination
+    .doc-pagination__link {
+      border: 1px solid rgba(12, 11, 11, 0.876);
+      background-color: #1a1a1a;
+      transition: all 0.5s ease-out !important;
+      &:hover {
+        background-color: #242424;
+      }
+    }
   }
 }
