@@ -9,6 +9,8 @@ module Paginae
       <<~YAML
         ---
         layout: doc # Do not change
+        part: 1
+        section: Introduction
         menu: # _data/nav.yml -> [name key]
         title: "#{title}"
         logo: # "https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/#{slug}-git.svg"
@@ -16,8 +18,7 @@ module Paginae
         date: #{datetime} -0300
         tags: [tag1, tag2, tag3]
         update_date:
-        published: false
-        permalink: /products/#{slug}/documentation/ # Do not change
+        permalink: /#{slug}/documentation/ # Do not change
         ---
 
         <!-- Write from here your post !!! -->
