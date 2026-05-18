@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (searchData.length) return;
       try {
         const menu = document.querySelector('meta[name="doc-menu"]')?.content;
-        const res = await fetch('{{ doc_search }}');
+        const res = await fetch('{{ doc_search_json }}');
         const all = await res.json();
 
         // Filtra apenas os docs do projeto atual

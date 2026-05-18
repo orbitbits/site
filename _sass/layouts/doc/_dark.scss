@@ -24,6 +24,9 @@
       &__search-btn {
         color: #f7f7f7;
         background-color: color-mix(in srgb, rgba(34, 37, 39, 0.62), transparent 20%) !important;
+        &:hover {
+          background: none !important;
+        }
       }
 
       &__search-overlay {

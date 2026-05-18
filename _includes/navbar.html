@@ -36,8 +36,6 @@
 
         {% include nav-items.html menu=include.menu %}
 
-
-
         <!-- Search bar — slides over nav-right when open (desktop) -->
         {% if page.permalink == '/blog/' %}
           <div class="navbar-default__search-bar" id="navbar-search-bar">
@@ -69,10 +67,10 @@
           {% comment %} BEGIN SEARCH {% endcomment %}
           <div class="navbar-default__search-wrap">
             <button id="search-default-btn" class="navbar-default__search-btn">
-              <i class="bi bi-search"></i>
+              <span class="bi bi-search"></span>
             </button>
             <div id="search-overlay" class="navbar-default__search-overlay" aria-hidden="true">
-              <i class="bi bi-search navbar-default__search-overlay-icon" aria-hidden="true"></i>
+              {% comment %} <i class="navbar-default__search-overlay-icon" aria-hidden="true"></i> {% endcomment %}
               <input
                 id="search-overlay-input"
                 class="navbar-default__search-overlay-input"
