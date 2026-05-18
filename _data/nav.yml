@@ -72,12 +72,11 @@ seedctl:
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
-  - label: Source Code
-    href: https://github.com/evolvbits/seedctl
-    aria_label: Source Code
-    title: Source Code
-    icon: bi bi-code-square
-    external: true
+  - label: License
+    href: /seedctl/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award
 
 smog:
   - label: Smog
@@ -106,6 +105,11 @@ smog:
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
+  - label: License
+    href: /smog/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award
 
 tilder:
   - label: Tilder
@@ -134,11 +138,8 @@ tilder:
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
-
-teste:
-  - label: teste
-    href: "/products/teste/#top"
-    aria_label: teste
-    title: teste
-    icon: si si-xx
-    url: true
+  - label: License
+    href: /tilder/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award

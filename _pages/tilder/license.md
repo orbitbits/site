@@ -13,4 +13,4 @@ permalink: /tilder/license/ # Do not change
 
 ## License
 
-{% rawfile https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/LICENSE.md %}
+{% rawfile https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/LICENSE %}
