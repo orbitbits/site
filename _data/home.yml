@@ -1,6 +1,6 @@
 badge: "Open tools for everyone"
 headline: "Practical tools for people, teams, and organizations."
-subheadline: "EvolvBits provides accessible tools that simplify routines, automate tasks, solve real problems, and improve productivity across different contexts."
+subheadline: "OrbitBits provides accessible tools that simplify routines, automate tasks, solve real problems, and improve productivity across different contexts."
 cta_primary:
   label: "Explore Products"
   href: "/products/"
@@ -21,7 +21,7 @@ pillars:
     text: "Built to integrate with varied stacks, workflows, and environments."
     icon: "bi bi-boxes"
 about:
-  intro: "EvolvBits builds a unified ecosystem of tools for all types of users, from beginners to technical professionals."
+  intro: "OrbitBits builds a unified ecosystem of tools for all types of users, from beginners to technical professionals."
   mission: "Provide practical, lightweight, and composable tools that respect people's time and solve real problems."
   philosophy:
     - "Software should solve real problems."

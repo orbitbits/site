@@ -13,4 +13,4 @@ permalink: /smog/license/ # Do not change
 
 ## License
 
-{% rawfile https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/LICENSE %}
+{% rawfile https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/LICENSE %}

@@ -3,7 +3,7 @@ layout: doc
 part: 1
 section: Introduction
 menu: smog
-logo: https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
+logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
 title: What is Smog?
 description: Turn data into unreadable noise.
 date: 2026-04-16 19:50:02 -0300
@@ -11,13 +11,13 @@ tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 permalink: /smog/documentation/
 ---
 
-[![CI](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-ci.json)](https://github.com/evolvbits/smog/actions)
-[![Version](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-version.json)](https://github.com/evolvbits/smog/tree/binaries)
+[![CI](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-ci.json)](https://github.com/orbitbits/smog/actions)
+[![Version](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-version.json)](https://github.com/orbitbits/smog/tree/binaries)
 ![Target](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-target.json)
 ![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![Lint](https://img.shields.io/badge/lint-clippy-blue)
-[![Installer](https://img.shields.io/badge/installer-script-blue)](https://evolvbits.github.io/smog/#install)
-[![License](https://img.shields.io/badge/license-proprietary-red)](https://evolvbits.github.io/smog/license/)
+[![Installer](https://img.shields.io/badge/installer-script-blue)](https://orbitbits.github.io/smog/#install)
+[![License](https://img.shields.io/badge/license-proprietary-red)](https://orbitbits.github.io/smog/license/)
 [![AUR version](https://img.shields.io/aur/version/smog-bin)](https://aur.archlinux.org/packages/smog-bin)
 ![Size](https://img.shields.io/badge/size-1.6MB-blue)
 

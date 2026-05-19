@@ -3,7 +3,7 @@ layout: doc
 part: 5
 section: Uninstall
 menu: smog
-logo: https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
+logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
 title: How to uninstall
 description: Turn data into unreadable noise.
 date: 2026-04-16 19:50:02 -0300

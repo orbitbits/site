@@ -3,7 +3,7 @@ layout: doc
 part: 3
 section: Usage
 menu: smog
-logo: https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
+logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
 title: Usage options
 description: Turn data into unreadable noise.
 date: 2026-04-16 19:50:02 -0300
@@ -18,8 +18,8 @@ For each published version, the distribution bundle includes a `SHA256SUMS` file
 
 ```sh
 # Example for version {% include version name="smog" %}
-curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/smog-{% include version name="smog" %}-linux-x86_64
-curl -fsSLO https://raw.githubusercontent.com/evolvbits/smog/binaries/v{% include version name="smog" %}/SHA256SUMS
+curl -fsSLO https://raw.githubusercontent.com/orbitbits/smog/binaries/v{% include version name="smog" %}/smog-{% include version name="smog" %}-linux-x86_64
+curl -fsSLO https://raw.githubusercontent.com/orbitbits/smog/binaries/v{% include version name="smog" %}/SHA256SUMS
 
 sha256sum -c SHA256SUMS
 ```

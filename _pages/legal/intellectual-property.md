@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Intellectual Property
-description: Information about intellectual property rights related to EvolvBits projects, branding, and content.
+description: Information about intellectual property rights related to OrbitBits projects, branding, and content.
 eyebrow: Intellectual Property
 updated_at: April 24, 2026
 intro: |
-  This page describes the intellectual property rights associated with EvolvBits, including trademarks, logos, website content, and open-source projects.
+  This page describes the intellectual property rights associated with OrbitBits, including trademarks, logos, website content, and open-source projects.
 published: true
 permalink: /legal/intellectual-property/
 ---

@@ -1,10 +1,10 @@
 ---
 layout: legal_page
 title: Security Policy
-description: Security practices and vulnerability reporting guidelines for EvolvBits projects.
+description: Security practices and vulnerability reporting guidelines for OrbitBits projects.
 eyebrow: Security
 updated_at: March 5, 2026
-intro: This page describes how security vulnerabilities should be reported for EvolvBits projects and services.
+intro: This page describes how security vulnerabilities should be reported for OrbitBits projects and services.
 published: true
 permalink: /legal/security/
 ---

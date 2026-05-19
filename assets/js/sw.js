@@ -1,13 +1,13 @@
 /**
- * Service Worker — Evolvbits
+ * Service Worker — orbitbits
  * Strategy: Cache-first for static assets, Network-first for HTML pages.
  */
 
-const CACHE_NAME = "evolvbits";
+const CACHE_NAME = "orbitbits";
 const STATIC_ASSETS = [
   "/",
   "/assets/css/styles.css",
-  "/assets/images/evolvbits-dark.png",
+  "/assets/images/orbitbits-dark.png",
 ];
 
 // Install: pre-cache critical static assets

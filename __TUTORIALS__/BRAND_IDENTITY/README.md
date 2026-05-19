@@ -1,4 +1,4 @@
-# Venda da fundação da identidade da EvolvBits
+# Venda da fundação da identidade da OrbitBits
 
 ## Referência real de mercado (EUA / Europa)
 
@@ -13,7 +13,7 @@ Brand com potencial forte / muito único | US$ 80.000+
 
 Depois que a empresa nasce, a marca pode valer milhões. Por isso deve precificar corretamente.
 
-Eles vieram atrás da marca, isso coloca EvolvBits na posição mais forte possível de negociação.
+Eles vieram atrás da marca, isso coloca OrbitBits na posição mais forte possível de negociação.
 
 ## A regra de ouro
 

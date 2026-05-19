@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Open Source
-description: Information about open-source projects maintained by EvolvBits.
+description: Information about open-source projects maintained by OrbitBits.
 eyebrow: Open Source
 updated_at: March 4, 2026
 intro: |
-  This Open Source Policy explains how EvolvBits develops and maintains open-source software intended to be useful, transparent, and accessible to the developer community.
+  This Open Source Policy explains how OrbitBits develops and maintains open-source software intended to be useful, transparent, and accessible to the developer community.
 published: true
 permalink: /legal/open-source/
 ---

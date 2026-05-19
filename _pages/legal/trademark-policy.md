@@ -1,10 +1,10 @@
 ---
 layout: legal_page
 title: Trademark Policy
-description: Rules governing the use of EvolvBits trademarks, logos, and brand assets.
+description: Rules governing the use of OrbitBits trademarks, logos, and brand assets.
 eyebrow: Trademark Policy
 updated_at: April 24, 2026
-intro: This policy defines how the EvolvBits name, logos, and brand assets may be used by third parties.
+intro: This policy defines how the OrbitBits name, logos, and brand assets may be used by third parties.
 published: true
 permalink: /legal/trademark-policy/
 ---

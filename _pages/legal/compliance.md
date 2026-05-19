@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Compliance
-description: Overview of EvolvBits policies related to legal compliance, responsible use, and ethical standards.
+description: Overview of OrbitBits policies related to legal compliance, responsible use, and ethical standards.
 eyebrow: Compliance
 updated_at: March 4, 2026
 intro: |
-  EvolvBits aims to operate in accordance with applicable laws, ethical standards, and responsible technology practices.
+  OrbitBits aims to operate in accordance with applicable laws, ethical standards, and responsible technology practices.
 published: true
 permalink: /legal/compliance/
 ---

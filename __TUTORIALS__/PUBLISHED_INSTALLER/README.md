@@ -1,7 +1,7 @@
 # Após o push na main, você quer isso funcionando
 
 ```sh
-https://evolvbits.github.io/smog/installer/linux.sh
+https://orbitbits.github.io/smog/installer/linux.sh
 ```
 
 Sem branch gh-pages, sem gambiarra manual, 100% via Actions.
@@ -94,7 +94,7 @@ jobs:
 Seu arquivo fica disponível em:
 
 ```sh
-https://evolvbits.github.io/smog/installer/linux.sh
+https://orbitbits.github.io/smog/installer/linux.sh
 ```
 
 ## Teste local depois do primeiro deploy
@@ -102,7 +102,7 @@ https://evolvbits.github.io/smog/installer/linux.sh
 Abra no navegador:
 
 ```sh
-https://evolvbits.github.io/smog/installer/linux.sh
+https://orbitbits.github.io/smog/installer/linux.sh
 ```
 
 Vai aparecer o script puro.
@@ -110,7 +110,7 @@ Vai aparecer o script puro.
 Perfeito para:
 
 ```sh
-curl -fsSL https://evolvbits.github.io/smog/installer/linux.sh | bash
+curl -fsSL https://orbitbits.github.io/smog/installer/linux.sh | bash
 ```
 
 ## Vantagem desse método

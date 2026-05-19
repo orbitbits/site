@@ -1,10 +1,10 @@
 ---
 layout: legal_page
 title: Privacy Policy
-description: Privacy policy describing how EvolvBits collects, uses, and protects information.
+description: Privacy policy describing how OrbitBits collects, uses, and protects information.
 eyebrow: Privacy
 updated_at: March 4, 2026
-intro: This Privacy Policy explains how EvolvBits collects, uses, and protects information when you visit or interact with the EvolvBits website.
+intro: This Privacy Policy explains how OrbitBits collects, uses, and protects information when you visit or interact with the OrbitBits website.
 published: true
 permalink: /legal/privacy/
 ---

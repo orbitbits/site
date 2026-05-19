@@ -4,11 +4,11 @@ hero:
   copy: SeedCTL gives you reproducible multichain derivation workflows with explicit entropy handling, path transparency and CLI-first operational control.
   ctas:
     - text: Download
-      href: https://github.com/evolvbits/seedctl/releases
+      href: https://github.com/orbitbits/seedctl/releases
       class: btn btn-primary
       external: true
     - text: Explore Project
-      href: https://github.com/evolvbits/seedctl
+      href: https://github.com/orbitbits/seedctl
       class: btn btn-standard
       external: true
     - text: Open Documentation
@@ -194,7 +194,7 @@ release_archive:
   title: Access all versions and binaries
   copy: Access all historical versions, changelogs, and pre-compiled binaries on GitHub.
   link_text: View all releases
-  link_href: https://github.com/evolvbits/seedctl/releases
+  link_href: https://github.com/orbitbits/seedctl/releases
 
 footer:
   brand_title: SeedCTL

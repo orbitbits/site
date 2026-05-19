@@ -13,7 +13,7 @@ module Paginae
         section: Introduction
         menu: # _data/nav.yml -> [name key]
         title: "#{title}"
-        logo: # "https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/#{slug}-git.svg"
+        logo: # "https://raw.githubusercontent.com/orbitbits/#{slug}/refs/heads/main/.github/logo/#{slug}-git.svg"
         description: "Description of your post"
         date: #{datetime} -0300
         tags: [tag1, tag2, tag3]

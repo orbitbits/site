@@ -3,7 +3,7 @@ layout: doc
 part: 6
 section: Integrations
 menu: tilder
-logo: https://raw.githubusercontent.com/evolvbits/tilder/refs/heads/main/.github/brand/logo-text/compact/tilder-variation-3.svg
+logo: https://raw.githubusercontent.com/orbitbits/tilder/refs/heads/main/.github/brand/logo-text/compact/tilder-variation-3.svg
 title: File Manager Plugins
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
@@ -38,7 +38,7 @@ a Python extension API that allows adding custom items to the context menu.
 
 ```sh
 mkdir -p ~/.local/share/nautilus/python-extensions
-curl -fsSL https://raw.githubusercontent.com/evolvbits/tilder/main/tools/plugins/nautilus/tilder.py \
+curl -fsSL https://raw.githubusercontent.com/orbitbits/tilder/main/tools/plugins/nautilus/tilder.py \
   -o ~/.local/share/nautilus/python-extensions/tilder.py
 nautilus -q
 ```
@@ -59,7 +59,7 @@ No additional dependencies are required beyond Dolphin itself.
 
 ```sh
 mkdir -p ~/.local/share/kio/servicemenus
-curl -fsSL https://raw.githubusercontent.com/evolvbits/tilder/main/tools/plugins/dolphin/tilder.desktop \
+curl -fsSL https://raw.githubusercontent.com/orbitbits/tilder/main/tools/plugins/dolphin/tilder.desktop \
   -o ~/.local/share/kio/servicemenus/tilder.desktop
 ```
 
@@ -71,7 +71,7 @@ Both plugins are installed automatically by the Tilder installer script
 when the respective file manager is detected on the system:
 
 ```sh
-curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh
+curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh
 ```
 
 If the file manager is not installed at the time of Tilder installation,

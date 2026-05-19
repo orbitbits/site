@@ -46,7 +46,7 @@ hljs
 libx
 unobserve
 RECAPTCHA
-EvolvBits
+OrbitBits
 xmlschema
 describedby
 indicatif

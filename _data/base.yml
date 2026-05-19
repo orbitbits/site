@@ -1,13 +1,13 @@
 # Base
 lang: en-US
 title:
-  text: EvolvBits
+  text: orbitbits
 description: Tools that scale with you.
-email: evolvbits@gmail.com
+email: orbitbits@gmail.com
 github:
-  user: evolvbits
+  user: orbitbits
   organization:
-    repositories: https://github.com/orgs/evolvbits/repositories
+    repositories: https://github.com/orgs/orbitbits/repositories
 
 author:
   name: William C. Canin
@@ -111,28 +111,28 @@ bootstrap:
 
 # Brand share SEO
 brand:
-  share: "assets/images/evolvbits-logo-transparent-compact-white.png"
-  light: "https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-transparent-light.svg"
-  dark: "https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-transparent-dark.svg"
+  share: "assets/images/orbitbits-logo-transparent-compact-white.png"
+  light: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-transparent-light.svg"
+  dark: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-transparent-dark.svg"
 
 # Socials links
 socials:
   links:
     - title: GitHub
       icon: "bi bi-github"
-      url: https://github.com/evolvbits
+      url: https://github.com/orbitbits
     - title: GitLab
       icon: "bi bi-gitlab"
-      url: https://gitlab.com/evolvbits
+      url: https://gitlab.com/orbitbits
     - title: YouTube
       icon: "bi bi-youtube"
-      url: https://youtube.com/@evolvbits
+      url: https://youtube.com/@orbitbits
     - title: X
       icon: "bi bi-twitter-x"
-      url: https://x.com/evolvbits
+      url: https://x.com/orbitbits
     - title: Facebook
       icon: "bi bi-facebook"
-      url: https://facebook.com/evolvbits
+      url: https://facebook.com/orbitbits
     - title: Instagram
       icon: "bi bi-instagram"
-      url: https://instagram.com/evolvbits
+      url: https://instagram.com/orbitbits

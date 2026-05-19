@@ -50,5 +50,5 @@ jobs:
           git add .
           git commit -m "Deploy site"
           git branch -M main
-          git remote add origin git@github.com:evolvbits/evolvbits.github.io.git
+          git remote add origin git@github.com:orbitbits/orbitbits.github.io.git
           git push -f origin main

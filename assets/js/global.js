@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----- Change the text color of the name "Bits" in EvolvBits -----
+  // ----- Change the text color of the name "Bits" in OrbitBits -----
   function wrapBits(root) {
     const walker = document.createTreeWalker(
       root,

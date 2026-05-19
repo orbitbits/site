@@ -1,35 +1,35 @@
-# Isso cria uma chave que só consegue escrever no repo público evolvbits.github.io — e não pertence a nenhum usuário
+# Isso cria uma chave que só consegue escrever no repo público orbitbits.github.io — e não pertence a nenhum usuário
 
 Visão do fluxo
 
-evolvbits/site (privado)
+orbitbits/site (privado)
         │
         │ GitHub Actions (SSH key)
         ▼
-evolvbits.github.io (público)
+orbitbits.github.io (público)
 
 1 - Gerar a chave SSH (na sua máquina)
 
 ```sh
-ssh-keygen -t ed25519 -C "evolvbits" -f evolvbits -N ""
+ssh-keygen -t ed25519 -C "orbitbits" -f orbitbits -N ""
 ```
 
 Vai gerar:
 
-evolvbits        (privada)
-evolvbits.pub    (pública)
+orbitbits        (privada)
+orbitbits.pub    (pública)
 
 2 - Adicionar a chave pública como Deploy Key no repo público
 
 Abra o repo:
 
-evolvbits /
-evolvbits.github.io
+orbitbits /
+orbitbits.github.io
 
 Settings → Deploy keys → Add deploy key
 
 Title: site deploy
-Key: conteúdo do evolvbits.pub
+Key: conteúdo do orbitbits.pub
 Marque: Allow write access
 
 Salvar.
@@ -40,7 +40,7 @@ Essa chave agora só escreve nesse repo.
 
 No repo:
 
-evolvbits / site
+orbitbits / site
 
 Settings → Secrets → Actions → New secret
 
@@ -48,7 +48,7 @@ Nome:
 
 DEPLOY_SSH_KEY
 
-Conteúdo: tudo do arquivo "evolvbits" (privado)
+Conteúdo: tudo do arquivo "orbitbits" (privado)
 
 4 - Workflow do GitHub Actions (no repo site)
 
@@ -93,14 +93,14 @@ jobs:
           git add .
           git commit -m "Deploy site"
           git branch -M main
-          git remote add origin git@github.com:evolvbits/evolvbits.github.io.git
+          git remote add origin git@github.com:orbitbits/orbitbits.github.io.git
           git push -f origin main
 
 ```
 
 5 - Configurar Pages no repo público
 
-Em evolvbits.github.io:
+Em orbitbits.github.io:
 
 Settings → Pages
 

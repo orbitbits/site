@@ -61,10 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
   reveals.forEach((element) => revealObserver.observe(element));
 
   const installCommands = {
-    "linux-install":   "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh",
-    "linux-uninstall": "curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall",
-    "macos-install":   "curl -fsSL https://evolvbits.github.io/tilder/macos.sh | sh",
-    "macos-uninstall": "curl -fsSL https://evolvbits.github.io/tilder/macos.sh | sh -s -- --uninstall",
+    "linux-install":   "curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh",
+    "linux-uninstall": "curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh -s -- --uninstall",
+    "macos-install":   "curl -fsSL https://orbitbits.github.io/tilder/macos.sh | sh",
+    "macos-uninstall": "curl -fsSL https://orbitbits.github.io/tilder/macos.sh | sh -s -- --uninstall",
   };
 
   document.querySelectorAll(".tab-pane").forEach((panel) => {

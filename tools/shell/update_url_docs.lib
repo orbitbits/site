@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
-FROM="https://evolvbits.github.io"
-TO="https://evolvbits.com"
+FROM="https://orbitbits.github.io"
+TO="https://orbitbits.com"
 
 replace_urls() {
   file=$1

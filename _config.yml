@@ -4,12 +4,12 @@
 # to change the URL of all files listed in the .sh file.
 # You can specify the URL to change in the "FROM" and "TO" variables of the .sh script.
 #
-url: "https://evolvbits.github.io"
+url: "https://orbitbits.github.io"
 
 # the subpath of your site, e.g. /products
 baseurl: ""
 
-title: EvolvBits
+title: OrbitBits
 description: Tools that scale with you.
 plugins:
   - jekyll-sitemap

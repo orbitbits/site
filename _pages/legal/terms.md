@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Terms of Service
-description: Terms governing access to and use of the EvolvBits website and related services.
+description: Terms governing access to and use of the OrbitBits website and related services.
 eyebrow: Terms
 updated_at: April 24, 2026
 intro: |
-  These Terms of Service govern your access to and use of the EvolvBits website, including all content, resources, and related services provided through this site.
+  These Terms of Service govern your access to and use of the OrbitBits website, including all content, resources, and related services provided through this site.
 published: true
 permalink: /legal/terms/
 ---

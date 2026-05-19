@@ -1,10 +1,10 @@
 ---
 layout: legal_page
 title: Acceptable Use Policy (AUP)
-description: Rules governing acceptable use of EvolvBits services and resources.
+description: Rules governing acceptable use of OrbitBits services and resources.
 eyebrow: Acceptable Use
 updated_at: March 5, 2026
-intro: This Acceptable Use Policy defines the rules for using EvolvBits services, software, and online resources.
+intro: This Acceptable Use Policy defines the rules for using OrbitBits services, software, and online resources.
 published: true
 permalink: /legal/acceptable-use/
 ---

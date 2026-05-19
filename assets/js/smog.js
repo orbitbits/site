@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	/* ── OS Tab / Install ── */
 	const cmds = {
 		linux:     'bash &lt;(curl -fsSL {{ url_full }}/smog/linux.sh)',
-		source:    'git clone https://github.com/evolvbits/smog.git && cd smog && cargo build --release',
+		source:    'git clone https://github.com/orbitbits/smog.git && cd smog && cargo build --release',
 		uninstall: 'bash &lt;(curl -fsSL {{ url_full }}/smog/linux.sh) --uninstall',
 	};
 

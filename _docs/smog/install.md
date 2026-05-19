@@ -3,7 +3,7 @@ layout: doc
 part: 4
 section: Install
 menu: smog
-logo: https://raw.githubusercontent.com/evolvbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
+logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
 title: How to install
 description: Turn data into unreadable noise.
 date: 2026-04-16 19:50:02 -0300
@@ -27,6 +27,6 @@ You can install it on Arch Linux using a package manager from the AUR. In this e
 yay -S smog-bin
 ```
 
-> Note: We only provide the binary in `AUR`; if you find another one, it's not part of the EvolvBits project.
+> Note: We only provide the binary in `AUR`; if you find another one, it's not part of the orbitbits project.
 
-The installer downloads binaries from the public distribution branch `binaries` in `evolvbits/smog`.
+The installer downloads binaries from the public distribution branch `binaries` in `orbitbits/smog`.

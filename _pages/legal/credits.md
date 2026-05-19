@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Credits
-description: Third-party technologies and resources used by the EvolvBits website.
+description: Third-party technologies and resources used by the OrbitBits website.
 eyebrow: Credits
 updated_at: March 5, 2026
 intro: |
-  EvolvBits uses several open-source technologies and resources that help power the website and development workflow. We acknowledge and thank the creators and maintainers of these projects.
+  OrbitBits uses several open-source technologies and resources that help power the website and development workflow. We acknowledge and thank the creators and maintainers of these projects.
 published: true
 permalink: /legal/credits/
 ---

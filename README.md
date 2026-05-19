@@ -2,12 +2,12 @@
 <!-- markdownlint-disable MD041 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/evolvbits/evolvbits-logo/refs/heads/main/SVG/evolvbits-logo-dark.svg" alt="Evolvbits Logo" width="120"/>
+  <img src="https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-dark.svg" alt="orbitbits Logo" width="120"/>
 </div>
 
 ## Introduction
 
-Source code of the site [evolvbits.github.io](https://evolvbits.github.io).
+Source code of the site [orbitbits.github.io](https://orbitbits.github.io).
 
 ## Requirements
 
@@ -22,7 +22,7 @@ Source code of the site [evolvbits.github.io](https://evolvbits.github.io).
 **1. Clone and enter folder:**
 
 ```shell
-git clone https://github.com/evolvbits/site.git
+git clone https://github.com/orbitbits/site.git
 cd site
 ```
 
@@ -112,6 +112,6 @@ yard gems
 
 ## License
 
-[Creative Commons Attribution 4.0 International](https://github.com/evolvbits/evolvbits.github.io/blob/main/LICENSE) (CC BY 4.0)
+[Creative Commons Attribution 4.0 International](https://github.com/orbitbits/orbitbits.github.io/blob/main/LICENSE) (CC BY 4.0)
 
-© 2026 Evolvbits. All rights reserved.
+© 2026 orbitbits. All rights reserved.

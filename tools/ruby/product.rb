@@ -72,7 +72,7 @@ module Paginae
         category: products # Do not change
         banner: /assets/images/products/#{slug}/banner.png
         title: #{title}
-        logo: # https://raw.githubusercontent.com/evolvbits/#{slug}/refs/heads/main/.github/logo/ ...
+        logo: # https://raw.githubusercontent.com/orbitbits/#{slug}/refs/heads/main/.github/logo/ ...
         description:
         tags: [tag1, tag2, tag3]
         published: true

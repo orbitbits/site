@@ -1,7 +1,7 @@
 ---
 layout: doc
 menu: seedctl
-logo: https://raw.githubusercontent.com/evolvbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-text.svg
+logo: https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-text.svg
 title: SeedCTL
 description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.
 date: 2026-04-16 19:49:43 -0300
@@ -13,9 +13,9 @@ permalink: /seedctl/documentation/
 
 {% include assign.liquid %}
 
-[![Build and Release (Linux & Windows)](https://github.com/evolvbits/seedctl/actions/workflows/release.yml/badge.svg)](https://github.com/evolvbits/seedctl/actions/workflows/release.yml)
-![Release](https://img.shields.io/github/v/release/evolvbits/seedctl?label=latest&color=blue)
-[![License](https://img.shields.io/badge/license-source--available-orange)](https://evolvbits.github.io/seedctl/license/)
+[![Build and Release (Linux & Windows)](https://github.com/orbitbits/seedctl/actions/workflows/release.yml/badge.svg)](https://github.com/orbitbits/seedctl/actions/workflows/release.yml)
+![Release](https://img.shields.io/github/v/release/orbitbits/seedctl?label=latest&color=blue)
+[![License](https://img.shields.io/badge/license-source--available-orange)](https://orbitbits.github.io/seedctl/license/)
 ![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
 ![Offline](https://img.shields.io/badge/works-offline-important)
 ![Deterministic](https://img.shields.io/badge/deterministic-yes-success)
@@ -52,14 +52,14 @@ It allows you to:
 
 ### Mirrors
 
-- [GitHub (canonical)](https://github.com/evolvbits/seedctl){:target="_blank"}
-- [GitLab (mirror)](https://gitlab.com/evolvbits/seedctl){:target="_blank"}
+- [GitHub (canonical)](https://github.com/orbitbits/seedctl){:target="_blank"}
+- [GitLab (mirror)](https://gitlab.com/orbitbits/seedctl){:target="_blank"}
 
 ### Project Status
 
-- [Build and Release workflow](https://github.com/evolvbits/seedctl/actions/workflows/release.yml){:target="_blank"}
-- [GitLab Releases](https://github.com/evolvbits/seedctl/releases){:target="_blank"}
-- [GitHub Issues](https://github.com/evolvbits/seedctl/issues){:target="_blank"}
+- [Build and Release workflow](https://github.com/orbitbits/seedctl/actions/workflows/release.yml){:target="_blank"}
+- [GitLab Releases](https://github.com/orbitbits/seedctl/releases){:target="_blank"}
+- [GitHub Issues](https://github.com/orbitbits/seedctl/issues){:target="_blank"}
 
 **Operational warning:**
 
@@ -76,7 +76,7 @@ This software displays highly sensitive material (mnemonic, passphrase, keys). U
 
 <b>1 -</b> Manually download the latest binary version from:
 
-[https://github.com/evolvbits/seedctl/releases](https://github.com/evolvbits/seedctl/releases){:target="_blank"}
+[https://github.com/orbitbits/seedctl/releases](https://github.com/orbitbits/seedctl/releases){:target="_blank"}
 
 ...or simply use our installer script which will perform the installation in the binary paths of your operating system:
 

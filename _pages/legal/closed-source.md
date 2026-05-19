@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Closed Source
-description: Legal information regarding proprietary (closed-source) software maintained by EvolvBits.
+description: Legal information regarding proprietary (closed-source) software maintained by OrbitBits.
 eyebrow: Closed Source
 updated_at: April 24, 2026
 intro: |
-  This Closed Source Policy establishes the legal terms governing proprietary software developed, owned, and distributed by EvolvBits that is not released as open-source software.
+  This Closed Source Policy establishes the legal terms governing proprietary software developed, owned, and distributed by OrbitBits that is not released as open-source software.
 published: true
 permalink: /legal/closed-source/
 ---

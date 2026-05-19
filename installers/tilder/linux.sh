@@ -1,23 +1,23 @@
 #!/usr/bin/env sh
 # Tilder Installer
-# Copyright (c) 2026 EvolvBits. All rights reserved.
+# Copyright (c) 2026 orbitbits. All rights reserved.
 # Author: William C. Canin <https://williamcanin.github.io>
 #
 # --- Usage:
 # Help
-# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --help
+# curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh -s -- --help
 #
 # List versions
-# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --versions
+# curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh -s -- --versions
 #
 # Install a specific version
-# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- 0.1.1
+# curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh -s -- 0.1.1
 #
 # Install the latest (no argument)
-# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh
+# curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh
 #
 # Uninstall
-# curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh -s -- --uninstall
+# curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh -s -- --uninstall
 #
 set -e
 export PATH="/usr/local/bin:$PATH"
@@ -25,7 +25,7 @@ export PATH="/usr/local/bin:$PATH"
 APP_NAME="Tilder"
 BIN_NAME="tilder"
 PKG_NAME="tilder"
-REPO="evolvbits/tilder"
+REPO="orbitbits/tilder"
 BRANCH="main"
 
 API_LATEST="https://api.github.com/repos/${REPO}/releases/latest"

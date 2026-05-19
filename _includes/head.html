@@ -6,11 +6,11 @@
 
   <!-- Title -->
   {%- if page.url == "/" -%}
-  <title>{{ site_title | replace: "/", "" | default: 'EvolvBits' }} | {{ description }}</title>
+  <title>{{ site_title | replace: "/", "" | default: 'OrbitBits' }} | {{ description }}</title>
   {%- elsif page.url contains "/documentation/" -%}
-  <title>{{ page.title  | escape }} - {{ layout.title }} | {{ site_title | default: 'EvolvBits' }}</title>
+  <title>{{ page.title  | escape }} - {{ layout.title }} | {{ site_title | default: 'OrbitBits' }}</title>
   {%- else -%}
-  <title>{{ page.title  | escape }} | {{ site_title | default: 'EvolvBits' }}</title>
+  <title>{{ page.title  | escape }} | {{ site_title | default: 'OrbitBits' }}</title>
   {%- endif -%}
 
   {% comment %} This metadata is important for performing searches within the current page's documentation rather than all existing documentation. {% endcomment %}

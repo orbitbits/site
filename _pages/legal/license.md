@@ -1,11 +1,11 @@
 ---
 layout: legal_page
 title: Website license
-description: Proprietary license governing the EvolvBits site source code, design, and assets.
+description: Proprietary license governing the OrbitBits site source code, design, and assets.
 eyebrow: License
 updated_at: March 13, 2026
 intro: |
-  This license governs the use of the EvolvBits site source code, including all HTML templates, stylesheets, scripts, layout files, configuration files, data files, static assets, and design elements contained in this repository.
+  This license governs the use of the OrbitBits site source code, including all HTML templates, stylesheets, scripts, layout files, configuration files, data files, static assets, and design elements contained in this repository.
 published: true
 permalink: /legal/license/
 ---

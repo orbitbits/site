@@ -200,7 +200,7 @@ a Python extension API that allows adding custom items to the context menu.
 
 ```sh
 mkdir -p ~/.local/share/nautilus/python-extensions
-curl -fsSL https://raw.githubusercontent.com/evolvbits/tilder/main/tools/plugins/nautilus/tilder.py \
+curl -fsSL https://raw.githubusercontent.com/orbitbits/tilder/main/tools/plugins/nautilus/tilder.py \
   -o ~/.local/share/nautilus/python-extensions/tilder.py
 nautilus -q
 ```
@@ -221,7 +221,7 @@ No additional dependencies are required beyond Dolphin itself.
 
 ```sh
 mkdir -p ~/.local/share/kio/servicemenus
-curl -fsSL https://raw.githubusercontent.com/evolvbits/tilder/main/tools/plugins/dolphin/tilder.desktop \
+curl -fsSL https://raw.githubusercontent.com/orbitbits/tilder/main/tools/plugins/dolphin/tilder.desktop \
   -o ~/.local/share/kio/servicemenus/tilder.desktop
 ```
 
@@ -233,7 +233,7 @@ Both plugins are installed automatically by the Tilder installer script
 when the respective file manager is detected on the system:
 
 ```sh
-curl -fsSL https://evolvbits.github.io/tilder/linux.sh | sh
+curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh
 ```
 
 If the file manager is not installed at the time of Tilder installation,
