@@ -4,7 +4,7 @@
   background-color: color-mix(in srgb, #04080d, transparent 0%);
   color: #ffffff;
   font-size: .9rem;
-  border-top: 1px solid rgba(22, 231, 234, 0.66);
+  border-top: 1px solid rgba(22, 231, 234, 0.789);
 
   a {
     text-decoration: underline;
@@ -42,10 +42,12 @@
   }
 
   &-brand__text {
-    font-family: var(--font-family-secondary);
-    font-size: 1.3rem;
-    margin-left: 10px;
-    color: #ffffff;
+    font-family: var(--font-family-baloo);
+    font-size: 1.8rem;
+    margin-left: -7px;
+    font-weight: bold;
+    color: #fff;
+    margin-top: 15px;
   }
 
   &-socials {

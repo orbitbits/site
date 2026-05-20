@@ -29,7 +29,7 @@
 
           <img class="footer__brand-image" src="{{ include.brand }}" alt="{{ site_title }}" width="50" loading="lazy">
 
-          <span class="footer-brand__text brand__text">{{ site_title }}</span>
+          <span class="footer-brand__text brand__text">{{ site_title | remove_first: "O" }}</span>
         </a>
 
         <p class="description">{{ description }}</p>
