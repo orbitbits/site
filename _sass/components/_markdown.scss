@@ -3,8 +3,8 @@
   blockquote {
     padding: 0px 5px;
     padding-top: 2px;
-    border-left: 10px solid #23d5ab;
-    background-color: color-mix(in srgb, #23d5ab, transparent 70%);
+    border-left: 10px solid #26c7d9;
+    background-color: color-mix(in srgb, #26c7d9, transparent 70%);
     color:  #000000;
     border-radius: 5px;
   }
@@ -64,28 +64,28 @@
       text-align: left;
       border-collapse: collapse;
       color: #000000;
-      border: 1px solid #128e71;
+      border: 1px solid #177782;
 
       thead {
         display: table-header-group;
         vertical-align: middle;
         unicode-bidi: isolate;
-        border: 1px solid #128e71;
+        border: 1px solid #177782;
         color: #ffffff;
       }
 
       th {
         background-color: #7eddc6;
-        border: 1px solid #128e71;
+        border: 1px solid #177782;
         color: black;
       }
 
       tr {
-        border: 1px solid #128e71;
+        border: 1px solid #177782;
       }
 
       td {
-        border: 1px solid #128e71;
+        border: 1px solid #177782;
       }
 
       th,
@@ -156,7 +156,7 @@
     &-btn {
       background: none;
       border: none;
-      color: #128e71;
+      color: #177782;
       padding: .4rem .8rem;
       cursor: pointer;
       border-bottom: 2px solid transparent;
@@ -187,7 +187,7 @@
 
   details {
     background: #f5f5f5;
-    border: 1px solid #128e71;
+    border: 1px solid #177782;
     padding: .8rem 1rem;
     margin: 1rem 0;
     transition: all .25s ease;
@@ -197,7 +197,7 @@
     summary {
       cursor: pointer;
       font-weight: 600;
-      color: #128e71;
+      color: #177782;
       list-style: none;
       position: relative;
       padding-left: 1.2rem;
@@ -216,7 +216,7 @@
 
     &[open] {
       background: #f5f5f5;
-      border-color: #128e71;
+      border-color: #177782;
     }
 
     p:last-child {

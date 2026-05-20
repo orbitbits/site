@@ -14,12 +14,12 @@
   opacity: var(--bit-opacity);
   z-index: 5;
 
-  border: 1px solid rgba(112, 252, 222, 0.78);
-  background: rgba(112, 252, 222, 0.22);
+  border: 1px solid rgba(38, 199, 217, 0.78);
+  background: rgba(38, 199, 217, 0.22);
 
   box-shadow:
-    0 0 8px rgba(35, 213, 171, 0.4),
-    0 0 20px rgba(35, 213, 171, 0.18);
+    0 0 8px rgba(38, 199, 217, 0.4),
+    0 0 20px rgba(38, 199, 217, 0.18);
 
   transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
   will-change: transform;
@@ -30,7 +30,7 @@
   position: absolute;
   inset: 24%;
   border-radius: 1px;
-  background: rgba(217, 255, 248, 0.86);
+  background: rgba(38, 199, 217, 0.86);
 }
 
 
@@ -48,12 +48,12 @@
   opacity: var(--bit-opacity);
   z-index: 5;
 
-  border: 1px solid rgba(112, 252, 222, 0.78);
-  background: rgba(112, 252, 222, 0.22);
+  border: 1px solid rgba(38, 199, 217, 0.78);
+  background: rgba(38, 199, 217, 0.22);
 
   box-shadow:
-    0 0 8px rgba(35, 213, 171, 0.4),
-    0 0 20px rgba(35, 213, 171, 0.18);
+    0 0 8px rgba(38, 199, 217, 0.4),
+    0 0 20px rgba(38, 199, 217, 0.18);
 
   transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
   will-change: transform;
@@ -64,7 +64,7 @@
   position: absolute;
   inset: 24%;
   border-radius: 1px;
-  background: rgba(217, 255, 248, 0.86);
+  background: rgba(38, 199, 217, 0.86);
 }
 
 #swarm-bits {
@@ -87,12 +87,12 @@
   opacity: var(--bit-opacity);
   z-index: 5;
 
-  border: 1px solid rgba(112, 252, 222, 0.78);
-  background: rgba(112, 252, 222, 0.22);
+  border: 1px solid rgba(38, 199, 217, 0.78);
+  background: rgba(38, 199, 217, 0.22);
 
   box-shadow:
-    0 0 8px rgba(35, 213, 171, 0.4),
-    0 0 20px rgba(35, 213, 171, 0.18);
+    0 0 8px rgba(38, 199, 217, 0.4),
+    0 0 20px rgba(38, 199, 217, 0.18);
 
   transform: translate3d(-120px, -120px, 0) rotate(var(--bit-rotate));
   will-change: transform;
@@ -103,7 +103,7 @@
   position: absolute;
   inset: 24%;
   border-radius: 1px;
-  background: rgba(217, 255, 248, 0.86);
+  background: rgba(38, 199, 217, 0.86);
 }
 
 .snake-bits,

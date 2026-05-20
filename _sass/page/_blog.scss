@@ -25,17 +25,17 @@
 
     &__header {
       background-color: #04080d;
-      color: #23d5ab;
+      color: #26c7d9;
       padding: 4% 12%;
       margin-bottom: 30px;
 
       .lead {
-        color: #23d5ab;
+        color: #26c7d9;
       }
     }
 
     &__title {
-      color: #23d5ab;
+      color: #26c7d9;
     }
 
     &__card {
@@ -59,13 +59,13 @@
       &-day {
         font-size: 1.25rem;
         font-weight: 800;
-        color: #23d5ab;
+        color: #26c7d9;
       }
 
       &-month {
         font-size: 0.65rem;
         font-weight: 700;
-        color: #23d5ab;
+        color: #26c7d9;
         margin-top: 2px;
       }
 
@@ -92,9 +92,9 @@
     }
 
     &__card-badge-tag {
-      background: color-mix(in srgb, #23d5ab, transparent 94%);
-      color: #23d5ab;
-      border: 1px solid color-mix(in srgb, #23d5ab, transparent 1%);
+      background: color-mix(in srgb, #26c7d9, transparent 94%);
+      color: #26c7d9;
+      border: 1px solid color-mix(in srgb, #26c7d9, transparent 1%);
       font-weight: bold;
     }
   }

@@ -23,7 +23,7 @@
       .nav-link {
         color: #f7f7f7 !important;
         &:hover {
-          color: #23d5ab !important;
+          color: #26c7d9 !important;
         }
       }
 
@@ -42,7 +42,7 @@
           white-space: normal;
           background-color: color-mix(in srgb, rgba(10,15,20,.62), transparent 90%);
           &:after {
-            background-color: #23d5ab;
+            background-color: #26c7d9;
           }
           &__icon-box {
             width: 32px;
@@ -54,7 +54,7 @@
             transition: transform 0.2s ease;
             flex-shrink: 0;
             i {
-              color: #23d5ab !important;
+              color: #26c7d9 !important;
             }
           }
           &:hover {

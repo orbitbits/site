@@ -19,7 +19,7 @@
     z-index: -1;
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 15% 20%, color-mix(in srgb, #23d5ab, transparent 85%), rgba(255, 251, 251, 0.0196078431) 45%),radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.36), transparent 36%),#fff;
+    background: radial-gradient(circle at 15% 20%, color-mix(in srgb, #26c7d9, transparent 85%), rgba(255, 251, 251, 0.0196078431) 45%),radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.36), transparent 36%),#fff;
   }
 
   .maintenance {
@@ -28,7 +28,7 @@
     }
 
     &__title {
-      color: #23d5ab;
+      color: #26c7d9;
       font-family: var(--font-family-secondary);
       font-weight: bold;
       letter-spacing: .6rem;
@@ -54,7 +54,7 @@
           }
         }
         i {
-          color: #23d5ab;
+          color: #26c7d9;
           transition: color .5s ease;
           &:hover {
             color: #000000;

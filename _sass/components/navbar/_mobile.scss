@@ -57,13 +57,13 @@
       &:hover,
       &:focus {
         background: color-mix(in srgb, #f7f7f7, transparent 92%);
-        color: #23d5ab !important;
+        color: #26c7d9 !important;
       }
 
       .menu-icons {
         font-size: 1.1rem;
         flex-shrink: 0;
-        color: #23d5ab;
+        color: #26c7d9;
       }
     }
   }
@@ -93,7 +93,7 @@
 
   &__submenu {
     padding-left: 0.5rem;
-    border-left: 2px solid color-mix(in srgb, #23d5ab, transparent 60%);
+    border-left: 2px solid color-mix(in srgb, #26c7d9, transparent 60%);
     margin-left: 1.25rem;
     margin-bottom: 0.25rem;
   }
@@ -132,7 +132,7 @@
       }
 
       &::placeholder {
-        color: color-mix(in srgb, #23d5ab, transparent 50%);
+        color: color-mix(in srgb, #26c7d9, transparent 50%);
       }
     }
   }
@@ -141,11 +141,11 @@
     background: none;
     border: none;
     align-self: flex-end;
-    color: #23d5ab;
+    color: #26c7d9;
     font-size: 1.1rem;
     &:hover {
       background: transparent !important;
-      color: #23d5ab;
+      color: #26c7d9;
     }
   }
 
@@ -164,7 +164,7 @@
     text-decoration: none !important;
     font-family: var(--font-family-primary);
     &:hover {
-      color: #23d5ab !important;
+      color: #26c7d9 !important;
     }
   }
 }
@@ -268,14 +268,14 @@
     }
 
     i.menu-icons {
-      color: #23d5ab;
+      color: #26c7d9;
       font-size: 1.1rem;
     }
 
     &:hover,
     &:active {
       background-color: color-mix(in srgb, #f7f7f7, transparent 92%);
-      color: #23d5ab;
+      color: #26c7d9;
     }
   }
 
@@ -292,7 +292,7 @@
     }
 
     .menu-icons {
-      color: #23d5ab;
+      color: #26c7d9;
       font-size: 1rem;
       flex-shrink: 0;
       margin-top: 2px;
