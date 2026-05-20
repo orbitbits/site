@@ -11,7 +11,6 @@
       margin-left: 42px !important;
       font-weight: bold;
       position: absolute;
-      margin-top: 10px;
       &-link {
         color: #f7f7f7 !important;
         transition: all .5s ease;
@@ -28,6 +27,16 @@
       margin-top: -1px;
       &:hover {
         transform: scale(1.06) rotate(-6deg) !important;
+      }
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-default {
+    &__brand {
+      &-text {
+        margin-top: 10px;
       }
     }
   }
