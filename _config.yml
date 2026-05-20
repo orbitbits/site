@@ -4,7 +4,7 @@
 # to change the URL of all files listed in the .sh file.
 # You can specify the URL to change in the "FROM" and "TO" variables of the .sh script.
 #
-url: "https://orbitbits.github.io"
+url: "https://orbitbits.com"
 
 # the subpath of your site, e.g. /products
 baseurl: ""

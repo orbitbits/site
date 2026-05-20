@@ -16,8 +16,8 @@ permalink: /smog/documentation/
 ![Target](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/williamcanin/9cd2e99c8f6108b24fb04994bfe37644/raw/smog-target.json)
 ![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![Lint](https://img.shields.io/badge/lint-clippy-blue)
-[![Installer](https://img.shields.io/badge/installer-script-blue)](https://orbitbits.github.io/smog/#install)
-[![License](https://img.shields.io/badge/license-proprietary-red)](https://orbitbits.github.io/smog/license/)
+[![Installer](https://img.shields.io/badge/installer-script-blue)](https://orbitbits.com/smog/#install)
+[![License](https://img.shields.io/badge/license-proprietary-red)](https://orbitbits.com/smog/license/)
 [![AUR version](https://img.shields.io/aur/version/smog-bin)](https://aur.archlinux.org/packages/smog-bin)
 ![Size](https://img.shields.io/badge/size-1.6MB-blue)
 

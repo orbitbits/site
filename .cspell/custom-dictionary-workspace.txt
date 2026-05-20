@@ -10,6 +10,7 @@ jekyll
 listitem
 evenodd
 tilder
+kramdown
 rawfile
 codespan
 scriptblock
@@ -46,7 +47,11 @@ hljs
 libx
 unobserve
 RECAPTCHA
+youtube
+recaptcha
 OrbitBits
+facebook
+instagram
 orbitbits
 xmlschema
 describedby

@@ -15,6 +15,6 @@ permalink: /smog/documentation/community/
 
 - [Contributing](https://github.com/orbitbits/smog/blob/main/CONTRIBUTING.md){:target="_blank"}
 - [Trademark Policy](https://github.com/orbitbits/smog/blob/main/TRADEMARK_POLICY.md){:target="_blank"}
-- [License](https://orbitbits.github.io/smog/license/)
+- [License](https://orbitbits.com/smog/license/)
 
 ---

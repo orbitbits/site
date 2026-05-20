@@ -15,7 +15,7 @@ permalink: /seedctl/documentation/
 
 [![Build and Release (Linux & Windows)](https://github.com/orbitbits/seedctl/actions/workflows/release.yml/badge.svg)](https://github.com/orbitbits/seedctl/actions/workflows/release.yml)
 ![Release](https://img.shields.io/github/v/release/orbitbits/seedctl?label=latest&color=blue)
-[![License](https://img.shields.io/badge/license-source--available-orange)](https://orbitbits.github.io/seedctl/license/)
+[![License](https://img.shields.io/badge/license-source--available-orange)](https://orbitbits.com/seedctl/license/)
 ![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
 ![Offline](https://img.shields.io/badge/works-offline-important)
 ![Deterministic](https://img.shields.io/badge/deterministic-yes-success)

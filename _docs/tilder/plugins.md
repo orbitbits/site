@@ -71,7 +71,7 @@ Both plugins are installed automatically by the Tilder installer script
 when the respective file manager is detected on the system:
 
 ```sh
-curl -fsSL https://orbitbits.github.io/tilder/linux.sh | sh
+curl -fsSL https://orbitbits.com/tilder/linux.sh | sh
 ```
 
 If the file manager is not installed at the time of Tilder installation,

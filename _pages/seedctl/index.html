@@ -411,8 +411,8 @@ script: [seedctl.js]
                 Options:
                   iex (irm {{ url_full }}/seedctl/installer/windows.ps1)
                   iex (irm {{ url_full }}/seedctl/installer/windows.ps1) -Uninstall
-                  & ([scriptblock]::Create((irm 'https://orbitbits.github.io/seedctl/installer/windows.ps1')))
-                  & ([scriptblock]::Create((irm 'https://orbitbits.github.io/seedctl/installer/windows.ps1'))) -Uninstall
+                  & ([scriptblock]::Create((irm 'https://orbitbits.com/seedctl/installer/windows.ps1')))
+                  & ([scriptblock]::Create((irm 'https://orbitbits.com/seedctl/installer/windows.ps1'))) -Uninstall
                 {% endcomment %}
                 <code class="command-block">iex (irm {{ url_full }}{{ page.url }}windows.ps1)</code>
                 <button class="copy-btn" aria-label="Copy command">
