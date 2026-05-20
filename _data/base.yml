@@ -1,7 +1,7 @@
 # Base
 lang: en-US
 title:
-  text: orbitbits
+  text: rbitBits
 description: Tools that scale with you.
 email: contact.orbitbits@gmail.com
 github:
@@ -112,8 +112,8 @@ bootstrap:
 # Brand share SEO
 brand:
   share: "assets/images/orbitbits-logo-transparent-compact-white.png"
-  light: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-transparent-light.svg"
-  dark: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-transparent-dark.svg"
+  light: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/svg/site/orbitbits-transparent-light.svg"
+  dark: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/svg/site/orbitbits-transparent-dark.svg"
 
 # Socials links
 socials:
