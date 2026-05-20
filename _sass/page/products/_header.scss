@@ -4,7 +4,7 @@
   .main {
     .header {
       background: linear-gradient(to bottom, #04080d, transparent);
-      color: #23d5ab;
+      color: #26c7d9;
       padding: 6rem 12% 4rem;
       position: relative;
       overflow: hidden;
@@ -18,7 +18,7 @@
         position: absolute;
         bottom: 0; left: 0; right: 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(35, 213, 171, 0.3), transparent);
+        background: linear-gradient(90deg, transparent, rgba(38, 199, 217, 0.3), transparent);
       }
 
       .lead { color: #aab4bf; max-width: 600px; font-size: 1.15rem; }
@@ -56,7 +56,7 @@
 
     .title {
       color: #ffffff;
-      text-shadow: 0 0 20px rgba(35, 213, 171, 0.3);
+      text-shadow: 0 0 20px rgba(38, 199, 217, 0.3);
       margin-bottom: 0.5rem;
     }
   }

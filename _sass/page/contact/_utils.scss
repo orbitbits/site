@@ -29,16 +29,16 @@
     }
 
     .btn-code {
-      border: 1px solid rgba(35, 213, 171, 0.35) !important;
-      color: #23d5ab !important;
+      border: 1px solid rgba(38, 199, 217, 0.35) !important;
+      color: #26c7d9 !important;
       background: transparent;
       border-radius: 6px;
       transition: all 0.2s ease;
 
       &:hover {
-        background: rgba(35, 213, 171, 0.12) !important;
-        border-color: rgba(35, 213, 171, 0.6) !important;
-        color: #b8ffef !important;
+        background: rgba(38, 199, 217, 0.12) !important;
+        border-color: rgba(38, 199, 217, 0.6) !important;
+        color: #b3ebf2 !important;
         transform: scale(1.04);
       }
     }

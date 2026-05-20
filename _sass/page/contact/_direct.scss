@@ -12,8 +12,8 @@
         width: 0.52rem;
         height: 0.52rem;
         border-radius: 999px;
-        background: #23d5ab;
-        box-shadow: 0 0 8px rgba(35, 213, 171, 0.72);
+        background: #26c7d9;
+        box-shadow: 0 0 8px rgba(38, 199, 217, 0.72);
       }
 
       &-email {
@@ -21,7 +21,7 @@
         align-items: center;
         gap: 0.5rem;
         text-decoration: none !important;
-        color: #7eeed7;
+        color: #7fdfe7;
         font-weight: 600;
         transition: all 0.2s ease;
         border: 1px solid rgba(126, 238, 215, 0.2);
@@ -30,12 +30,12 @@
         width: fit-content;
 
         &:hover {
-          border: 1px solid #b8ffee57;
-          border-color: #b8ffee57;
+          border: 1px solid rgba(38, 199, 217, 0.34);
+          border-color: rgba(38, 199, 217, 0.34);
         }
 
         span:last-child {
-          color: #7eeed7;
+          color: #7fdfe7;
           font-weight: 500;
           transition: all 0.2s ease;
           &:hover {
@@ -46,8 +46,8 @@
 
       &__group {
         padding: 0.8rem 0.9rem;
-        border: 1px solid rgba(35, 213, 171, 0.14);
-        // background: rgba(35, 213, 171, 0.05);
+        border: 1px solid rgba(38, 199, 217, 0.14);
+        // background: rgba(38, 199, 217, 0.05);
         background: rgba(3,10,18,.34);
         border-radius: 0.75rem;
         margin-bottom: 0;
@@ -58,7 +58,7 @@
         letter-spacing: 0.07em;
         text-transform: uppercase;
         font-weight: 700;
-        color: #23d5ab;
+        color: #26c7d9;
         margin-bottom: 0.3rem;
       }
 
@@ -85,7 +85,7 @@
         width: 100%;
         padding: 0.5rem 0.75rem;
         border-radius: 0.58rem;
-        border: 1px solid rgba(35, 213, 171, 0.2) !important;
+        border: 1px solid rgba(38, 199, 217, 0.2) !important;
         background: hsla(0,0%,100%,.02) !important;
         text-decoration: none;
         color: #d3dee8 !important;
@@ -97,12 +97,12 @@
 
         i {
           font-size: 1.05rem;
-          color: #23d5ab;
+          color: #26c7d9;
         }
 
         &:hover {
-          border-color: rgba(35, 213, 171, 0.182) !important;
-          background: rgba(35, 213, 171, 0.125) !important;
+          border-color: rgba(38, 199, 217, 0.182) !important;
+          background: rgba(38, 199, 217, 0.125) !important;
           color: #f4faf9;
         }
       }
