@@ -85,13 +85,13 @@ google:
     enable: false
     id: # tracking id, e.g. "GL-XXXXXXX" (Google Analytics 4)
   apps_script:
-    app_web: "https://script.google.com/macros/s/AKfycbwVMkZ3PSZ0gaQVT4zEoa71o2jAxk4XvcMg6zOmpACaymI7-rDg_ehFhuK776Lc1zWIJA/exec"
+    app_web: "https://script.google.com/macros/s/AKfycbwgNliBK68KmVdBqXjxLJwExAL8pfLs-8MUncB0vLL2T-aFKXYcTUurpCANRlPH0rgwnw/exec"
   recaptcha:
-    pubkey: # ""
+    pubkey: # "6LejfvUsAAAAAIlrz2YwEnd0AtoZk_RdRi0D79LX"
 
 # Cloudflare
 cloudflare:
-  site_key: 0x4AAAAAACpe65JjyvNY7GHJ
+  site_key: "0x4AAAAAADTvfnXnkEi3WHE-"
 
 # Cookies
 cookies:
@@ -127,9 +127,9 @@ socials:
     - title: YouTube
       icon: "bi bi-youtube"
       url: https://youtube.com/@orbitbits
-    - title: X
-      icon: "bi bi-twitter-x"
-      url: https://x.com/orbitbits
+    - title: Bluesky
+      icon: "bi bi-bluesky"
+      url: https://socials.orbitbits.com
     - title: Facebook
       icon: "bi bi-facebook"
       url: https://facebook.com/orbitbits
