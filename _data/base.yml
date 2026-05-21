@@ -126,13 +126,13 @@ socials:
       url: https://gitlab.com/orbitbits
     - title: YouTube
       icon: "bi bi-youtube"
-      url: https://youtube.com/@orbitbits
+      url: https://youtube.com/@orbitbitshq
     - title: Facebook
       icon: "bi bi-facebook"
       url: https://facebook.com/orbitbits
     - title: Bluesky
       icon: "bi bi-bluesky"
-      url: https://socials.orbitbits.com
+      url: https://bsky.app/profile/orbitbits.com
     # - title: Instagram
     #   icon: "bi bi-instagram"
     #   url: https://instagram.com/orbitbits
