@@ -6,6 +6,7 @@
   backdrop-filter: blur(12px);
   background: color-mix(in srgb, rgba(10,15,20,.62), transparent 10%) !important;
   border-bottom: 1px solid color-mix(in srgb, #26c7d9, transparent 85%);
+  min-height: 60px;
 
   a {
     text-decoration: none !important;
