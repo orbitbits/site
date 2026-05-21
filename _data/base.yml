@@ -133,6 +133,6 @@ socials:
     - title: Facebook
       icon: "bi bi-facebook"
       url: https://facebook.com/orbitbits
-    - title: Instagram
-      icon: "bi bi-instagram"
-      url: https://instagram.com/orbitbits
+    # - title: Instagram
+    #   icon: "bi bi-instagram"
+    #   url: https://instagram.com/orbitbits
