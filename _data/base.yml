@@ -127,12 +127,12 @@ socials:
     - title: YouTube
       icon: "bi bi-youtube"
       url: https://youtube.com/@orbitbits
-    - title: Bluesky
-      icon: "bi bi-bluesky"
-      url: https://socials.orbitbits.com
     - title: Facebook
       icon: "bi bi-facebook"
       url: https://facebook.com/orbitbits
+    - title: Bluesky
+      icon: "bi bi-bluesky"
+      url: https://socials.orbitbits.com
     # - title: Instagram
     #   icon: "bi bi-instagram"
     #   url: https://instagram.com/orbitbits
