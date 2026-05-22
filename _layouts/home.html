@@ -34,12 +34,14 @@ script: [home.js, mouse.js]
             <p class="home__hero__badge">{{ home_data.badge }}</p>
             <p class="home__hero__eyebrow">Rust-native software for security, privacy, and operator control.</p>
             <h1 class="home__hero__title text-center text-xl-start">
-              Tools that protect your data, guard your secrets, and keep your workflow in command.
+              {% comment %} Tools that protect your data, guard your secrets, and keep your workflow in command. {% endcomment %}
+              Control your workflow. Protect your data.
             </h1>
             <p class="home__hero__subtitle text-center text-xl-start">
-              OrbitBits builds direct, practical, and inspectable tools for people who do not trust luck, hidden
+              {% comment %} OrbitBits builds direct, practical, and inspectable tools for people who do not trust luck, hidden
               state, or unnecessary abstraction. From secure data destruction to multichain wallet generation with
-              real entropy, everything is designed to stay fast, transparent, and scriptable.
+              real entropy, everything is designed to stay fast, transparent, and scriptable. {% endcomment %}
+              OrbitBits builds straightforward and practical tools. Everything is designed to remain fast, transparent, and scriptable.
             </p>
             <p class="home__hero__summary text-center text-xl-start">
               {{ home_data.headline }} {{ home_data.subheadline }}
