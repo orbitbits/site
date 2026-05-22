@@ -17,18 +17,6 @@ default:
     title: Principles
     icon: bi bi-stars
     enable: true
-  - label: Featured
-    href: "#featured"
-    aria_label: Featured
-    title: Featured
-    icon: bi bi-stars
-    enable: true
-  - label: All Products
-    href: "/products/"
-    aria_label: All Products
-    title: Discover our products
-    icon: "bi bi-box-seam-fill"
-    enable: true
   - label: Learn
     aria_label: Learn
     title: Learn
@@ -40,6 +28,12 @@ default:
         desc: News and tutorials.
         icon: bi bi-newspaper
         enable: false
+  - label: All Products
+    href: "/products/"
+    aria_label: All Products
+    title: Discover our products
+    icon: "bi bi-box-seam-fill"
+    enable: true
   - label: About OrbitBits
     href: "#about"
     aria_label: About OrbitBits
