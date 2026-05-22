@@ -1,7 +1,7 @@
 legal:
   enable: true
 error:
-  image: https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-light.svg
+  image: https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/svg/site/orbitbits-transparent-dark.svg
   title: "The page you’re looking for can’t be found."
   description:
   button:
