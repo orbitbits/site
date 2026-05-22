@@ -43,6 +43,7 @@ collections:
 
 exclude:
   - installers/ # IMPORTANT!!!
+  - _docs/tilder/model
   - __TUTORIALS__
   - temp/
   - tmp/

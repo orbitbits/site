@@ -1,35 +1,295 @@
 .home__announcement-modal {
-  background: rgba(10, 10, 16, 0.96);
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 16, 28, 0.98),
+      rgba(8, 10, 18, 0.98)
+    );
+
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 1.5rem;
-  backdrop-filter: blur(20px);
+
+  border-radius: 1.75rem;
+
+  backdrop-filter: blur(24px);
+
   color: white;
+
   box-shadow:
-    0 0 40px rgba(0, 0, 0, 0.5),
-    0 0 80px rgba(85, 120, 255, 0.08);
+    0 0 80px rgba(0, 0, 0, 0.6),
+    0 0 120px rgba(77, 132, 255, 0.12);
+
+  isolation: isolate;
+}
+
+.home__announcement-modal__close {
+  position: absolute;
+
+  top: 1.5rem;
+
+  right: 1.5rem;
+
+  z-index: 20;
+
+  opacity: 0.8;
+}
+
+.home__announcement-modal__grid {
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+
+  animation: orbitGridMove 20s linear infinite;
+
+  pointer-events: none;
+}
+
+.home__announcement-modal__halo {
+  position: absolute;
+
+  border-radius: 999px;
+
+  filter: blur(80px);
+
+  opacity: 0.22;
+
+  pointer-events: none;
+}
+
+.home__announcement-modal__halo--one {
+  width: 300px;
+  height: 300px;
+
+  background: #2563ff;
+
+  top: -120px;
+  left: -80px;
+}
+
+.home__announcement-modal__halo--two {
+  width: 240px;
+  height: 240px;
+
+  background: #4f8cff;
+
+  bottom: -100px;
+  right: -60px;
+}
+
+.home__announcement-modal__particles span {
+  position: absolute;
+
+  width: 10px;
+  height: 10px;
+
+  background: rgba(255,255,255,0.7);
+
+  border-radius: 2px;
+
+  box-shadow: 0 0 12px rgba(79, 140, 255, 0.9);
+
+  animation: orbitFloat 8s infinite ease-in-out;
+}
+
+.home__announcement-modal__particles span:nth-child(1) {
+  top: 20%;
+  left: 10%;
+}
+
+.home__announcement-modal__particles span:nth-child(2) {
+  top: 70%;
+  left: 80%;
+
+  animation-delay: 2s;
+}
+
+.home__announcement-modal__particles span:nth-child(3) {
+  top: 40%;
+  left: 60%;
+
+  animation-delay: 4s;
+}
+
+.home__announcement-modal__visual {
+  position: relative;
+
+  height: 100%;
+
+  min-height: 360px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 2rem;
+}
+
+.home__announcement-modal__image {
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+
+  border-radius: 3.5rem;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 0 30px rgba(0,0,0,0.45),
+    0 0 50px rgba(79,140,255,0.08);
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.home__announcement-modal__fallback {
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  border-radius: 1.25rem;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 5rem;
+
+  background: rgba(255,255,255,0.03);
+
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.home__announcement-modal__scanlines {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+
+  mix-blend-mode: overlay;
+
+  pointer-events: none;
+}
+
+.home__announcement-modal__content {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  height: 100%;
+
+  padding: 3rem;
 }
 
 .home__announcement-modal__eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+
   text-transform: uppercase;
+
   letter-spacing: 0.18em;
-  opacity: 0.7;
-  margin-bottom: 0.5rem;
+
+  opacity: 0.72;
+
+  margin-bottom: 0.75rem;
+}
+
+.home__announcement-modal__meta {
+  margin-bottom: 1rem;
+}
+
+.home__announcement-modal__version {
+  display: inline-flex;
+
+  padding: 0.35rem 0.75rem;
+
+  border-radius: 999px;
+
+  background: rgba(79,140,255,0.12);
+
+  border: 1px solid rgba(79,140,255,0.18);
+
+  font-size: 0.85rem;
 }
 
 .home__announcement-modal__title {
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  margin-bottom: 1rem;
 }
 
 .home__announcement-modal__text {
+  font-size: 1rem;
+
+  line-height: 1.8;
+
   opacity: 0.82;
-  line-height: 1.7;
+
+  max-width: 38ch;
 }
 
 .home__announcement-modal__actions {
   display: flex;
+
   gap: 1rem;
-  margin-top: 2rem;
+
   flex-wrap: wrap;
+
+  margin-top: 2rem;
+}
+
+@keyframes orbitGridMove {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(40px);
+  }
+}
+
+@keyframes orbitFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
 }

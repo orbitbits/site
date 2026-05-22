@@ -1,9 +1,10 @@
 product:
   enabled: true
-  key: tilder
-  version: 0.1.0
+  key: smog
+  version: 0.3.2
+  image: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-git.svg
   eyebrow: NEW PRODUCT
-  title: Tilder is now available
+  title: Smog is now available
   description: |
     Manage your HOME files and directories with symlinks and Git.
   url: /tilder/

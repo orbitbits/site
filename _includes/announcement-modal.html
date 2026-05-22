@@ -1,25 +1,101 @@
-<div class="modal fade" id="orbitAnnouncementModal" tabindex="-1" aria-labelledby="orbitAnnouncementModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+<div
+  class="modal fade"
+  id="orbitAnnouncementModal"
+  tabindex="-1"
+  aria-labelledby="orbitAnnouncementModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content home__announcement-modal">
-      <div class="modal-header border-0">
-        <div>
-          <p class="home__announcement-modal__eyebrow">{{ announcement_data.product.eyebrow }}</p>
-          <h2 id="orbitAnnouncementModalLabel" class="modal-title home__announcement-modal__title">
-            {{ announcement_data.product.title }}
-          </h2>
-        </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+
+      <div class="home__announcement-modal__grid"></div>
+
+      <div class="home__announcement-modal__halo home__announcement-modal__halo--one"></div>
+      <div class="home__announcement-modal__halo home__announcement-modal__halo--two"></div>
+
+      <div class="home__announcement-modal__particles">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-      <div class="modal-body">
-        <p class="home__announcement-modal__text">
-          {{ announcement_data.product.description }}
-        </p>
-        <div class="home__announcement-modal__actions">
-          <a href="{{ announcement_data.product.url }}" class="btn home__btn home__btn--primary">
-            Open Product
-          </a>
+
+      <button
+        type="button"
+        class="btn-close btn-close-white home__announcement-modal__close"
+        data-bs-dismiss="modal"
+        aria-label="Close"
+      ></button>
+
+      <div class="modal-body p-0">
+        <div class="row g-0 align-items-stretch">
+
+          <!-- LEFT -->
+          <div class="col-12 col-lg-5">
+            <div class="home__announcement-modal__visual">
+
+              {% if announcement_data.product.image %}
+                <img
+                  src="{{ announcement_data.product.image | relative_url }}"
+                  alt="{{ announcement_data.product.title }}"
+                  class="home__announcement-modal__image"
+                >
+              {% else %}
+                <div class="home__announcement-modal__fallback">
+                  <i class="bi bi-box-seam"></i>
+                </div>
+              {% endif %}
+
+              <div class="home__announcement-modal__scanlines"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-12 col-lg-7">
+            <div class="home__announcement-modal__content">
+
+              <p class="home__announcement-modal__eyebrow">
+                {{ announcement_data.product.eyebrow }}
+              </p>
+
+              <div class="home__announcement-modal__meta">
+                <span class="home__announcement-modal__version">
+                  v{{ announcement_data.product.version }}
+                </span>
+              </div>
+
+              <h2
+                id="orbitAnnouncementModalLabel"
+                class="home__announcement-modal__title"
+              >
+                {{ announcement_data.product.title }}
+              </h2>
+
+              <p class="home__announcement-modal__text">
+                {{ announcement_data.product.description }}
+              </p>
+
+              <div class="home__announcement-modal__actions">
+                <a
+                  href="{{ announcement_data.product.url }}"
+                  class="btn home__btn home__btn--primary"
+                >
+                  Open Product
+                </a>
+
+                <a
+                  href="/products/"
+                  class="btn home__btn home__btn--secondary"
+                >
+                  View Catalog
+                </a>
+              </div>
+
+            </div>
+          </div>
+
         </div>
       </div>
+
     </div>
   </div>
 </div>
