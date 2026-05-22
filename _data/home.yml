@@ -1,36 +1,47 @@
 badge: "Tools for everyone"
 headline: "Tools for individuals, teams, and organizations."
-subheadline: "OrbitBits provides accessible tools that simplify routines, automate tasks, solve real problems, and improve productivity across different contexts."
+subheadline: "OrbitBits provides accessible tools that simplify workflows, automate tasks, and improve productivity without sacrificing clarity or control."
+
 cta_primary:
   label: "Explore Products"
   href: "/products/"
+
 cta_secondary:
   label: "Contact Us"
   href: "/contact/"
+
 pillars:
   - title: "Fast"
-    text: "Tools optimized for quick setup and immediate practical use."
+    text: "Tools optimized for quick setup, native performance, and immediate practical use."
     icon: "bi bi-terminal"
+
   - title: "Modular"
-    text: "Composable building blocks that work independently or together."
+    text: "Composable building blocks that work independently or integrate naturally together."
     icon: "bi bi-gear-wide-connected"
+
   - title: "Easy to use"
-    text: "Designed for low friction, clear behavior, and maintainable adoption."
+    text: "Clear interfaces, low friction, and predictable behavior from the first command."
     icon: "bi bi-hand-thumbs-up"
+
   - title: "Ecosystem compatible"
-    text: "Built to integrate with varied stacks, workflows, and environments."
+    text: "Built to fit existing workflows, environments, and operational stacks."
     icon: "bi bi-boxes"
+
 about:
-  intro: "OrbitBits builds a unified ecosystem of tools for all types of users, from beginners to technical professionals."
-  mission: "Provide practical, lightweight, and composable tools that respect people's time and solve real problems."
+  intro: "OrbitBits is a growing ecosystem of focused tools designed around clarity, composability, and operator control."
+
+  mission: "Provide lightweight, composable, and dependable tools that respect people's time and stay close to real workflows."
+
   philosophy:
-    - "Software should solve real problems."
-    - "Tools should stay lightweight and focused."
-    - "Components should be composable."
+    - "Software should solve practical problems."
+    - "Tools should remain lightweight and focused."
+    - "Components should compose naturally."
     - "Developer time should always be respected."
+
   collaboration:
-    text: "We welcome ideas, feedback, and contributions from anyone interested in improving tools and documentation."
+    text: "OrbitBits welcomes feedback, ideas, and contributions from anyone interested in improving tools, workflows, and documentation."
+
     steps:
       - "Share feedback or suggestions"
       - "Report issues or improvement ideas"
-      - "Contribute directly if you want to collaborate technically"
+      - "Contribute directly to the ecosystem"

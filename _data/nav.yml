@@ -15,7 +15,7 @@ default:
     href: "#principles"
     aria_label: Principles
     title: Principles
-    icon: bi bi-stars
+    icon: bi bi-layers-fill
     enable: true
   - label: Learn
     aria_label: Learn
@@ -34,17 +34,17 @@ default:
     title: Discover our products
     icon: "bi bi-box-seam-fill"
     enable: true
-  - label: About OrbitBits
+  - label: About
     href: "#about"
-    aria_label: About OrbitBits
-    title: About OrbitBits
-    icon: bi bi-stars
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
     enable: true
   - label: Contact
     href: "/contact/"
     aria_label: Contact
     title: Contact
-    icon: bi bi-chat-square-text
+    icon: bi bi-chat-square-text-fill
     enable: true
 
 seedctl:
