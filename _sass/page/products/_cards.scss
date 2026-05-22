@@ -142,6 +142,32 @@
       padding: 0 0.15rem;
     }
 
+    .product-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: #8fe7ec;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-card__version {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.34rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid rgba(38, 199, 217, 0.22);
+      background: rgba(38, 199, 217, 0.08);
+      color: #8fe7ec;
+    }
+
+    .product-card__meta-label {
+      color: #8f9fad;
+    }
+
     .product-card__title {
       margin: 0;
       color: #f4faf9;

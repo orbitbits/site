@@ -7,6 +7,8 @@ script: [products.js, mouse.js]
 ---
 
 {% include assign.liquid %}
+{% assign published_products = site.pages | where: "category", "products" | where: "published", true | sort: "order" %}
+{% assign published_count = published_products | size %}
 
 {% comment %} MOUSE EFFECTS {% endcomment %}
 <div id="snake-bits"></div>
@@ -20,11 +22,91 @@ script: [products.js, mouse.js]
 <main class="main">
   <div class="products">
     <section class="header">
-      <div class="row align-items-center mb-5 reveal">
-        <div class="col-12 col-md-7">
-          <h1 class="display-3 fw-bold title">High-End Solutions</h1>
-          <p class="lead">We bridge the gap between complex automation and intuitive user experience. Explore our range of professional tools.</p>
-          <div class="mx-auto mx-md-0 border-top border-3 w-25 pt-2 card-border-description mb-4"></div>
+      <div class="container-xxl">
+        <div class="row align-items-center g-4 g-xl-5 mb-5">
+          <div class="col-12 col-xl-7">
+            <div class="header__content reveal">
+              <p class="header__eyebrow">OrbitBits Product Line</p>
+              <h1 class="display-2 fw-bold title">Security-minded tools built to outlast shortcuts.</h1>
+              <p class="lead">
+                OrbitBits delivers Rust software for people who want direct execution, practical automation, and clear
+                ownership over sensitive workflows. Explore products for secure deletion, multichain wallet generation,
+                and reproducible environment control.
+              </p>
+              <p class="header__support">
+                We bridge the gap between high-trust engineering and approachable workflows, keeping the power of native
+                CLIs without hiding the details that matter when recovery costs, secrets, or machine state are on the line.
+              </p>
+              <div class="header__actions">
+                <a class="btn products__btn products__btn--primary" href="#portfolio">Explore Products</a>
+                <a
+                  class="btn products__btn products__btn--secondary"
+                  href="{{ base_data.github.organization.repositories }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Repositories
+                </a>
+              </div>
+              <div class="header__stats">
+                <article class="header__stat">
+                  <span class="header__stat__value">{{ published_count }}</span>
+                  <span class="header__stat__label">public products available now</span>
+                </article>
+                <article class="header__stat">
+                  <span class="header__stat__value">Rust</span>
+                  <span class="header__stat__label">native performance across the portfolio</span>
+                </article>
+                <article class="header__stat">
+                  <span class="header__stat__value">CLI</span>
+                  <span class="header__stat__label">interfaces designed for automation and precision</span>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-5">
+            <aside class="header__panel reveal reveal-delay-1">
+              <div class="header__panel__head">
+                <div>
+                  <p class="header__panel__label">Why OrbitBits</p>
+                  <h2 class="header__panel__title">Built for operators who do not trust luck.</h2>
+                </div>
+                <span class="header__panel__chip">Open organization</span>
+              </div>
+
+              <div class="header__panel__grid">
+                <article class="header__panel__item">
+                  <i class="bi bi-shield-check"></i>
+                  <div>
+                    <h3>Security first</h3>
+                    <p>Protective defaults, explicit execution, and toolchains that stay understandable under pressure.</p>
+                  </div>
+                </article>
+                <article class="header__panel__item">
+                  <i class="bi bi-coin"></i>
+                  <div>
+                    <h3>Crypto-focused tooling</h3>
+                    <p>Wallet generation and related workflows that treat entropy, control, and repeatability seriously.</p>
+                  </div>
+                </article>
+                <article class="header__panel__item">
+                  <i class="bi bi-terminal"></i>
+                  <div>
+                    <h3>CLI-native by design</h3>
+                    <p>Direct interfaces that fit automation, scripts, and users who prefer precision over ceremony.</p>
+                  </div>
+                </article>
+                <article class="header__panel__item">
+                  <i class="bi bi-boxes"></i>
+                  <div>
+                    <h3>Growing ecosystem</h3>
+                    <p>Independent products, shared philosophy, and a portfolio that expands without losing its shape.</p>
+                  </div>
+                </article>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
 
@@ -32,38 +114,77 @@ script: [products.js, mouse.js]
     </section>
 
     <section class="container mb-5 py-5">
+      <div class="hero hero--inline reveal">
+        <span class="hero__badge">Core Principles</span>
+        <h2 class="hero__title">What stays consistent across every OrbitBits product.</h2>
+        <p class="hero__subtitle">
+          The portfolio changes, but the standards stay stable: respect operator intent, keep behavior inspectable, and
+          turn complex work into controlled execution.
+        </p>
+      </div>
       <div class="row g-4 justify-content-center">
         <div class="col-md-4 reveal">
           <div class="philosophy-card">
             <i class="bi bi-shield-lock"></i>
             <h3>Security First</h3>
-            <p>Every tool we build is designed with a uncompromising focus on data integrity and user privacy.</p>
+            <p>Every product is shaped around data integrity, operational trust, and privacy-conscious behavior from the start.</p>
           </div>
         </div>
         <div class="col-md-4 reveal">
           <div class="philosophy-card">
             <i class="bi bi-cpu"></i>
             <h3>Native Performance</h3>
-            <p>Leveraging powerful languages like Rust to ensure speed, efficiency, and reliability in every binary.</p>
+            <p>Rust gives the portfolio fast startup, reliable binaries, and the kind of performance serious command-line work demands.</p>
           </div>
         </div>
         <div class="col-md-4 reveal">
           <div class="philosophy-card">
             <i class="bi bi-magic"></i>
             <h3>Seamless UX</h3>
-            <p>Complexity should be under the hood. Our interfaces are crafted for effortless interaction and clarity.</p>
+            <p>Complexity belongs under the hood. Interfaces stay direct, teachable, and ready for both humans and automation.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="container section px-lg-5 reveal">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-4">
+          <article class="products__lane h-100">
+            <span class="products__lane__step">01</span>
+            <h3>Protect what should disappear</h3>
+            <p>
+              Tools like <code>smog</code> exist for workflows where simple deletion is not enough and recoverability is a real risk.
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-4">
+          <article class="products__lane h-100">
+            <span class="products__lane__step">02</span>
+            <h3>Generate what must begin clean</h3>
+            <p>
+              Tools like <code>SeedCTL</code> focus on multichain wallet generation with real entropy and reproducible execution paths.
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-4">
+          <article class="products__lane h-100">
+            <span class="products__lane__step">03</span>
+            <h3>Control the environment around it</h3>
+            <p>
+              OrbitBits also invests in reproducible machine state, dotfile workflows, and ecosystem tooling that supports daily operators.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <section class="container section section-anchor px-lg-5">
+    <section id="portfolio" class="container section section-anchor px-lg-5">
       <div class="hero hero--inline text-md-start reveal">
         <span class="hero__badge reveal">Portfolio</span>
         <h2 class="hero__title reveal">Public tools & Initiatives</h2>
         <p class="hero__subtitle ms-md-0 reveal">
-          A curated collection of our tools, practical utilities, and technical experiments.
+          A curated collection of our practical tools, security utilities, and technical experiments ready for real workflows.
         </p>
       </div>
     </section>
@@ -71,89 +192,129 @@ script: [products.js, mouse.js]
   <section class="container content px-lg-5">
     <div class="row g-4 mb-5 product-grid">
 
-      {% assign all_pages = site.pages | sort: "order" %}
-      {% for item in all_pages %}
-        {% if item.category == "products" and item.published == true %}
-          {% unless item.url == "/products/" or item.url == "/products/index.html" %}
+      {% for item in published_products %}
+        {% unless item.url == "/products/" or item.url == "/products/index.html" %}
+          {% assign url_parts = item.url | split: "/" %}
+          {% assign product_name = url_parts[1] %}
+          {% assign latest_version = "" %}
+          {% for version in products_data.versions %}
+            {% if version.name == product_name %}
+              {% assign latest_version = version.version %}
+            {% endif %}
+          {% endfor %}
 
-            <div class="col-lg-6 col-xl-4 reveal">
-              <article class="product-card h-100">
-                <a href="{{ item.url | relative_url }}" class="product-card__main text-decoration-none">
-                  <div class="product-card__brand">
-                    <div class="product-card__logo-wrapper">
-                      {% if item.banner %}
-                        <img src="{{ item.banner | relative_url }}" alt="{{ item.title }}" class="img-fluid product-card__logo card-logo--{{ item.slug }}">
-                      {% else %}
-                        <i class="bi bi-box-seam product-card__fallback-icon"></i>
-                      {% endif %}
-                    </div>
-                    <span class="product-card__launch">
-                      <i class="bi bi-arrow-up-right"></i>
-                    </span>
+          <div class="col-lg-6 col-xl-4 reveal">
+            <article class="product-card h-100">
+              <a href="{{ item.url | relative_url }}" class="product-card__main text-decoration-none">
+                <div class="product-card__brand">
+                  <div class="product-card__logo-wrapper">
+                    {% if item.banner %}
+                      <img src="{{ item.banner | relative_url }}" alt="{{ item.title }}" class="img-fluid product-card__logo card-logo--{{ item.slug }}">
+                    {% else %}
+                      <i class="bi bi-box-seam product-card__fallback-icon"></i>
+                    {% endif %}
                   </div>
-
-                  <div class="product-card__content">
-                    <h3 class="product-card__title">
-                      {{ item.title }}
-                    </h3>
-                    <p class="product-card__description">
-                      {{ item.description | default: "Click to learn more about this product." | truncate: 80 }}
-                    </p>
-                  </div>
-
-                  <div class="product-card__tags">
-                    {% for tag in item.tags %}
-                    <span class="badge rounded-pill card-badge">
-                      {{ tag }}
-                    </span>
-                    {% endfor %}
-                  </div>
-                </a>
-
-                <a href="{{ item.url | append: docs_url | relative_url }}" class="product-card__docs text-decoration-none">
-                  <span class="product-card__docs-label">
-                    <i class="bi bi-journal-code"></i>Documentation
+                  <span class="product-card__launch">
+                    <i class="bi bi-arrow-up-right"></i>
                   </span>
-                  <i class="bi bi-arrow-right product-card__docs-icon"></i>
-                </a>
-              </article>
-            </div>
+                </div>
 
-          {% endunless %}
-        {% endif %}
+                <div class="product-card__content">
+                  <div class="product-card__meta">
+                    {% if latest_version != "" %}
+                      <span class="product-card__version">v{{ latest_version }}</span>
+                    {% else %}
+                      <span class="product-card__version">public</span>
+                    {% endif %}
+                    <span class="product-card__meta-label">Rust CLI</span>
+                  </div>
+                  <h3 class="product-card__title">
+                    {{ item.title }}
+                  </h3>
+                  <p class="product-card__description">
+                    {{ item.description | default: "Click to learn more about this product." | truncate: 120 }}
+                  </p>
+                </div>
+
+                <div class="product-card__tags">
+                  {% for tag in item.tags %}
+                  <span class="badge rounded-pill card-badge">
+                    {{ tag }}
+                  </span>
+                  {% endfor %}
+                </div>
+              </a>
+
+              <a href="{{ item.url | append: docs_url | relative_url }}" class="product-card__docs text-decoration-none">
+                <span class="product-card__docs-label">
+                  <i class="bi bi-journal-code"></i>Documentation
+                </span>
+                <i class="bi bi-arrow-right product-card__docs-icon"></i>
+              </a>
+            </article>
+          </div>
+
+        {% endunless %}
       {% endfor %}
     </div>
   </section>
 
   <section class="container section reveal">
-    <div class="roadmap">
-      <h3 class="reveal">Roadmap</h3>
-      <ul class="reveal">
-        {% for item in products_data.roadmap %}
-          <li>{{ item }}</li>
-        {% endfor %}
-      </ul>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-12 col-lg-6">
+        <div class="roadmap h-100">
+          <p class="roadmap__eyebrow">Roadmap</p>
+          <h3 class="reveal">Where the orbit expands next</h3>
+          <p class="roadmap__lead reveal">
+            OrbitBits is growing toward a broader ecosystem of tools that reduce friction without diluting control.
+          </p>
+          <ul class="reveal">
+            {% for item in products_data.roadmap %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="roadmap roadmap--soft h-100">
+          <p class="roadmap__eyebrow">Value Delivered</p>
+          <h3 class="reveal">How we help serious workflows move faster</h3>
+          <p class="roadmap__lead reveal">
+            The practical value is always the same: less guesswork, more confidence, and tools that become assets instead of overhead.
+          </p>
+          <ul class="list">
+            {% for highlight in products_data.highlights %}
+            <li class="list__item">
+              <h3>{{ highlight.title }}</h3>
+              <p>{{ highlight.text }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="container">
-    <div class="row align-items-center g-6">
-      <div class="col-12 col-lg-6">
-        <h2 class="section__title reveal">How we help everyone</h2>
-        <p class="section__lead reveal">
-          We focus on practical outcomes: less manual effort, clearer tools, and
-          better daily productivity for different types of users.
-        </p>
-      </div>
-      <div class="col-12 col-lg-6">
-        <ul class="list">
-          {% for highlight in products_data.highlights %}
-          <li class="list__item">
-            <h3>{{ highlight.title }}</h3>
-            <p>{{ highlight.text }}</p>
-          </li>
-          {% endfor %}
-        </ul>
+  <section class="container section reveal">
+    <div class="products__cta">
+      <p class="products__cta__eyebrow">Need the bigger picture?</p>
+      <h2>Explore the organization behind the products.</h2>
+      <p>
+        Browse repositories, releases, and supporting material to see how the OrbitBits ecosystem is evolving across security,
+        privacy, crypto, and operator-focused tooling.
+      </p>
+      <div class="products__cta__actions">
+        <a
+          class="btn products__btn products__btn--primary"
+          href="{{ base_data.github.organization.repositories }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Repositories
+        </a>
+        <a class="btn products__btn products__btn--secondary" href="{{ '/contact/' | relative_url }}">
+          Contact OrbitBits
+        </a>
       </div>
     </div>
   </section>

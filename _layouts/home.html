@@ -5,6 +5,8 @@ script: [home.js, mouse.js]
 ---
 
 {% include assign.liquid %}
+{% assign published_products = site.pages | where: "category", "products" | where: "published", true | sort: "order" %}
+{% assign published_count = published_products | size %}
 
 <!-- Preloader -->
 {% include preloader.html class="preloader-home" type="spinner" %}
@@ -24,24 +26,182 @@ script: [home.js, mouse.js]
     </div>
 
     <section class="container home__hero section-anchor" data-reveal>
-      <p class="home__hero__badge">{{ home_data.badge }}</p>
-      <h1 class="home__hero__title text-center">{{ home_data.headline }}</h1>
-      <p class="home__hero__subtitle text-center">{{ home_data.subheadline }}</p>
-      <div class="home__hero__actions">
-        {%- if home_data.cta_primary.href -%}
-        <a class="btn home__btn home__btn--primary" href="{{ home_data.cta_primary.href | relative_url }}">
-          {{ home_data.cta_primary.label }}
-        </a>
-        {%- endif -%}
-        {%- if home_data.cta_secondary.href -%}
-          <a class="btn home__btn home__btn--secondary" href="{{ home_data.cta_secondary.href | relative_url }}">
-            {{ home_data.cta_secondary.label }}
-          </a>
-        {%- endif -%}
+      <div class="row align-items-center g-4 g-xl-5">
+        <div class="col-12 col-xl-7">
+          <div class="home__hero__content">
+            <p class="home__hero__badge">{{ home_data.badge }}</p>
+            <p class="home__hero__eyebrow">Rust-native software for security, privacy, and operator control.</p>
+            <h1 class="home__hero__title text-center text-xl-start">
+              Tools that protect your data, guard your secrets, and keep your workflow in command.
+            </h1>
+            <p class="home__hero__subtitle text-center text-xl-start">
+              OrbitBits builds direct, practical, and inspectable tools for people who do not trust luck, hidden
+              state, or unnecessary abstraction. From secure data destruction to multichain wallet generation with
+              real entropy, everything is designed to stay fast, transparent, and scriptable.
+            </p>
+            <p class="home__hero__summary text-center text-xl-start">
+              {{ home_data.headline }} {{ home_data.subheadline }}
+            </p>
+            <div class="home__hero__actions justify-content-center justify-content-xl-start">
+              {%- if home_data.cta_primary.href -%}
+              <a class="btn home__btn home__btn--primary" href="{{ home_data.cta_primary.href | relative_url }}">
+                {{ home_data.cta_primary.label }}
+              </a>
+              {%- endif -%}
+              {%- if home_data.cta_secondary.href -%}
+                <a class="btn home__btn home__btn--secondary" href="{{ home_data.cta_secondary.href | relative_url }}">
+                  {{ home_data.cta_secondary.label }}
+                </a>
+              {%- endif -%}
+              <a
+                class="btn home__btn home__btn--ghost"
+                href="{{ base_data.github.organization.repositories }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Browse GitHub
+              </a>
+            </div>
+            <div class="home__hero__metrics">
+              <article class="home__metric" data-reveal>
+                <span class="home__metric__value">{{ published_count }}</span>
+                <span class="home__metric__label">Public products already shipping</span>
+              </article>
+              <article class="home__metric" data-reveal>
+                <span class="home__metric__value">Rust</span>
+                <span class="home__metric__label">Native performance and predictable binaries</span>
+              </article>
+              <article class="home__metric" data-reveal>
+                <span class="home__metric__value">CLI</span>
+                <span class="home__metric__label">Built for automation, reproducibility, and depth</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-xl-5">
+          <aside class="home__hero__panel" data-reveal>
+            <div class="home__hero__panel-head">
+              <div>
+                <p class="home__hero__panel-label">Inside The Orbit</p>
+                <h2 class="home__hero__panel-title">A tighter stack for sensitive workflows.</h2>
+              </div>
+              <span class="home__hero__panel-chip">{{ published_count }} live products</span>
+            </div>
+
+            <div class="home__orbit-list">
+              <article class="home__orbit-item">
+                <span class="home__orbit-item__icon"><i class="bi bi-shield-lock"></i></span>
+                <div>
+                  <h3>Security by design</h3>
+                  <p>Explicit behavior, native execution, and workflows made for people who inspect what they run.</p>
+                </div>
+              </article>
+              <article class="home__orbit-item">
+                <span class="home__orbit-item__icon"><i class="bi bi-stars"></i></span>
+                <div>
+                  <h3>Entropy that matters</h3>
+                  <p>Crypto tooling focused on wallet generation and execution paths that respect determinism and control.</p>
+                </div>
+              </article>
+              <article class="home__orbit-item">
+                <span class="home__orbit-item__icon"><i class="bi bi-terminal-dash"></i></span>
+                <div>
+                  <h3>Unix-minded CLI flow</h3>
+                  <p>Composable commands, practical output, and interfaces that stay close to real operator habits.</p>
+                </div>
+              </article>
+              <article class="home__orbit-item">
+                <span class="home__orbit-item__icon"><i class="bi bi-boxes"></i></span>
+                <div>
+                  <h3>Ecosystem thinking</h3>
+                  <p>Independent tools that still fit together, so your stack grows without turning into a maze.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="home__hero__panel-footer">
+              <p>
+                Bits that orbit in sync: software that protects your data, stores your secrets,
+                and helps organize your digital universe without compromise.
+              </p>
+              <a
+                href="{{ '/products/' | relative_url }}"
+                class="home__hero__panel-link"
+              >
+                Explore the product line <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="container home__section" data-reveal>
+      <div class="home__trust-band">
+        <article class="home__trust-band__item" data-reveal>
+          <span class="home__trust-band__label">Built for</span>
+          <strong>Security, privacy, and crypto operations</strong>
+        </article>
+        <article class="home__trust-band__item" data-reveal>
+          <span class="home__trust-band__label">Approach</span>
+          <strong>Direct tools, sharp boundaries, minimal ceremony</strong>
+        </article>
+        <article class="home__trust-band__item" data-reveal>
+          <span class="home__trust-band__label">Philosophy</span>
+          <strong>Every bit matters when trust and recovery costs are real</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="container home__section" data-reveal>
+      <div class="home__section-head text-center text-lg-start">
+        <p class="home__hero__badge">High-Trust Use Cases</p>
+        <h2 class="home__section__title">Built for the moments where shortcuts are too expensive.</h2>
+        <p class="home__section__lead">
+          OrbitBits is not trying to be generic. The portfolio is shaped around workflows where precision, repeatability,
+          and operator trust have visible consequences.
+        </p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-12 col-lg-4">
+          <article class="home__card h-100" data-reveal>
+            <i class="bi bi-incognito home__card__icon"></i>
+            <h2 class="home__card__title">Data Sanitization</h2>
+            <p class="home__card__text">
+              Destroy sensitive information with explicit overwrite workflows instead of relying on deletion theater.
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-4">
+          <article class="home__card h-100" data-reveal>
+            <i class="bi bi-coin home__card__icon"></i>
+            <h2 class="home__card__title">Wallet Generation</h2>
+            <p class="home__card__text">
+              Generate multichain wallets with real entropy and a CLI flow that stays auditable from start to finish.
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-4">
+          <article class="home__card h-100" data-reveal>
+            <i class="bi bi-folder-symlink home__card__icon"></i>
+            <h2 class="home__card__title">Environment Control</h2>
+            <p class="home__card__text">
+              Manage home-state, dotfiles, and reproducible machine setup with the same rigor applied to code.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container home__section" data-reveal>
+      <div class="home__section-head text-center text-lg-start">
+        <p class="home__hero__badge">OrbitBits Principles</p>
+        <h2 class="home__section__title">Why the ecosystem feels predictable under pressure.</h2>
+        <p class="home__section__lead">
+          The goal is not to look advanced. The goal is to behave well when workflows become sensitive, repetitive, or hard to trust.
+        </p>
+      </div>
       <div class="row g-4 justify-content-center">
         {% for pillar in home_data.pillars %}
         <div class="col-12 col-md-6 col-lg-3">
@@ -55,25 +215,112 @@ script: [home.js, mouse.js]
       </div>
     </section>
 
+    <section class="container home__section" data-reveal>
+      <div class="home__section-head text-center text-lg-start">
+        <p class="home__hero__badge">Featured Products</p>
+        <h2 class="home__section__title">Software already shipping for real operators.</h2>
+        <p class="home__section__lead">
+          Each product is meant to stand on its own: clear positioning, practical documentation, and direct paths to source and usage.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        {% for item in published_products %}
+          {% assign url_parts = item.url | split: "/" %}
+          {% assign product_name = url_parts[1] %}
+          {% assign latest_version = "" %}
+          {% for version in products_data.versions %}
+            {% if version.name == product_name %}
+              {% assign latest_version = version.version %}
+            {% endif %}
+          {% endfor %}
+          <div class="col-12 col-lg-6">
+            <article class="home__product-card h-100" data-reveal>
+              <div class="home__product-card__media">
+                {% if item.banner %}
+                  <img src="{{ item.banner | relative_url }}" alt="{{ item.title }} banner" class="home__product-card__image">
+                {% else %}
+                  <div class="home__product-card__fallback">
+                    <i class="bi bi-box-seam"></i>
+                  </div>
+                {% endif %}
+                <span class="home__product-card__launch">
+                  <i class="bi bi-arrow-up-right"></i>
+                </span>
+              </div>
+
+              <div class="home__product-card__body">
+                <div class="home__product-card__meta">
+                  <span>{{ item.title }}</span>
+                  {% if latest_version != "" %}
+                    <span>v{{ latest_version }}</span>
+                  {% else %}
+                    <span>Public</span>
+                  {% endif %}
+                </div>
+                <h3 class="home__product-card__title">{{ item.title }}</h3>
+                <p class="home__product-card__description">
+                  {{ item.description | default: "Click to learn more about this product." }}
+                </p>
+
+                <div class="home__product-card__tags">
+                  {% for tag in item.tags limit: 4 %}
+                  <span>{{ tag }}</span>
+                  {% endfor %}
+                </div>
+
+                <div class="home__product-card__actions">
+                  <a href="{{ item.url | relative_url }}" class="home__product-card__link">
+                    Product page <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <a href="{{ item.url | append: docs_url | relative_url }}" class="home__product-card__link home__product-card__link--muted">
+                    Documentation <i class="bi bi-journal-code"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
     {% comment %} ABOUT {% endcomment %}
 
     <section id="about" class="container page__section section-anchor" data-reveal>
-      <div class="page__hero page__hero--inline">
-        <p class="page__hero__badge">About OrbitBits</p>
-        <h2 class="page__hero__title">A unified ecosystem of practical tools.</h2>
-        <p class="page__hero__subtitle">{{ home_data.about.intro }}</p>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-7">
+          <div class="page__hero page__hero--inline text-center text-lg-start">
+            <p class="page__hero__badge">About OrbitBits</p>
+            <h2 class="page__hero__title">An ecosystem for people who do not trust chance.</h2>
+            <p class="page__hero__subtitle">
+              {{ home_data.about.intro }} We build software for security-minded users who want sharp tools, reliable
+              workflows, and clear ownership over what happens to their data and systems.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <article class="page__card home__quote-card h-100" data-reveal>
+            <p class="home__quote-card__label">OrbitBits Positioning</p>
+            <blockquote class="home__quote-card__quote">
+              Bits that orbit in perfect sync. We build tools that protect data, guard secrets, and organize the digital
+              universe with Rust precision and Unix philosophy in the DNA.
+            </blockquote>
+            <p class="page__card__text mb-0">
+              That idea guides the way the organization ships software: less noise, more control, and no compromise on clarity.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="container page__section" data-reveal>
-      <article class="page__card">
-        <h3 class="page__card__title">Mission</h3>
-        <p class="page__card__text">{{ home_data.about.mission }}</p>
-      </article>
-    </section>
-
-    <section class="container page__section" data-reveal>
       <div class="row g-4">
+        <div class="col-12">
+          <article class="page__card" data-reveal>
+            <h3 class="page__card__title">Mission</h3>
+            <p class="page__card__text">{{ home_data.about.mission }}</p>
+          </article>
+        </div>
         <div class="col-12 col-lg-6">
           <article class="page__card h-100" data-reveal>
             <h3 class="page__card__title">Philosophy</h3>
@@ -101,10 +348,11 @@ script: [home.js, mouse.js]
     {% comment %} REPOSITORIES {% endcomment %}
     <section class="container home__section" data-reveal>
       <div class="home__cta">
+        <p class="home__cta__eyebrow">Open organization, expanding catalog</p>
         <h2>See all public work</h2>
         <p>
-          Visit the OrbitBits repositories to track releases, roadmap updates, and
-          collaboration opportunities.
+          Visit the OrbitBits repositories to track releases, roadmap updates, product pages,
+          and collaboration opportunities across the organization.
         </p>
         <a
           class="btn home__btn home__btn--primary"
