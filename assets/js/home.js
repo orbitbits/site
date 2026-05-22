@@ -34,6 +34,18 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("effects-lite");
   }
 
+  const homeCarouselEl = document.querySelector("#homeFeaturedCarousel");
+
+  if (homeCarouselEl && window.bootstrap?.Carousel) {
+    window.bootstrap.Carousel.getOrCreateInstance(homeCarouselEl, {
+      interval: reduceEffects ? false : 5200,
+      ride: reduceEffects ? false : "carousel",
+      pause: "hover",
+      touch: true,
+      wrap: true,
+    });
+  }
+
   // ================= REVEAL ON SCROLL =================
 
   let revealElements = Array.from(document.querySelectorAll("[data-reveal]"));

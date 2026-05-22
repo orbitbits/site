@@ -7,6 +7,8 @@ script: [home.js, mouse.js]
 {% include assign.liquid %}
 {% assign published_products = site.pages | where: "category", "products" | where: "published", true | sort: "order" %}
 {% assign published_count = published_products | size %}
+{% assign carousel_products = site.pages | where: "category", "products" | where: "published", true | where: "carousel", true | sort: "order" %}
+{% assign carousel_count = carousel_products | size %}
 
 <!-- Preloader -->
 {% include preloader.html class="preloader-home" type="spinner" %}
@@ -215,74 +217,135 @@ script: [home.js, mouse.js]
       </div>
     </section>
 
+    {% if carousel_count > 0 %}
     <section class="container home__section" data-reveal>
       <div class="home__section-head text-center text-lg-start">
-        <p class="home__hero__badge">Featured Products</p>
-        <h2 class="home__section__title">Software already shipping for real operators.</h2>
+        <p class="home__hero__badge">Featured Orbit</p>
+        <h2 class="home__section__title">A rotating signal from the products that define the ecosystem.</h2>
         <p class="home__section__lead">
-          Each product is meant to stand on its own: clear positioning, practical documentation, and direct paths to source and usage.
+          Not every tool needs the spotlight here. This sequence highlights the flagship releases that best express the
+          OrbitBits philosophy right now, while the full catalog stays on the products page.
         </p>
       </div>
 
-      <div class="row g-4">
-        {% for item in published_products %}
-          {% assign url_parts = item.url | split: "/" %}
-          {% assign product_name = url_parts[1] %}
-          {% assign latest_version = "" %}
-          {% for version in products_data.versions %}
-            {% if version.name == product_name %}
-              {% assign latest_version = version.version %}
-            {% endif %}
-          {% endfor %}
-          <div class="col-12 col-lg-6">
-            <article class="home__product-card h-100" data-reveal>
-              <div class="home__product-card__media">
-                {% if item.banner %}
-                  <img src="{{ item.banner | relative_url }}" alt="{{ item.title }} banner" class="home__product-card__image">
-                {% else %}
-                  <div class="home__product-card__fallback">
-                    <i class="bi bi-box-seam"></i>
-                  </div>
-                {% endif %}
-                <span class="home__product-card__launch">
-                  <i class="bi bi-arrow-up-right"></i>
-                </span>
-              </div>
-
-              <div class="home__product-card__body">
-                <div class="home__product-card__meta">
-                  <span>{{ item.title }}</span>
-                  {% if latest_version != "" %}
-                    <span>v{{ latest_version }}</span>
-                  {% else %}
-                    <span>Public</span>
-                  {% endif %}
-                </div>
-                <h3 class="home__product-card__title">{{ item.title }}</h3>
-                <p class="home__product-card__description">
-                  {{ item.description | default: "Click to learn more about this product." }}
-                </p>
-
-                <div class="home__product-card__tags">
-                  {% for tag in item.tags limit: 4 %}
-                  <span>{{ tag }}</span>
-                  {% endfor %}
-                </div>
-
-                <div class="home__product-card__actions">
-                  <a href="{{ item.url | relative_url }}" class="home__product-card__link">
-                    Product page <i class="bi bi-arrow-right"></i>
-                  </a>
-                  <a href="{{ item.url | append: docs_url | relative_url }}" class="home__product-card__link home__product-card__link--muted">
-                    Documentation <i class="bi bi-journal-code"></i>
-                  </a>
-                </div>
-              </div>
-            </article>
+      <div class="home__showcase">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-xl-4">
+            <div class="home__showcase__intro" data-reveal>
+              <p class="home__showcase__eyebrow">Autonomous showcase</p>
+              <h3>Flagship tools, surfaced at the right moment.</h3>
+              <p>
+                Each rotation brings forward a product page, a documentation path, and a practical reason the tool exists.
+                It is a fast way to understand the best of OrbitBits before diving into the full portfolio.
+              </p>
+              <ul class="home__showcase__notes">
+                <li>Only products marked with <code>carousel: true</code> appear here.</li>
+                <li>The full product catalog remains centralized in <a href="{{ '/products/' | relative_url }}">Products</a>.</li>
+                <li>Slides rotate automatically, but each one links directly into deeper material.</li>
+              </ul>
+            </div>
           </div>
-        {% endfor %}
+
+          <div class="col-12 col-xl-8">
+            <div
+              id="homeFeaturedCarousel"
+              class="carousel slide carousel-fade home__carousel"
+              data-bs-touch="true"
+            >
+              <div class="carousel-indicators home__carousel__indicators">
+                {% for item in carousel_products %}
+                  <button
+                    type="button"
+                    data-bs-target="#homeFeaturedCarousel"
+                    data-bs-slide-to="{{ forloop.index0 }}"
+                    class="{% if forloop.first %}active{% endif %}"
+                    {% if forloop.first %}aria-current="true"{% endif %}
+                    aria-label="Show {{ item.title }}"
+                  >
+                    <span class="home__carousel__indicator-name">{{ item.title }}</span>
+                    <span class="home__carousel__indicator-bar" aria-hidden="true"></span>
+                  </button>
+                {% endfor %}
+              </div>
+
+              <div class="carousel-inner">
+                {% for item in carousel_products %}
+                  {% assign url_parts = item.url | split: "/" %}
+                  {% assign product_name = url_parts[1] %}
+                  {% assign latest_version = "" %}
+                  {% for version in products_data.versions %}
+                    {% if version.name == product_name %}
+                      {% assign latest_version = version.version %}
+                    {% endif %}
+                  {% endfor %}
+                  <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <article class="home__carousel__frame">
+                      <div class="home__carousel__grid"></div>
+                      <div class="home__carousel__halo home__carousel__halo--one"></div>
+                      <div class="home__carousel__halo home__carousel__halo--two"></div>
+
+                      <div class="home__carousel__content">
+                        <div class="home__carousel__meta">
+                          <span class="home__carousel__meta-badge">Featured product</span>
+                          {% if latest_version != "" %}
+                            <span class="home__carousel__meta-version">v{{ latest_version }}</span>
+                          {% endif %}
+                        </div>
+
+                        <h3 class="home__carousel__title">{{ item.title }}</h3>
+                        <p class="home__carousel__description">
+                          {{ item.description | default: "Click to learn more about this product." }}
+                        </p>
+
+                        <div class="home__carousel__tags">
+                          {% for tag in item.tags limit: 4 %}
+                          <span>{{ tag }}</span>
+                          {% endfor %}
+                        </div>
+
+                        <div class="home__carousel__actions">
+                          <a class="btn home__btn home__btn--primary" href="{{ item.url | relative_url }}">
+                            Open Product
+                          </a>
+                          <a class="btn home__btn home__btn--secondary" href="{{ item.url | append: docs_url | relative_url }}">
+                            Documentation
+                          </a>
+                        </div>
+                      </div>
+
+                      <div class="home__carousel__visual">
+                        {% if item.banner %}
+                          <img
+                            src="{{ item.banner | relative_url }}"
+                            alt="{{ item.title }} banner"
+                            class="home__carousel__image"
+                          >
+                        {% else %}
+                          <div class="home__carousel__fallback">
+                            <i class="bi bi-box-seam"></i>
+                          </div>
+                        {% endif %}
+                        <div class="home__carousel__scanlines" aria-hidden="true"></div>
+                      </div>
+                    </article>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <button class="carousel-control-prev home__carousel__control" type="button" data-bs-target="#homeFeaturedCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next home__carousel__control" type="button" data-bs-target="#homeFeaturedCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+    {% endif %}
 
     {% comment %} ABOUT {% endcomment %}
 
