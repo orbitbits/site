@@ -493,4 +493,33 @@ document.addEventListener("DOMContentLoaded", () => {
       else processTabs();
   }
 
+  // ------ Fallback brand offline  ---------
+  // const brand = document.getElementById("brand");
+
+  // function getTheme() {
+  //   return document.documentElement.classList.contains("dark")
+  //     ? "light"
+  //     : "dark";
+  // }
+
+  // function applyBrand() {
+  //   const theme = getTheme();
+
+  //   brand.src =
+  //     theme === "dark"
+  //       ? brand.dataset.light
+  //       : brand.dataset.dark;
+  // }
+
+  // brand.onerror = () => {
+  //   const theme = getTheme();
+
+  //   brand.src =
+  //     theme === "dark"
+  //       ? brand.dataset.fallbackLight
+  //       : brand.dataset.fallbackDark;
+  // };
+
+  // applyBrand();
+
 });

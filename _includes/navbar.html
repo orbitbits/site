@@ -13,6 +13,15 @@
             data-dark="{{ base_data.brand.dark | default: "/assets/images/orbitbits-transparent-dark.svg" }}"
             alt="{{ site_title }}"
             loading="lazy">
+          {% comment %} <img id="brand"
+            class="navbar-default__brand-image"
+            src="{{ include.brand }}"
+            data-light="{{ base_data.brand.light | default: "/assets/images/orbitbits-transparent-light.svg" }}"
+            data-dark="{{ base_data.brand.dark | default: "/assets/images/orbitbits-transparent-dark.svg" }}"
+            data-fallback-light="{{ '/assets/images/orbitbits-transparent-light.svg' | relative_url }}"
+            data-fallback-dark="{{ '/assets/images/orbitbits-transparent-dark.svg' | relative_url }}"
+            alt="{{ site_title }}"
+            loading="lazy"> {% endcomment %}
         </a>
       </div>
       <div class="navbar-default__brand-text">

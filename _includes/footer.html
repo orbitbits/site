@@ -18,16 +18,13 @@
           class="d-inline-flex align-items-center mb-2 text-dark text-decoration-none brand"
         >
           <!-- Brand footer -->
-          {% comment %} {% assign brand_path = include.brand | prepend: brand_url %}
-
-          {% include image.html
+          <img class="footer__brand-image"
+            src="{{ include.brand }}"
+            data-light="{{ base_data.brand.light | default: "/assets/images/orbitbits-transparent-light.svg" }}"
+            data-fallback-light="{{ '/assets/images/orbitbits-transparent-light.svg' | relative_url }}"
+            alt="{{ site_title }}"
             width="50"
-            class="footer__brand-image"
-            path=brand_path
-            alt=site_title
-          %} {% endcomment %}
-
-          <img class="footer__brand-image" src="{{ include.brand }}" alt="{{ site_title }}" width="50" loading="lazy">
+            loading="lazy">
 
           <span class="footer-brand__text brand__text">{{ site_title | remove_first: "O" }}</span>
         </a>

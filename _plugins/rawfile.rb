@@ -4,56 +4,106 @@ require 'net/http'
 require 'uri'
 
 module Jekyll
+  # Liquid tag for fetching and embedding raw remote file content.
   class RawFile < Liquid::Tag
-    @@cache = {}
+    NETWORK_ERRORS = [
+      SocketError,
+      Errno::ECONNREFUSED,
+      Errno::EHOSTUNREACH,
+      Net::OpenTimeout,
+      Net::ReadTimeout,
+      IOError
+    ].freeze
 
-    # def initialize(tag_name, input, tokens)
-    #   super
-    #   @url = input.strip
-    # end
+    @cache = {}
 
-    # def sanitize_content(body)
-    #   # Garante UTF-8 válido
-    #   body = body.force_encoding('UTF-8')
-    #   body = body.encode('UTF-8', invalid: :replace, undef: :replace, replace: '�')
+    class << self
+      attr_reader :cache
+    end
 
-    #   # Remove BOM se existir
-    #   body = body.sub(/\A\uFEFF/, '')
+    def initialize(tag_name, input, tokens)
+      super
+      @url = input.strip
+    end
 
-    #   # Normaliza quebras de linha
-    #   body = body.gsub("\r\n", "\n")
+    def render(_context)
+      content = fetch_content(@url)
+      "\n#{content}\n"
+    end
 
-    #   # Remove linhas SPDX
-    #   body.lines.reject { |line| line.strip.start_with?('SPDX-License-Identifier:') }.join
-    # end
+    private
 
-    # def fetch_content(url)
-    #   return @@cache[url] if @@cache.key?(url)
+    def fetch_content(url)
+      return cached_content(url) if cached?(url)
 
-    #   uri = URI.parse(url)
+      self.class.cache[url] = request_content(url)
+    end
 
-    #   # TODO: Se não tiver conexão com internet aborta o plugin
-    #   response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https') do |http|
-    #     request = Net::HTTP::Get.new(uri)
-    #     http.request(request)
-    #   end
+    def cached?(url)
+      self.class.cache.key?(url)
+    end
 
-    #   if response.is_a?(Net::HTTPSuccess)
-    #     body = sanitize_content(response.body)
-    #     @@cache[url] = body
-    #   else
-    #     @@cache[url] = "Error searching for license (HTTP #{response.code})"
-    #   end
+    def cached_content(url)
+      self.class.cache[url]
+    end
 
-    #   @@cache[url]
-    # rescue StandardError => e
-    #   "Error searching for license: #{e.message}"
-    # end
+    def request_content(url)
+      uri = URI.parse(url)
+      response = perform_request(uri)
 
-    # def render(context)
-    #   content = fetch_content(@url)
-    #   "\n#{content}\n"
-    # end
+      return '' unless response.is_a?(Net::HTTPSuccess)
+
+      sanitize_content(response.body)
+    rescue *NETWORK_ERRORS
+      ''
+    rescue StandardError => e
+      "Error searching for license: #{e.message}"
+    end
+
+    def perform_request(uri)
+      Net::HTTP.start(
+        uri.host,
+        uri.port,
+        use_ssl: uri.scheme == 'https',
+        open_timeout: 3,
+        read_timeout: 5
+      ) do |http|
+        request = Net::HTTP::Get.new(uri)
+        http.request(request)
+      end
+    end
+
+    def sanitize_content(body)
+      content = body.force_encoding('UTF-8')
+      content = normalize_encoding(content)
+      content = remove_bom(content)
+      content = normalize_line_endings(content)
+
+      remove_spdx_lines(content)
+    end
+
+    def normalize_encoding(content)
+      content.encode(
+        'UTF-8',
+        invalid: :replace,
+        undef: :replace,
+        replace: '�'
+      )
+    end
+
+    def remove_bom(content)
+      content.sub(/\A\uFEFF/, '')
+    end
+
+    def normalize_line_endings(content)
+      content.gsub("\r\n", "\n")
+    end
+
+    def remove_spdx_lines(content)
+      content.lines.reject do |line|
+        line.strip.start_with?('SPDX-License-Identifier:')
+      end.join
+    end
   end
 end
 

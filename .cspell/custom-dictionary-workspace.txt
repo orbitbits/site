@@ -6,6 +6,8 @@ imager
 Rakefile
 itemscope
 onclick
+spdx
+uFEFF
 jekyll
 listitem
 evenodd
