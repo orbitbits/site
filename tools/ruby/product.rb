@@ -75,8 +75,9 @@ module Paginae
         logo: # https://raw.githubusercontent.com/orbitbits/#{slug}/refs/heads/main/.github/logo/ ...
         description:
         tags: [tag1, tag2, tag3]
+        carousel: false
         published: true
-        permalink: /products/#{slug}/ # Do not change
+        permalink: /#{slug}/ # Do not change
         script: [#{slug}.js]
         ---
 

@@ -110,6 +110,7 @@ bootstrap:
     css: https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css
 
 # Brand share SEO
+# TODO: Criar fallback local caso não tenha conectividade com github
 brand:
   share: "assets/images/orbitbits-logo-transparent-compact-white.png"
   light: "https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/svg/site/orbitbits-transparent-light.svg"

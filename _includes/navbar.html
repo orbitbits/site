@@ -9,8 +9,8 @@
           <img id="brand"
             class="navbar-default__brand-image"
             src="{{ include.brand }}"
-            data-light="{{ base_data.brand.light | default: base_data.brand.light }}"
-            data-dark="{{ base_data.brand.dark | default: base_data.brand.light }}"
+            data-light="{{ base_data.brand.light | default: "/assets/images/orbitbits-transparent-light.svg" }}"
+            data-dark="{{ base_data.brand.dark | default: "/assets/images/orbitbits-transparent-dark.svg" }}"
             alt="{{ site_title }}"
             loading="lazy">
         </a>
