@@ -28,9 +28,9 @@ default:
         desc: News and tutorials.
         icon: bi bi-newspaper
         enable: false
-  - label: All Products
+  - label: Products
     href: "/products/"
-    aria_label: All Products
+    aria_label: Products
     title: Discover our products
     icon: "bi bi-box-seam-fill"
     enable: true
