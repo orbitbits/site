@@ -221,7 +221,7 @@ script: [products.js, mouse.js]
                 <div class="product-card__content">
                   <div class="product-card__meta">
                     {% if latest_version != "" %}
-                      <span class="product-card__version">v{{ latest_version }}</span>
+                      <span class="product-card__version">Latest version: {{ latest_version }}</span>
                     {% else %}
                       <span class="product-card__version">public</span>
                     {% endif %}
