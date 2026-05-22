@@ -1,0 +1,9 @@
+product:
+  enabled: true
+  key: tilder
+  version: 0.1.0
+  eyebrow: NEW PRODUCT
+  title: Tilder is now available
+  description: |
+    Manage your HOME files and directories with symlinks and Git.
+  url: /tilder/

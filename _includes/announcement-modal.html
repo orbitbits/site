@@ -1,0 +1,25 @@
+<div class="modal fade" id="orbitAnnouncementModal" tabindex="-1" aria-labelledby="orbitAnnouncementModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content home__announcement-modal">
+      <div class="modal-header border-0">
+        <div>
+          <p class="home__announcement-modal__eyebrow">{{ announcement_data.product.eyebrow }}</p>
+          <h2 id="orbitAnnouncementModalLabel" class="modal-title home__announcement-modal__title">
+            {{ announcement_data.product.title }}
+          </h2>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="home__announcement-modal__text">
+          {{ announcement_data.product.description }}
+        </p>
+        <div class="home__announcement-modal__actions">
+          <a href="{{ announcement_data.product.url }}" class="btn home__btn home__btn--primary">
+            Open Product
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

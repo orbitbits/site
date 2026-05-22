@@ -1,10 +1,11 @@
 ---
 layout: base
 key: home
-script: [home.js, mouse.js]
+script: [home.js, mouse.js, announcement.js]
 ---
 
-{% include assign.liquid %}
+{%- include assign.liquid -%}
+
 {% assign published_products = site.pages | where: "category", "products" | where: "published", true | sort: "order" %}
 {% assign published_count = published_products | size %}
 {% assign carousel_products = site.pages | where: "category", "products" | where: "published", true | where: "carousel", true | sort: "order" %}
@@ -13,10 +14,16 @@ script: [home.js, mouse.js]
 <!-- Preloader -->
 {% include preloader.html class="preloader-home" type="spinner" %}
 
+<!-- ProgressBar -->
 {% include progress-container.html %}
 
 <!-- Navbar -->
 {% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+
+{%- if announcement_data.product.enabled -%}
+  <!-- Announcement -->
+  {%- include announcement-modal.html -%}
+{%- endif -%}
 
 {% comment %} MOUSE EFFECTS {% endcomment %}
 <div id="swarm-bits"></div>
