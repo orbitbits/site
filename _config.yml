@@ -10,7 +10,7 @@ url: "https://orbitbits.com"
 baseurl: ""
 
 title: OrbitBits
-description: Tools that scale with you.
+description: Everything revolves around your workflow.
 plugins:
   - jekyll-sitemap
   - jekyll-feed
