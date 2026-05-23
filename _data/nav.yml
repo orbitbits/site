@@ -136,10 +136,10 @@ seedctl:
     aria_label: License
     title: License
     icon: bi bi-award
-  - label: Portfolio
+  - label: ← Portfolio
     special-link: true
     href: "/products/#portfolio"
-    aria_label: Portfolio
+    aria_label: Back to Portfolio
     title: Portfolio
     icon: "bi bi-collection-fill"
     enable: true
@@ -176,10 +176,10 @@ smog:
     aria_label: License
     title: License
     icon: bi bi-award
-  - label: Portfolio
+  - label: ← Portfolio
     special-link: true
     href: "/products/#portfolio"
-    aria_label: Portfolio
+    aria_label: Back to Portfolio
     title: Portfolio
     icon: "bi bi-collection-fill"
     enable: true
@@ -216,10 +216,10 @@ tilder:
     aria_label: License
     title: License
     icon: bi bi-award
-  - label: Portfolio
+  - label: ← Portfolio
     special-link: true
     href: "/products/#portfolio"
-    aria_label: Portfolio
+    aria_label: Back to Portfolio
     title: Portfolio
     icon: "bi bi-collection-fill"
     enable: true
