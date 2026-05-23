@@ -132,12 +132,12 @@ seedctl:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
-    separator: true
     href: /seedctl/license/
     aria_label: License
     title: License
     icon: bi bi-award
   - label: Portfolio
+    special-link: true
     href: "/products/#portfolio"
     aria_label: Portfolio
     title: Portfolio
@@ -172,12 +172,12 @@ smog:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
-    separator: true
     href: /smog/license/
     aria_label: License
     title: License
     icon: bi bi-award
   - label: Portfolio
+    special-link: true
     href: "/products/#portfolio"
     aria_label: Portfolio
     title: Portfolio
@@ -212,12 +212,12 @@ tilder:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
-    separator: true
     href: /tilder/license/
     aria_label: License
     title: License
     icon: bi bi-award
   - label: Portfolio
+    special-link: true
     href: "/products/#portfolio"
     aria_label: Portfolio
     title: Portfolio
