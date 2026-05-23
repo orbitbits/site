@@ -1,10 +1,4 @@
 default:
-  # - label: Home
-  #   href: "/"
-  #   aria_label: Home
-  #   title: Home
-  #   icon: "bi bi-house-fill"
-  #   enable: true
   - label: Use Cases
     href: "#use-case"
     aria_label: Use Cases
@@ -48,16 +42,22 @@ default:
     enable: true
 
 products:
+  - label: Home
+    href: "/"
+    aria_label: Home
+    title: Home
+    icon: "bi bi-house-fill"
+    enable: true
   - label: Catalog
     href: "/products/#catalog"
     aria_label: Catalog
     title: Catalog
     icon: bi bi-grid-1x2-fill
     enable: true
-  - label: Portifólio
+  - label: Portfolio
     href: "/products/#portfolio"
-    aria_label: Portifólio
-    title: Portifólio
+    aria_label: Portfolio
+    title: Portfolio
     icon: bi bi-collection-fill
     enable: true
   - label: About
@@ -73,6 +73,27 @@ products:
     icon: bi bi-chat-square-text-fill
     enable: true
 
+contact:
+  - label: Home
+    href: "/"
+    aria_label: Home
+    title: Home
+    icon: "bi bi-house-fill"
+    enable: true
+  - label: Products
+    href: "/products/"
+    aria_label: Products
+    title: Discover our products
+    icon: "bi bi-box-seam-fill"
+    enable: true
+  - label: About
+    href: "/#about"
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
+    enable: true
+
+# PRODUCTS PAGES
 seedctl:
   - label: SeedCTL
     href: "/seedctl/#top"
@@ -111,10 +132,17 @@ seedctl:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
+    separator: true
     href: /seedctl/license/
     aria_label: License
     title: License
     icon: bi bi-award
+  - label: Portfolio
+    href: "/products/#portfolio"
+    aria_label: Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true
 
 smog:
   - label: Smog
@@ -144,10 +172,17 @@ smog:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
+    separator: true
     href: /smog/license/
     aria_label: License
     title: License
     icon: bi bi-award
+  - label: Portfolio
+    href: "/products/#portfolio"
+    aria_label: Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true
 
 tilder:
   - label: Tilder
@@ -177,7 +212,14 @@ tilder:
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
+    separator: true
     href: /tilder/license/
     aria_label: License
     title: License
     icon: bi bi-award
+  - label: Portfolio
+    href: "/products/#portfolio"
+    aria_label: Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true

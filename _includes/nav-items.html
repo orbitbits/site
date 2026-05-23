@@ -96,6 +96,7 @@
           <a class="nav-link d-inline-block text-dark" href="{{ item.href | relative_url }}" aria-label="{{ item.aria_label }}" title="{{ item.title }}" {% if item.external %}target="_blank"{% endif %}>
             <i class="menu-icons {{ item.icon }} me-2">&nbsp;</i>{{ item.label }}
           </a>
+          {%- if item.separator -%} • {%- endif -%}
         </li>
       {% endif %}
     {% endif %}

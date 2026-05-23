@@ -9,6 +9,6 @@ product:
     Turn data into unreadable noise. Destroy it securely.
   # Using the changelog is only recommended for version updates.
   changelog:
-    enable: true
+    enable: false
     url: /smog/changelog/
   url: /smog/
