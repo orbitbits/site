@@ -43,6 +43,7 @@ The {{ site_title }} website is built using the following open-source technologi
 The {{ site_title }} website uses open-source fonts distributed under the SIL Open Font License.
 
 * **Sora**
+* **Baloo 2**
 * **Inter**
 * **JetBrains Mono**
 

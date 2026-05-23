@@ -70,6 +70,7 @@ module Paginae
         layout: base # Do not change
         key: #{slug} # Do not change
         category: products # Do not change
+        order: # number
         banner: /assets/images/products/#{slug}/banner.png
         title: #{title}
         logo: # https://raw.githubusercontent.com/orbitbits/#{slug}/refs/heads/main/.github/logo/ ...
