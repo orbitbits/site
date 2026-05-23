@@ -79,7 +79,7 @@ module Paginae
         carousel: false
         published: true
         permalink: /#{slug}/ # Do not change
-        script: [#{slug}.js]
+        script: [#{slug}.js, effects.js]
         ---
 
         {% include assign.liquid %}
