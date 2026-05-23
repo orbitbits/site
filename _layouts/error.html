@@ -13,24 +13,24 @@ key: error
 
 <main class="flex-shrink-0 flex-grow-1 main main--error">
   <div class="error">
-    <div class="container-fluid error__header reveal">
+    <div class="container-fluid error__header">
       <div class="row mb-5 text-center">
         <div class="col-12">
           {%- if page_data.error.image -%}
-            <img class="error__image reveal" src="{{ page_data.error.image }}" alt="Image Error 404" data-parallax="0.26">
+            <img class="error__image" src="{{ page_data.error.image }}" alt="Image Error 404" data-parallax="0.26">
           {%- else -%}
-            <h1 style="font-size: 4rem" class="fw-bold reveal">Error 404</h1>
+            <h1 style="font-size: 4rem" class="fw-bold">Error 404</h1>
           {%- endif -%}
           {%- if page_data.error.title -%}
-            <h2 class="display-5 fw-bold error__title reveal">{{ page_data.error.title | escape }}</h2>
+            <h2 class="display-5 fw-bold error__title">{{ page_data.error.title | escape }}</h2>
           {%- endif -%}
           {%- if page_data.error.description -%}
-            <h3 class="error__description reveal">{{ page_data.error.description | markdownify }}</h3>
+            <h3 class="error__description">{{ page_data.error.description | markdownify }}</h3>
           {%- endif -%}
         </div>
         <div class="row mb-5 text-center">
           <div class="col-12">
-            <a class="btn error__button reveal" href="{{ home_url }}">{{ page_data.error.button.text }}</a>
+            <a class="btn error__button" href="{{ home_url }}">{{ page_data.error.button.text }}</a>
           </div>
         </div>
       </div>

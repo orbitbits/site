@@ -33,5 +33,56 @@
       // Avoid scroll jank: no will-change, no transform on fixed elements
       // The browser can composite this cheaply since nothing animates
     }
+
+    .products {
+      &__bits-bg {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0; top: 0;
+          width: clamp(220px, 42vw, 520px);
+          aspect-ratio: 1 / 1;
+          opacity: 0.18;
+          clip-path: polygon(50% 0%, 100% 26%, 100% 74%, 50% 100%, 0% 74%, 0% 26%);
+          border: 1px solid rgba(38, 199, 217, 0.36);
+          background:
+            linear-gradient(135deg, rgba(38, 199, 217, 0.26) 0%, rgba(38, 199, 217, 0.1) 42%, rgba(19, 51, 62, 0.04) 100%),
+            repeating-linear-gradient(90deg, rgba(38, 199, 217, 0.16) 0 1px, transparent 1px 28px),
+            repeating-linear-gradient(0deg, rgba(38, 199, 217, 0.12) 0 1px, transparent 1px 28px);
+          box-shadow:
+            0 0 0 1px rgba(136, 255, 229, 0.18) inset,
+            20px 20px 0 rgba(0, 0, 0, 0.08),
+            58px 58px 84px rgba(0, 0, 0, 0.24),
+            0 0 80px rgba(38, 199, 217, 0.18);
+          transform: translate(-24%, -24%) rotate(-7deg) skewY(-4deg);
+          transform-origin: top left;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          left: clamp(62px, 12vw, 156px);
+          top: clamp(44px, 9vw, 124px);
+          width: clamp(130px, 25vw, 300px);
+          aspect-ratio: 1 / 1;
+          opacity: 0.18;
+          clip-path: polygon(50% 0%, 100% 26%, 100% 74%, 50% 100%, 0% 74%, 0% 26%);
+          border: 1px solid rgba(38, 199, 217, 0.3);
+          background: linear-gradient(160deg, rgba(38, 199, 217, 0.2), rgba(14, 33, 40, 0.05)), rgba(38, 199, 217, 0.08);
+          box-shadow: 0 0 46px rgba(38, 199, 217, 0.14);
+          transform: rotate(9deg);
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .products__bits-bg { display: none; }
+      }
+    }
   }
 }

@@ -9,9 +9,9 @@ logo: https://raw.githubusercontent.com/orbitbits/tilder/refs/heads/main/.github
 description: Manage your HOME files and directories with symlinks and Git.
 tags: [CLI, Rust, Declarative, Dotfiles, Synchronization, Reproducible]
 carousel: false
-published: false
+published: true
 permalink: /tilder/ # Do not change
-script: [tilder.js]
+script: [tilder.js, effects.js]
 ---
 
 {% include assign.liquid %}
@@ -32,7 +32,7 @@ script: [tilder.js]
     <div class="container position-relative">
       <div class="row align-items-center gy-5">
         <div class="col-lg-6">
-          <div class="tilder-hero__content reveal">
+          <div class="tilder-hero__content" data-reveal>
             <div class="tilder-eyebrow">
               <i class="bi bi-box-seam" aria-hidden="true"></i>
               <span>Latest version:</span> {% include version name="tilder" %}
@@ -104,7 +104,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-lg-6">
-          <div class="tilder-hero__visual reveal reveal-delay-1">
+          <div class="tilder-hero__visual" data-reveal>
             <div class="tilder-terminal">
               <div class="tilder-terminal__toolbar">
                 <div class="tilder-terminal__lights" aria-hidden="true">
@@ -189,9 +189,9 @@ script: [tilder.js]
     </div>
   </section>
 
-  <section id="how-it-works" class="tilder-section">
+  <section id="how-it-works" class="tilder-section" data-reveal>
     <div class="container">
-      <div class="text-center reveal">
+      <div class="text-center">
         <div class="tilder-section__tag">How It Works</div>
         <h2 class="tilder-section__title">A practical repository for your home state.</h2>
         <p class="tilder-section__desc">
@@ -202,7 +202,7 @@ script: [tilder.js]
       <div class="row gy-4 gx-lg-5 align-items-start">
         <div class="col-lg-6">
           <div class="tilder-steps">
-            <article class="tilder-step reveal">
+            <article class="tilder-step" data-reveal>
               <div class="tilder-step__index">01</div>
               <div>
                 <h3><i class="bi bi-folder-plus" aria-hidden="true"></i> Initialize the repository</h3>
@@ -210,7 +210,7 @@ script: [tilder.js]
               </div>
             </article>
 
-            <article class="tilder-step reveal reveal-delay-1">
+            <article class="tilder-step" data-reveal>
               <div class="tilder-step__index">02</div>
               <div>
                 <h3><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i> Add files from <code>$HOME</code></h3>
@@ -218,7 +218,7 @@ script: [tilder.js]
               </div>
             </article>
 
-            <article class="tilder-step reveal reveal-delay-2">
+            <article class="tilder-step" data-reveal>
               <div class="tilder-step__index">03</div>
               <div>
                 <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> Re-apply the declared state</h3>
@@ -226,7 +226,7 @@ script: [tilder.js]
               </div>
             </article>
 
-            <article class="tilder-step reveal">
+            <article class="tilder-step" data-reveal>
               <div class="tilder-step__index">04</div>
               <div>
                 <h3><i class="bi bi-search" aria-hidden="true"></i> Inspect, restore, or remove</h3>
@@ -238,7 +238,7 @@ script: [tilder.js]
 
         <div class="col-lg-6">
           <div class="row g-4">
-            <div class="col-12 reveal reveal-delay-1">
+            <div class="col-12" data-reveal>
               <article class="tilder-panel">
                 <div class="tilder-panel__header">
                   <i class="bi bi-filetype-toml" aria-hidden="true"></i>
@@ -250,7 +250,7 @@ script: [tilder.js]
               </article>
             </div>
 
-            <div class="col-md-6 reveal reveal-delay-1">
+            <div class="col-md-6" data-reveal>
               <article class="tilder-panel tilder-panel--compact">
                 <div class="tilder-panel__header">
                   <i class="bi bi-file-earmark-minus" aria-hidden="true"></i>
@@ -262,7 +262,7 @@ script: [tilder.js]
               </article>
             </div>
 
-            <div class="col-md-6 reveal reveal-delay-2">
+            <div class="col-md-6" data-reveal>
               <article class="tilder-panel tilder-panel--compact">
                 <div class="tilder-panel__header">
                   <i class="bi bi-terminal" aria-hidden="true"></i>
@@ -274,7 +274,7 @@ script: [tilder.js]
               </article>
             </div>
 
-            <div class="col-12 reveal reveal-delay-2">
+            <div class="col-12" data-reveal>
               <article class="tilder-note">
                 <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
                 <div>
@@ -289,9 +289,9 @@ script: [tilder.js]
     </div>
   </section>
 
-  <section id="features" class="tilder-section tilder-section--muted">
+  <section id="features" class="tilder-section tilder-section--muted" data-reveal>
     <div class="container">
-      <div class="text-center reveal">
+      <div class="text-center">
         <div class="tilder-section__tag">CLI Capabilities</div>
         <h2 class="tilder-section__title">Focused operations, explicit outcomes.</h2>
         <p class="tilder-section__desc">
@@ -301,7 +301,7 @@ script: [tilder.js]
 
       <div class="row g-4">
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-plus-square" aria-hidden="true"></i></div>
             <h3>Add and link</h3>
             <p><code>tilder add</code> moves files into the repository, creates the symlink back into <code>$HOME</code>, and can auto-commit the result.</p>
@@ -309,7 +309,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal reveal-delay-1">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
             <h3>Apply and repair</h3>
             <p><code>tilder apply</code> restores the repository-backed shape of your home directory and can replace conflicting files with <code>--force</code>.</p>
@@ -317,7 +317,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal reveal-delay-2">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-activity" aria-hidden="true"></i></div>
             <h3>Status and diagnostics</h3>
             <p>Use <code>status</code> for detailed link states and <code>doctor</code> for repository, permission, Git, and symlink health checks.</p>
@@ -325,7 +325,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-scissors" aria-hidden="true"></i></div>
             <h3>Unlink without deleting</h3>
             <p><code>tilder unlink</code> removes only the symlinks from <code>$HOME</code>. Repository data stays intact and can be re-applied later.</p>
@@ -333,7 +333,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal reveal-delay-1">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></div>
             <h3>Restore ownership</h3>
             <p><code>tilder restore</code> moves the real file back from the repository into <code>$HOME</code> and removes the symlink.</p>
@@ -341,7 +341,7 @@ script: [tilder.js]
         </div>
 
         <div class="col-md-6 col-xl-4">
-          <article class="tilder-feature reveal reveal-delay-2">
+          <article class="tilder-feature">
             <div class="tilder-feature__icon"><i class="bi bi-git" aria-hidden="true"></i></div>
             <h3>Git-integrated sync</h3>
             <p><code>tilder sync</code> pushes the current repository branch to its remote, complementing the local auto-commit flow.</p>
@@ -351,9 +351,9 @@ script: [tilder.js]
     </div>
   </section>
 
-  <section id="install" class="tilder-section">
+  <section id="install" class="tilder-section" data-reveal>
     <div class="container">
-      <div class="text-center reveal">
+      <div class="text-center">
         <div class="tilder-section__tag">Install</div>
         <h2 class="tilder-section__title">Get the CLI, then start with six real commands.</h2>
         <p class="tilder-section__desc">
@@ -363,7 +363,7 @@ script: [tilder.js]
 
       <div class="row g-4 align-items-start">
         <div class="col-lg-7">
-          <div class="tilder-install reveal">
+          <div class="tilder-install">
             <ul class="nav nav-tabs" id="osInstallTabs" role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="linux-tab" data-bs-toggle="tab" data-bs-target="#linux-panel" type="button" role="tab" aria-controls="linux-panel" aria-selected="true">
@@ -412,28 +412,28 @@ script: [tilder.js]
             </div>
           </div>
 
-          <div class="tilder-command-list reveal reveal-delay-1">
-            <article class="tilder-command-list__item">
+          <div class="tilder-command-list">
+            <article class="tilder-command-list__item reveal">
               <code>tilder init</code>
               <p>Initialize the repository and config file under your home directory.</p>
             </article>
-            <article class="tilder-command-list__item">
+            <article class="tilder-command-list__item reveal">
               <code>tilder add .config/nvim</code>
               <p>Move real files into the repository and create symlinks in place.</p>
             </article>
-            <article class="tilder-command-list__item">
+            <article class="tilder-command-list__item reveal">
               <code>tilder status --counter</code>
               <p>Summarize linked, missing, broken, and conflicting entries.</p>
             </article>
-            <article class="tilder-command-list__item">
+            <article class="tilder-command-list__item reveal">
               <code>tilder apply --dry-run</code>
               <p>Preview convergence before touching the live home directory.</p>
             </article>
-            <article class="tilder-command-list__item">
+            <article class="tilder-command-list__item reveal">
               <code>tilder apply</code>
               <p>Create or repair symlinks from the repository into <code>$HOME</code>.</p>
             </article>
-            <article class="tilder-command-list__item">
+            <article class="tilder-command-list__item reveal">
               <code>tilder sync</code>
               <p>Push the current repository branch to its configured Git remote.</p>
             </article>
@@ -442,7 +442,7 @@ script: [tilder.js]
 
         <div class="col-lg-5">
           <div class="row g-3">
-            <div class="col-12 reveal reveal-delay-1">
+            <div class="col-12">
               <article class="tilder-side-card">
                 <div class="tilder-side-card__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
                 <div>
@@ -452,7 +452,7 @@ script: [tilder.js]
               </article>
             </div>
 
-            <div class="col-12 reveal reveal-delay-2">
+            <div class="col-12">
               <article class="tilder-side-card">
                 <div class="tilder-side-card__icon"><i class="bi bi-binoculars" aria-hidden="true"></i></div>
                 <div>
@@ -462,7 +462,7 @@ script: [tilder.js]
               </article>
             </div>
 
-            <div class="col-12 reveal">
+            <div class="col-12">
               <article class="tilder-side-card">
                 <div class="tilder-side-card__icon"><i class="bi bi-journal-code" aria-hidden="true"></i></div>
                 <div>
@@ -477,9 +477,9 @@ script: [tilder.js]
     </div>
   </section>
 
-  <section id="documentation" class="tilder-section tilder-section--muted">
+  <section id="documentation" class="tilder-section tilder-section--muted" data-reveal>
     <div class="container">
-      <div class="text-center reveal">
+      <div class="text-center">
         <div class="tilder-section__tag">Documentation</div>
         <h2 class="tilder-section__title">Keep the operational model close at hand.</h2>
         <p class="tilder-section__desc">
@@ -488,24 +488,24 @@ script: [tilder.js]
       </div>
 
       <div class="row g-4 justify-content-center">
-        <div class="col-md-6 col-xl-4">
-          <a href="/tilder/documentation/" class="tilder-doc-card reveal">
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="/tilder/documentation/" class="tilder-doc-card">
             <div class="tilder-doc-card__icon"><i class="bi bi-book-half" aria-hidden="true"></i></div>
             <h3>Technical documentation</h3>
             <p>Read the full command reference, repository model, path rules, and operational constraints.</p>
           </a>
         </div>
 
-        <div class="col-md-6 col-xl-4">
-          <a href="https://github.com/orbitbits/tilder/releases" class="tilder-doc-card reveal reveal-delay-1" target="_blank" rel="noopener noreferrer">
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="https://github.com/orbitbits/tilder/releases" class="tilder-doc-card" target="_blank" rel="noopener noreferrer">
             <div class="tilder-doc-card__icon"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
             <h3>Releases</h3>
             <p>Browse published binaries, version history, and release notes on GitHub.</p>
           </a>
         </div>
 
-        <div class="col-md-6 col-xl-4">
-          <a href="https://github.com/orbitbits/tilder/blob/main/CHANGELOG.md" class="tilder-doc-card reveal reveal-delay-2" target="_blank" rel="noopener noreferrer">
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="https://github.com/orbitbits/tilder/blob/main/CHANGELOG.md" class="tilder-doc-card" target="_blank" rel="noopener noreferrer">
             <div class="tilder-doc-card__icon"><i class="bi bi-list-check" aria-hidden="true"></i></div>
             <h3>Changelog</h3>
             <p>Track behavior changes, improvements, and command-level evolution over time.</p>
@@ -515,9 +515,9 @@ script: [tilder.js]
     </div>
   </section>
 
-  <section id="cta" class="tilder-section">
+  <section id="cta" class="tilder-section" data-reveal>
     <div class="container">
-      <div class="tilder-cta reveal">
+      <div class="tilder-cta">
         <div class="row g-4 align-items-center">
           <div class="col-lg-7">
             <div class="tilder-section__tag text-start">Why Tilder</div>

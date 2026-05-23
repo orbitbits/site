@@ -11,7 +11,7 @@ tags: [CLI, Rust, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 carousel: true
 published: true
 permalink: /smog/ # Do not change
-script: [smog.js]
+script: [smog.js, effects.js]
 ---
 
 {% include assign.liquid %}
@@ -25,7 +25,7 @@ script: [smog.js]
 <div class="scanlines"></div>
 
 <main class="main smog-page">
-  <section id="hero" class="smog-hero d-flex align-items-center">
+  <section id="hero" class="smog-hero d-flex align-items-center" data-reveal>
     <div class="hero-parallax-bg" id="heroBg"></div>
     <div class="hero-grid" id="heroGrid"></div>
     <div class="hero-fog hero-fog-one"></div>
@@ -37,7 +37,7 @@ script: [smog.js]
           <div class="hero-copy">
             <div class="hero-badge">Data Sanitization Utility</div>
               <div class="hero-latest">Latest version: <strong>{% include version name="smog" %}</strong></div>
-            <div class="hero-brand reveal">
+            <div class="hero-brand">
               <a class="hero-mark-frame" href="#footer-smog-sub" aria-label="Jump to footer">
                 <img class="hero-logo" src="{{ page.logo }}" width="150" alt="smog" data-parallax="0.26">
               </a>
@@ -48,12 +48,12 @@ script: [smog.js]
               </div>
             </div>
 
-            <p class="hero-lead reveal reveal-delay-1">
+            <p class="hero-lead">
               <code>Smog</code> saturates files, directories, free space, and entire volumes with repeated overwrite passes,
               replacing recoverable information with dense entropy until what remains is only digital fog.
             </p>
 
-            <div class="row g-3 hero-points reveal reveal-delay-2">
+            <div class="row g-3 hero-points">
               <div class="col-md-4">
                 <div class="card hero-point h-100">
                   <div class="card-body">
@@ -80,7 +80,7 @@ script: [smog.js]
               </div>
             </div>
 
-            <div class="hero-actions reveal reveal-delay-3">
+            <div class="hero-actions">
               <a href="#install" class="btn-primary">
                 <span>Install Now</span>
               </a>
@@ -95,7 +95,7 @@ script: [smog.js]
         </div>
 
         <div class="col-lg-5">
-          <aside class="card hero-terminal reveal reveal-delay-2" aria-label="Terminal preview" data-parallax="0.26">
+          <aside class="card hero-terminal" aria-label="Terminal preview" data-parallax="0.26">
             <div class="terminal-bar">
               <span class="terminal-title">Terminal / secure overwrite run</span>
               <div class="terminal-buttons">
@@ -111,7 +111,7 @@ script: [smog.js]
     </div>
   </section>
 
-  <section class="stats-section pt-0 mt-3">
+  <section class="stats-section pt-0 mt-3" data-reveal>
     <div class="container-xxl">
       <div class="row g-3 stats-strip">
         <div class="col-6 col-xl-3">
@@ -150,12 +150,12 @@ script: [smog.js]
     </div>
   </section>
 
-  <section id="overview">
+  <section id="overview" data-reveal>
     <div class="container-xxl">
       <div class="section-head">
-        <div class="section-tag reveal">Overview</div>
-        <h2 class="section-title reveal">A LOW-VISIBILITY EVENT FOR SENSITIVE DATA.</h2>
-        <p class="section-desc reveal reveal-delay-1">
+        <div class="section-tag">Overview</div>
+        <h2 class="section-title">A LOW-VISIBILITY EVENT FOR SENSITIVE DATA.</h2>
+        <p class="section-desc">
           Conventional deletion only removes references. <code>smog</code> operates below that layer, repeatedly overwriting
           what exists on disk so forensic reconstruction becomes impractical.
         </p>
@@ -163,7 +163,7 @@ script: [smog.js]
 
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 g-xl-4 mt-1">
         <div class="col">
-          <article class="card mist-card reveal h-100">
+          <article class="card mist-card h-100">
             <div class="card-body">
               <span class="mist-index">01</span>
               <h3>Smother Information</h3>
@@ -172,7 +172,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card mist-card reveal reveal-delay-1 h-100">
+          <article class="card mist-card h-100">
             <div class="card-body">
               <span class="mist-index">02</span>
               <h3>Dissipate Evidence</h3>
@@ -181,7 +181,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card mist-card reveal reveal-delay-2 h-100">
+          <article class="card mist-card h-100">
             <div class="card-body">
               <span class="mist-index">03</span>
               <h3>Zero Visibility</h3>
@@ -190,7 +190,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card mist-card reveal reveal-delay-3 h-100">
+          <article class="card mist-card h-100">
             <div class="card-body">
               <span class="mist-index">04</span>
               <h3>Controlled Pollution</h3>
@@ -202,12 +202,12 @@ script: [smog.js]
     </div>
   </section>
 
-  <section id="how-it-works">
+  <section id="how-it-works" data-reveal>
     <div class="container-xxl">
       <div class="section-head">
-        <div class="section-tag reveal">How It Works</div>
-        <h2 class="section-title reveal">FROM PATH TO PARTICULATE NOISE.</h2>
-        <p class="section-desc reveal reveal-delay-1">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">FROM PATH TO PARTICULATE NOISE.</h2>
+        <p class="section-desc">
           The tool is designed around explicit execution. You point <code>smog</code> at a target, it performs the requested
           overwrite passes, and it exposes progress so the operator can confirm the destruction finished as intended.
         </p>
@@ -215,7 +215,7 @@ script: [smog.js]
 
       <div class="row g-4 align-items-start mt-1">
         <div class="col-lg-7">
-          <div class="steps-list reveal">
+          <div class="steps-list">
             <article class="card step-item">
               <div class="card-body">
                 <div class="step-num">01</div>
@@ -256,7 +256,7 @@ script: [smog.js]
         </div>
 
         <div class="col-lg-5">
-          <div class="card smog-visual reveal reveal-delay-2" aria-label="Overwrite simulation">
+          <div class="card smog-visual" aria-label="Overwrite simulation">
             <div class="card-body">
               <div class="smog-visual-head">
                 <span>Target queue</span>
@@ -297,12 +297,12 @@ script: [smog.js]
     </div>
   </section>
 
-  <section id="features">
+  <section id="features" data-reveal>
     <div class="container-xxl">
       <div class="section-head">
-        <div class="section-tag reveal">Capabilities</div>
-        <h2 class="section-title reveal">BUILT TO ERASE MORE THAN POINTERS.</h2>
-        <p class="section-desc reveal reveal-delay-1">
+        <div class="section-tag">Capabilities</div>
+        <h2 class="section-title">BUILT TO ERASE MORE THAN POINTERS.</h2>
+        <p class="section-desc">
           <code>smog</code> keeps the interface simple, but the operational scope is wide enough for daily workstation hygiene
           and heavier sanitization workflows.
         </p>
@@ -310,7 +310,7 @@ script: [smog.js]
 
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-xl-4 mt-1">
         <div class="col">
-          <article class="card feature-card reveal h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Files</span>
               <h3>Secure overwrite of individual targets</h3>
@@ -319,7 +319,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card feature-card reveal reveal-delay-1 h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Directories</span>
               <h3>Recursive sanitization of trees</h3>
@@ -328,7 +328,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card feature-card reveal reveal-delay-2 h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Free Space</span>
               <h3>Clean traces of previously deleted data</h3>
@@ -337,7 +337,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card feature-card reveal h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Devices</span>
               <h3>Full-volume destruction path</h3>
@@ -346,7 +346,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card feature-card reveal reveal-delay-1 h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Signals</span>
               <h3>Terminal, Zenity, or one progress bar</h3>
@@ -355,7 +355,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col">
-          <article class="card feature-card reveal reveal-delay-2 h-100">
+          <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Operator Control</span>
               <h3>Deterministic execution, explicit intent</h3>
@@ -367,35 +367,35 @@ script: [smog.js]
     </div>
   </section>
 
-  <section id="install">
+  <section id="install" data-reveal>
     <div class="container-xxl">
       <div class="section-head">
-        <div class="section-tag reveal">Install</div>
-        <h2 class="section-title reveal">DEPLOY THE FOG, KEEP THE COMMAND SIMPLE.</h2>
-        <p class="section-desc reveal reveal-delay-1">
+        <div class="section-tag">Install</div>
+        <h2 class="section-title">DEPLOY THE FOG, KEEP THE COMMAND SIMPLE.</h2>
+        <p class="section-desc">
           The official install path is a direct shell bootstrap for Linux. Source builds remain available for operators who want a local binary.
         </p>
       </div>
 
       <div class="logo-os">{%- include linux-logo.html -%} <span>Universal Linux Installation</span></div>
-      <div class="install-os-tabs reveal">
+      <div class="install-os-tabs">
         <button class="os-tab active" data-os="linux">Install</button>
         <button class="os-tab" data-os="uninstall">Uninstall</button>
       </div>
 
-      <div class="install-cmd-wrap reveal reveal-delay-1">
+      <div class="install-cmd-wrap">
         <div class="install-cmd">
           <code id="installSH">$&nbsp;<span class="command">bash &lt;(curl -fsSL {{ url_full }}{{ page.url }}linux.sh)</span></code>
           <button class="copy-btn" data-target="installSH">Copy</button>
         </div>
       </div>
 
-      <div class="row g-3 g-xl-4 mt-1 install-notes reveal reveal-delay-2">
+      <div class="row g-3 g-xl-4 mt-1 install-notes">
         <blockquote class="blockquote"><span>Note:</span> Sudo is necessary.</blockquote>
       </div>
 
       <div class="logo-os mt-5 mb-2">{%- include arch-linux-logo.html -%} <span>Arch Linux Installation</span></div>
-      <div class="install-cmd-wrap reveal reveal-delay-1">
+      <div class="install-cmd-wrap">
         <div class="install-cmd">
           <code id="installAUR">$&nbsp;<span class="command">yay -S smog-bin</span></code>
           <button class="copy-btn" data-target="installAUR">Copy</button>
@@ -405,14 +405,14 @@ script: [smog.js]
       <div id="opts-commands" class="opts-commands">
         <div class="container-xxl">
           <div class="section-head">
-            <div class="section-tag reveal">Options</div>
-            <h2 class="section-title reveal">Get the weapons for the HIDDEN!</h2>
-            <p class="section-desc reveal reveal-delay-1">
+            <div class="section-tag">Options</div>
+            <h2 class="section-title">Get the weapons for the HIDDEN!</h2>
+            <p class="section-desc">
               Get some Smog command options. For a full list of commands, see the <strong>Smog</strong> documentation or use the <code>--help</code> command flag.
             </p>
           </div>
 
-          <div class="options-table reveal reveal-delay-2">
+          <div class="options-table">
             <div class="opt-row">
               <div class="opt-cell header">Flag / Argument</div>
               <div class="opt-cell header">Description</div>
@@ -458,7 +458,7 @@ script: [smog.js]
         </div>
       </div>
 
-      {% comment %} <div class="row g-3 g-xl-4 mt-1 install-notes reveal reveal-delay-2">
+      {% comment %} <div class="row g-3 g-xl-4 mt-1 install-notes">
         <div class="col-md-6">
           <div class="card install-note h-100">
             <div class="card-body">
@@ -477,7 +477,7 @@ script: [smog.js]
         </div>
       </div> {% endcomment %}
 
-      <div class="row row-cols-1 row-cols-lg-2 g-3 g-xl-4 mt-1 install-links reveal reveal-delay-3">
+      <div class="row row-cols-1 row-cols-lg-2 g-3 g-xl-4 mt-1 install-links">
         <div class="col">
           <div class="card release-box h-100">
             <div class="card-body release-content">
@@ -506,19 +506,19 @@ script: [smog.js]
     </div>
   </section>
 
-  <section id="integrity">
+  <section id="integrity" data-reveal>
     <div class="container-xxl">
       <div class="section-head">
-        <div class="section-tag reveal">Integrity</div>
-        <h2 class="section-title reveal">VERIFY BEFORE YOU EXECUTE.</h2>
-        <p class="section-desc reveal reveal-delay-1">
+        <div class="section-tag">Integrity</div>
+        <h2 class="section-title">VERIFY BEFORE YOU EXECUTE.</h2>
+        <p class="section-desc">
           The documentation provides a signature-verification path for operators who want stronger trust guarantees before running a binary release.
         </p>
       </div>
 
       <div class="row g-3 g-xl-4 mt-1">
         <div class="col-lg-6">
-          <article class="card integrity-card reveal h-100">
+          <article class="card integrity-card h-100">
             <div class="card-body">
               <h3>What verification gives you</h3>
               <ul class="integrity-list">
@@ -530,7 +530,7 @@ script: [smog.js]
           </article>
         </div>
         <div class="col-lg-6">
-          <article class="card integrity-card code reveal reveal-delay-1 h-100">
+          <article class="card integrity-card code h-100">
             <div class="card-body">
               <h3>Reference commands</h3>
               <pre><code>
@@ -544,20 +544,20 @@ $ sha256sum -c SHA256SUMS</code></pre>
     </div>
   </section>
 
-  <section id="cta">
+  <section id="cta" data-reveal>
     <div class="container-xxl">
       <div class="card cta-panel">
         <div class="card-body">
           <div class="row g-4 align-items-start">
             <div class="col-lg-7">
               <div class="cta-copy">
-                <div class="section-tag reveal">Why It Matters</div>
-                <h2 class="section-title reveal">DELETE THE REFERENCE, OR NEUTRALIZE THE DATA.</h2>
-                <p class="section-desc reveal reveal-delay-1">
+                <div class="section-tag">Why It Matters</div>
+                <h2 class="section-title">DELETE THE REFERENCE, OR NEUTRALIZE THE DATA.</h2>
+                <p class="section-desc">
                   Standard deletion removes the pointer. The payload can remain on disk until something else overwrites it.
                   <strong>Smog</strong> exists for the moments when that gap is unacceptable.
                 </p>
-                <div class="hero-actions mt-3 reveal reveal-delay-2">
+                <div class="hero-actions mt-3">
                   <a href="#install" class="btn-primary">
                     <span>Install smog</span>
                   </a>
@@ -569,7 +569,7 @@ $ sha256sum -c SHA256SUMS</code></pre>
             </div>
 
             <div class="col-lg-5">
-              <div class="risk-list reveal reveal-delay-2">
+              <div class="risk-list">
                 <article class="card risk-item">
                   <div class="card-body">
                     <span class="risk-index">01</span>

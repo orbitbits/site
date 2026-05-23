@@ -43,23 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true },
   );
 
-  const reveals = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12 },
-  );
-
-  reveals.forEach((element) => revealObserver.observe(element));
-
   const installCommands = {
     "linux-install":   "curl -fsSL https://orbitbits.com/tilder/linux.sh | sh",
     "linux-uninstall": "curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- --uninstall",

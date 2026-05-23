@@ -5,16 +5,24 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   const enabled = {{ announcement_data.product.enabled | jsonify }};
+
   if (!enabled) {
     return;
   }
 
-  const announcement_product = {
+  const announcementProduct = {
     key: "{{ announcement_data.product.key }}",
     version: "{{ announcement_data.product.version }}"
   };
 
   const storageKey = "announcement-product";
+
+  const storeAnnouncement = () => {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(announcementProduct)
+    );
+  };
 
   const stored = localStorage.getItem(storageKey);
 
@@ -23,8 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const parsed = JSON.parse(stored);
 
       const sameAnnouncement =
-        parsed.key === announcement_product.key &&
-        parsed.version === announcement_product.version;
+        parsed.key === announcementProduct.key &&
+        parsed.version === announcementProduct.version;
 
       if (sameAnnouncement) {
         return;
@@ -34,7 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  const modalElement = document.getElementById("orbitAnnouncementModal");
+  const modalElement = document.getElementById(
+    "orbitAnnouncementModal"
+  );
 
   if (!modalElement) {
     return;
@@ -42,12 +52,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modal = new bootstrap.Modal(modalElement);
 
-  modal.show();
-
+  /*
+   * Store state when modal closes.
+   */
   modalElement.addEventListener("hidden.bs.modal", () => {
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify(announcement_product)
-    );
+    storeAnnouncement();
   });
+
+  /*
+   * Store state when user interacts
+   * with any CTA inside modal.
+   */
+  const actionButtons = modalElement.querySelectorAll(
+    ".home__announcement-modal__actions a"
+  );
+
+  actionButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      storeAnnouncement();
+    });
+  });
+
+  modal.show();
 });

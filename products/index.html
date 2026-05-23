@@ -3,7 +3,7 @@ layout: base
 key: products
 title: Products
 description: See all our products on this page.
-script: [products.js, mouse.js]
+script: [products.js, effects.js, mouse.js]
 ---
 
 {% include assign.liquid %}
@@ -21,11 +21,14 @@ script: [products.js, mouse.js]
 
 <main class="main">
   <div class="products">
-    <section class="header">
+    <div class="products__bits-bg" aria-hidden="true">
+      {%- include cube-cluster.html count=8 parallax=true -%}
+    </div>
+    <section class="header" data-reveal>
       <div class="container-xxl">
         <div class="row align-items-center g-4 g-xl-5 mb-5">
           <div class="col-12 col-xl-7">
-            <div class="header__content reveal">
+            <div class="header__content">
               <p class="header__eyebrow">OrbitBits Product Catalog</p>
               <h1 class="display-2 fw-bold title">Choose the tool that matches the job, then go deep fast.</h1>
               <p class="lead">
@@ -65,7 +68,7 @@ script: [products.js, mouse.js]
           </div>
 
           <div class="col-12 col-xl-5">
-            <aside class="header__panel reveal reveal-delay-1">
+            <aside class="header__panel">
               <div class="header__panel__head">
                 <div>
                   <p class="header__panel__label">How To Read This Page</p>
@@ -108,12 +111,10 @@ script: [products.js, mouse.js]
           </div>
         </div>
       </div>
-
-      {% include cube-cluster.html count=8 %}
     </section>
 
-    <section class="container mb-5 py-5">
-      <div class="hero hero--inline reveal">
+    <section class="container mb-5 py-5" data-reveal>
+      <div class="hero hero--inline">
         <span class="hero__badge">Catalog Signals</span>
         <h2 class="hero__title">What every entry in this catalog should help you answer.</h2>
         <p class="hero__subtitle">
@@ -122,22 +123,22 @@ script: [products.js, mouse.js]
         </p>
       </div>
       <div class="row g-4 justify-content-center">
-        <div class="col-md-4 reveal">
-          <div class="philosophy-card">
+        <div class="col-md-4">
+          <div class="philosophy-card reveal">
             <i class="bi bi-bullseye"></i>
             <h3>What problem does it solve?</h3>
             <p>The short description should tell you the operational purpose immediately, without forcing you to decode brand language.</p>
           </div>
         </div>
-        <div class="col-md-4 reveal">
-          <div class="philosophy-card">
+        <div class="col-md-4">
+          <div class="philosophy-card reveal">
             <i class="bi bi-tags"></i>
             <h3>What kind of tool is it?</h3>
             <p>Tags reveal the workflow shape fast, whether you are looking at a CLI, security utility, crypto tool, or systems helper.</p>
           </div>
         </div>
-        <div class="col-md-4 reveal">
-          <div class="philosophy-card">
+        <div class="col-md-4">
+          <div class="philosophy-card reveal">
             <i class="bi bi-journal-richtext"></i>
             <h3>How quickly can I verify it?</h3>
             <p>Documentation links and visible versioning reduce friction when you want proof, usage details, and implementation depth.</p>
@@ -146,7 +147,7 @@ script: [products.js, mouse.js]
       </div>
     </section>
 
-    <section class="container px-lg-5">
+    <section class="container px-lg-5" data-reveal>
       <div class="row g-4 align-items-stretch">
         <div class="col-12 col-lg-4">
           <article class="products__lane h-100">
@@ -178,17 +179,17 @@ script: [products.js, mouse.js]
       </div>
     </section>
 
-    <section id="portfolio" class="container section-anchor px-lg-5">
-      <div class="hero hero--inline text-md-start reveal">
-        <span class="hero__badge reveal">Portfolio</span>
-        <h2 class="hero__title reveal">Public tools ready for deeper inspection</h2>
-        <p class="hero__subtitle ms-md-0 reveal">
+    <section id="portfolio" class="container section-anchor px-lg-5" data-reveal>
+      <div class="hero hero--inline text-md-start">
+        <span class="hero__badge">Portfolio</span>
+        <h2 class="hero__title">Public tools ready for deeper inspection</h2>
+        <p class="hero__subtitle ms-md-0">
           Use the catalog below to jump into the right product page, inspect release signals, and continue into documentation when a tool fits.
         </p>
       </div>
     </section>
 
-  <section class="container content px-lg-5">
+  <section class="container content px-lg-5" data-reveal>
     <div class="row g-4 mb-5 product-grid">
 
       {% for item in published_products %}
@@ -202,7 +203,7 @@ script: [products.js, mouse.js]
             {% endif %}
           {% endfor %}
 
-          <div class="col-lg-6 col-xl-4 reveal">
+          <div class="col-lg-6 col-xl-4">
             <article class="product-card h-100">
               <a href="{{ item.url | relative_url }}" class="product-card__main text-decoration-none">
                 <div class="product-card__brand">
@@ -257,16 +258,16 @@ script: [products.js, mouse.js]
     </div>
   </section>
 
-  <section class="container">
+  <section class="container" data-reveal>
     <div class="row g-4 align-items-stretch">
       <div class="col-12 col-lg-6 mb-5">
         <div class="roadmap h-100">
           <p class="roadmap__eyebrow">Roadmap</p>
-          <h3 class="reveal">Where the orbit expands next</h3>
-          <p class="roadmap__lead reveal">
+          <h3>Where the orbit expands next</h3>
+          <p class="roadmap__lead">
             OrbitBits is growing toward a broader ecosystem of tools that reduce friction without diluting control.
           </p>
-          <ul class="reveal">
+          <ul>
             {% for item in products_data.roadmap %}
               <li>{{ item }}</li>
             {% endfor %}
@@ -276,8 +277,8 @@ script: [products.js, mouse.js]
       <div class="col-12 col-lg-6 mb-5">
         <div class="roadmap roadmap--soft h-100">
           <p class="roadmap__eyebrow">Value Delivered</p>
-          <h3 class="reveal">How we help serious workflows move faster</h3>
-          <p class="roadmap__lead reveal">
+          <h3>How we help serious workflows move faster</h3>
+          <p class="roadmap__lead">
             The practical value is always the same: less guesswork, more confidence, and tools that become assets instead of overhead.
           </p>
           <ul class="list">
@@ -293,7 +294,7 @@ script: [products.js, mouse.js]
     </div>
   </section>
 
-  <section class="container">
+  <section class="container" data-reveal>
     <div class="products__cta mb-5">
       <p class="products__cta__eyebrow">Need the bigger picture?</p>
       <h2>Explore the organization behind the products.</h2>

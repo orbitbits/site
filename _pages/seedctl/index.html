@@ -11,7 +11,7 @@ tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
 carousel: true
 published: true
 permalink: /seedctl/ # Do not change
-script: [seedctl.js]
+script: [seedctl.js, effects.js]
 ---
 
 {% include assign.liquid %}
@@ -25,7 +25,7 @@ script: [seedctl.js]
     <span class="seed" data-parallax="0.06"></span>
     <span class="seed seed--ghost" data-parallax="0.03"></span>
   </div>
-  <section class="hero">
+  <section class="hero" data-reveal>
     <div class="container-xxl">
       <div class="hero-stage">
         <div class="hero-abstract hero-abstract--a" data-parallax="0.22"></div>
@@ -33,7 +33,7 @@ script: [seedctl.js]
         <div class="hero-bg" data-parallax="0.12"></div>
         <div class="hero-overlay"></div>
         <img class="hero-logo-mark" src="{{ page.logo }}" alt="SeedCTL brand mark" data-parallax="0.26" loading="lazy">
-        <div class="hero-content reveal">
+        <div class="hero-content">
           <p class="eyebrow">{{ seedctl_data.hero.eyebrow }}</p>
           <h1>{{ seedctl_data.hero.title }}</h1>
           <p class="hero-copy">{{ seedctl_data.hero.copy }}</p>
@@ -64,9 +64,9 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section id="{{ seedctl_data.cli.id }}" class="d-none d-lg-block section cli-section">
+  <section id="{{ seedctl_data.cli.id }}" class="d-none d-lg-block section cli-section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.cli.eyebrow }}</p>
         <h2>{{ seedctl_data.cli.title }}</h2>
       </div>
@@ -163,15 +163,15 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section id="{{ seedctl_data.features.id }}" class="section">
+  <section id="{{ seedctl_data.features.id }}" class="section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.features.eyebrow }}</p>
         <h2>{{ seedctl_data.features.title }}</h2>
       </div>
       <div class="features-grid">
         {% for feature in seedctl_data.features.items %}
-        <article class="feature-card reveal">
+        <article class="feature-card">
           <h3>{{ feature.title }}</h3>
           <p>{{ feature.text }}</p>
         </article>
@@ -179,15 +179,15 @@ script: [seedctl.js]
       </div>
     </div>
   </section>
-  <section class="section">
+  <section class="section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.how_it_works.eyebrow }}</p>
         <h2>{{ seedctl_data.how_it_works.title }}</h2>
       </div>
       <div class="how-grid">
         {% for item in seedctl_data.how_it_works.items %}
-        <article class="how-card reveal">
+        <article class="how-card">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               {% case item.icon %} {% when 'entropy' %}
@@ -218,15 +218,15 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.entropy_modes.eyebrow }}</p>
         <h2>{{ seedctl_data.entropy_modes.title }}</h2>
       </div>
       <div class="mode-grid">
         {% for mode in seedctl_data.entropy_modes.items %}
-        <article class="mode-card reveal">
+        <article class="mode-card">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               {% if mode.icon == 'triangle' %}
@@ -251,15 +251,15 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.threat_model.eyebrow }}</p>
         <h2>{{ seedctl_data.threat_model.title }}</h2>
       </div>
       <div class="threat-grid">
         {% for card in seedctl_data.threat_model.cards %}
-        <article class="threat-card reveal">
+        <article class="threat-card">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               {% if card.icon == 'shield' %}
@@ -285,7 +285,7 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section id="{{ seedctl_data.security_intro.id }}" class="section security-wrap">
+  <section id="{{ seedctl_data.security_intro.id }}" class="section security-wrap" data-reveal>
     <div class="container-xxl">
       <div class="section__head reveal security-intro">
         <p class="eyebrow">{{ seedctl_data.security_intro.eyebrow }}</p>
@@ -294,11 +294,11 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section class="section security">
+  <section class="section security" data-reveal>
     <div class="container-xxl">
       <div class="security-grid">
         {% for panel in seedctl_data.security_panels %}
-        <article class="security-panel reveal">
+        <article class="security-panel">
           <div class="security-panel-content">
             <p class="eyebrow">{{ panel.eyebrow }}</p>
             <h2>{{ panel.title }}</h2>
@@ -327,15 +327,15 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section id="{{ seedctl_data.coins.id }}" class="section">
+  <section id="{{ seedctl_data.coins.id }}" class="section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.coins.eyebrow }}</p>
         <h2>{{ seedctl_data.coins.title }}</h2>
       </div>
       <div class="coins-grid">
         {% for coin in seedctl_data.coins.items %}
-        <article class="coin-card reveal">
+        <article class="coin-card">
           {%- assign path_imgs = '/assets/images/products/seedctl/' | append: coin.logo -%} {%
           include image.html path=path_imgs alt=coin.alt %}
           <h3>{{ coin.name }}</h3>
@@ -346,15 +346,15 @@ script: [seedctl.js]
     </div>
   </section>
 
-  <section id="install" class="section install-section">
+  <section id="install" class="section install-section" data-reveal>
     <div class="container-xxl">
-      <div class="section__head reveal">
+      <div class="section__head">
         <p class="eyebrow">{{ seedctl_data.install.eyebrow }}</p>
         <h2>{{ seedctl_data.install.title }}</h2>
         <p class="install-copy">{{ seedctl_data.install.copy }}</p>
       </div>
       <div class="install-grid">
-        <article class="install-card reveal">
+        <article class="install-card">
           <div class="install-card-header">
             {%- include linux-logo.html -%}
             <h3>Linux</h3>
@@ -392,7 +392,7 @@ script: [seedctl.js]
             </div>
           </div>
         </article>
-        <article class="install-card reveal">
+        <article class="install-card">
           <div class="install-card-header">
             {%- include microsoft-logo.html -%}
             <h3>Windows</h3>
@@ -438,7 +438,7 @@ script: [seedctl.js]
           </div>
         </article>
       </div>
-      <div class="release-archive reveal">
+      <div class="release-archive">
         <div class="release-archive-content">
           <p class="eyebrow">{{ seedctl_data.release_archive.eyebrow }}</p>
           <h3>{{ seedctl_data.release_archive.title }}</h3>

@@ -1,7 +1,7 @@
 ---
 layout: base
 key: home
-script: [home.js, mouse.js, announcement.js]
+script: [home.js, effects.js, mouse.js, announcement.js]
 ---
 
 {%- include assign.liquid -%}
@@ -39,7 +39,7 @@ script: [home.js, mouse.js, announcement.js]
         <div class="col-12 col-xl-7">
           <div class="home__hero__content">
             <p class="home__hero__badge">{{ home_data.badge }}</p>
-            <p class="home__hero__eyebrow">Rust-native software for security, privacy, and operator control.</p>
+            <p class="home__hero__eyebrow reveal">Rust-native software for security, privacy, and operator control.</p>
             <h1 class="home__hero__title text-center text-xl-start">
               Control your workflow. Protect your data.
             </h1>
@@ -253,16 +253,12 @@ script: [home.js, mouse.js, announcement.js]
           </div>
 
           <div class="col-12 col-xl-8">
-            <div
-              id="homeFeaturedCarousel"
-              class="carousel slide carousel-fade home__carousel"
-              data-bs-touch="true"
-            >
+            <div id="FeaturedCarousel" class="carousel slide carousel-fade home__carousel" data-bs-touch="true">
               <div class="carousel-indicators home__carousel__indicators">
                 {% for item in carousel_products %}
                   <button
                     type="button"
-                    data-bs-target="#homeFeaturedCarousel"
+                    data-bs-target="#FeaturedCarousel"
                     data-bs-slide-to="{{ forloop.index0 }}"
                     class="{% if forloop.first %}active{% endif %}"
                     {% if forloop.first %}aria-current="true"{% endif %}
@@ -294,7 +290,7 @@ script: [home.js, mouse.js, announcement.js]
                         <div class="home__carousel__meta">
                           <span class="home__carousel__meta-badge">Featured product</span>
                           {% if latest_version != "" %}
-                            <span class="home__carousel__meta-version">v{{ latest_version }}</span>
+                            <span class="home__carousel__meta-version">Latest version: {{ latest_version }}</span>
                           {% endif %}
                         </div>
 
@@ -338,11 +334,11 @@ script: [home.js, mouse.js, announcement.js]
                 {% endfor %}
               </div>
 
-              <button class="carousel-control-prev home__carousel__control" type="button" data-bs-target="#homeFeaturedCarousel" data-bs-slide="prev">
+              <button class="carousel-control-prev home__carousel__control" type="button" data-bs-target="#FeaturedCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Previous</span>
               </button>
-              <button class="carousel-control-next home__carousel__control" type="button" data-bs-target="#homeFeaturedCarousel" data-bs-slide="next">
+              <button class="carousel-control-next home__carousel__control" type="button" data-bs-target="#FeaturedCarousel" data-bs-slide="next">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Next</span>
               </button>
