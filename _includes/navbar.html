@@ -1,4 +1,8 @@
 {% include assign.liquid %}
+{% assign menu_name = include.menu | default: page.nav_menu | default: page.key | default: "default" %}
+{% unless site.data.nav[menu_name] %}
+  {% assign menu_name = "default" %}
+{% endunless %}
 
 <!-- Navbar - border-bottom shadow-sm -->
 <nav class="navbar navbar-default {{ include.class }}">
@@ -42,7 +46,7 @@
           </div>
         {% endif  %}
 
-        {% include nav-items.html menu=include.menu %}
+        {% include nav-items.html menu=menu_name %}
 
         <!-- Search bar — slides over nav-right when open (desktop) -->
         {% if page.permalink == '/blog/' %}
@@ -140,11 +144,11 @@
         <!-- Main Panel -->
         <div class="nv-mobile-panel nv-mobile-panel--main">
           <ul class="list-unstyled menu-mobile__list">
-            {% include nav-items.html menu=include.menu context='mobile' panel='main' %}
+            {% include nav-items.html menu=menu_name context='mobile' panel='main' %}
           </ul>
         </div>
         <!-- Sub Panels generated from items that have submenus -->
-        {% include nav-items.html menu=include.menu context='mobile' panel='sub' %}
+        {% include nav-items.html menu=menu_name context='mobile' panel='sub' %}
       </div>
     {% endif %}
   </div>

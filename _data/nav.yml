@@ -1,10 +1,10 @@
 default:
-  - label: Home
-    href: "/"
-    aria_label: Home
-    title: Home
-    icon: "bi bi-house-fill"
-    enable: true
+  # - label: Home
+  #   href: "/"
+  #   aria_label: Home
+  #   title: Home
+  #   icon: "bi bi-house-fill"
+  #   enable: true
   - label: Use Cases
     href: "#use-case"
     aria_label: Use Cases
@@ -36,6 +36,32 @@ default:
     enable: true
   - label: About
     href: "#about"
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
+    enable: true
+  - label: Contact
+    href: "/contact/"
+    aria_label: Contact
+    title: Contact
+    icon: bi bi-chat-square-text-fill
+    enable: true
+
+products:
+  - label: Catalog
+    href: "/products/#catalog"
+    aria_label: Catalog
+    title: Catalog
+    icon: bi bi-grid-1x2-fill
+    enable: true
+  - label: Portifólio
+    href: "/products/#portfolio"
+    aria_label: Portifólio
+    title: Portifólio
+    icon: bi bi-collection-fill
+    enable: true
+  - label: About
+    href: "/#about"
     aria_label: About
     title: About
     icon: bi bi-info-circle-fill

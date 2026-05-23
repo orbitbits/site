@@ -17,7 +17,7 @@ script: [products.js, effects.js, mouse.js]
 
 {% include progress-container.html %}
 
-{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+{% include navbar.html menu=page.key class="sticky-top" brand=base_data.brand.light %}
 
 <main class="main">
   <div class="products">
@@ -113,7 +113,7 @@ script: [products.js, effects.js, mouse.js]
       </div>
     </section>
 
-    <section class="container mb-5 py-5" data-reveal>
+    <section id="catalog" class="container mb-5 py-5" data-reveal>
       <div class="hero hero--inline">
         <span class="hero__badge">Catalog Signals</span>
         <h2 class="hero__title">What every entry in this catalog should help you answer.</h2>
@@ -147,7 +147,7 @@ script: [products.js, effects.js, mouse.js]
       </div>
     </section>
 
-    <section class="container px-lg-5" data-reveal>
+    <section class="container py-5" data-reveal>
       <div class="row g-4 align-items-stretch">
         <div class="col-12 col-lg-4">
           <article class="products__lane h-100">

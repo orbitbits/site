@@ -1,7 +1,8 @@
 {% assign posts_published = site.posts | where: "published", true | size %}
+{% assign nav_items = site.data.nav[include.menu] | default: site.data.nav.default %}
 
 
-{% for item in site.data.nav[include.menu] %}
+{% for item in nav_items %}
   {% if item.submenu and item.enable != false %}
 
     {% if include.context == 'mobile' %}
@@ -100,4 +101,3 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-
