@@ -246,7 +246,7 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 
       &--primary {
-        color: #00110e;
+        color: #00110e !important;
         background: linear-gradient(135deg, #26c7d9, #5fe4d3);
         border-color: #26c7d9;
 

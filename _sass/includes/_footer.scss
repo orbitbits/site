@@ -4,7 +4,7 @@
   background-color: color-mix(in srgb, #04080d, transparent 0%);
   color: #ffffff;
   font-size: .9rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.789);
+  // border-top: 1px solid rgba(0, 0, 0, 0.789);
   z-index: 1;
 
   a {
@@ -53,5 +53,9 @@
 
   &-socials {
     font-size: 1.4rem;
+  }
+
+  .border-top {
+     border-top: 1px solid rgba(230, 230, 230, 0.177) !important;
   }
 }
