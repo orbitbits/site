@@ -8,9 +8,9 @@
     &-text {
       font-family: var(--font-family-baloo);
       font-size: 1.5rem;
-      margin-left: 42px !important;
       font-weight: bold;
-      position: absolute;
+      margin-top: 10px;
+      margin-left: -5px;
       &-link {
         color: #f7f7f7 !important;
         transition: all .5s ease;
@@ -19,34 +19,11 @@
     }
     &-image {
       transition: 0.3s ease-in-out;
-      // display: block;
-      position: absolute;
-      width: 48px;
-      top: 0 !important;
+      width: 42px;
       padding:  0 !important;
-      margin-top: 6px;
+      flex-shrink: 0;
       &:hover {
         transform: scale(1.06) rotate(-6deg) !important;
-      }
-    }
-  }
-}
-
-@media (max-width: 992px) {
-  .navbar-default {
-    &__brand {
-      &-text {
-        margin-top: 10px;
-      }
-    }
-  }
-}
-
-@media (min-width: 992px) {
-  .navbar-default {
-    &__brand {
-      &-text {
-        margin-top: 6px;
       }
     }
   }

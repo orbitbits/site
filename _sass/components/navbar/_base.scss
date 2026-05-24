@@ -22,7 +22,6 @@
   }
 
   .special-link {
-    // width: 110px;
     background: rgba(82, 82, 186, 0.22);
     padding: 5px 8px;
     padding-top: 5px;
@@ -30,5 +29,11 @@
     margin-top: -6px;
     border-radius: 5px;
     padding-top: 7px;
+  }
+
+  @media (max-width: 1440px) {
+    .special-link {
+      display: none !important;
+    }
   }
 }
