@@ -13,6 +13,7 @@ highlights:
   - title: "Productivity leverage"
     text: "Helping users spend less time on setup and more time on results."
 roadmap:
-  - "Simple utility packs for everyday personal and professional tasks"
-  - "Templates and starters for small teams and independent users"
-  - "New automation modules adaptable to different kinds of workflows"
+  - "Expanded sanitization targets and verification modes across the security toolchain"
+  - "Offline-first workflows for crypto operations that require air-gapped environments"
+  - "Deeper system integration for environment management and reproducible setups"
+  - "New utilities focused on secrets handling and access transparency"
