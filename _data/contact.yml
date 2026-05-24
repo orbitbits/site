@@ -1,10 +1,10 @@
 title: Talk to OrbitBits
 text: |
-  Use the form below to send your message. Anyone can contact us: users, creators, partners, or curious visitors.
+  Have a question about a product, found a bug, or want to discuss a contribution? Use the form below — we read everything.
 form:
   enable: true
   email:
-    help: We'll never share your email with anyone else.
+    help: Your email is only used to reply to your message.
   message:
     characters:
       min: 50
@@ -16,12 +16,9 @@ form:
     network:
       error: Network error
   button:
-    text: Send!
+    text: Send message
 
 direct:
   title: Direct Contact
-  text: You can also contact us directly by email or social channels.
+  text: Prefer to reach out directly? Find us by email or through our public channels below.
 
-socials:
-  title:
-  text:

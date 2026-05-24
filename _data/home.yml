@@ -1,6 +1,6 @@
 badge: "Tools for everyone"
-headline: "Tools for individuals, teams, and organizations."
-subheadline: "OrbitBits provides accessible tools that simplify workflows, automate tasks, and improve productivity without sacrificing clarity or control."
+headline: "Tools for operators who need to trust every step."
+subheadline: "OrbitBits builds focused CLI utilities for security, privacy, and systems control — designed for people who inspect what they run."
 
 cta_primary:
   label: "Explore Products"
@@ -11,37 +11,37 @@ cta_secondary:
   href: "/contact/"
 
 pillars:
-  - title: "Fast"
-    text: "Tools optimized for quick setup, native performance, and immediate practical use."
+  - title: "Native performance"
+    text: "Native binaries with fast initialization, low overhead, and consistent behavior across all environments."
     icon: "bi bi-terminal"
 
-  - title: "Modular"
-    text: "Composable building blocks that work independently or integrate naturally together."
-    icon: "bi bi-gear-wide-connected"
+  - title: "Focused by design"
+    text: "Each tool owns one problem and solves it completely — no feature bloat, no hidden behavior."
+    icon: "bi bi-bullseye"
 
-  - title: "Easy to use"
-    text: "Clear interfaces, low friction, and predictable behavior from the first command."
-    icon: "bi bi-hand-thumbs-up"
+  - title: "Explicit behavior"
+    text: "Clear interfaces, predictable output, and workflows that never hide what they are doing to your system."
+    icon: "bi bi-eye"
 
   - title: "Ecosystem compatible"
-    text: "Built to fit existing workflows, environments, and operational stacks."
+    text: "Composable commands that follow convention — pipe-friendly, scriptable, and built for real operator habits."
     icon: "bi bi-boxes"
 
 about:
-  intro: "OrbitBits is a growing ecosystem of focused tools designed around clarity, composability, and operator control."
+  intro: "OrbitBits is a growing ecosystem of focused CLI tools built for security-minded operators who need clarity, control, and confidence in what runs on their systems."
 
-  mission: "Provide lightweight, composable, and dependable tools that respect people's time and stay close to real workflows."
+  mission: "Build lightweight, inspectable, and dependable tools that respect operator time, stay close to real workflows, and never compromise on transparency."
 
   philosophy:
-    - "Software should solve practical problems."
-    - "Tools should remain lightweight and focused."
-    - "Components should compose naturally."
-    - "Developer time should always be respected."
+    - "Software should solve specific, concrete problems."
+    - "Tools must behave predictably under every condition."
+    - "Operators deserve full visibility into what runs on their systems."
+    - "Performance and clarity are not trade-offs."
 
   collaboration:
-    text: "OrbitBits welcomes feedback, ideas, and contributions from anyone interested in improving tools, workflows, and documentation."
+    text: "OrbitBits welcomes contributions, issue reports, and feedback from operators, security researchers, and developers who share an interest in sharp, honest tooling."
 
     steps:
-      - "Share feedback or suggestions"
-      - "Report issues or improvement ideas"
-      - "Contribute directly to the ecosystem"
+      - "Report issues or unexpected behavior"
+      - "Suggest improvements or missing use cases"
+      - "Contribute code, documentation, or review"
