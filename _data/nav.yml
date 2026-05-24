@@ -40,6 +40,14 @@ default:
     title: Contact
     icon: bi bi-chat-square-text-fill
     enable: true
+  - label: GitHub
+    href: "https://github.com/orbitbits"
+    aria_label: GitHub
+    title: OrbitBits on GitHub
+    icon: bi bi-github
+    enable: true
+    external: true
+
 
 products:
   - label: Home
@@ -72,6 +80,14 @@ products:
     title: Contact
     icon: bi bi-chat-square-text-fill
     enable: true
+  - label: GitHub
+    href: "https://github.com/orbitbits"
+    aria_label: GitHub
+    title: OrbitBits on GitHub
+    icon: bi bi-github
+    enable: true
+    external: true
+
 
 contact:
   - label: Home
