@@ -21,6 +21,40 @@ commit() {
   fi
 }
 
+# --- Dynamic push ---
+push() {
+    branch=$(git branch --show-current)
+    remotes=$(git remote)
+
+    if [ -z "$remotes" ]; then
+        echo "No remote configured."
+        return 1
+    fi
+
+    case "$1" in
+        --force-with-lease|-f)
+            flag="--force-with-lease"
+            echo "Push --force-with-lease → branch: $branch"
+            ;;
+        "")
+            flag=""
+            echo "Push normal → branch: $branch"
+            ;;
+        *)
+            echo "Use: push [--force-with-lease|-f]"
+            return 1
+            ;;
+    esac
+
+    for remote in $remotes; do
+        echo "  pushing to $remote..."
+        git push $flag "$remote" "$branch" || {
+            echo "  It failed to: $remote"
+            return 1
+        }
+    done
+}
+
 # --- Menu ----
 case "${1:-}" in
   commit)
@@ -28,10 +62,7 @@ case "${1:-}" in
     ;;
   push)
     commit
-    git push origin
-    git push hdd
-    git push lab
-    git push gitea
+    push $2
     ;;
   update-url-docs)
     # shellcheck disable=SC1091
@@ -44,9 +75,9 @@ case "${1:-}" in
 Usage: $0 <COMMAND>
 
 COMMAND:
-  commit ---------------- Automatic commit (Perform the commit with date and time)
-  push ------------------ Automatic push on git (Perform the commit with date and time)
-  update-url-docs ------- Update the website URL in the documentation files.
+  commit                          Automatic commit (Perform the commit with date and time)
+  push [-f|--force-with-lease]    Automatic push on git (Perform the commit with date and time)
+  update-url-docs                 Update the website URL in the documentation files.
 EOF
     exit 1
     ;;
