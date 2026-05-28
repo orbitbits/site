@@ -24,6 +24,7 @@ csp:
     - https://giscus.app
     - https://disqus.com
     - https://challenges.cloudflare.com
+    - https://*.cloudflare.com
   connect-src:
     - https://github.com
     - https://disqus.com
@@ -35,6 +36,7 @@ csp:
     - https://api.github.com
     - https://script.google.com
     - https://script.googleusercontent.com
+    - https://challenges.cloudflare.com
     - https://ipapi.co
   img-src:
     - https://www.google.com
@@ -64,6 +66,7 @@ csp:
     - https://script.google.com
     - https://challenges.cloudflare.com
     - https://static.cloudflareinsights.com
+    - https://*.cloudflare.com
   style-src:
     - https://github.com
     - https://cdnjs.cloudflare.com

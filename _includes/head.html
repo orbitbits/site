@@ -33,6 +33,7 @@
       connect-src 'self' {{ base_data.csp.connect-src | join: ' ' }};
       frame-src {{ base_data.csp.frame-src | join: ' ' }};
       form-action 'self' {{ base_data.csp.form-action | join: ' ' }};
+      trusted-types default dompurify;
       object-src 'none';
       base-uri 'self';
   ">
