@@ -21,6 +21,8 @@ orbitbits.pub    (pública)
 
 2 - Adicionar a chave pública como Deploy Key no repo público
 
+Primeiro ative na organização em: github.com/organizations/orbitbits/settings/deploy_keys, depois...
+
 Abra o repo:
 
 orbitbits /
@@ -42,7 +44,7 @@ No repo:
 
 orbitbits / site
 
-Settings → Secrets → Actions → New secret
+Settings → Secrets → Actions → New secret (Repository Secret)
 
 Nome:
 
