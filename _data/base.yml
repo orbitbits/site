@@ -63,6 +63,7 @@ csp:
     - https://williamcanin.disqus.com
     - https://script.google.com
     - https://challenges.cloudflare.com
+    - https://static.cloudflareinsights.com
   style-src:
     - https://github.com
     - https://cdnjs.cloudflare.com
