@@ -86,8 +86,10 @@ google:
     enable: false
     id: # tracking id, e.g. "GL-XXXXXXX" (Google Analytics 4)
   apps_script:
-    # app_web: "https://script.google.com/macros/s/AKfycbwgNliBK68KmVdBqXjxLJwExAL8pfLs-8MUncB0vLL2T-aFKXYcTUurpCANRlPH0rgwnw/exec"
-    app_web: "https://script.google.com/macros/s/AKfycbxAC66KyHXsYRuwml_r7n3CfzsFoCsVEZ3Pu3L7mN0N_YHy0CrMJYh0c_rGcpfiRgKBvQ/exec"
+    ### Using: contact.orbitbits@gmail.com
+    app_web: "https://script.google.com/macros/s/AKfycbwgNliBK68KmVdBqXjxLJwExAL8pfLs-8MUncB0vLL2T-aFKXYcTUurpCANRlPH0rgwnw/exec"
+    ### Using: contact@orbitbits.com
+    # app_web: "https://script.google.com/macros/s/AKfycbxAC66KyHXsYRuwml_r7n3CfzsFoCsVEZ3Pu3L7mN0N_YHy0CrMJYh0c_rGcpfiRgKBvQ/exec"
   recaptcha:
     pubkey: # "6LejfvUsAAAAAIlrz2YwEnd0AtoZk_RdRi0D79LX"
 
