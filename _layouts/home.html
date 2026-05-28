@@ -318,8 +318,8 @@ script: [home.js, effects.js, mouse.js, announcement.js]
                       <div class="home__carousel__visual">
                         {% if item.banner %}
                           <img
-                            src="{{ item.banner | relative_url }}"
-                            alt="{{ item.title }} banner"
+                            src="{{ item.logo | relative_url }}"
+                            alt="{{ item.title }} logo"
                             class="home__carousel__image"
                           >
                         {% else %}
