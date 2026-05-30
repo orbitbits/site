@@ -13,6 +13,11 @@ author:
   name: William C. Canin
   url: https://williamcanin.github.io
 
+# GPG FingerPrint Key Public
+# Search in: https://keys.openpgp.org
+gpg:
+  fingerprint: 6FC4906130203368
+
 # Content-Security-Policy (CSP)
 csp:
   form-action:

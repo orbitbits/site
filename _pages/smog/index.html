@@ -534,7 +534,7 @@ script: [smog.js, effects.js]
             <div class="card-body">
               <h3>Reference commands</h3>
               <pre><code>
-$ gpg --keyserver keys.openpgp.org --recv-keys E6A5CC75350F3DCE
+$ gpg --keyserver keys.openpgp.org --recv-keys {{ base_data.gpg.fingerprint }}
 $ gpg --verify SHA256SUMS.asc
 $ sha256sum -c SHA256SUMS</code></pre>
             </div>
