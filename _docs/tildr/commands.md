@@ -45,7 +45,7 @@ tildr init --quiet
 Options:
 
 | Flag            | Short| Description                                |
-|-----------------|------|-----------------------------------------------|
+|-----------------|------|--------------------------------------------|
 | `--repo <PATH>` | `-r` | Repository path, must be inside `$HOME`    |
 | `--no-git`      |      | Skip `git init`                            |
 | `--force`       | `-f` | Reinitialize even if config already exists |
@@ -77,7 +77,7 @@ tildr import https://github.com/user/dotfiles --force
 Options:
 
 | Flag              | Short | Description                                                        |
-|-------------------|-------|---------------------------------------------------------------------|
+|-------------------|-------|--------------------------------------------------------------------|
 | `--dest <PATH>`   | `-d`  | Local destination path (default: `~/.dotfiles`)                    |
 | `--force`         | `-f`  | Overwrite existing config if it points to a different repo         |
 | `--dry-run`       | `-n`  | Show what would be done without making changes                     |
@@ -107,12 +107,12 @@ tildr add .config/app01.json --nolink
 
 Options:
 
-| Flag        | Short | Description                                                 |
-|-------------|-------|-------------------------------------------------------------|
-| `--dry-run` | `-n`  | Preview actions without modifying files                     |
+| Flag        | Short | Description                                                           |
+|-------------|-------|-----------------------------------------------------------------------|
+| `--dry-run` | `-n`  | Preview actions without modifying files                               |
 | `--nolink`  |       | Add to repository without creating a symlink (adds to `.tildrignore`) |
-| `--force`   | `-f`  | Remove an existing repository target before moving the file |
-| `--quiet`   | `-q`  | Suppress output                                             |
+| `--force`   | `-f`  | Remove an existing repository target before moving the file           |
+| `--quiet`   | `-q`  | Suppress output                                                       |
 
 Behavior:
 
@@ -139,7 +139,7 @@ tildr apply --force --verbose
 Options:
 
 | Flag        | Short | Description                                                |
-|-------------|-------|-------------------------------------------------------------|
+|-------------|-------|------------------------------------------------------------|
 | `--dry-run` | `-n`  | Preview actions                                            |
 | `--verbose` | `-v`  | Include unchanged or skipped entries in output             |
 | `--force`   | `-f`  | Replace conflicting regular files or directories in `$HOME`|
@@ -539,10 +539,10 @@ tildr mv
 
 Options:
 
-| Flag        | Short| Description                              |
-|-------------|------|------------------------------------------|
+| Flag        | Short | Description                                    |
+|-------------|-------|------------------------------------------------|
 | `--dry-run` | `-n`  | Show what would be done without making changes |
-| `--quiet`   | `-q`  | Suppress output                          |
+| `--quiet`   | `-q`  | Suppress output                                |
 
 Behavior:
 
@@ -568,8 +568,8 @@ tildr exclude list
 
 Options:
 
-| Subcommand    | Description                                                  |
-|---------------|--------------------------------------------------------------|
+| Subcommand        | Description                                              |
+|-------------------|----------------------------------------------------------|
 | `add <PATTERN>`   | Add a gitignore-style pattern to `.tildrignore`          |
 | `remove <PATTERN>`| Remove the exact pattern from `.tildrignore`             |
 | `list`            | Print all patterns in `.tildrignore`                     |

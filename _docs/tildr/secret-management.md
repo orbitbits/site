@@ -11,6 +11,8 @@ tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
 permalink: /tildr/documentation/secret-management/
 ---
 
+<!-- markdownlint-disable MD024 -->
+
 ## `tildr secret`
 
 Manages encryption of sensitive files in your dotfiles repository using GPG encryption.
