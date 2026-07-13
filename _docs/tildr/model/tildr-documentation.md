@@ -1,4 +1,17 @@
-# Introduction
+---
+layout: doc
+menu: tildr
+logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
+title: Tildr
+description: "Manage your HOME files and directories with symlinks and Git."
+date: 2026-04-18 17:59:04 -0300
+tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
+update_date:
+published: false
+permalink: /tildr/documentation/
+---
+
+## Introduction
 
 **Manage, reproduce, and control everything in your `$HOME` — declaratively.**
 
@@ -167,8 +180,11 @@ cache/
 During repository scans, Tildr always excludes:
 
 * `.git`
+* `.gitignore`
 * `.tildrignore`
 * `.tildr`
+* `.tildr-encrypt`
+* `.tildr-encrypt.gpg`
 * files ending in `.bak`
 
 ---
@@ -233,7 +249,7 @@ Both plugins are installed automatically by the Tildr installer script
 when the respective file manager is detected on the system:
 
 ```sh
-curl -fsSL https://orbitbits.com/tildr/linux.sh | sh
+curl -fsSL https://orbitbits.github.io/tildr/linux.sh | sh
 ```
 
 If the file manager is not installed at the time of Tildr installation,
@@ -332,6 +348,7 @@ tildr add .bashrc
 tildr add .config/nvim
 tildr add .config/nvim/init.lua --dry-run
 tildr add .bashrc .config/nvim/init.lua
+tildr add .config/app01.json --nolink
 ```
 
 Options:
@@ -339,6 +356,7 @@ Options:
 | Flag        | Short | Description                                                 |
 |-------------|-------|-------------------------------------------------------------|
 | `--dry-run` | `-n`  | Preview actions without modifying files                     |
+| `--nolink`  |       | Add to repository without creating a symlink (adds to `.tildrignore`) |
 | `--force`   | `-f`  | Remove an existing repository target before moving the file |
 | `--quiet`   | `-q`  | Suppress output                                             |
 
@@ -346,6 +364,7 @@ Behavior:
 
 * Files are moved into the repository
 * Symlinks are created at the original home path
+* With `--nolink`, files are moved but no symlink is created and the file is added to `.tildrignore`
 * Directories are traversed recursively
 * Paths matched by `.tildrignore` are skipped
 * Already-correct symlinks are skipped silently
@@ -625,6 +644,64 @@ Behavior:
 * Confirms before acting on a directory target unless `--force` is passed
 * If no target is passed, Tildr opens an interactive picker
 * Auto-commits the repository when `git.auto_commit = true`
+
+---
+
+### `tildr mv`
+
+Renames or moves a managed file inside the repository and updates its symlink in `$HOME`. Mirrors the behavior of the Linux `mv` command — rename and move are the same operation.
+
+```sh
+tildr mv .bashrc .bashrc_backup
+tildr mv files/file.txt configs/file.txt
+tildr mv
+```
+
+Options:
+
+| Flag        | Short| Description                              |
+|-------------|------|------------------------------------------|
+| `--dry-run` | `-n`  | Show what would be done without making changes |
+| `--quiet`   | `-q`  | Suppress output                          |
+
+Behavior:
+
+* Renames or moves the file inside the repository
+* Removes the old symlink from `$HOME`
+* Creates a new symlink at the new path in `$HOME`
+* If the destination is a filename only (no directory), the original directory is preserved
+* If no arguments are passed, Tildr opens an interactive picker to select the source, then prompts for the new path
+* Auto-commits the repository when `git.auto_commit = true`
+
+---
+
+### `tildr exclude`
+
+Manages patterns in `.tildrignore` without editing the file manually.
+
+```sh
+tildr exclude add *.log
+tildr exclude add cache/
+tildr exclude remove *.log
+tildr exclude list
+```
+
+Options:
+
+| Subcommand    | Description                                                  |
+|---------------|--------------------------------------------------------------|
+| `add <PATTERN>`   | Add a gitignore-style pattern to `.tildrignore`          |
+| `remove <PATTERN>`| Remove the exact pattern from `.tildrignore`             |
+| `list`            | Print all patterns in `.tildrignore`                     |
+
+Behavior:
+
+* Creates `.tildrignore` if it does not exist
+* Duplicate patterns are ignored when adding
+* Fails if the pattern is not found when removing
+* Patterns use gitignore-style matching semantics
+* Patterns added here prevent files from being discovered by `list`, `status`, and `apply`
+* Does not remove existing symlinks — use `tildr unlink` for that
 
 ---
 
@@ -1008,6 +1085,7 @@ Modes:
 
 When a target is omitted, the following commands open an interactive file picker over the list of managed files:
 
+* `tildr add` (picks from `$HOME` instead of the repository)
 * `tildr cat`
 * `tildr edit`
 * `tildr unlink`
