@@ -200,35 +200,35 @@ smog:
     icon: "bi bi-collection-fill"
     enable: true
 
-tilder:
-  - label: Tilder
-    href: "/tilder/#top"
-    aria_label: Tilder
-    title: Tilder
+tildr:
+  - label: Tildr
+    href: "/tildr/#top"
+    aria_label: Tildr
+    title: Tildr
     icon: bi bi-house-heart
     url: true
   - label: How it works
-    href: "/tilder/#how-it-works"
+    href: "/tildr/#how-it-works"
     aria_label: How it works
     title: How it works
     icon: bi bi-question-lg
   - label: Features
-    href: "/tilder/#features"
+    href: "/tildr/#features"
     aria_label: Features
     title: Features
     icon: bi bi-grid-3x3-gap-fill
   - label: Install
-    href: "/tilder/#install"
+    href: "/tildr/#install"
     aria_label: Install
     title: Install
     icon: bi bi-cloud-download
   - label: Documentation
-    href: /tilder/documentation/
+    href: /tildr/documentation/
     aria_label: Documentation
     title: Documentation
     icon: bi bi-file-earmark-text
   - label: License
-    href: /tilder/license/
+    href: /tildr/license/
     aria_label: License
     title: License
     icon: bi bi-award

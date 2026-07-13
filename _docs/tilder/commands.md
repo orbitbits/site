@@ -2,13 +2,13 @@
 layout: doc
 part: 7
 section: CLI Reference
-menu: tilder
-logo: https://raw.githubusercontent.com/orbitbits/tilder/refs/heads/main/.github/brand/logo-text/compact/tilder-variation-3.svg
+menu: tildr
+logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
 title: Core Commands
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tilder/documentation/commands/
+permalink: /tildr/documentation/commands/
 ---
 
 ## Command Reference
@@ -17,29 +17,29 @@ permalink: /tilder/documentation/commands/
 > The `add`, `restore`, and `unlink` commands accept multiple file parameters simultaneously.
 >
 > ```sh
-> tilder add .config/nvim/init.vim .config/nvim/lua/plugins.lua
-> tilder restore .config/nvim/init.vim .config/nvim/lua/plugins.lua
-> tilder unlink .config/nvim/init.vim .config/nvim/lua/plugins.lua
+> tildr add .config/nvim/init.vim .config/nvim/lua/plugins.lua
+> tildr restore .config/nvim/init.vim .config/nvim/lua/plugins.lua
+> tildr unlink .config/nvim/init.vim .config/nvim/lua/plugins.lua
 > ```
 >
 > If a path contains spaces, use single or double quotes:
 >
 > ```sh
-> tilder unlink '.config/my app/config.toml' .config/nvim/init.vim
+> tildr unlink '.config/my app/config.toml' .config/nvim/init.vim
 > ```
 
 ---
 
-### `tilder init`
+### `tildr init`
 
-Initializes the Tilder repository and writes the user configuration file.
+Initializes the Tildr repository and writes the user configuration file.
 
 ```sh
-tilder init
-tilder init --repo ~/.dotfiles-work
-tilder init --no-git
-tilder init --force
-tilder init --quiet
+tildr init
+tildr init --repo ~/.dotfiles-work
+tildr init --no-git
+tildr init --force
+tildr init --quiet
 ```
 
 Options:
@@ -54,7 +54,7 @@ Options:
 Behavior:
 
 * Creates the repository directory
-* Writes `~/.config/tilder/config.toml`
+* Writes `~/.config/tildr/config.toml`
 * Detects whether Git is available in `PATH`
 * Writes `[git].available` to the config
 * Initializes a Git repository only when Git is available and `--no-git` is not used
@@ -64,14 +64,14 @@ Behavior:
 
 ---
 
-### `tilder import`
+### `tildr import`
 
 Clone a remote dotfiles repository and apply it.
 
 ```sh
-tilder import https://github.com/user/dotfiles
-tilder import https://github.com/user/dotfiles ~/.dotfiles
-tilder import https://github.com/user/dotfiles --force
+tildr import https://github.com/user/dotfiles
+tildr import https://github.com/user/dotfiles ~/.dotfiles
+tildr import https://github.com/user/dotfiles --force
 ```
 
 Options:
@@ -86,22 +86,22 @@ Options:
 Behavior:
 
 * Clones the Git repository to the specified destination (or `~/.dotfiles`)
-* Creates or updates `~/.config/tilder/config.toml` with the repository path
+* Creates or updates `~/.config/tildr/config.toml` with the repository path
 * Automatically runs `apply` to establish symlinks
 * Destination must be inside `$HOME`
 * Refuses to overwrite a config pointing to a different repository unless `--force` is used
 
 ---
 
-### `tilder add`
+### `tildr add`
 
 Adds a file or a directory tree from `$HOME` into the repository and replaces each file with a symlink.
 
 ```sh
-tilder add .bashrc
-tilder add .config/nvim
-tilder add .config/nvim/init.lua --dry-run
-tilder add .bashrc .config/nvim/init.lua
+tildr add .bashrc
+tildr add .config/nvim
+tildr add .config/nvim/init.lua --dry-run
+tildr add .bashrc .config/nvim/init.lua
 ```
 
 Options:
@@ -117,20 +117,20 @@ Behavior:
 * Files are moved into the repository
 * Symlinks are created at the original home path
 * Directories are traversed recursively
-* Paths matched by `.tilderignore` are skipped
+* Paths matched by `.tildrignore` are skipped
 * Already-correct symlinks are skipped silently
 * If `git.auto_commit = true`, the repository is auto-committed after a successful run
 
 ---
 
-### `tilder apply`
+### `tildr apply`
 
 Applies repository state into `$HOME` by creating or repairing symlinks.
 
 ```sh
-tilder apply
-tilder apply --dry-run
-tilder apply --force --verbose
+tildr apply
+tildr apply --dry-run
+tildr apply --force --verbose
 ```
 
 Options:
@@ -152,14 +152,14 @@ Behavior:
 
 ---
 
-### `tilder status`
+### `tildr status`
 
 Shows the synchronization state of all managed files.
 
 ```sh
-tilder status
-tilder status --json
-tilder status --counter
+tildr status
+tildr status --json
+tildr status --counter
 ```
 
 Options:
@@ -190,14 +190,14 @@ Not symlink: 1
 
 ---
 
-### `tilder list`
+### `tildr list`
 
 Lists managed files in the repository.
 
 ```sh
-tilder list
-tilder list --long
-tilder list --tree
+tildr list
+tildr list --long
+tildr list --tree
 ```
 
 Options:
@@ -211,34 +211,34 @@ Notes:
 
 * Standard listing includes only managed files discovered by repository scanning
 * Tree view prints the repository directory structure directly
-* `.tilderignore` patterns and internally excluded files are not shown
+* `.tildrignore` patterns and internally excluded files are not shown
 
 ---
 
-### `tilder repo path`
+### `tildr repo path`
 
-Prints the absolute path to the configured Tilder repository.
+Prints the absolute path to the configured Tildr repository.
 
 ```sh
-tilder repo path
+tildr repo path
 ```
 
 Useful for shell automation and aliases:
 
 ```sh
-alias tilder-repo='cd "$(tilder repo path)"'
+alias tildr-repo='cd "$(tildr repo path)"'
 ```
 
-After that, `tilder-repo` takes you directly to the repository.
+After that, `tildr-repo` takes you directly to the repository.
 
 ---
 
-### `tilder git status`
+### `tildr git status`
 
-Runs `git status` scoped to the Tilder repository.
+Runs `git status` scoped to the Tildr repository.
 
 ```sh
-tilder git status
+tildr git status
 ```
 
 Behavior:
@@ -249,15 +249,15 @@ Behavior:
 
 ---
 
-### `tilder cat`
+### `tildr cat`
 
 Prints the content of a managed file from the repository.
 
 ```sh
-tilder cat .bashrc
-tilder cat .config/nvim/init.lua --less
-tilder cat config
-tilder cat
+tildr cat .bashrc
+tildr cat .config/nvim/init.lua --less
+tildr cat config
+tildr cat
 ```
 
 Options:
@@ -268,50 +268,50 @@ Options:
 
 Behavior:
 
-* If no target is passed, Tilder opens an interactive picker
-* The special target `config` resolves to the Tilder config file itself
-* When `--less` is used, Tilder respects `$PAGER` and falls back to `less -RFX` on TTY output
+* If no target is passed, Tildr opens an interactive picker
+* The special target `config` resolves to the Tildr config file itself
+* When `--less` is used, Tildr respects `$PAGER` and falls back to `less -RFX` on TTY output
 
 You can use your preferred file viewers by using the PAGER environment variable like this:
 
 ```sh
-PAGER=bat tilder cat --less
+PAGER=bat tildr cat --less
 ```
 
 ---
 
-### `tilder edit`
+### `tildr edit`
 
 Opens a managed file in the repository with the configured editor.
 
 ```sh
-tilder edit .bashrc
-tilder edit
+tildr edit .bashrc
+tildr edit
 ```
 
 Behavior:
 
-* If no target is passed, Tilder opens an interactive picker
+* If no target is passed, Tildr opens an interactive picker
 * Editor resolution order: `$EDITOR` → `$VISUAL` → `nano`
 * Edits are made directly in the repository file; the symlink in `$HOME` reflects the change immediately
 
 You can open it with your preferred editor using the `EDITOR` environment variable like this:
 
 ```sh
-EDITOR=vim tilder edit .bashrc
+EDITOR=vim tildr edit .bashrc
 ```
 
 ---
 
-### `tilder unlink`
+### `tildr unlink`
 
 Removes symlinks from `$HOME` without touching the repository content.
 
 ```sh
-tilder unlink .bashrc
-tilder unlink .config/nvim
-tilder unlink .bashrc .config/nvim/init.lua
-tilder unlink --all
+tildr unlink .bashrc
+tildr unlink .config/nvim
+tildr unlink .bashrc .config/nvim/init.lua
+tildr unlink --all
 ```
 
 Options:
@@ -330,19 +330,19 @@ Behavior:
 * Directory targets are expanded recursively over managed files
 * Confirms before acting on a directory target unless `--force` is passed
 * Empty parent directories in `$HOME` are cleaned up when possible
-* If no target is passed, Tilder opens an interactive picker
+* If no target is passed, Tildr opens an interactive picker
 
 ---
 
-### `tilder restore`
+### `tildr restore`
 
 Moves managed files back from the repository into `$HOME` and removes the symlinks.
 
 ```sh
-tilder restore .bashrc
-tilder restore .config/nvim
-tilder restore .bashrc .config/nvim/init.lua
-tilder restore --all
+tildr restore .bashrc
+tildr restore .config/nvim
+tildr restore .bashrc .config/nvim/init.lua
+tildr restore --all
 ```
 
 Options:
@@ -360,20 +360,20 @@ Behavior:
 * Moves the real file back from the repository into `$HOME`
 * Removes empty directories from the repository after restoration
 * Confirms before acting on a directory target unless `--force` is passed
-* If no target is passed, Tilder opens an interactive picker
+* If no target is passed, Tildr opens an interactive picker
 * Auto-commits the repository when `git.auto_commit = true`
 
 ---
 
-### `tilder del`
+### `tildr del`
 
 Deletes managed files from the repository and unlinks them from `$HOME`.
 
 ```sh
-tilder del .bashrc
-tilder del .config/nvim
-tilder del --all
-tilder del .bashrc --purge
+tildr del .bashrc
+tildr del .config/nvim
+tildr del --all
+tildr del .bashrc --purge
 ```
 
 Options:
@@ -393,19 +393,19 @@ Behavior:
 * Default mode tries to send files to the system trash
 * `--purge` permanently removes repository files without trash
 * Confirms before acting on a directory target unless `--force` is passed
-* If no target is passed, Tilder opens an interactive picker
+* If no target is passed, Tildr opens an interactive picker
 * Auto-commits the repository when `git.auto_commit = true`
 
 ---
 
-### `tilder sync`
+### `tildr sync`
 
 Synchronizes the repository with its configured Git remote in both directions.
 
 ```sh
-tilder sync
-tilder sync --dry-run
-tilder sync --force
+tildr sync
+tildr sync --dry-run
+tildr sync --force
 ```
 
 Options:
@@ -425,16 +425,16 @@ Behavior:
 * If only remote commits exist, performs a fast-forward pull
 * If both local and remote commits exist, simulates a merge first
 * Aborts safely and reports conflicting files when a merge conflict would occur
-* Uses the saved Git availability from Tilder config instead of probing `PATH` on every run
+* Uses the saved Git availability from Tildr config instead of probing `PATH` on every run
 
 ---
 
-### `tilder doctor`
+### `tildr doctor`
 
-Runs a health check against the Tilder environment and reports any issues found.
+Runs a health check against the Tildr environment and reports any issues found.
 
 ```sh
-tilder doctor
+tildr doctor
 ```
 
 Checks performed:
@@ -465,14 +465,14 @@ All checks passed
 
 ---
 
-### `tilder completions`
+### `tildr completions`
 
 Generate shell completion scripts for various shells.
 
 ```sh
-tilder completions bash
-tilder completions zsh
-tilder completions fish
+tildr completions bash
+tildr completions zsh
+tildr completions fish
 ```
 
 Argument:
@@ -484,13 +484,13 @@ Installation:
 **Bash:**
 
 ```sh
-tilder completions bash >> ~/.bash_completion
+tildr completions bash >> ~/.bash_completion
 ```
 
 **Zsh (Oh My Zsh):**
 
 ```sh
-tilder completions zsh > ~/.oh-my-zsh/completions/_tilder
+tildr completions zsh > ~/.oh-my-zsh/completions/_tildr
 ```
 
 **Zsh (vanilla):**
@@ -505,7 +505,7 @@ autoload -Uz compinit && compinit
 Then install the completions:
 
 ```sh
-tilder completions zsh > ~/.zfunc/_tilder
+tildr completions zsh > ~/.zfunc/_tildr
 ```
 
 Finally, restart your shell or run `exec zsh` for the changes to take effect.
@@ -513,7 +513,7 @@ Finally, restart your shell or run `exec zsh` for the changes to take effect.
 **Fish:**
 
 ```sh
-tilder completions fish > ~/.config/fish/completions/tilder.fish
+tildr completions fish > ~/.config/fish/completions/tildr.fish
 ```
 
 Behavior:
@@ -524,13 +524,13 @@ Behavior:
 
 ---
 
-### `tilder info`
+### `tildr info`
 
 Displays project metadata.
 
 ```sh
-tilder info credits
-tilder info license
+tildr info credits
+tildr info license
 ```
 
 Modes:

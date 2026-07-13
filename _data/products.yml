@@ -3,7 +3,7 @@ versions:
     version: 0.2.3
   - name: smog
     version: 0.3.2
-  - name: tilder
+  - name: tildr
     version: 0.1.0
 highlights:
   - title: "Workflow simplification"

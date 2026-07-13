@@ -2,20 +2,20 @@
 layout: doc
 part: 5
 section: Filtering
-menu: tilder
-logo: https://raw.githubusercontent.com/orbitbits/tilder/refs/heads/main/.github/brand/logo-text/compact/tilder-variation-3.svg
+menu: tildr
+logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
 title: Ignore Patterns
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tilder/documentation/ignore-support/
+permalink: /tildr/documentation/ignore-support/
 ---
 
 ## Ignore Support
 
-Tilder supports a repository-level `.tilderignore` file.
+Tildr supports a repository-level `.tildrignore` file.
 
-* The file must live at the root of the Tilder repository
+* The file must live at the root of the Tildr repository
 * Ignore rules are applied when scanning repository contents
 * Patterns use gitignore-style matching semantics
 
@@ -27,11 +27,11 @@ cache/
 .DS_Store
 ```
 
-### What Tilder Ignores Internally
+### What Tildr Ignores Internally
 
-During repository scans, Tilder always excludes:
+During repository scans, Tildr always excludes:
 
 * `.git`
-* `.tilderignore`
-* `.tilder`
+* `.tildrignore`
+* `.tildr`
 * files ending in `.bak`

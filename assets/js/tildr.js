@@ -44,10 +44,10 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const installCommands = {
-    "linux-install":   "curl -fsSL https://orbitbits.com/tilder/linux.sh | sh",
-    "linux-uninstall": "curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- --uninstall",
-    "macos-install":   "curl -fsSL https://orbitbits.com/tilder/macos.sh | sh",
-    "macos-uninstall": "curl -fsSL https://orbitbits.com/tilder/macos.sh | sh -s -- --uninstall",
+    "linux-install":   "curl -fsSL https://orbitbits.com/tildr/linux.sh | sh",
+    "linux-uninstall": "curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --uninstall",
+    "macos-install":   "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh",
+    "macos-uninstall": "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh -s -- --uninstall",
   };
 
   document.querySelectorAll(".tab-pane").forEach((panel) => {
@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const preCodeBlocks = {
-    "tilder-example": `[core]
+    "tildr-example": `[core]
 repo = "~/.dotfiles"
 
 [git]
@@ -104,22 +104,22 @@ auto_commit = true`,
     element.textContent = preCodeBlocks[element.dataset.code] ?? "";
   });
 
-  const terminalScreen = document.getElementById("tilderTerminalScreen");
+  const terminalScreen = document.getElementById("tildrTerminalScreen");
   const terminalFrames = [
-    { type: "command", text: "tilder init" },
+    { type: "command", text: "tildr init" },
     { type: "output", text: "Created repo at ~/.dotfiles", className: "is-muted" },
-    { type: "output", text: "Created config at ~/.config/tilder/config.toml", className: "is-muted" },
+    { type: "output", text: "Created config at ~/.config/tildr/config.toml", className: "is-muted" },
     { type: "spacer" },
-    { type: "command", text: "tilder add .config/nvim" },
+    { type: "command", text: "tildr add .config/nvim" },
     { type: "output", text: "ACTION    FILE", className: "is-strong" },
     { type: "output", text: "Added     .config/nvim/init.lua", className: "is-info" },
     { type: "output", text: "Added     .config/nvim/lua/plugins.lua", className: "is-info" },
     { type: "output", text: "2 files added", className: "is-success" },
     { type: "spacer" },
-    { type: "command", text: "tilder status --counter" },
+    { type: "command", text: "tildr status --counter" },
     { type: "output", text: "Managed: 24\nLinked: 24\nMissing: 0", className: "is-strong" },
     { type: "spacer" },
-    { type: "command", text: "tilder doctor" },
+    { type: "command", text: "tildr doctor" },
     { type: "output", text: "Checking environment...\nRepository   OK\nConfig       OK\nGit          OK\nPermissions  OK\nDisk         OK (6K)\nSymlinks     OK\n", className: "is-strong" },
   ];
 
@@ -134,7 +134,7 @@ auto_commit = true`,
     }
 
     const line = document.createElement("span");
-    line.className = `tilder-terminal__line ${className}`.trim();
+    line.className = `tildr-terminal__line ${className}`.trim();
     line.textContent = text;
     terminalScreen.appendChild(line);
     terminalScreen.scrollTop = terminalScreen.scrollHeight;
@@ -147,15 +147,15 @@ auto_commit = true`,
     }
 
     const line = document.createElement("span");
-    line.className = "tilder-terminal__line is-command";
+    line.className = "tildr-terminal__line is-command";
 
     const prompt = document.createElement("span");
-    prompt.className = "tilder-terminal__prompt";
+    prompt.className = "tildr-terminal__prompt";
     prompt.textContent = "$ ";
 
     const typed = document.createElement("span");
     const cursor = document.createElement("span");
-    cursor.className = "tilder-terminal__cursor";
+    cursor.className = "tildr-terminal__cursor";
     cursor.textContent = "▋";
 
     line.append(prompt, typed, cursor);
@@ -177,17 +177,17 @@ auto_commit = true`,
 
     if (prefersReducedMotion) {
       terminalScreen.innerHTML = "";
-      appendLine("$ tilder init", "is-command");
+      appendLine("$ tildr init", "is-command");
       appendLine("Created repo at ~/.dotfiles", "is-muted");
-      appendLine("Created config at ~/.config/tilder/config.toml", "is-muted");
+      appendLine("Created config at ~/.config/tildr/config.toml", "is-muted");
       appendLine("", "");
-      appendLine("$ tilder add .config/nvim", "is-command");
+      appendLine("$ tildr add .config/nvim", "is-command");
       appendLine("ACTION    FILE", "is-strong");
       appendLine("Added     .config/nvim/init.lua", "is-info");
       appendLine("Added     .config/nvim/lua/plugins.lua", "is-info");
       appendLine("2 files added", "is-success");
       appendLine("", "");
-      appendLine("$ tilder status --counter", "is-command");
+      appendLine("$ tildr status --counter", "is-command");
       appendLine("Managed: 24  Linked: 24  Missing: 0", "is-strong");
       return;
     }

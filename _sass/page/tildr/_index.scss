@@ -1,35 +1,35 @@
 @use "sass:color";
 
-$tilder-bg: #0f1115;
-$tilder-bg-soft: #161920;
-$tilder-surface: #1b1f27;
-$tilder-surface-strong: #222732;
-$tilder-line: rgba(233, 238, 244, 0.08);
-$tilder-line-strong: rgba(233, 238, 244, 0.14);
-$tilder-text: #edf2f7;
-$tilder-text-muted: #9ea7b3;
-$tilder-text-soft: #cfd6df;
-$tilder-primary: #91d34f;
-$tilder-primary-strong: #75b33d;
-$tilder-primary-soft: rgba(145, 211, 79, 0.14);
-$tilder-primary-glow: rgba(145, 211, 79, 0.28);
-$tilder-shadow: rgba(0, 0, 0, 0.34);
-$tilder-code: #d8f1b8;
-$tilder-info: #98c1ff;
-$tilder-success: #9ce4a9;
-$tilder-danger: #ff8d8d;
+$tildr-bg: #0f1115;
+$tildr-bg-soft: #161920;
+$tildr-surface: #1b1f27;
+$tildr-surface-strong: #222732;
+$tildr-line: rgba(233, 238, 244, 0.08);
+$tildr-line-strong: rgba(233, 238, 244, 0.14);
+$tildr-text: #edf2f7;
+$tildr-text-muted: #9ea7b3;
+$tildr-text-soft: #cfd6df;
+$tildr-primary: #91d34f;
+$tildr-primary-strong: #75b33d;
+$tildr-primary-soft: rgba(145, 211, 79, 0.14);
+$tildr-primary-glow: rgba(145, 211, 79, 0.28);
+$tildr-shadow: rgba(0, 0, 0, 0.34);
+$tildr-code: #d8f1b8;
+$tildr-info: #98c1ff;
+$tildr-success: #9ce4a9;
+$tildr-danger: #ff8d8d;
 $border-radius-boxes: .5rem;
 
-@mixin tilder-surface-card {
+@mixin tildr-surface-card {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
-    $tilder-surface;
-  border: 1px solid $tilder-line;
-  box-shadow: 0 22px 48px $tilder-shadow;
+    $tildr-surface;
+  border: 1px solid $tildr-line;
+  box-shadow: 0 22px 48px $tildr-shadow;
 }
 
-@mixin tilder-link {
-  color: $tilder-text-soft;
+@mixin tildr-link {
+  color: $tildr-text-soft;
   text-decoration: none;
   transition:
     color 0.2s ease,
@@ -38,15 +38,15 @@ $border-radius-boxes: .5rem;
     transform 0.2s ease;
 
   &:hover {
-    color: $tilder-primary;
+    color: $tildr-primary;
   }
 }
 
-[data-key="tilder"] {
+[data-key="tildr"] {
   background:
     radial-gradient(circle at top left, rgba(145, 211, 79, 0.08), transparent 30%),
     linear-gradient(180deg, #0c0f13 0%, #0f1115 40%, #101319 100%);
-  color: $tilder-text;
+  color: $tildr-text;
   font-family: var(--font-family-primary);
 
   .main {
@@ -54,22 +54,22 @@ $border-radius-boxes: .5rem;
   }
 
   .navbar-default {
-    background: color-mix(in srgb, $tilder-bg 80%, transparent) !important;
+    background: color-mix(in srgb, $tildr-bg 80%, transparent) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
     backdrop-filter: blur(18px);
 
     .navbar-default__brand-text-link {
-      color: $tilder-text !important;
+      color: $tildr-text !important;
     }
 
     .navbar-default__nav-right a {
-      color: $tilder-text-muted !important;
+      color: $tildr-text-muted !important;
 
       &:hover {
-        color: $tilder-primary !important;
+        color: $tildr-primary !important;
 
         &::after {
-          background-color: $tilder-primary !important;
+          background-color: $tildr-primary !important;
         }
       }
 
@@ -80,27 +80,27 @@ $border-radius-boxes: .5rem;
   }
 
   .navbar-default.scrolled {
-    background: color-mix(in srgb, $tilder-bg 92%, transparent) !important;
+    background: color-mix(in srgb, $tildr-bg 92%, transparent) !important;
     box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
   }
 
   a:focus-visible,
   button:focus-visible,
   [role="button"]:focus-visible {
-    outline: 2px solid $tilder-primary;
+    outline: 2px solid $tildr-primary;
     outline-offset: 4px;
   }
 
-  .tilder-page {
+  .tildr-page {
     overflow: clip;
   }
 
-  .tilder-section {
+  .tildr-section {
     padding: 6rem 0;
     position: relative;
   }
 
-  .tilder-section--muted {
+  .tildr-section--muted {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0)),
       rgba(255, 255, 255, 0.01);
@@ -108,50 +108,50 @@ $border-radius-boxes: .5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   }
 
-  .tilder-section__tag {
+  .tildr-section__tag {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
-    color: $tilder-primary;
+    color: $tildr-primary;
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
-  .tilder-section__title {
+  .tildr-section__title {
     margin-bottom: 1rem;
-    color: $tilder-text;
+    color: $tildr-text;
     font-family: var(--font-family-secondary);
     font-size: clamp(2.3rem, 5vw, 4.4rem);
     line-height: 1.02;
     letter-spacing: -0.04em;
   }
 
-  .tilder-section__desc {
+  .tildr-section__desc {
     max-width: 46rem;
     margin-inline: auto;
-    color: $tilder-text-muted;
+    color: $tildr-text-muted;
     font-size: 1.05rem;
     line-height: 1.75;
   }
 
-  .tilder-code,
+  .tildr-code,
   code {
     background: rgba(145, 211, 79, 0.1);
-    color: $tilder-code;
+    color: $tildr-code;
     border-radius: 0.55rem;
     padding: 0.14rem 0.45rem;
     font-family: var(--font-family-tertiary);
     font-size: 0.92em;
   }
 
-  .tilder-code {
+  .tildr-code {
     padding: 0.14rem 1rem;
   }
 
-  .tilder-btn {
+  .tildr-btn {
     border-radius: .35rem;
     padding: 0.9rem 1.35rem;
     font-weight: 700;
@@ -173,8 +173,8 @@ $border-radius-boxes: .5rem;
     }
   }
 
-  .tilder-btn--primary {
-    background: linear-gradient(135deg, $tilder-primary 0%, $tilder-primary-strong 100%);
+  .tildr-btn--primary {
+    background: linear-gradient(135deg, $tildr-primary 0%, $tildr-primary-strong 100%);
     border-color: rgba(255, 255, 255, 0.04);
     color: #091005 !important;
     box-shadow: 0 20px 38px rgba(145, 211, 79, 0.18);
@@ -182,52 +182,52 @@ $border-radius-boxes: .5rem;
     &:hover {
       background: linear-gradient(
         135deg,
-        color.scale($tilder-primary, $lightness: 8%) 0%,
-        color.scale($tilder-primary-strong, $lightness: 8%) 100%
+        color.scale($tildr-primary, $lightness: 8%) 0%,
+        color.scale($tildr-primary-strong, $lightness: 8%) 100%
       );
       color: #091005 !important;
     }
   }
 
-  .tilder-btn--secondary {
+  .tildr-btn--secondary {
     background: rgba(255, 255, 255, 0.035);
     border-color: rgba(255, 255, 255, 0.08);
-    color: $tilder-text !important;
+    color: $tildr-text !important;
 
     &:hover {
       border-color: rgba(145, 211, 79, 0.36);
-      color: $tilder-text !important;
+      color: $tildr-text !important;
       box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
     }
   }
 
-  .tilder-btn--ghost {
+  .tildr-btn--ghost {
     background: transparent;
     border-color: transparent;
-    color: $tilder-text-muted !important;
+    color: $tildr-text-muted !important;
 
     &:hover {
-      color: $tilder-primary !important;
+      color: $tildr-primary !important;
       border-color: rgba(145, 211, 79, 0.22);
       background: rgba(145, 211, 79, 0.06);
     }
   }
 
-  .tilder-hero {
+  .tildr-hero {
     min-height: 100svh;
     padding: 8.5rem 0 5.5rem;
     isolation: isolate;
   }
 
-  .tilder-hero__bg,
-  .tilder-hero__grid,
-  .tilder-hero__glow {
+  .tildr-hero__bg,
+  .tildr-hero__grid,
+  .tildr-hero__glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
 
-  .tilder-hero__bg {
+  .tildr-hero__bg {
     z-index: -3;
     background:
       radial-gradient(circle at 12% 18%, rgba(145, 211, 79, 0.15), transparent 24%),
@@ -235,7 +235,7 @@ $border-radius-boxes: .5rem;
       radial-gradient(circle at 72% 78%, rgba(145, 211, 79, 0.12), transparent 26%);
   }
 
-  .tilder-hero__grid {
+  .tildr-hero__grid {
     z-index: -2;
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -245,29 +245,29 @@ $border-radius-boxes: .5rem;
     -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 100%);
   }
 
-  .tilder-hero__glow {
+  .tildr-hero__glow {
     z-index: -1;
     filter: blur(80px);
     opacity: 0.65;
   }
 
-  .tilder-hero__glow--one {
+  .tildr-hero__glow--one {
     background: radial-gradient(circle, rgba(145, 211, 79, 0.25), transparent 60%);
     transform: translate3d(-18%, -10%, 0);
-    animation: tilder-float-one 12s ease-in-out infinite;
+    animation: tildr-float-one 12s ease-in-out infinite;
   }
 
-  .tilder-hero__glow--two {
+  .tildr-hero__glow--two {
     background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 58%);
     transform: translate3d(42%, 4%, 0);
-    animation: tilder-float-two 14s ease-in-out infinite;
+    animation: tildr-float-two 14s ease-in-out infinite;
   }
 
-  .tilder-hero__content {
+  .tildr-hero__content {
     max-width: 40rem;
   }
 
-  .tilder-eyebrow {
+  .tildr-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -275,7 +275,7 @@ $border-radius-boxes: .5rem;
     border-radius: .2rem;
     background: rgba(145, 211, 79, 0.08);
     border: 1px solid rgba(145, 211, 79, 0.16);
-    color: $tilder-primary;
+    color: $tildr-primary;
     font-size: 0.82rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
@@ -284,53 +284,53 @@ $border-radius-boxes: .5rem;
     }
   }
 
-  .tilder-hero__brand {
+  .tildr-hero__brand {
     display: inline-flex;
     align-items: center;
     // gap: 1rem;
     margin-bottom: 1.5rem;
   }
 
-  .tilder-hero__mark {
+  .tildr-hero__mark {
     width: clamp(3.2rem, 8vw, 6.8rem);
     height: auto;
     filter: drop-shadow(0 12px 22px rgba(145, 211, 79, 0.18));
   }
 
-  .tilder-hero__brand-name {
+  .tildr-hero__brand-name {
     font-family: var(--font-family-baloo);
     font-size: clamp(2.8rem, 7vw, 5rem);
     line-height: 0.95;
     font-weight: bold;
     letter-spacing: -0.02em;
-    color: $tilder-text;
+    color: $tildr-text;
   }
 
-  .tilder-display {
+  .tildr-display {
     max-width: 11ch;
     margin-bottom: 1.35rem;
     font-family: var(--font-family-baloo);
     font-size: clamp(3rem, 6vw, 5.7rem);
     line-height: 1.1;
     letter-spacing: -0.07em;
-    color: $tilder-text;
+    color: $tildr-text;
   }
 
-  .tilder-lead {
+  .tildr-lead {
     margin-bottom: 1.8rem;
-    color: $tilder-text-muted;
+    color: $tildr-text-muted;
     font-size: 1.08rem;
     line-height: 1.8;
   }
 
-  .tilder-hero__chips {
+  .tildr-hero__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.8rem;
     margin-bottom: 2rem;
   }
 
-  .tilder-chip {
+  .tildr-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -338,19 +338,19 @@ $border-radius-boxes: .5rem;
     border-radius: .7rem;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    color: $tilder-text-soft;
+    color: $tildr-text-soft;
     font-size: 0.92rem;
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
     }
   }
 
-  .tilder-hero__metrics {
+  .tildr-hero__metrics {
     margin-top: 2.5rem;
   }
 
-  .tilder-metric {
+  .tildr-metric {
     height: 100%;
     padding: 1rem;
     border-radius: $border-radius-boxes;
@@ -358,33 +358,33 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .tilder-metric__value {
+  .tildr-metric__value {
     display: block;
     margin-bottom: 0.3rem;
-    color: $tilder-text;
+    color: $tildr-text;
     font-size: 1.1rem;
     font-weight: 700;
   }
 
-  .tilder-metric__label {
+  .tildr-metric__label {
     display: block;
-    color: $tilder-text-muted;
+    color: $tildr-text-muted;
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
 
-  .tilder-hero__visual {
+  .tildr-hero__visual {
     position: relative;
   }
 
-  .tilder-terminal {
-    @include tilder-surface-card;
+  .tildr-terminal {
+    @include tildr-surface-card;
     border-radius: $border-radius-boxes;
     overflow: hidden;
   }
 
-  .tilder-terminal__toolbar {
+  .tildr-terminal__toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -393,37 +393,37 @@ $border-radius-boxes: .5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .tilder-terminal__lights {
+  .tildr-terminal__lights {
     display: inline-flex;
     gap: 0.4rem;
   }
 
-  .tilder-terminal__light {
+  .tildr-terminal__light {
     width: 0.72rem;
     height: 0.72rem;
     border-radius: 50%;
     display: inline-block;
   }
 
-  .tilder-terminal__light--danger {
+  .tildr-terminal__light--danger {
     background: #ff6b6b;
   }
 
-  .tilder-terminal__light--warning {
+  .tildr-terminal__light--warning {
     background: #ffd166;
   }
 
-  .tilder-terminal__light--success {
-    background: $tilder-primary;
+  .tildr-terminal__light--success {
+    background: $tildr-primary;
   }
 
-  .tilder-terminal__title {
-    color: $tilder-text-muted;
+  .tildr-terminal__title {
+    color: $tildr-text-muted;
     font-family: var(--font-family-tertiary);
     font-size: 0.84rem;
   }
 
-  .tilder-terminal__body {
+  .tildr-terminal__body {
     min-height: 25rem;
     padding: 1.3rem;
     background:
@@ -431,72 +431,72 @@ $border-radius-boxes: .5rem;
       rgba(8, 11, 15, 0.8);
   }
 
-  .tilder-terminal__screen {
+  .tildr-terminal__screen {
     min-height: 22rem;
-    color: $tilder-text-soft;
+    color: $tildr-text-soft;
     font-family: var(--font-family-tertiary);
     font-size: 0.92rem;
     line-height: 1.8;
     white-space: pre-wrap;
   }
 
-  .tilder-terminal__line {
+  .tildr-terminal__line {
     display: block;
   }
 
-  .tilder-terminal__line.is-command {
-    color: $tilder-text;
+  .tildr-terminal__line.is-command {
+    color: $tildr-text;
   }
 
-  .tilder-terminal__line.is-strong {
-    color: $tilder-text;
+  .tildr-terminal__line.is-strong {
+    color: $tildr-text;
   }
 
-  .tilder-terminal__line.is-muted {
-    color: $tilder-text-muted;
+  .tildr-terminal__line.is-muted {
+    color: $tildr-text-muted;
   }
 
-  .tilder-terminal__line.is-info {
-    color: $tilder-info;
+  .tildr-terminal__line.is-info {
+    color: $tildr-info;
   }
 
-  .tilder-terminal__line.is-success {
-    color: $tilder-success;
+  .tildr-terminal__line.is-success {
+    color: $tildr-success;
   }
 
-  .tilder-terminal__prompt {
-    color: $tilder-primary;
+  .tildr-terminal__prompt {
+    color: $tildr-primary;
   }
 
-  .tilder-terminal__cursor {
+  .tildr-terminal__cursor {
     display: inline-block;
     width: 0.62ch;
-    color: $tilder-primary;
-    animation: tilder-blink 1s step-end infinite;
+    color: $tildr-primary;
+    animation: tildr-blink 1s step-end infinite;
   }
 
-  .tilder-mini-card {
-    @include tilder-surface-card;
+  .tildr-mini-card {
+    @include tildr-surface-card;
     height: 100%;
     border-radius: $border-radius-boxes;
     padding: 1.2rem;
 
     h2 {
       margin: 0 0 0.55rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 1rem;
       font-weight: 700;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.65;
       font-size: 0.94rem;
     }
   }
 
-  .tilder-mini-card__icon {
+  .tildr-mini-card__icon {
     width: 2.7rem;
     height: 2.7rem;
     display: inline-flex;
@@ -504,16 +504,16 @@ $border-radius-boxes: .5rem;
     justify-content: center;
     margin-bottom: 0.95rem;
     border-radius: 0.85rem;
-    background: $tilder-primary-soft;
-    color: $tilder-primary;
+    background: $tildr-primary-soft;
+    color: $tildr-primary;
     font-size: 1.2rem;
   }
 
-  .tilder-ribbon {
+  .tildr-ribbon {
     padding: 0 0 1rem;
   }
 
-  .tilder-ribbon__item {
+  .tildr-ribbon__item {
     display: flex;
     gap: 1rem;
     height: 100%;
@@ -523,7 +523,7 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(255, 255, 255, 0.05);
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
       font-size: 1.2rem;
       flex-shrink: 0;
     }
@@ -531,23 +531,23 @@ $border-radius-boxes: .5rem;
     strong {
       display: block;
       margin-bottom: 0.35rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 0.97rem;
     }
 
     span {
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.6;
       font-size: 0.92rem;
     }
   }
 
-  .tilder-steps {
+  .tildr-steps {
     display: grid;
     gap: 1rem;
   }
 
-  .tilder-step {
+  .tildr-step {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1rem;
@@ -561,73 +561,73 @@ $border-radius-boxes: .5rem;
       align-items: center;
       gap: 0.55rem;
       margin: 0 0 0.55rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 1.1rem;
       font-weight: 700;
     }
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.7;
     }
   }
 
-  .tilder-step__index {
+  .tildr-step__index {
     color: rgba(145, 211, 79, 0.5);
     font-family: var(--font-family-secondary);
     font-size: 2rem;
     line-height: 1;
   }
 
-  .tilder-panel {
-    @include tilder-surface-card;
+  .tildr-panel {
+    @include tildr-surface-card;
     border-radius: $border-radius-boxes;
     overflow: hidden;
   }
 
-  .tilder-panel--compact .tilder-panel__body {
+  .tildr-panel--compact .tildr-panel__body {
     padding-top: 1rem;
   }
 
-  .tilder-panel__header {
+  .tildr-panel__header {
     display: flex;
     align-items: center;
     gap: 0.7rem;
     padding: 0.95rem 1.1rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    color: $tilder-text-soft;
+    color: $tildr-text-soft;
     font-size: 0.95rem;
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
     }
   }
 
-  .tilder-panel__body {
+  .tildr-panel__body {
     padding: 1.15rem;
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.7;
     }
   }
 
   .code-block {
     margin: 0;
-    color: $tilder-text-soft;
+    color: $tildr-text-soft;
     font-family: var(--font-family-tertiary);
     font-size: 0.92rem;
     line-height: 1.75;
     background: transparent;
   }
 
-  .tilder-note {
+  .tildr-note {
     display: flex;
     gap: 1rem;
     padding: 1.15rem 1.25rem;
@@ -636,7 +636,7 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(145, 211, 79, 0.18);
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
       font-size: 1.2rem;
       flex-shrink: 0;
     }
@@ -644,18 +644,18 @@ $border-radius-boxes: .5rem;
     strong {
       display: block;
       margin-bottom: 0.35rem;
-      color: $tilder-text;
+      color: $tildr-text;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.65;
     }
   }
 
-  .tilder-feature {
-    @include tilder-surface-card;
+  .tildr-feature {
+    @include tildr-surface-card;
     height: 100%;
     border-radius: $border-radius-boxes;
     padding: 1.6rem;
@@ -672,19 +672,19 @@ $border-radius-boxes: .5rem;
 
     h3 {
       margin-bottom: 0.7rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 1.14rem;
       font-weight: 700;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.75;
     }
   }
 
-  .tilder-feature__icon {
+  .tildr-feature__icon {
     width: 3rem;
     height: 3rem;
     display: inline-flex;
@@ -693,21 +693,21 @@ $border-radius-boxes: .5rem;
     margin-bottom: 1rem;
     border-radius: 1rem;
     background: rgba(145, 211, 79, 0.08);
-    color: $tilder-primary;
+    color: $tildr-primary;
     font-size: 1.25rem;
   }
 
-  // ─── tilder-install ──────────────────────────────────────────────────────────
+  // ─── tildr-install ──────────────────────────────────────────────────────────
 
-  .tilder-install {
-    @include tilder-surface-card;
+  .tildr-install {
+    @include tildr-surface-card;
     border-radius: $border-radius-boxes;
     padding: 1.35rem;
     margin-bottom: 1.2rem;
 
     // Bootstrap nav-tabs override — OS selector
     .nav-tabs {
-      border-bottom: 1px solid $tilder-line;
+      border-bottom: 1px solid $tildr-line;
       gap: 0.25rem;
 
       .nav-item {
@@ -723,7 +723,7 @@ $border-radius-boxes: .5rem;
         border-bottom: none;
         border-radius: $border-radius-boxes $border-radius-boxes 0 0;
         background: transparent;
-        color: $tilder-text-muted;
+        color: $tildr-text-muted;
         font-size: 0.95rem;
         font-weight: 600;
         transition:
@@ -739,9 +739,9 @@ $border-radius-boxes: .5rem;
         }
 
         &:hover {
-          color: $tilder-text;
+          color: $tildr-text;
           background: rgba(255, 255, 255, 0.04);
-          border-color: $tilder-line;
+          border-color: $tildr-line;
           border-bottom-color: transparent;
 
           svg {
@@ -750,10 +750,10 @@ $border-radius-boxes: .5rem;
         }
 
         &.active {
-          color: $tilder-primary;
+          color: $tildr-primary;
           background: rgba(145, 211, 79, 0.07);
           border-color: rgba(145, 211, 79, 0.22);
-          border-bottom-color: $tilder-surface; // "merges" with card bg, hiding bottom border
+          border-bottom-color: $tildr-surface; // "merges" with card bg, hiding bottom border
 
           svg {
             opacity: 1;
@@ -769,7 +769,7 @@ $border-radius-boxes: .5rem;
 
     .tab-pane {
       // sub-tabs row (Install / Uninstall + Copy)
-      .tilder-install__tabs {
+      .tildr-install__tabs {
         display: flex;
         align-items: center;
         gap: 0.7rem;
@@ -778,9 +778,9 @@ $border-radius-boxes: .5rem;
     }
   }
 
-  // ─── end tilder-install ──────────────────────────────────────────────────────
+  // ─── end tildr-install ──────────────────────────────────────────────────────
 
-  .tilder-install__tabs {
+  .tildr-install__tabs {
     display: flex;
     align-items: center;
     gap: 0.7rem;
@@ -791,7 +791,7 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: .35rem;
     background: rgba(255, 255, 255, 0.03);
-    color: $tilder-text-muted;
+    color: $tildr-text-muted;
     padding: 0.72rem 1.1rem;
     font-weight: 700;
     transition:
@@ -800,14 +800,14 @@ $border-radius-boxes: .5rem;
       background-color 0.2s ease;
 
     &:hover {
-      color: $tilder-text;
+      color: $tildr-text;
       border-color: rgba(145, 211, 79, 0.24);
     }
 
     &.active {
-      background: $tilder-primary-soft;
+      background: $tildr-primary-soft;
       border-color: rgba(145, 211, 79, 0.26);
-      color: $tilder-primary;
+      color: $tildr-primary;
     }
   }
 
@@ -816,7 +816,7 @@ $border-radius-boxes: .5rem;
     padding-bottom: 20px !important;
   }
 
-  .tilder-install__command {
+  .tildr-install__command {
     display: flex;
     gap: 1rem;
     align-items: center;
@@ -864,7 +864,7 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: .35rem;
     background: rgba(255, 255, 255, 0.04);
-    color: $tilder-text-soft;
+    color: $tildr-text-soft;
     padding: 0.7rem 0.95rem;
     font-weight: 700;
     // white-space: nowrap;
@@ -875,25 +875,25 @@ $border-radius-boxes: .5rem;
     margin-left: auto;
 
     &:hover {
-      color: $tilder-text;
+      color: $tildr-text;
       border-color: rgba(145, 211, 79, 0.22);
       background: rgba(145, 211, 79, 0.08);
     }
 
     &.copied {
       color: #0b1405;
-      background: $tilder-primary;
+      background: $tildr-primary;
       border-color: transparent;
     }
   }
 
-  .tilder-command-list {
+  .tildr-command-list {
     display: grid;
     gap: 0.9rem;
   }
 
-  .tilder-command-list__item {
-    @include tilder-surface-card;
+  .tildr-command-list__item {
+    @include tildr-surface-card;
     border-radius: $border-radius-boxes;
     padding: 1.15rem 1.2rem;
 
@@ -902,19 +902,19 @@ $border-radius-boxes: .5rem;
       margin-bottom: 0.55rem;
       padding: 0;
       background: transparent;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 0.98rem;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.65;
     }
   }
 
-  .tilder-side-card {
-    @include tilder-surface-card;
+  .tildr-side-card {
+    @include tildr-surface-card;
     display: flex;
     gap: 1rem;
     height: 100%;
@@ -923,19 +923,19 @@ $border-radius-boxes: .5rem;
 
     h3 {
       margin: 0 0 0.45rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 1.02rem;
       font-weight: 700;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.7;
     }
   }
 
-  .tilder-side-card__icon {
+  .tildr-side-card__icon {
     width: 2.7rem;
     height: 2.7rem;
     display: inline-flex;
@@ -943,14 +943,14 @@ $border-radius-boxes: .5rem;
     justify-content: center;
     border-radius: 0.9rem;
     background: rgba(145, 211, 79, 0.08);
-    color: $tilder-primary;
+    color: $tildr-primary;
     font-size: 1.18rem;
     flex-shrink: 0;
   }
 
-  .tilder-doc-card {
-    @include tilder-surface-card;
-    @include tilder-link;
+  .tildr-doc-card {
+    @include tildr-surface-card;
+    @include tildr-link;
     display: block;
     height: 100%;
     border-radius: $border-radius-boxes;
@@ -963,19 +963,19 @@ $border-radius-boxes: .5rem;
 
     h3 {
       margin-bottom: 0.65rem;
-      color: $tilder-text;
+      color: $tildr-text;
       font-size: 1.08rem;
       font-weight: 700;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.7;
     }
   }
 
-  .tilder-doc-card__icon {
+  .tildr-doc-card__icon {
     width: 3rem;
     height: 3rem;
     display: inline-flex;
@@ -984,22 +984,22 @@ $border-radius-boxes: .5rem;
     margin-bottom: 1rem;
     border-radius: 1rem;
     background: rgba(145, 211, 79, 0.08);
-    color: $tilder-primary;
+    color: $tildr-primary;
     font-size: 1.25rem;
   }
 
-  .tilder-cta {
-    @include tilder-surface-card;
+  .tildr-cta {
+    @include tildr-surface-card;
     border-radius: 1.6rem;
     padding: clamp(1.4rem, 3vw, 2.25rem);
   }
 
-  .tilder-cta__stack {
+  .tildr-cta__stack {
     display: grid;
     gap: 0.85rem;
   }
 
-  .tilder-alert-card {
+  .tildr-alert-card {
     display: flex;
     gap: 0.95rem;
     padding: 1rem 1.05rem;
@@ -1008,7 +1008,7 @@ $border-radius-boxes: .5rem;
     border: 1px solid rgba(255, 255, 255, 0.05);
 
     i {
-      color: $tilder-primary;
+      color: $tildr-primary;
       font-size: 1.15rem;
       flex-shrink: 0;
     }
@@ -1016,17 +1016,17 @@ $border-radius-boxes: .5rem;
     strong {
       display: block;
       margin-bottom: 0.25rem;
-      color: $tilder-text;
+      color: $tildr-text;
     }
 
     p {
       margin: 0;
-      color: $tilder-text-muted;
+      color: $tildr-text-muted;
       line-height: 1.65;
     }
   }
 
-  .footer-tilder-sub {
+  .footer-tildr-sub {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1035,15 +1035,15 @@ $border-radius-boxes: .5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .footer-tilder-sub__logo a {
-    @include tilder-link;
-    color: $tilder-text;
+  .footer-tildr-sub__logo a {
+    @include tildr-link;
+    color: $tildr-text;
     font-family: var(--font-family-secondary);
     font-size: 1.8rem;
     letter-spacing: -0.06em;
   }
 
-  .footer-tilder-sub__links {
+  .footer-tildr-sub__links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -1053,21 +1053,21 @@ $border-radius-boxes: .5rem;
     padding: 0;
 
     a {
-      @include tilder-link;
-      color: $tilder-text-muted;
+      @include tildr-link;
+      color: $tildr-text-muted;
       font-size: 0.92rem;
     }
   }
 
   .footer {
-    background: $tilder-bg-soft !important;
+    background: $tildr-bg-soft !important;
     border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
 
     a {
-      color: $tilder-text-muted !important;
+      color: $tildr-text-muted !important;
 
       &:hover {
-        color: $tilder-primary !important;
+        color: $tildr-primary !important;
       }
     }
   }
@@ -1093,13 +1093,13 @@ $border-radius-boxes: .5rem;
     transition-delay: 0.24s;
   }
 
-  @keyframes tilder-blink {
+  @keyframes tildr-blink {
     50% {
       opacity: 0;
     }
   }
 
-  @keyframes tilder-float-one {
+  @keyframes tildr-float-one {
     0%,
     100% {
       transform: translate3d(-18%, -10%, 0);
@@ -1110,7 +1110,7 @@ $border-radius-boxes: .5rem;
     }
   }
 
-  @keyframes tilder-float-two {
+  @keyframes tildr-float-two {
     0%,
     100% {
       transform: translate3d(42%, 4%, 0);
@@ -1122,27 +1122,27 @@ $border-radius-boxes: .5rem;
   }
 
   @media (max-width: 991.98px) {
-    .tilder-hero {
+    .tildr-hero {
       min-height: auto;
       padding-top: 7rem;
     }
 
-    .tilder-terminal__body,
-    .tilder-terminal__screen {
+    .tildr-terminal__body,
+    .tildr-terminal__screen {
       min-height: 20rem;
     }
   }
 
   @media (max-width: 767.98px) {
-    .tilder-section {
+    .tildr-section {
       padding: 4.5rem 0;
     }
 
-    .tilder-hero__brand {
+    .tildr-hero__brand {
       gap: 0.75rem;
     }
 
-    .tilder-display {
+    .tildr-display {
       max-width: 100%;
       font-size: clamp(2.5rem, 12vw, 4rem);
     }
@@ -1152,7 +1152,7 @@ $border-radius-boxes: .5rem;
       justify-content: center;
     }
 
-    .tilder-step {
+    .tildr-step {
       grid-template-columns: 1fr;
     }
   }

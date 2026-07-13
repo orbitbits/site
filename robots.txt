@@ -6,8 +6,8 @@ Allow: /seedctl/
 Allow: /seedctl/documentation/
 Allow: /smog/
 Allow: /smog/documentation/
-Allow: /tilder/
-Allow: /tilder/documentation/
+Allow: /tildr/
+Allow: /tildr/documentation/
 Allow: /contact/
 Allow: /legal/
 

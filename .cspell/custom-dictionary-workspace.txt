@@ -1,4 +1,5 @@
 # Custom Dictionary Words
+tildr
 paginae
 tabindex
 jemoji
@@ -17,7 +18,6 @@ uFEFF
 jekyll
 listitem
 evenodd
-tilder
 kramdown
 rawfile
 codespan

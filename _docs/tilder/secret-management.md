@@ -2,33 +2,33 @@
 layout: doc
 part: 8
 section: Encryption
-menu: tilder
-logo: https://raw.githubusercontent.com/orbitbits/tilder/refs/heads/main/.github/brand/logo-text/compact/tilder-variation-3.svg
+menu: tildr
+logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
 title: Secret Management
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tilder/documentation/secret-management/
+permalink: /tildr/documentation/secret-management/
 ---
 
-## `tilder secret`
+## `tildr secret`
 
 Manages encryption of sensitive files in your dotfiles repository using GPG encryption.
 
-Some files you manage with Tilder — such as SSH keys, GPG private keys, or any file containing credentials — should never be stored in plain text in a repository, especially a public one. `tilder secret` solves this by encrypting those files into a single encrypted bundle that is safe to commit and push.
+Some files you manage with Tildr — such as SSH keys, GPG private keys, or any file containing credentials — should never be stored in plain text in a repository, especially a public one. `tildr secret` solves this by encrypting those files into a single encrypted bundle that is safe to commit and push.
 
 ### How it works
 
-Tilder maintains two files at the root of your repository:
+Tildr maintains two files at the root of your repository:
 
-* `.tilder-encrypt` — a plaintext manifest listing the relative paths of all registered sensitive files, one per line. This file is committed to the repository.
-* `.tilder-encrypt.gpg` — an encrypted bundle containing all the registered files packed together. This file is also committed to the repository.
+* `.tildr-encrypt` — a plaintext manifest listing the relative paths of all registered sensitive files, one per line. This file is committed to the repository.
+* `.tildr-encrypt.gpg` — an encrypted bundle containing all the registered files packed together. This file is also committed to the repository.
 
-The original sensitive files are **never stored in the repository**. When you register a file with `tilder secret add`, Tilder automatically adds it to `.gitignore` and removes it from Git tracking if it was already being tracked. Only the encrypted bundle enters version control.
+The original sensitive files are **never stored in the repository**. When you register a file with `tildr secret add`, Tildr automatically adds it to `.gitignore` and removes it from Git tracking if it was already being tracked. Only the encrypted bundle enters version control.
 
 ### Encryption model
 
-Tilder supports two GPG encryption modes, configured via `[crypto].mode` in `config.toml`:
+Tildr supports two GPG encryption modes, configured via `[crypto].mode` in `config.toml`:
 
 **Symmetric** (`mode = "symmetric"`, default):
 
@@ -40,76 +40,76 @@ Tilder supports two GPG encryption modes, configured via `[crypto].mode` in `con
 **Asymmetric** (`mode = "asymmetric"`):
 
 * Uses an existing GPG key pair — no separate passphrase to remember
-* `[crypto].gpg_key` must be set to the recipient key ID or email, or Tilder prompts interactively on first use and saves the choice automatically
+* `[crypto].gpg_key` must be set to the recipient key ID or email, or Tildr prompts interactively on first use and saves the choice automatically
 * Decryption uses the private key silently (subject to GPG Agent caching)
 * Preferred when you already manage GPG keys and want a seamless new-machine setup
 
 In both modes:
 
 * GPG must be installed on the system (`gpg` in `PATH`)
-* Tilder creates a tar archive of all registered files and encrypts it as a single `.tilder-encrypt.gpg` bundle
+* Tildr creates a tar archive of all registered files and encrypts it as a single `.tildr-encrypt.gpg` bundle
 * Files are archived with **relative paths** so they extract correctly to any `$HOME` regardless of username or machine
 * Decryption is always automatic — GPG detects the encryption type from the bundle
 
 ### Subcommands
 
 ```sh
-tilder secret add <FILE>
-tilder secret remove <FILE>
-tilder secret list
-tilder secret encrypt
-tilder secret decrypt
+tildr secret add <FILE>
+tildr secret remove <FILE>
+tildr secret list
+tildr secret encrypt
+tildr secret decrypt
 ```
 
 ---
 
-#### `tilder secret add`
+#### `tildr secret add`
 
 Registers a sensitive file, adds it to `.gitignore`, removes it from Git tracking if necessary, and re-encrypts the full bundle.
 
 ```sh
-tilder secret add ~/.ssh/id_rsa
-tilder secret add ~/.gnupg/private-keys-v1.d/ABC123.key
+tildr secret add ~/.ssh/id_rsa
+tildr secret add ~/.gnupg/private-keys-v1.d/ABC123.key
 ```
 
 Behavior:
 
 * The file must exist in `$HOME`
-* The relative path is added to `.tilder-encrypt`
+* The relative path is added to `.tildr-encrypt`
 * The file path is appended to `.gitignore` in the repository root so it is never committed
 * If the file was already tracked by Git, `git rm --cached` is run to remove it from the index without deleting the file from disk
-* All registered files (including the newly added one) are re-packed into a tar archive and re-encrypted into `.tilder-encrypt.gpg`
+* All registered files (including the newly added one) are re-packed into a tar archive and re-encrypted into `.tildr-encrypt.gpg`
 * GPG will prompt for a passphrase (symmetric) or use the configured key (asymmetric) on encryption
 * Auto-commits the repository when `git.auto_commit = true`
 
-> **Important:** the file registered with `tilder secret add` must be from `$HOME`, not from the repository. The original file lives in `$HOME` and only the encrypted bundle lives in the repository.
+> **Important:** the file registered with `tildr secret add` must be from `$HOME`, not from the repository. The original file lives in `$HOME` and only the encrypted bundle lives in the repository.
 
 ---
 
-#### `tilder secret remove`
+#### `tildr secret remove`
 
 Unregisters a sensitive file from the manifest and re-encrypts the bundle without it.
 
 ```sh
-tilder secret remove .ssh/id_rsa
+tildr secret remove .ssh/id_rsa
 ```
 
 Behavior:
 
-* The relative path is removed from `.tilder-encrypt`
+* The relative path is removed from `.tildr-encrypt`
 * If other files remain registered, the bundle is re-encrypted without the removed entry
-* If no files remain, `.tilder-encrypt.gpg` is deleted from the repository
+* If no files remain, `.tildr-encrypt.gpg` is deleted from the repository
 * The original file in `$HOME` is not touched
 * Auto-commits the repository when `git.auto_commit = true`
 
 ---
 
-#### `tilder secret list`
+#### `tildr secret list`
 
-Lists all sensitive files currently registered in `.tilder-encrypt`.
+Lists all sensitive files currently registered in `.tildr-encrypt`.
 
 ```sh
-tilder secret list
+tildr secret list
 ```
 
 Output example:
@@ -124,63 +124,63 @@ Sensitive files
 
 ---
 
-#### `tilder secret encrypt`
+#### `tildr secret encrypt`
 
 Manually re-encrypts all registered files into the bundle using their current content from `$HOME`.
 
 ```sh
-tilder secret encrypt
+tildr secret encrypt
 ```
 
 Behavior:
 
-* Reads all entries from `.tilder-encrypt`
+* Reads all entries from `.tildr-encrypt`
 * Packs the current content of each file from `$HOME` into a tar archive
-* Encrypts the archive into `.tilder-encrypt.gpg`, replacing the previous bundle
+* Encrypts the archive into `.tildr-encrypt.gpg`, replacing the previous bundle
 * In symmetric mode, GPG may prompt for a passphrase depending on the agent cache state
 * In asymmetric mode, GPG uses the configured key silently (subject to GPG Agent caching)
 * Auto-commits the repository when `git.auto_commit = true`
 
-Use this command after editing a registered sensitive file when you want to update the bundle manually. If you use `tilder sync`, re-encryption happens automatically before the push — so in a typical workflow, running `tilder secret encrypt` explicitly is optional.
+Use this command after editing a registered sensitive file when you want to update the bundle manually. If you use `tildr sync`, re-encryption happens automatically before the push — so in a typical workflow, running `tildr secret encrypt` explicitly is optional.
 
 ---
 
-#### `tilder secret decrypt`
+#### `tildr secret decrypt`
 
 Decrypts the bundle and restores all registered files to their original locations in `$HOME`.
 
 ```sh
-tilder secret decrypt
+tildr secret decrypt
 ```
 
 Behavior:
 
-* Decrypts `.tilder-encrypt.gpg` using GPG — the encryption type (symmetric or asymmetric) is detected automatically from the bundle
+* Decrypts `.tildr-encrypt.gpg` using GPG — the encryption type (symmetric or asymmetric) is detected automatically from the bundle
 * Extracts the tar archive into `$HOME`, restoring each file to its registered path
 * In symmetric mode, GPG prompts for the passphrase via the system pinentry
 * In asymmetric mode, GPG uses the private key silently (subject to GPG Agent caching)
 * Files are extracted with relative paths — they always land correctly regardless of username
 
-Use this command when you need to restore sensitive files manually, for example after running `tilder secret remove` or after setting up a new machine without going through `tilder import`.
+Use this command when you need to restore sensitive files manually, for example after running `tildr secret remove` or after setting up a new machine without going through `tildr import`.
 
 ---
 
-### Integration with `tilder sync`
+### Integration with `tildr sync`
 
-When `tilder sync` is about to push commits to the remote, it automatically re-encrypts all registered files before the push. This ensures the bundle in the remote repository always reflects the current state of your sensitive files, even if you edited them since the last encryption.
+When `tildr sync` is about to push commits to the remote, it automatically re-encrypts all registered files before the push. This ensures the bundle in the remote repository always reflects the current state of your sensitive files, even if you edited them since the last encryption.
 
 Re-encryption only happens on push scenarios (`PushOnly` and `Diverged`). Pull-only and up-to-date scenarios do not trigger re-encryption.
 
 ---
 
-### Integration with `tilder import`
+### Integration with `tildr import`
 
-When `tilder import` is run and the cloned repository contains a `.tilder-encrypt.gpg` bundle, Tilder automatically decrypts it after applying symlinks.
+When `tildr import` is run and the cloned repository contains a `.tildr-encrypt.gpg` bundle, Tildr automatically decrypts it after applying symlinks.
 
 * In symmetric mode, GPG prompts for the passphrase via the system pinentry
-* In asymmetric mode, GPG uses the private key — which must already be available in the keyring at import time (e.g. restored by `tilder apply` if you manage `~/.gnupg` with Tilder)
+* In asymmetric mode, GPG uses the private key — which must already be available in the keyring at import time (e.g. restored by `tildr apply` if you manage `~/.gnupg` with Tildr)
 
-If GPG is not installed at import time, Tilder warns but does not fail. You can decrypt later manually with `tilder secret decrypt` once GPG is available.
+If GPG is not installed at import time, Tildr warns but does not fail. You can decrypt later manually with `tildr secret decrypt` once GPG is available.
 
 ---
 
@@ -188,7 +188,7 @@ If GPG is not installed at import time, Tilder warns but does not fail. You can 
 
 GPG uses a background agent (`gpg-agent`) that caches credentials in memory for a period of time after the first successful use.
 
-In **symmetric mode**, the agent caches the passphrase — after you enter it once, subsequent GPG operations including `tilder secret encrypt`, `tilder secret decrypt`, and the automatic re-encryption in `tilder sync` may not prompt for the passphrase again until the cache expires.
+In **symmetric mode**, the agent caches the passphrase — after you enter it once, subsequent GPG operations including `tildr secret encrypt`, `tildr secret decrypt`, and the automatic re-encryption in `tildr sync` may not prompt for the passphrase again until the cache expires.
 
 In **asymmetric mode**, the agent caches the private key passphrase if the key has one. Operations proceed silently while the cache is active.
 
@@ -205,7 +205,7 @@ To force GPG to forget the cached passphrase immediately:
 gpg-connect-agent reloadagent /bye
 ```
 
-This behavior is managed entirely by GPG and the system pinentry — Tilder has no control over passphrase caching.
+This behavior is managed entirely by GPG and the system pinentry — Tildr has no control over passphrase caching.
 
 ---
 
@@ -214,7 +214,7 @@ This behavior is managed entirely by GPG and the system pinentry — Tilder has 
 To list the files inside the bundle without decrypting them to disk:
 
 ```sh
-gpg --decrypt .tilder-encrypt.gpg 2>/dev/null | tar tv
+gpg --decrypt .tildr-encrypt.gpg 2>/dev/null | tar tv
 ```
 
 This is useful to verify the bundle contents are correct before pushing to a remote repository.
@@ -225,18 +225,18 @@ This is useful to verify the bundle contents are correct before pushing to a rem
 
 ```sh
 # Register sensitive files
-tilder secret add ~/.ssh/id_rsa
-tilder secret add ~/.ssh/id_rsa.pub
+tildr secret add ~/.ssh/id_rsa
+tildr secret add ~/.ssh/id_rsa.pub
 
 # Verify what is registered
-tilder secret list
+tildr secret list
 
 # Edit a registered file, then update the bundle
-tilder secret encrypt
+tildr secret encrypt
 
 # Push everything including the updated bundle
-tilder sync
+tildr sync
 
-# On a new machine after tilder import
-tilder secret decrypt
+# On a new machine after tildr import
+tildr secret decrypt
 ```

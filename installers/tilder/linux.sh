@@ -1,31 +1,31 @@
 #!/usr/bin/env sh
-# Tilder Installer
+# Tildr Installer
 # Copyright (c) 2026 orbitbits. All rights reserved.
 # Author: William C. Canin <https://williamcanin.github.io>
 #
 # --- Usage:
 # Help
-# curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- --help
+# curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --help
 #
 # List versions
-# curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- --versions
+# curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --versions
 #
 # Install a specific version
-# curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- 0.1.1
+# curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- 0.1.1
 #
 # Install the latest (no argument)
-# curl -fsSL https://orbitbits.com/tilder/linux.sh | sh
+# curl -fsSL https://orbitbits.com/tildr/linux.sh | sh
 #
 # Uninstall
-# curl -fsSL https://orbitbits.com/tilder/linux.sh | sh -s -- --uninstall
+# curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --uninstall
 #
 set -e
 export PATH="/usr/local/bin:$PATH"
 
-APP_NAME="Tilder"
-BIN_NAME="tilder"
-PKG_NAME="tilder"
-REPO="orbitbits/tilder"
+APP_NAME="Tildr"
+BIN_NAME="tildr"
+PKG_NAME="tildr"
+REPO="orbitbits/tildr"
 BRANCH="main"
 
 API_LATEST="https://api.github.com/repos/${REPO}/releases/latest"
