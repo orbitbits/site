@@ -376,6 +376,11 @@ script: [tildr.js, effects.js]
                 </button>
               </li>
               <li class="nav-item" role="presentation">
+                <button class="nav-link" id="arch-tab" data-bs-toggle="tab" data-bs-target="#arch-panel" type="button" role="tab" aria-controls="arch-panel" aria-selected="false">
+                  {%- include arch-linux-logo.html -%} <span>Arch</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
                 <button class="nav-link" id="deb-tab" data-bs-toggle="tab" data-bs-target="#deb-panel" type="button" role="tab" aria-controls="deb-panel" aria-selected="false">
                   {%- include deb-logo.html -%} <span>DEB</span>
                 </button>
@@ -416,6 +421,21 @@ script: [tildr.js, effects.js]
                 </div>
                 <div class="tildr-install__command">
                   <pre class="install-code"><code>curl -fsSL https://orbitbits.com/tildr/macos.sh | sh</code></pre>
+                </div>
+              </div>
+
+              <!-- Arch panel -->
+              <div class="tab-pane fade" id="arch-panel" role="tabpanel" aria-labelledby="arch-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="arch-install" type="button">Install</button>
+                  <button class="os-tab" data-os="arch-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code>yay -S tildr-bin</code></pre>
                 </div>
               </div>
 

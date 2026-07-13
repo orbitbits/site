@@ -48,6 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "linux-uninstall": "curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --uninstall",
     "macos-install":   "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh",
     "macos-uninstall": "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh -s -- --uninstall",
+    "arch-install":   "yay -S tildr-bin",
+    "arch-uninstall": "yay -Rdd tildr-bin",
     "deb-install": `# Import GPG key
 curl -fsSL https://deb.orbitbits.com/tildr-deb-pub.gpg \\
   | sudo gpg --dearmor -o /usr/share/keyrings/tildr.gpg
