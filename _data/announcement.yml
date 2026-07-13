@@ -1,14 +1,14 @@
 product:
   enabled: true
-  key: smog
-  version: 0.3.2
-  image: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-git.svg
-  eyebrow: NEW UPDATE # NEW PRODUCT | NEW UPDATE
-  title: Smog has a new version # ProductX is now available | ProductX has a new version
+  key: tildr
+  version: 0.1.0
+  image: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo/tildr-variation-4.svg
+  eyebrow: NEW PRODUCT # NEW PRODUCT | NEW UPDATE
+  title: Tildr is now available # ProductX is now available | ProductX has a new version
   description: |
-    Turn data into unreadable noise. Destroy it securely.
+    Manage your HOME files and directories with symlinks and Git.
   # Using the changelog is only recommended for version updates.
   changelog:
     enable: false
-    url: /smog/changelog/
-  url: /smog/
+    url: /tildr/changelog/
+  url: /tildr/
