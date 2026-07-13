@@ -42,6 +42,12 @@ echo "deb [signed-by=/usr/share/keyrings/tildr.gpg] https://deb.orbitbits.com/ s
 sudo apt update && sudo apt install tildr
 ```
 
+**Arch Linux — AUR (yay):**
+
+```sh
+yay -S tildr-bin
+```
+
 **Fedora / RHEL — RPM repository:**
 
 ```sh
