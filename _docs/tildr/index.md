@@ -68,3 +68,98 @@ Instead of keeping the original file in place, `Tildr` moves the managed file in
 * `del` removes managed content from the repository and unlinks it from `$HOME`
 
 `Tildr` manages files, not directories as first-class objects. Directory operations are recursive and act on all managed files under the selected path.
+
+---
+
+## Interactive Behavior
+
+When a target is omitted, the following commands open an interactive file picker over the list of managed files:
+
+* `tildr add` (picks from `$HOME` instead of the repository)
+* `tildr cat`
+* `tildr edit`
+* `tildr unlink`
+* `tildr restore`
+* `tildr del`
+* `tildr mv`
+
+The picker operates on the managed files discovered by scanning the repository.
+
+When the number of managed files exceeds `core.search_threshold` (default: `15`), the picker shows a search step first. Type a fragment to filter the list by fuzzy match, or press enter with an empty input to skip filtering and see the full list.
+
+---
+
+## Typical Workflow
+
+Initial setup and daily use:
+
+```sh
+tildr init
+tildr add .bashrc
+tildr add .config/nvim
+tildr git status
+tildr status
+tildr apply
+tildr sync
+```
+
+Recovery and maintenance:
+
+```sh
+tildr status
+tildr doctor
+tildr apply
+tildr unlink .config/nvim
+tildr restore .bashrc
+```
+
+Secret file management:
+
+```sh
+# Symmetric mode (default) — uses a passphrase
+tildr secret add ~/.ssh/id_rsa
+tildr secret list
+tildr secret encrypt
+tildr sync
+
+# Asymmetric mode — set in config.toml first
+# [crypto]
+# mode = "asymmetric"
+# gpg_key = "william@email.com"
+tildr secret add ~/.ssh/id_rsa
+tildr sync
+```
+
+---
+
+## Operational Notes
+
+* Tildr is designed for home-directory management on Linux and macOS
+* The repository must stay inside `$HOME`
+* Relative paths for managed targets are interpreted from `$HOME`
+* Directory operations are always recursive over files under that path
+* `apply` does not overwrite conflicting regular files unless `--force` is provided
+* `unlink` removes only symlinks, never repository content
+* `restore` physically moves the real file back out of the repository
+* `del` removes repository content; use `--purge` for permanent deletion, otherwise files go to trash
+* `git.auto_commit` affects `add`, `restore`, `del`, `mv`, and `secret` — not `apply`, `unlink`, `git`, or `sync`
+* `git.enable = false` disables Tildr-managed Git operations even if Git is installed
+* `tildr secret` requires `gpg` to be installed and available in `PATH`
+* sensitive files registered with `tildr secret add` are never stored in plain text in the repository
+* `crypto.mode` controls whether symmetric (passphrase) or asymmetric (key pair) GPG encryption is used
+* in asymmetric mode, `crypto.gpg_key` is saved automatically after interactive key selection on first use
+* `core.color = false` disables all colored output; `NO_COLOR` environment variable is also respected
+
+---
+
+## Summary
+
+Tildr turns `$HOME` into a repository-backed declarative environment. Its model is simple:
+
+* store real files in a repository
+* expose them into `$HOME` through symlinks
+* inspect drift with `status`
+* converge state with `apply`
+* recover ownership with `restore`
+
+For reliable operation, keep the repository in your home directory, use `.tildrignore` to exclude unmanaged artifacts, and treat `tildr repo path` as the canonical way to locate the repository in scripts and shell aliases.

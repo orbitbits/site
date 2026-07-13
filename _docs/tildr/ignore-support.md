@@ -32,6 +32,9 @@ cache/
 During repository scans, Tildr always excludes:
 
 * `.git`
+* `.gitignore`
 * `.tildrignore`
 * `.tildr`
+* `.tildr-encrypt`
+* `.tildr-encrypt.gpg`
 * files ending in `.bak`

@@ -221,6 +221,18 @@ This is useful to verify the bundle contents are correct before pushing to a rem
 
 ---
 
+### Inspecting the bundle
+
+To list the files inside the bundle without decrypting them to disk:
+
+```sh
+gpg --decrypt .tildr-encrypt.gpg 2>/dev/null | tar tv
+```
+
+This is useful to verify the bundle contents are correct before pushing to a remote repository.
+
+---
+
 ### Typical secret management workflow
 
 ```sh
