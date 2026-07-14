@@ -3,12 +3,14 @@ layout: doc
 part: 3
 section: Setup & Options
 menu: tildr
+version: "0.2.0"
+doc_product: tildr
 logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
 title: Configuration Reference
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tildr/documentation/configuration/
+permalink: /tildr/docs/0.2.0/configuration/
 ---
 
 ## Configuration

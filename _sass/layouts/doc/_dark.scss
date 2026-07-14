@@ -244,6 +244,42 @@
       li.level-h2 > .nav-link { color: #ccc !important; }
     }
 
+    // Version selector (dark)
+    .doc-version-wrapper {
+      border-bottom-color: rgba(255, 255, 255, 0.07) !important;
+    }
+
+    .doc-version-label {
+      color: #d7d7d7 !important;
+      i { color: #d7d7d7 !important; opacity: 0.5; }
+    }
+
+    .doc-version-select {
+      background-color: #2a2a2a !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      color: #e0e0e0 !important;
+
+      &:hover {
+        background-color: #333 !important;
+        border-color: rgba(255, 255, 255, 0.2) !important;
+      }
+
+      &:focus {
+        background-color: #222 !important;
+        border-color: rgba(255, 255, 255, 0.35) !important;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05) !important;
+      }
+
+      option {
+        background-color: #2a2a2a;
+        color: #e0e0e0;
+      }
+    }
+
+    .doc-version-chevron {
+      color: #666 !important;
+    }
+
     //  Utilities
     .back-to-top {
       background: #3a3a3a;

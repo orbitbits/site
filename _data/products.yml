@@ -5,6 +5,24 @@ versions:
     version: 0.3.2
   - name: tildr
     version: 0.1.0
+
+doc_versions:
+  seedctl:
+    current: "0.2.3"
+    base_path: "/seedctl/docs"
+    all:
+      - "0.2.3"
+  tildr:
+    current: "0.2.0"
+    base_path: "/tildr/docs"
+    all:
+      - "0.2.0"
+      - "0.1.0"
+  smog:
+    current: "0.3.2"
+    base_path: "/smog/docs"
+    all:
+      - "0.3.2"
 highlights:
   - title: "Workflow simplification"
     text: "Automating repetitive tasks and reducing everyday operational effort."

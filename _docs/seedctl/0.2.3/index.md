@@ -1,6 +1,8 @@
 ---
 layout: doc
 menu: seedctl
+version: "0.2.3"
+doc_product: seedctl
 logo: https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-text.svg
 title: SeedCTL
 description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.
@@ -8,7 +10,7 @@ date: 2026-04-16 19:49:43 -0300
 tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
 update_date:
 published: true
-permalink: /seedctl/documentation/
+permalink: /seedctl/docs/0.2.3/
 ---
 
 {% include assign.liquid %}

@@ -3,12 +3,14 @@ layout: doc
 part: 7
 section: CLI Reference
 menu: tildr
+version: "0.1.0"
+doc_product: tildr
 logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo-text/compact/tildr-variation-3.svg
 title: Core Commands
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tildr/documentation/commands/
+permalink: /tildr/docs/0.1.0/commands/
 ---
 
 ## Command Reference

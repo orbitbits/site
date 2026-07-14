@@ -1,0 +1,72 @@
+// ── Doc Version Selector ────────────────────────────────────────────────────
+
+[data-key="doc"] {
+  .doc-version-wrapper {
+    padding: 0 1.25rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .doc-version-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #888;
+    margin-bottom: 0.45rem;
+
+    i { color: #000; opacity: 0.4; font-size: 0.75rem; }
+  }
+
+  .doc-version-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .doc-version-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 0.4rem 2rem 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-family: inherit;
+    color: #333;
+    background-color: #f4f4f4;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      background-color: #eaeaea;
+      border-color: #c8c8c8;
+    }
+
+    &:focus {
+      background-color: #fff;
+      border-color: #999;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  .doc-version-chevron {
+    position: absolute;
+    right: 0.55rem;
+    font-size: 0.7rem;
+    color: #888;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+
+  .doc-version-select:focus ~ .doc-version-chevron {
+    transform: rotate(180deg);
+  }
+}

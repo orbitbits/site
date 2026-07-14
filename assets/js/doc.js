@@ -411,4 +411,27 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   })();
+  // ----- Version selector navigation -----
+  (function () {
+    const versionSelect = document.getElementById('doc-version-select');
+    if (!versionSelect) return;
+
+    versionSelect.addEventListener('change', function () {
+      const newVersion  = this.value;
+      const basePath    = this.dataset.basePath;   // e.g. "/tildr/docs"
+      const currentSlug = this.dataset.currentSlug; // e.g. "commands" or "index"
+
+      // Build the target URL: /tildr/docs/<newVersion>/<slug>/
+      let targetUrl;
+      if (currentSlug === 'index' || currentSlug === '') {
+        targetUrl = `${basePath}/${newVersion}/`;
+      } else {
+        targetUrl = `${basePath}/${newVersion}/${currentSlug}/`;
+      }
+
+      // Navigate (use replace so the back button goes back to the old version)
+      window.location.href = targetUrl;
+    });
+  })();
+
 });
