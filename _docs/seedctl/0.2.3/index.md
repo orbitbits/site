@@ -10,7 +10,7 @@ date: 2026-04-16 19:49:43 -0300
 tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
 update_date:
 published: true
-permalink: /seedctl/docs/0.2.3/
+permalink: /seedctl/documentation/0.2.3/
 ---
 
 {% include assign.liquid %}

@@ -10,7 +10,7 @@ title: Secret Management
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tildr/docs/0.2.0/secret-management/
+permalink: /tildr/documentation/0.2.0/secret-management/
 ---
 
 <!-- markdownlint-disable MD024 -->

@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const basePath    = this.dataset.basePath;   // e.g. "/tildr/docs"
       const currentSlug = this.dataset.currentSlug; // e.g. "commands" or "index"
 
-      // Build the target URL: /tildr/docs/<newVersion>/<slug>/
+      // Build the target URL: /tildr/documentation/<newVersion>/<slug>/
       let targetUrl;
       if (currentSlug === 'index' || currentSlug === '') {
         targetUrl = `${basePath}/${newVersion}/`;

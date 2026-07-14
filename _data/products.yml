@@ -1,37 +1,27 @@
+---
 versions:
-  - name: seedctl
-    version: 0.2.3
-  - name: smog
-    version: 0.3.2
-  - name: tildr
-    version: 0.1.0
-
+- name: seedctl
+  version: 0.2.3
+- name: smog
+  version: 0.3.2
+- name: tildr
+  version: 0.1.0
 doc_versions:
   seedctl:
-    current: "0.2.3"
-    base_path: "/seedctl/docs"
-    all:
-      - "0.2.3"
+    current: 0.2.3
   tildr:
-    current: "0.2.0"
-    base_path: "/tildr/docs"
-    all:
-      - "0.2.0"
-      - "0.1.0"
+    current: 0.2.0
   smog:
-    current: "0.3.2"
-    base_path: "/smog/docs"
-    all:
-      - "0.3.2"
+    current: 0.3.2
 highlights:
-  - title: "Workflow simplification"
-    text: "Automating repetitive tasks and reducing everyday operational effort."
-  - title: "Problem-oriented tooling"
-    text: "Focused on solving concrete real-world bottlenecks."
-  - title: "Productivity leverage"
-    text: "Helping users spend less time on setup and more time on results."
+- title: Workflow simplification
+  text: Automating repetitive tasks and reducing everyday operational effort.
+- title: Problem-oriented tooling
+  text: Focused on solving concrete real-world bottlenecks.
+- title: Productivity leverage
+  text: Helping users spend less time on setup and more time on results.
 roadmap:
-  - "Expanded sanitization targets and verification modes across the security toolchain"
-  - "Offline-first workflows for crypto operations that require air-gapped environments"
-  - "Deeper system integration for environment management and reproducible setups"
-  - "New utilities focused on secrets handling and access transparency"
+- Expanded sanitization targets and verification modes across the security toolchain
+- Offline-first workflows for crypto operations that require air-gapped environments
+- Deeper system integration for environment management and reproducible setups
+- New utilities focused on secrets handling and access transparency

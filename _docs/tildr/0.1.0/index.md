@@ -10,7 +10,7 @@ title: What is Tildr?
 description: Manage and reproduce your HOME directory declaratively.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible, HOME-state]
-permalink: /tildr/docs/0.1.0/
+permalink: /tildr/documentation/0.1.0/
 ---
 
 ## Introduction

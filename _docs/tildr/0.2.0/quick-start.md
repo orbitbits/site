@@ -10,7 +10,7 @@ title: Quick Start
 description: Install and start using Tildr in minutes.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tildr/docs/0.2.0/quick-start/
+permalink: /tildr/documentation/0.2.0/quick-start/
 ---
 
 ## Quick Start

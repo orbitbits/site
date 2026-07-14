@@ -10,7 +10,7 @@ title: Resolution Rules
 description: Manage your HOME files and directories with symlinks and Git.
 date: 2026-04-18 17:59:04 -0300
 tags: [Rust, CLI, Declarative, Dotfiles, Synchronization, Reproducible]
-permalink: /tildr/docs/0.1.0/path-resolution/
+permalink: /tildr/documentation/0.1.0/path-resolution/
 ---
 
 ## Path Resolution Rules
