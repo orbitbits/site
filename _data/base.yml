@@ -146,6 +146,9 @@ socials:
     - title: Bluesky
       icon: "bi bi-bluesky"
       url: https://bsky.app/profile/orbitbits.com
+    - title: LinkedIn
+      icon: "bi bi-linkedin"
+      url: https://www.linkedin.com/company/orbitbits/
     # - title: Instagram
     #   icon: "bi bi-instagram"
     #   url: https://instagram.com/orbitbits
