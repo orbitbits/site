@@ -13,6 +13,7 @@ tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 permalink: /smog/documentation/0.3.2/usage/
 ---
 
+<!-- markdownlint-disable MD025 -->
 
 ## Verifying Binary Integrity
 

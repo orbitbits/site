@@ -13,6 +13,8 @@ tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 permalink: /smog/documentation/0.3.2/uninstall/
 ---
 
+<!-- markdownlint-disable MD025 -->
+
 # Uninstall
 
 Uninstalling is as easy as installing, just use the `--uninstall` flag:

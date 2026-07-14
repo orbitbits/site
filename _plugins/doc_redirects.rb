@@ -95,7 +95,7 @@ module DocRedirects
         current_docs.each do |doc|
           url_parts = doc.url.split('/').reject(&:empty?)
           # The slug is the last part of the URL (after the version)
-          slug = (url_parts.length > 3) ? url_parts.last : ''
+          slug = url_parts.length > 3 ? url_parts.last : ''
           next if slug.empty? || slug == 'index'
 
           target_page_url = doc.url
@@ -123,7 +123,7 @@ module DocRedirects
       end
 
       # Legacy base redirect: /<product>/docs/ -> /<product>/documentation/
-      site.data['products']['doc_versions'].each do |product, data|
+      site.data['products']['doc_versions'].each do |product|
         old_base_dir = "#{product}/docs"
         new_base_url = "/#{product}/documentation/"
         site.pages << RedirectPage.new(site, site.source, old_base_dir, 'index.html', new_base_url)

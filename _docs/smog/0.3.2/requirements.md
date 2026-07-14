@@ -13,6 +13,8 @@ tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 permalink: /smog/documentation/0.3.2/requirements/
 ---
 
+<!-- markdownlint-disable MD025 -->
+
 # Requirements
 
 `Smog` uses `zenity` for window display, so `zenity` is optional and only required when using `SMOG_USE_ZENITY=1`.

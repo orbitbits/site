@@ -76,7 +76,7 @@ This software displays highly sensitive material (mnemonic, passphrase, keys). U
 
 ## Quick Start
 
-<b>1 -</b> Manually download the latest binary version from:
+**1 -** Manually download the latest binary version from:
 
 [https://github.com/orbitbits/seedctl/releases](https://github.com/orbitbits/seedctl/releases){:target="_blank"}
 
@@ -95,21 +95,21 @@ iex (irm {{ url_full }}/seedctl/windows.ps1)
 
 ```
 
-<b>2 -</b> After downloading, **DISCONNECT** from the internet.
+**2 -** After downloading, **DISCONNECT** from the internet.
 
 > We recommend disconnecting manually, physically.
 
-<b>3 -</b> In a trusted environment, run the binary `seedctl-[VERSION]-[SYSTEM]-x86_64`.
+**3 -** In a trusted environment, run the binary `seedctl-[VERSION]-[SYSTEM]-x86_64`.
 
-<b>4 -</b> Important: Read ALL the initial recommendations.
+**4 -** Important: Read ALL the initial recommendations.
 
-<b>5 -</b> Select `Create new wallet` or `Import existing wallet`.
+**5 -** Select `Create new wallet` or `Import existing wallet`.
 
-<b>6 -</b> Choose entropy mode and enter/select passphrase.
+**6 -** Choose entropy mode and enter/select passphrase.
 
-<b>7 -</b> Select network and derivation options.
+**7 -** Select network and derivation options.
 
-<b>8 -</b> Verify outputs before funding addresses.
+**8 -** Verify outputs before funding addresses.
 
 ---
 

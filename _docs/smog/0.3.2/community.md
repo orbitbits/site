@@ -13,6 +13,8 @@ tags: [Rust, CLI, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 permalink: /smog/documentation/0.3.2/community/
 ---
 
+<!-- markdownlint-disable MD025 -->
+
 # Community
 
 - [Contributing](https://github.com/orbitbits/smog/blob/main/CONTRIBUTING.md){:target="_blank"}
