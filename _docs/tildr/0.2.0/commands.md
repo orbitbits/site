@@ -165,14 +165,16 @@ Shows the synchronization state of all managed files.
 tildr status
 tildr status --json
 tildr status --counter
+tildr status --less
 ```
 
 Options:
 
-| Flag        | Short| Description                    |
-|-------------|------|--------------------------------|
-| `--json`    | `-j` | Emit structured JSON output    |
-| `--counter` | `-c` | Print aggregated counters only |
+| Flag        | Short| Description                                            |
+|-------------|------|--------------------------------------------------------|
+| `--json`    | `-j` | Emit structured JSON output                            |
+| `--counter` | `-c` | Print aggregated counters only                         |
+| `--less`    | `-l` | View the output in an interactive pager (`less -RFX`)  |
 
 Status values:
 
@@ -203,6 +205,7 @@ Lists managed files in the repository.
 tildr list
 tildr list --long
 tildr list --tree
+tildr list --less
 tildr list --export ~/tildr-files.json
 tildr list --import ~/tildr-files.json
 ```
@@ -214,6 +217,9 @@ tildr list --import ~/tildr-files.json
 
 **-l**, **--long**
 :   Show type and file size for each entry.
+
+**--less**
+:   View the output in an interactive pager (uses `$PAGER` or `less -RFX`).
 
 **--export** *\<FILE\>*
 :   Export the list of managed files to a JSON file. The JSON contains a version number, export timestamp, and an array of relative file paths.
@@ -504,7 +510,7 @@ tildr completions fish
 
 Argument:
 
-The shell to generate completions for: `bash`, `zsh`, or `fish`.
+The shell to generate completions for: `bash`, `zsh`, `fish`, `powershell`, or `elvish`.
 
 Installation:
 
@@ -586,7 +592,7 @@ Manages patterns in `.tildrignore` without editing the file manually.
 ```sh
 tildr exclude add *.log
 tildr exclude add cache/
-tildr exclude remove *.log
+tildr exclude rm *.log
 tildr exclude list
 ```
 
@@ -595,7 +601,7 @@ Options:
 | Subcommand        | Description                                              |
 |-------------------|----------------------------------------------------------|
 | `add <PATTERN>`   | Add a gitignore-style pattern to `.tildrignore`          |
-| `remove <PATTERN>`| Remove the exact pattern from `.tildrignore`             |
+| `rm <PATTERN>`    | Remove the exact pattern from `.tildrignore`             |
 | `list`            | Print all patterns in `.tildrignore`                     |
 
 Behavior:
@@ -705,6 +711,35 @@ Behavior:
 
 ---
 
+### `tildr snapshot`
+
+Generate a reproducible bootstrap script from the current Tildr setup.
+
+```sh
+tildr snapshot > setup.sh
+tildr snapshot --output ~/setup.sh
+chmod +x setup.sh
+./setup.sh
+```
+
+**Options:**
+
+**--output** *\<FILE\>*
+:   Custom output file path. If omitted, prints to stdout.
+
+**Behavior:**
+
+* Generates a shell script that reproduces the entire Tildr setup on a new machine
+* Auto-detects the git remote URL for the clone step
+* Checks prerequisites (git, tildr, optionally gpg)
+* Clones the repository or creates it if it doesn't exist
+* Initializes Tildr config
+* Runs `tildr apply` to create symlinks
+* Decrypts secrets if `.tildr/encrypted.gpg` exists
+* Output is idempotent — safe to run multiple times
+
+---
+
 ### `tildr group`
 
 Manages named groups of managed files for batch operations.
@@ -713,7 +748,9 @@ Manages named groups of managed files for batch operations.
 tildr group list
 tildr group create dev --files .bashrc .config/nvim
 tildr group add dev --files .tmux.conf
-tildr group remove dev --files .tmux.conf
+tildr group add term --files .term
+tildr group rm dev --files .tmux.conf
+tildr group rm term --files .term
 tildr group delete dev
 tildr group apply dev
 tildr group unlink dev
@@ -721,22 +758,86 @@ tildr group unlink dev
 
 Options:
 
-| Subcommand                        | Description                                     |
-|-----------------------------------|-------------------------------------------------|
-| `create <NAME> --files <FILES>`   | Create a new group with the specified files     |
-| `add <NAME> --files <FILES>`      | Add files to an existing group                  |
-| `remove <NAME> --files <FILES>`   | Remove files from a group                       |
-| `delete <NAME>`                   | Delete a group                                  |
-| `list`                            | List all groups and their files                 |
-| `apply <NAME>`                    | Create symlinks for all files in the group      |
-| `unlink <NAME>`                   | Remove symlinks for all files in the group      |
+| Subcommand                        | Description                                                             |
+|-----------------------------------|-------------------------------------------------------------------------|
+| `create <NAME> --files <FILES>`   | Create a new group with the specified files or folders                  |
+| `add <NAME> --files <FILES>`      | Add files or folders to an existing group                               |
+| `rm <NAME> --files <FILES>`       | Remove files or folders from a group                                    |
+| `delete <NAME>`                   | Delete a group                                                          |
+| `list`                            | List all groups and their files                                         |
+| `apply <NAME>`                    | Create symlinks for all files in the group                              |
+| `unlink <NAME>`                   | Remove symlinks for all files in the group                              |
 
 Behavior:
 
 * Groups are stored in `.tildr/groups.json` in the repository root
+* `--files` accepts both files and folders; folders are expanded recursively
+* `add` with a folder adds all files inside it (e.g. `--files .term` adds `.term/*.sh`, etc.)
+* `rm` with a folder removes all entries that start with that path (e.g. `--files .term` removes `.term/behavior.sh`, `.term/colors.sh`, etc.)
+* When no `--files` is provided, `add` opens a file picker in the repository
 * `apply` creates symlinks in `$HOME` for all files in the group
 * `unlink` removes symlinks from `$HOME` for all files in the group
 * Group operations work on files already managed by Tildr
+
+---
+
+### `tildr profile`
+
+Manages profiles for machine-specific dotfile variants. Profiles allow you to have different versions of the same file for different environments (work, personal, laptop, etc.).
+
+```sh
+tildr profile create work --description "Work environment"
+tildr profile add work --files .bashrc .ssh/config
+  tildr profile list
+  tildr profile list --long
+  tildr profile list work --long
+  tildr profile list --less
+  tildr profile set work
+  tildr profile current
+  tildr profile unset
+```
+
+Options:
+
+| Subcommand                                             | Description                                        |
+|--------------------------------------------------------|----------------------------------------------------|
+| `create <NAME> [--description <DESC>]`                 | Create a new profile                               |
+| `add <NAME> --files <FILES>`                            | Add files to a profile (copies to profiles/<name>/) |
+| `rm <NAME> --files <FILES>`                             | Remove files from a profile                        |
+| `list [<NAME>] [--long] [--less]`                      | List all available profiles                        |
+| `set <NAME>`                                           | Set the active profile                             |
+| `unset`                                                | Unset the active profile (revert to default)       |
+| `current`                                              | Show the currently active profile                  |
+
+List options:
+
+| Option                      | Description                                        |
+|-----------------------------|----------------------------------------------------|
+| `--long`, `-l`              | Show the files in each profile                     |
+| `--less`                    | Page the output through less                       |
+| `<NAME>`                    | Show only the specified profile                    |
+
+Behavior:
+
+* Profiles are stored in `.tildr/profiles.json` in the repository root
+* `add` copies files from repo root to `profiles/<name>/` directory
+* `apply` uses the active profile to resolve which file variant to symlink
+* Files not in the active profile fall back to the default (root) version
+* Only one profile can be active at a time
+* Auto-commits changes to the repository
+
+Example structure:
+
+```
+.bashrc                              # default version
+.ssh/config                          # default version
+profiles/
+  work/
+    .bashrc                          # work variant
+    .ssh/config                      # work SSH config
+  personal/
+    .bashrc                          # personal variant
+```
 
 ---
 

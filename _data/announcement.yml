@@ -1,10 +1,10 @@
 product:
   enabled: true
   key: tildr
-  version: 0.1.0
+  version: 0.2.0
   image: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo/tildr-variation-4.svg
-  eyebrow: NEW PRODUCT # NEW PRODUCT | NEW UPDATE
-  title: Tildr is now available # ProductX is now available | ProductX has a new version
+  eyebrow: NEW UPDATE # NEW PRODUCT | NEW UPDATE
+  title: Tildr has a new version # ProductX is now available | ProductX has a new version
   description: |
     Manage your HOME files and directories with symlinks and Git.
   # Using the changelog is only recommended for version updates.

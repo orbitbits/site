@@ -59,7 +59,7 @@ In both modes:
 
 ```sh
 tildr secret add <FILE>
-tildr secret remove <FILE>
+tildr secret rm <FILE>
 tildr secret list
 tildr secret encrypt
 tildr secret decrypt
@@ -90,12 +90,12 @@ Behavior:
 
 ---
 
-#### `tildr secret remove`
+#### `tildr secret rm`
 
-Unregisters a sensitive file from the manifest and re-encrypts the bundle without it.
+  Remove a file from the encrypted bundle.
 
-```sh
-tildr secret remove .ssh/id_rsa
+  ```sh
+  tildr secret rm .ssh/id_rsa
 ```
 
 Behavior:
@@ -165,7 +165,7 @@ Behavior:
 * In asymmetric mode, GPG uses the private key silently (subject to GPG Agent caching)
 * Files are extracted with relative paths — they always land correctly regardless of username
 
-Use this command when you need to restore sensitive files manually, for example after running `tildr secret remove` or after setting up a new machine without going through `tildr import`.
+Use this command when you need to restore sensitive files manually, for example after running `tildr secret rm` or after setting up a new machine without going through `tildr import`.
 
 ---
 
