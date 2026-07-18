@@ -9,15 +9,10 @@ versions:
 doc_versions:
   seedctl:
     current: 0.2.3
-    base_path: /seedctl/documentation
-    all:
-      - 0.2.3
   tildr:
     current: 0.2.0
-    base_path: /tildr/documentation
   smog:
     current: 0.3.2
-    base_path: /smog/documentation
 highlights:
 - title: Workflow simplification
   text: Automating repetitive tasks and reducing everyday operational effort.

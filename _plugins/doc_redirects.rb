@@ -123,7 +123,7 @@ module DocRedirects
       end
 
       # Legacy base redirect: /<product>/docs/ -> /<product>/documentation/
-      site.data['products']['doc_versions'].each do |product|
+      site.data['products']['doc_versions'].each_key do |product|
         old_base_dir = "#{product}/docs"
         new_base_url = "/#{product}/documentation/"
         site.pages << RedirectPage.new(site, site.source, old_base_dir, 'index.html', new_base_url)
