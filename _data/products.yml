@@ -5,12 +5,12 @@ versions:
 - name: smog
   version: 0.3.2
 - name: tildr
-  version: 0.3.1
+  version: 0.3.2
 doc_versions:
   seedctl:
     current: 0.2.3
   tildr:
-    current: 0.3.1
+    current: 0.3.2
   smog:
     current: 0.3.2
 highlights:
