@@ -491,12 +491,12 @@ tildr unlink --all
 
 Options:
 
-| Flag        |Short | Description               |
-|-------------|------|---------------------------|
+| Flag        |Short | Description                                       |
+|-------------|------|---------------------------------------------------|
 | `--all`     | `-a` | Unlink all files effective for the active profile |
-| `--dry-run` | `-n` | Preview changes           |
-| `--force`   | `-f` | Skip confirmation prompts |
-| `--quiet`   | `-q` | Suppress output           |
+| `--dry-run` | `-n` | Preview changes                                   |
+| `--force`   | `-f` | Skip confirmation prompts                         |
+| `--quiet`   | `-q` | Suppress output                                   |
 
 Behavior:
 
@@ -523,12 +523,12 @@ tildr restore --all
 
 Options:
 
-| Flag        | Short| Description               |
-|-------------|------|---------------------------|
+| Flag        | Short| Description                                        |
+|-------------|------|----------------------------------------------------|
 | `--all`     | `-a` | Restore all files effective for the active profile |
-| `--dry-run` | `-n` | Preview changes           |
-| `--force`   | `-f` | Skip confirmation prompts |
-| `--quiet`   | `-q` | Suppress output           |
+| `--dry-run` | `-n` | Preview changes                                    |
+| `--force`   | `-f` | Skip confirmation prompts                          |
+| `--quiet`   | `-q` | Suppress output                                    |
 
 Behavior:
 
@@ -591,15 +591,19 @@ Options:
 | Flag        |Short | Description                                           |
 |-------------|------|-------------------------------------------------------|
 | `--dry-run` | `-n` | Preview pull / merge / push actions without executing |
-| `--force`   | `-f` | Use `--force-with-lease` for the final `git push`      |
+| `--force`   | `-f` | Use `--force-with-lease` for the final `git push`     |
 | `--quiet`   | `-q` | Suppress output                                       |
 
 Behavior:
 
 * Uses the current branch dynamically
-* Uses the branch tracking remote and upstream branch from Git config
+* Uses the branch tracking remote and upstream branch from Git config when an upstream exists
 * Falls back to `[git] sync_remote` and `[git] sync_branch` when the branch has no upstream
+* Uses the current local branch name when `git.sync_branch` is empty
+* Stops with a configuration hint when there is no upstream and `git.sync_remote` is empty
 * Auto-commits pending repository changes before syncing when `git.auto_commit = true`
+* Uses the commit message `tildr: sync local changes` for automatic sync commits
+* In `--dry-run` mode, reports whether it would auto-commit without staging or committing files
 * Fetches from the tracked remote before deciding what to do
 * If only local commits exist, pushes them
 * If only remote commits exist, performs a fast-forward pull
@@ -607,6 +611,22 @@ Behavior:
 * Reapplies the effective profile after pulls and merges so new, moved, or removed files are reconciled in `$HOME`
 * Aborts safely and reports conflicting files when a merge conflict would occur
 * Uses the saved Git availability from Tildr config instead of probing `PATH` on every run
+
+Recommended configuration for repositories that do not configure a Git upstream locally:
+
+```toml
+[git]
+auto_commit = true
+sync_remote = "origin"
+sync_branch = "main"
+```
+
+You can omit `sync_branch` when the remote branch has the same name as the current local branch:
+
+```toml
+[git]
+sync_remote = "origin"
+```
 
 ---
 
@@ -627,7 +647,7 @@ Checks performed:
 | Git         | Repository is a Git repo and the working tree has no pending or untracked changes  |
 | Permissions | Repository and managed files are accessible                                        |
 | Disk        | Repository total size                                                              |
-| Symlinks    | Effective active-profile symlinks are correct; reports broken or missing links      |
+| Symlinks    | Effective active-profile symlinks are correct; reports broken or missing links     |
 
 Output example:
 
@@ -989,18 +1009,18 @@ tildr profile migrate --dry-run
 
 Options:
 
-| Subcommand                                             | Description                                                             |
-|--------------------------------------------------------|-------------------------------------------------------------------------|
-| `create <NAME> [--description <DESC>]`                 | Create a new profile using one path-safe name (`"common"`, `"no-profile"`, and `"default"` are reserved) |
-| `add <FROM> [-f <FILES>] --to <TO>`                    | Copy files between no-profile files, profiles, or between profiles      |
-| `mv <FROM> [-f <FILES>] --to <TO>`                     | Move files between no-profile files, profiles, or between profiles      |
-| `del <NAME>`                                           | Delete a profile and restore orphans to `common/`                       |
-| `rename [<FROM>] [<TO>] [--description <DESC>]`        | Rename a profile and optionally replace its description                  |
-| `list [<NAME>] [--long] [--less]`                      | List all available profiles                                             |
-| `set <NAME>`                                           | Set the active profile and relink `$HOME` immediately                   |
-| `unset`                                                | Unset the active profile and relink `$HOME` to no-profile files         |
-| `current`                                              | Show the currently active profile                                       |
-| `migrate [--dry-run]`                                  | Move old repo-root dotfiles into `common/`                              |
+| Subcommand                                      | Description                                                                                              |
+|-------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| `create <NAME> [--description <DESC>]`          | Create a new profile using one path-safe name (`"common"`, `"no-profile"`, and `"default"` are reserved) |
+| `add <FROM> [-f <FILES>] --to <TO>`             | Copy files between no-profile files, profiles, or between profiles                                       |
+| `mv <FROM> [-f <FILES>] --to <TO>`              | Move files between no-profile files, profiles, or between profiles                                       |
+| `del <NAME>`                                    | Delete a profile and restore orphans to `common/`                                                        |
+| `rename [<FROM>] [<TO>] [--description <DESC>]` | Rename a profile and optionally replace its description                                                  |
+| `list [<NAME>] [--long] [--less]`               | List all available profiles                                                                              |
+| `set <NAME>`                                    | Set the active profile and relink `$HOME` immediately                                                    |
+| `unset`                                         | Unset the active profile and relink `$HOME` to no-profile files                                          |
+| `current`                                       | Show the currently active profile                                                                        |
+| `migrate [--dry-run]`                           | Move old repo-root dotfiles into `common/`                                                               |
 
 List options:
 
