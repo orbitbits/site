@@ -89,7 +89,7 @@ csp:
 # Google
 google:
   fonts: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Sora:wght@100..800&?family=Baloo+2:wght@400..800&display=swap"
-  site_verification:
+  site_verification: kHicwGaWa63Om3nHm6FwAx4d7c02V1LeyJh7rf-47pI
   analytics:
     enable: false
     id: # tracking id, e.g. "GL-XXXXXXX" (Google Analytics 4)
