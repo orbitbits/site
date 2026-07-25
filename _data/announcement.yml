@@ -6,7 +6,7 @@ product:
   eyebrow: NEW UPDATE # NEW PRODUCT | NEW UPDATE
   title: Tildr has a new version # ProductX is now available | ProductX has a new version
   description: |
-    Manage your HOME files and directories with symlinks and Git.
+    Manage and reproduce your HOME directory declaratively.
   # Using the changelog is only recommended for version updates.
   changelog:
     enable: false
