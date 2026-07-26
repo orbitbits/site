@@ -78,6 +78,12 @@ module Paginae
         tags: [tag1, tag2, tag3]
         carousel: false
         published: true
+        stars:
+          show_min: 5
+          platform: github
+        forks:
+          show_min: 5
+          platform: github
         permalink: /#{slug}/ # Do not change
         script: [#{slug}.js, effects.js]
         ---

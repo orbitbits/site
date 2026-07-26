@@ -226,7 +226,13 @@
   }
 
   .hero-latest {
+    display: inline-flex;
+    align-items: center;
     margin-bottom: 26px;
+    padding: 7px 14px;
+    border: 1px solid $line-strong;
+    border-radius: $badges-radius;
+    background: rgba(255, 255, 255, 0.03);
     color: $ash-muted;
     font-size: 0.72rem;
 

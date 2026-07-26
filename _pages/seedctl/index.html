@@ -10,6 +10,12 @@ description: Cryptocurrency multichain wallet generator focused on automation an
 tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
 carousel: true
 published: true
+stars:
+  show_min: 5
+  platform: github
+forks:
+  show_min: 5
+  platform: github
 permalink: /seedctl/ # Do not change
 script: [seedctl.js, effects.js]
 ---
@@ -34,7 +40,12 @@ script: [seedctl.js, effects.js]
         <div class="hero-overlay"></div>
         <img class="hero-logo-mark" src="{{ page.logo }}" alt="SeedCTL brand mark" data-parallax="0.26" loading="lazy">
         <div class="hero-content">
-          <p class="eyebrow">{{ seedctl_data.hero.eyebrow }}</p>
+          <div class="product-meta-row">
+            <p class="eyebrow">
+              Latest version: <strong>{% include version name="seedctl" %}</strong>
+            </p>
+            {% include product-stars.html %}
+          </div>
           <h1>{{ seedctl_data.hero.title }}</h1>
           <p class="hero-copy">{{ seedctl_data.hero.copy }}</p>
           <div class="hero-cta">

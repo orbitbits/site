@@ -1,0 +1,45 @@
+.product-repo-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: currentColor;
+
+  &[hidden] {
+    display: none !important;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    width: fit-content;
+    min-height: 2rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: currentColor;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+}
+
+.product-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+
+  > .eyebrow,
+  > .hero-latest,
+  > .tildr-eyebrow {
+    margin-bottom: 0 !important;
+  }
+}

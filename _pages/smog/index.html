@@ -10,6 +10,12 @@ description: Turn data into unreadable noise.
 tags: [CLI, Rust, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
 carousel: true
 published: true
+stars:
+  show_min: 0
+  platform: github
+forks:
+  show_min: 0
+  platform: github
 permalink: /smog/ # Do not change
 script: [smog.js, effects.js]
 ---
@@ -36,7 +42,12 @@ script: [smog.js, effects.js]
         <div class="col-lg-7">
           <div class="hero-copy">
             <div class="hero-badge">Data Sanitization Utility</div>
-              <div class="hero-latest">Latest version: <strong>{% include version name="smog" %}</strong></div>
+            <div class="product-meta-row">
+              <div class="hero-latest">
+                Latest version: <strong>{% include version name="smog" %}</strong>
+              </div>
+              {% include product-stars.html %}
+            </div>
             <div class="hero-brand">
               <a class="hero-mark-frame" href="#footer-smog-sub" aria-label="Jump to footer">
                 <img class="hero-logo" src="{{ page.logo }}" width="150" alt="smog" data-parallax="0.26">

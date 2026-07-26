@@ -156,5 +156,15 @@
       text-transform: uppercase;
       font-family: var(--font-family-primary);
     }
+
+    .product-meta-row > .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 150, 31, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 150, 31, 0.06);
+    }
   }
 }

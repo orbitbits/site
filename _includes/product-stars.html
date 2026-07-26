@@ -1,0 +1,41 @@
+{%- assign stars_config = page.stars -%}
+{%- if stars_config and stars_config.platform and stars_config.show_min != nil -%}
+  {%- assign stars_platform = stars_config.platform | downcase -%}
+  {%- assign stars_project = stars_config.project | default: stars_config.repository -%}
+
+  {%- unless stars_project -%}
+    {%- assign stars_owner = stars_config.owner -%}
+    {%- if stars_owner == nil or stars_owner == "" -%}
+      {%- if stars_platform == "gitlab" -%}
+        {%- assign stars_owner = base_data.gitlab.user | default: base_data.github.user -%}
+      {%- else -%}
+        {%- assign stars_owner = base_data.github.user -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign stars_project = stars_owner | append: "/" | append: page.key -%}
+  {%- endunless -%}
+
+  {%- assign forks_config = page.forks | default: stars_config -%}
+  {%- assign forks_show_min = forks_config.show_min | default: stars_config.show_min -%}
+
+  {%- if stars_platform == "github" or stars_platform == "gitlab" -%}
+    <span
+      class="product-repo-stats"
+      data-product-repo-stats
+      data-stars-platform="{{ stars_platform }}"
+      data-stars-project="{{ stars_project | escape }}"
+      data-stars-show-min="{{ stars_config.show_min }}"
+      data-forks-show-min="{{ forks_show_min }}"
+      hidden
+    >
+      <span class="product-repo-stats__item product-repo-stats__item--stars" data-stars-item hidden>
+        <i class="bi bi-star-fill" aria-hidden="true"></i>
+        <span data-stars-value></span>
+      </span>
+      <span class="product-repo-stats__item product-repo-stats__item--forks" data-forks-item hidden>
+        <i class="bi bi-diagram-2-fill" aria-hidden="true"></i>
+        <span data-forks-value></span>
+      </span>
+    </span>
+  {%- endif -%}
+{%- endif -%}

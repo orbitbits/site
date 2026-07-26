@@ -8,6 +8,10 @@ github:
   user: orbitbits
   organization:
     repositories: https://github.com/orgs/orbitbits/repositories
+gitlab:
+  user: orbitbits
+  organization:
+    repositories: https://gitlab.com/orbitbits
 
 author:
   name: William C. Canin
@@ -39,6 +43,7 @@ csp:
     - https://www.googletagmanager.com
     - https://region1.google-analytics.com
     - https://api.github.com
+    - https://gitlab.com
     - https://script.google.com
     - https://script.googleusercontent.com
     - https://challenges.cloudflare.com
