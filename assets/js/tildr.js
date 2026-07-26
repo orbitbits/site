@@ -51,12 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
     "arch-install":   "yay -S tildr-bin",
     "arch-uninstall": "yay -Rdd tildr-bin",
     "deb-install": `# Import GPG key
-curl -fsSL https://deb.orbitbits.com/tildr-deb-pub.gpg \\
-  | sudo gpg --dearmor -o /usr/share/keyrings/tildr.gpg
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg \\
+  | sudo gpg --dearmor -o /usr/share/keyrings/orbitbits.gpg
 
 # Add repository
-echo "deb [signed-by=/usr/share/keyrings/tildr.gpg] https://deb.orbitbits.com/ stable main" \\
-  | sudo tee /etc/apt/sources.list.d/tildr.list
+echo "deb [signed-by=/usr/share/keyrings/orbitbits.gpg] https://packages.orbitbits.com/deb stable main" \\
+  | sudo tee /etc/apt/sources.list.d/orbitbits.list
 
 # Install
 sudo apt update && sudo apt install tildr`,
@@ -64,19 +64,19 @@ sudo apt update && sudo apt install tildr`,
 sudo apt remove tildr
 
 # Remove repository
-sudo rm /etc/apt/sources.list.d/tildr.list
+sudo rm /etc/apt/sources.list.d/orbitbits.list
 
 # Remove GPG key
-sudo rm /usr/share/keyrings/tildr.gpg
+sudo rm /usr/share/keyrings/orbitbits.gpg
 
 # Update package list
 sudo apt update`,
     "rpm-install": `# Import GPG key
-sudo rpm --import https://rpm.orbitbits.com/tildr-rpm-pub.gpg
+sudo rpm --import https://packages.orbitbits.com/keys/orbitbits.gpg
 
 # Add repository
 sudo dnf config-manager addrepo \\
-  --from-repofile=https://rpm.orbitbits.com/tildr.repo
+  --from-repofile=https://packages.orbitbits.com/rpm/orbitbits.repo
 
 # Install
 sudo dnf install tildr`,
@@ -84,7 +84,7 @@ sudo dnf install tildr`,
 sudo dnf remove tildr
 
 # Remove repository
-sudo dnf config-manager --delete-repo tildr`,
+sudo dnf config-manager --delete-repo orbitbits`,
   };
 
   document.querySelectorAll(".tab-pane").forEach((panel) => {
