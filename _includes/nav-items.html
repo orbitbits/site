@@ -92,8 +92,12 @@
     <!-- Link simples -->
     {% if item.enable != false %}
       {% if include.panel != 'sub' %}
+        {% assign item_href = item.href | relative_url %}
+        {% if item.external %}
+          {% assign item_href = item.href %}
+        {% endif %}
         <li class="nav-item">
-          <a class="nav-link d-inline-block text-dark {% if item.special-link %} special-link{% endif %}" href="{{ item.href | relative_url }}" aria-label="{{ item.aria_label }}" title="{{ item.title }}" {% if item.external %}target="_blank"{% endif %}>
+          <a class="nav-link d-inline-block text-dark {% if item.special-link %} special-link{% endif %}" href="{{ item_href }}" aria-label="{{ item.aria_label }}" title="{{ item.title }}" {% if item.external %}target="_blank" rel="noopener noreferrer"{% endif %}>
             <i class="menu-icons {{ item.icon }} me-2">&nbsp;</i>{{ item.label }}
           </a>
         </li>

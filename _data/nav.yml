@@ -28,6 +28,13 @@ default:
     title: Discover our products
     icon: "bi bi-box-seam-fill"
     enable: true
+  - label: Packages
+    href: "https://packages.orbitbits.com/"
+    aria_label: OrbitBits Linux packages
+    title: Official Linux package repositories
+    icon: bi bi-box
+    enable: true
+    external: true
   - label: About
     href: "#about"
     aria_label: About

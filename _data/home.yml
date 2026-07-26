@@ -10,6 +10,40 @@ cta_secondary:
   label: "Contact Us"
   href: "/contact/"
 
+packages:
+  eyebrow: "Official Linux Repositories"
+  title: "Official Linux Package Repositories"
+  text: "OrbitBits publishes signed .deb and .rpm packages from one central repository, giving operators a predictable place to install and update official tools."
+
+  ctas:
+    - label: "Open Packages"
+      href: "https://packages.orbitbits.com/"
+      style: "home__btn--primary"
+      external: true
+
+    - label: "View DEB Repository"
+      href: "https://packages.orbitbits.com/deb/"
+      style: "home__btn--secondary"
+      external: true
+
+    - label: "View RPM Repository"
+      href: "https://packages.orbitbits.com/rpm/"
+      style: "home__btn--secondary"
+      external: true
+
+  facts:
+    - label: "APT"
+      text: "Debian and Ubuntu repository metadata."
+      icon: "bi bi-box"
+
+    - label: "RPM"
+      text: "Architecture-based RPM repository metadata."
+      icon: "bi bi-box-seam"
+
+    - label: "Signed"
+      text: "Packages and metadata signed by OrbitBits."
+      icon: "bi bi-key-fill"
+
 pillars:
   - title: "Native performance"
     text: "Native binaries with fast initialization, low overhead, and consistent behavior across all environments."

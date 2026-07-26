@@ -349,6 +349,45 @@ script: [home.js, effects.js, mouse.js, announcement.js]
     </section>
     {% endif %}
 
+    {% comment %} PACKAGES {% endcomment %}
+    <section id="packages" class="container scroll-anchor home__section home__packages" data-reveal>
+      <div class="home__packages__panel">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-6">
+            <p class="home__hero__badge">{{ home_data.packages.eyebrow }}</p>
+            <h2 class="home__section__title">{{ home_data.packages.title }}</h2>
+            <p class="home__section__lead">{{ home_data.packages.text }}</p>
+
+            <div class="home__packages__actions">
+              {% for cta in home_data.packages.ctas %}
+                <a
+                  class="btn home__btn {{ cta.style }}"
+                  href="{{ cta.href }}"
+                  {% if cta.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                >
+                  {{ cta.label }}
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="row g-3">
+              {% for fact in home_data.packages.facts %}
+                <div class="col-12 col-md-4">
+                  <article class="home__packages__fact h-100">
+                    <i class="{{ fact.icon }}"></i>
+                    <h3>{{ fact.label }}</h3>
+                    <p>{{ fact.text }}</p>
+                  </article>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     {% comment %} ABOUT {% endcomment %}
 
     <section id="about" class="container page__section scroll-anchor" data-reveal>
