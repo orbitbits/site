@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
           });
 
           const q = input.value.trim();
-          if (q) renderResults(fuseInstance.search(q));
+          if (q) renderResults(fuseInstance.search(q), q);
         } catch (e) {
           console.error('Search data failed to load', e);
         }
@@ -362,22 +362,67 @@ document.addEventListener('DOMContentLoaded', function () {
       if (existing) existing.remove();
     }
 
-    function getExcerpt(content, matches, pad = 100) {
-      const m = matches?.find(x => x.key === 'content');
-      if (!m || !m.indices.length) return content.slice(0, 160) + '…';
-      const [start, end] = m.indices[0];
-      const from = Math.max(0, start - pad);
-      const to = Math.min(content.length, end + pad);
-      let excerpt = (from > 0 ? '…' : '') + content.slice(from, to) + (to < content.length ? '…' : '');
-      const word = content.slice(start, end + 1);
-      excerpt = excerpt.replace(
-        new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'),
-        match => `<mark>${match}</mark>`
-      );
-      return excerpt;
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[char]);
     }
 
-    function renderResults(results) {
+    function escapeRegExp(value) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function getExactMatchRange(content, query) {
+      const terms = query
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(term => term.length >= 2)
+        .sort((a, b) => b.length - a.length);
+
+      const lowerContent = content.toLowerCase();
+      for (const term of terms) {
+        const index = lowerContent.indexOf(term);
+        if (index !== -1) return [index, index + term.length - 1];
+      }
+
+      return null;
+    }
+
+    function highlightExcerpt(excerpt, query) {
+      const terms = query
+        .split(/\s+/)
+        .filter(term => term.length >= 2)
+        .map(escapeRegExp);
+
+      if (!terms.length) return escapeHtml(excerpt);
+
+      return escapeHtml(excerpt).replace(
+        new RegExp(`(${terms.join('|')})`, 'gi'),
+        '<mark>$1</mark>'
+      );
+    }
+
+    function getExcerpt(content, matches, query, pad = 100) {
+      const text = String(content ?? '');
+      if (!text) return '';
+
+      const m = matches?.find(x => x.key === 'content');
+      const range = getExactMatchRange(text, query) || m?.indices?.[0];
+      if (!range) return `${escapeHtml(text.slice(0, 160))}…`;
+
+      const [start, end] = range;
+      const from = Math.max(0, start - pad);
+      const to = Math.min(text.length, end + pad);
+      const excerpt = `${from > 0 ? '…' : ''}${text.slice(from, to)}${to < text.length ? '…' : ''}`;
+
+      return highlightExcerpt(excerpt, query);
+    }
+
+    function renderResults(results, query) {
       clearResults();
       const wrap = document.createElement('ul');
       wrap.id = 'search-results-dropdown';
@@ -393,9 +438,9 @@ document.addEventListener('DOMContentLoaded', function () {
           li.setAttribute('role', 'option');
           li.innerHTML = `
             <a href="${item.url}" class="navbar-default__search-results-link">
-              <div class="navbar-default__search-results-title">${item.title}</div>
-              <div class="navbar-default__search-results-meta">${item.menu ?? ''} · ${item.section ?? ''}</div>
-              <div class="navbar-default__search-results-excerpt">${getExcerpt(item.content, matches)}</div>
+              <div class="navbar-default__search-results-title">${escapeHtml(item.title)}</div>
+              <div class="navbar-default__search-results-meta">${escapeHtml(item.menu)} · ${escapeHtml(item.section)}</div>
+              <div class="navbar-default__search-results-excerpt">${getExcerpt(item.content, matches, query)}</div>
             </a>`;
           wrap.appendChild(li);
         });
@@ -408,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const q = input.value.trim();
       if (!q) { clearResults(); return; }
       if (!fuseInstance) return;
-      renderResults(fuseInstance.search(q));
+      renderResults(fuseInstance.search(q), q);
     });
 
     btn.addEventListener('click', openSearch);
