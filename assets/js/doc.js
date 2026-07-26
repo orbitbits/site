@@ -302,28 +302,43 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let fuseInstance = null;
     let searchData = [];
+    let searchDataPromise = null;
 
     async function loadData() {
       if (searchData.length) return;
-      try {
-        const menu = document.querySelector('meta[name="doc-menu"]')?.content;
-        const res = await fetch('{{ doc_search_json }}');
-        const all = await res.json();
+      if (searchDataPromise) return searchDataPromise;
 
-        // Filtra apenas os docs do projeto atual
-        searchData = menu ? all.filter(d => d.menu === menu) : all;
+      searchDataPromise = (async () => {
+        try {
+          const menu = document.querySelector('meta[name="doc-menu"]')?.content;
+          const version = document.querySelector('meta[name="doc-version"]')?.content;
+          const res = await fetch('{{ doc_search_json }}');
+          const all = await res.json();
 
-        fuseInstance = new Fuse(searchData, {
-          keys: ['title', 'content', 'section'],
-          includeMatches: true,
-          includeScore: true,
-          threshold: 0.3,
-          ignoreLocation: true,
-          minMatchCharLength: 2,
-        });
-      } catch (e) {
-        console.error('Search data failed to load', e);
-      }
+          // Keep search scoped to the current product and documentation version.
+          searchData = all.filter(d => {
+            if (menu && d.menu !== menu) return false;
+            if (version && d.version !== version) return false;
+            return true;
+          });
+
+          fuseInstance = new Fuse(searchData, {
+            keys: ['title', 'content', 'section'],
+            includeMatches: true,
+            includeScore: true,
+            threshold: 0.3,
+            ignoreLocation: true,
+            minMatchCharLength: 2,
+          });
+
+          const q = input.value.trim();
+          if (q) renderResults(fuseInstance.search(q));
+        } catch (e) {
+          console.error('Search data failed to load', e);
+        }
+      })();
+
+      return searchDataPromise;
     }
 
     function openSearch() {
