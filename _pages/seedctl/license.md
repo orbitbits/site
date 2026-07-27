@@ -1,7 +1,7 @@
 ---
 layout: license # Do not change
 menu: seedctl
-width: 960px
+width: 780px
 title: "SeedCTL"
 author: William C. Canin
 date: 2026-05-03 21:44:39 -0300
