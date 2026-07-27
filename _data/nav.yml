@@ -34,7 +34,7 @@ default:
     title: Official Linux package repositories
     icon: bi bi-box
     enable: true
-    external: true
+    external: false
   - label: About
     href: "#about"
     aria_label: About
