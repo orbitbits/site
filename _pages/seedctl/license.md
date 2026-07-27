@@ -13,4 +13,4 @@ permalink: /seedctl/license/ # Do not change
 
 ## License
 
-{% rawfile https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/LICENSE %}
+{% rawfile https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/LICENSE code=false %}
