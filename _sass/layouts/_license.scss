@@ -32,6 +32,11 @@
   .license {
     margin-top: 50px;
     margin-bottom: 50px;
+    &__wrap {
+      pre {
+        font-size: unset !important;
+      }
+    }
     a {
       color: #177782 !important;
       &:hover {

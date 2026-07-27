@@ -2,6 +2,7 @@
 
 require 'net/http'
 require 'uri'
+require 'cgi'
 
 module Jekyll
   # Liquid tag for fetching and embedding raw remote file content.
@@ -23,15 +24,35 @@ module Jekyll
 
     def initialize(tag_name, input, tokens)
       super
-      @url = input.strip
+      parts = input.strip.split
+      @url = parts.shift
+      @code = parse_code(parts)
     end
 
     def render(_context)
       content = fetch_content(@url)
-      "\n#{content}\n"
+      return "\n" if content.empty?
+
+      if @code
+        "```plaintext\n#{content}\n```\n"
+      else
+        escaped = CGI.escapeHTML(content)
+        "<pre>\n#{escaped}</pre>\n"
+      end
     end
 
     private
+
+    def parse_code(parts)
+      parts.each do |part|
+        next unless part.start_with?('code=')
+
+        value = part.split('=', 2).last.downcase
+        return %w[true 1].include?(value)
+      end
+
+      true
+    end
 
     def fetch_content(url)
       return cached_content(url) if cached?(url)

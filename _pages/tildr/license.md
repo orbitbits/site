@@ -1,7 +1,7 @@
 ---
 layout: license # Do not change
 menu: tildr
-width: 960px
+width: 780px
 title: "Tildr"
 author: William C. Canin
 date: 2026-05-03 21:44:39 -0300
@@ -13,4 +13,4 @@ permalink: /tildr/license/ # Do not change
 
 ## License
 
-{% rawfile https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/LICENSE %}
+{% rawfile https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/LICENSE code=false %}
