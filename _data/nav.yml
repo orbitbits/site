@@ -15,13 +15,13 @@ default:
     aria_label: Learn
     title: Learn
     icon: "bi bi-collection-fill"
-    enable: false
+    enable: true
     submenu:
       - label: Blog & News
         href: "/blog/"
         desc: News and tutorials.
         icon: bi bi-newspaper
-        enable: false
+        enable: true
   - label: Products
     href: "/products/"
     aria_label: Products
