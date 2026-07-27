@@ -1,6 +1,6 @@
 ---
 layout: post
-banner: posts/tildr-banner.png
+banner: tildr-banner.png
 title: Welcome to Jekyll!
 description: Welcome page
 author:

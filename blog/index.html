@@ -5,7 +5,7 @@ title: Blog & News
 description: Technical articles, news about software and updates.
 permalink: /blog/
 published: true
-script: [blog.js]
+script: [blog.js, effects.js, mouse.js]
 ---
 
 {% include assign.liquid %}
@@ -21,6 +21,9 @@ script: [blog.js]
 
 <main class="flex-shrink-0 flex-grow-1 main main--blog">
   <div class="blog">
+    <div class="blog__bits-bg" aria-hidden="true">
+      {% include cube-cluster.html count=8 %}
+    </div>
 
     <header class="container-fluid blog__header">
       <div class="container">
@@ -40,7 +43,7 @@ script: [blog.js]
       </div>
     </header>
 
-    <section class="container blog__content" aria-labelledby="blog-posts-title">
+    <section class="container blog__content" aria-labelledby="blog-posts-title" data-reveal>
       <div class="blog__toolbar">
         <div>
           <p class="blog__toolbar-kicker">Articles</p>
@@ -85,7 +88,14 @@ script: [blog.js]
 
               <div class="position-relative overflow-hidden blog__card-media">
                 {% if post.banner %}
-                  {% assign banner_path = blog_image_url | append: post.banner  %}
+                  {% assign banner_first_char = post.banner | slice: 0, 1 %}
+                  {% if post.banner contains "://" %}
+                    {% assign banner_path = post.banner %}
+                  {% elsif banner_first_char == "/" %}
+                    {% assign banner_path = post.banner | relative_url %}
+                  {% else %}
+                    {% assign banner_path = "/assets/images/blog/posts/" | append: post.banner | relative_url %}
+                  {% endif %}
                   <div class="related-post-image">
                     {% include image.html
                     class="card-img-top blog__card-banner"

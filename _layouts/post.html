@@ -5,6 +5,17 @@ script: [post.js, disqus.js]
 ---
 
 {% include assign.liquid %}
+{% assign post_banner_path = nil %}
+{% if page.banner %}
+  {% assign banner_first_char = page.banner | slice: 0, 1 %}
+  {% if page.banner contains "://" %}
+    {% assign post_banner_path = page.banner %}
+  {% elsif banner_first_char == "/" %}
+    {% assign post_banner_path = page.banner | relative_url %}
+  {% else %}
+    {% assign post_banner_path = "/assets/images/blog/posts/" | append: page.banner | relative_url %}
+  {% endif %}
+{% endif %}
 
 {% include preloader.html type="spinner" %}
 
@@ -13,7 +24,9 @@ script: [post.js, disqus.js]
 {% include navbar.html menu="default" class="navbar--post sticky-top" brand=base_data.brand.light %}
 
 <main class="flex-shrink-0 pb-5 main main-post">
-  <div class="post__hero-abstract"></div>
+  <div class="post__hero-abstract">
+    {% include cube-cluster.html count=10 %}
+  </div>
 
   <div class="container position-relative post" id="layout-wrapper">
     <div class="row justify-content-center transition-row">
@@ -39,6 +52,16 @@ script: [post.js, disqus.js]
 
           {% if page.description %}
             <p class="lead text-muted">{{ page.description | escape }}</p>
+          {% endif %}
+
+          {% if post_banner_path %}
+            <figure class="post__banner">
+              {% include image.html
+                class="post__banner-image"
+                path=post_banner_path
+                alt=page.title
+              %}
+            </figure>
           {% endif %}
         </header>
 
@@ -99,7 +122,14 @@ script: [post.js, disqus.js]
         <a href="{{ post.url | relative_url }}" class="text-decoration-none posts__related-card-link">
           <div class="rounded-3 border shadow-sm transition-all d-flex flex-column h-100 overflow-hidden posts__related-card">
             {% if post.banner %}
-              {% assign banner_path = blog_image_url | append: post.banner  %}
+              {% assign banner_first_char = post.banner | slice: 0, 1 %}
+              {% if post.banner contains "://" %}
+                {% assign banner_path = post.banner %}
+              {% elsif banner_first_char == "/" %}
+                {% assign banner_path = post.banner | relative_url %}
+              {% else %}
+                {% assign banner_path = "/assets/images/blog/posts/" | append: post.banner | relative_url %}
+              {% endif %}
               <div class="posts__related-card-image">
                 {% include image.html
                 style="height: 180px; object-fit: cover;"

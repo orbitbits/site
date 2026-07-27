@@ -1,38 +1,31 @@
 {% assign share_url = site.url | append: site.baseurl | append: page.url %}
 {% assign share_title = page.title | url_param_escape %}
 
-<div class="row d-flex align-items-center flex-column flex-md-row text-center post__share-socials">
-  <div class="col-12 col-md-3 fw-bold fs-5 text-dark">
-    Share this post:
+<div class="post__share-socials" aria-label="Share this post">
+  <div class="post__share-socials-label">
+    <span>Share this post</span>
   </div>
-  <div class="col-12 col-md-3">
-    <!-- Facebook -->
+  <div class="post__share-socials-actions">
     <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}"
       target="_blank" rel="noopener noreferrer"
-      class="btn rounded-pill px-4"
-      style="min-width: 170px;"
+      class="post__share-socials-link"
       title="Compartilhar no Facebook">
-      <i class="bi bi-facebook me-2"></i> Facebook
+      <i class="bi bi-facebook"></i>
+      <span>Facebook</span>
     </a>
-  </div>
-  <div class="col-12 col-sm-3">
-    <!-- LinkedIn -->
     <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}"
       target="_blank" rel="noopener noreferrer"
-      class="btn rounded-pill px-4"
-      style="min-width: 170px;"
+      class="post__share-socials-link"
       title="Compartilhar no LinkedIn">
-      <i class="bi bi-linkedin me-2"></i> LinkedIn
+      <i class="bi bi-linkedin"></i>
+      <span>LinkedIn</span>
     </a>
-  </div>
-  <div class="col-12 col-sm-3">
-    <!-- X (Twitter) -->
     <a href="https://twitter.com/intent/tweet?text={{ share_title }}&url={{ share_url }}"
-      style="min-width: 170px;"
       target="_blank" rel="noopener noreferrer"
-      class="btn rounded-pill px-4"
+      class="post__share-socials-link"
       title="Compartilhar no X">
-      <i class="bi bi-twitter-x me-2"></i> Postar
+      <i class="bi bi-twitter-x"></i>
+      <span>Postar</span>
     </a>
   </div>
 </div>

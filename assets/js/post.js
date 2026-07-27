@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
   // --- Particle Settings for Hero Abstract ---
   const heroAbstract = document.querySelector('.post__hero-abstract');
-  if (heroAbstract) {
+  if (heroAbstract && !heroAbstract.querySelector('.cube-cluster')) {
     const canvas = document.createElement('canvas');
     canvas.id = 'hero-canvas';
     heroAbstract.appendChild(canvas);
@@ -77,6 +77,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // --- Paper Fold / Curvature Effect ---
   const article = document.querySelector('.post__article');
   const navbar = document.querySelector('.navbar--post');
+
+  function updateNavbarSurface() {
+    if (!heroAbstract || !navbar) return;
+    const heroBottom = heroAbstract.getBoundingClientRect().bottom;
+    navbar.classList.toggle('navbar--post-solid', heroBottom <= navbar.offsetHeight);
+  }
+
+  updateNavbarSurface();
+  window.addEventListener('scroll', updateNavbarSurface, { passive: true });
+  window.addEventListener('resize', updateNavbarSurface);
 
   if (article) {
     // Inject the simulated slit shadow
