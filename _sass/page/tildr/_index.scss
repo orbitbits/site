@@ -267,7 +267,8 @@ $border-radius-boxes: .5rem;
     max-width: 40rem;
   }
 
-  .tildr-eyebrow {
+  .tildr-eyebrow,
+  .product-repo-stats__item {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -278,6 +279,11 @@ $border-radius-boxes: .5rem;
     color: $tildr-primary;
     font-size: 0.82rem;
     font-weight: 700;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  .tildr-eyebrow {
     margin-bottom: 1.5rem;
     span {
       color: white !important;
