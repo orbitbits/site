@@ -37,34 +37,7 @@
 
     {% if maintenance.enable == false %}
       <div class="d-none d-lg-flex navbar-default__nav-right">
-        <!-- Search button (desktop) -->
-        {% if page.permalink == '/blog/' %}
-          <div class="navbar-default__search-wrap">
-            <button id="search-btn" class="navbar-default__search-btn">
-              <i class="bi bi-search"></i>
-            </button>
-          </div>
-        {% endif  %}
-
         {% include nav-items.html menu=menu_name %}
-
-        <!-- Search bar — slides over nav-right when open (desktop) -->
-        {% if page.permalink == '/blog/' %}
-          <div class="navbar-default__search-bar" id="navbar-search-bar">
-            <i class="bi bi-search navbar-default__search-bar__icon"></i>
-            <input
-              type="text"
-              id="blog-search-input"
-              class="navbar-default__search-bar__input"
-              placeholder="Search articles by title or tags."
-              autocomplete="off"
-              spellcheck="false"
-            >
-            <button class="navbar-default__search-bar__close" id="navbar-search-close" aria-label="Close search">
-              <i class="bi bi-x-lg"></i>
-            </button>
-          </div>
-        {% endif %}
       </div>
 
       <!-- Doc Theme Toggle -->
@@ -77,7 +50,7 @@
             <option value="system">System</option>
           </select>
           {% comment %} BEGIN SEARCH {% endcomment %}
-          <div class="navbar-default__search-wrap">
+          <div class="navbar-default__doc-search-wrap">
             <button id="search-default-btn" class="navbar-default__search-btn">
               <span class="bi bi-search"></span>
             </button>
@@ -105,29 +78,11 @@
 
     <!-- Nav mobile -->
     <div class="d-lg-none navbar-default__mobile">
-      {% if page.permalink == '/blog/' %}
-        <button class="btn navbar-default__search-mobile-btn"
-                data-bs-toggle="offcanvas"
-                data-bs-target="#nvSearchMobile"
-                aria-controls="nvSearchMobile">
-          <i class="bi bi-search"></i>
-        </button>
-      {% endif  %}
       <button class="btn navbar-default__mobile__menu-btn" data-bs-toggle="offcanvas" data-bs-target="#nvMenuMobile">
         <i class="bi bi-list"></i>
       </button>
     </div>
   </div>
-
-
-  {% if page.permalink == '/blog/' %}
-  <!-- Dropdown hint — rendered outside .container for full-width (desktop only) -->
-  <div class="navbar-default__search-dropdown d-none d-lg-block" id="navbar-search-dropdown">
-    <div class="container">
-      <p>Search freely by keyword</p>
-    </div>
-  </div>
-  {% endif %}
 </nav>
 
 <!-- Menu items mobile -->
@@ -153,28 +108,3 @@
     {% endif %}
   </div>
 </div>
-
-
-<!-- Search mobile offcanvas -->
-{% if page.permalink == '/blog/' %}
-<div class="offcanvas offcanvas-top d-lg-none menu-mobile menu-mobile__search" tabindex="-1" id="nvSearchMobile" aria-labelledby="nvSearchMobileLabel">
-  <div class="offcanvas-header">
-    <h6 class="offcanvas-title" id="nvSearchMobileLabel">
-      <i class="bi bi-search me-2"></i>Search
-    </h6>
-    <button class="btn menu-mobile__btn-close" data-bs-dismiss="offcanvas" aria-label="Close">
-      <i class="bi bi-x-lg"></i>
-    </button>
-  </div>
-  <div class="offcanvas-body">
-    <input
-      type="text"
-      id="blog-search-input-mobile"
-      class="form-control navbar-default__search-bar__input--mobile"
-      placeholder="Search articles by title or tags."
-      autocomplete="off"
-      spellcheck="false"
-    >
-  </div>
-</div>
-{% endif %}

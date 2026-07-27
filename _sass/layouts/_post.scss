@@ -1,10 +1,12 @@
 [data-key="post"] {
+  background: #04080d !important;
 
   // === Navbar ===
   .navbar-default {
     box-shadow: none !important;
-    border-bottom: none !important;
-    backdrop-filter: unset !important;
+    border-bottom: 1px solid rgba(38, 199, 217, 0.18) !important;
+    backdrop-filter: none !important;
+    background: #04080d !important;
     transition: all 0.3s ease;
 
     &.navbar--post-solid {
@@ -37,16 +39,37 @@
 
   .main-post {
     padding-top: 0px !important;
-    background-color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 18% 24%, rgba(38, 199, 217, 0.16), transparent 42%),
+      radial-gradient(circle at 82% 8%, rgba(38, 199, 217, 0.11), transparent 34%),
+      #04080d;
+
+    &::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(38, 199, 217, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 199, 217, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.34;
+    }
+
     .posts {
       &__related {
         padding-left: 4vw; // Give it a nice fluid padding
         padding-right: 4vw;
         margin-top: 4rem;
+        position: relative;
+        z-index: 1;
       }
 
       &__related-title {
-        color: #000000;
+        color: #f4faf9;
       }
 
       &__related-dots {
@@ -99,15 +122,17 @@
 
       &__related-card {
         height: 100%;
-        border: 1px solid #e0e0e0;
-        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
         cursor: pointer;
-        background-color: hsla(0,0%,100%,.03);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+        backdrop-filter: blur(14px);
 
         &:hover {
           transform: translateY(-8px);
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
-          border-color: #26c7d9 !important;
+          box-shadow: 0 24px 58px rgba(0, 0, 0, 0.32) !important;
+          border-color: rgba(38, 199, 217, 0.32) !important;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.03));
 
           .posts__related-card-image img {
             transform: scale(1.05); /* Slight image zoom on hover */
@@ -122,7 +147,7 @@
 
         &-image {
           overflow: hidden;
-          border-bottom: 1px solid #e0e0e0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           border-top-left-radius: inherit;
           border-top-right-radius: inherit;
 
@@ -146,14 +171,14 @@
         }
 
         &-title {
-          color: #000000;
+          color: #f4faf9;
           font-size: 1.25rem;
           line-height: 1.35;
           font-family: var(--font-family-secondary);
         }
 
         &-description {
-          color: #000000;
+          color: #aab4bf !important;
           font-size: 0.9rem;
           display: -webkit-box;
           -webkit-box-orient: vertical;
@@ -169,12 +194,12 @@
             object-fit: cover;
           }
           &-name {
-            color: #000000;
+            color: #f4faf9 !important;
           }
         }
 
         &-date {
-          color: color-mix(in srgb, #000000, transparent 40%);
+          color: rgba(247, 247, 247, 0.55);
         }
       }
     } // posts
@@ -244,6 +269,11 @@
         max-width: 850px;
         transition: border-radius 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
         z-index: 10;
+        color: #181818;
+
+        p, li, span {
+          color: inherit;
+        }
 
         // The slit visual (hidden by default)
         &::after {
@@ -293,6 +323,7 @@
           #04080d;
         width: 100%;
         overflow: hidden;
+        z-index: 0;
 
         &::after {
           content: "";

@@ -20,8 +20,7 @@
   }
 }
 
-#nvMenuMobile,
-#nvSearchMobile {
+#nvMenuMobile {
   --bs-offcanvas-bg: rgba(10,15,20,.62);
   background-color: rgba(10,15,20,.62) !important;
   color: #f7f7f7;
@@ -116,32 +115,6 @@
 
     &-desc {
       color: rgba(247, 247, 247, 0.62);
-    }
-  }
-
-  &__search {
-    margin-top: 65px !important;
-    height: 130px !important;
-
-    .navbar-default__search-bar__input--mobile {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 10%) !important;
-      border-radius: 0;
-      font-size: 1.1rem;
-      color: #f7f7f7;
-      padding: 0.5rem 0;
-      box-shadow: none;
-
-      &:focus {
-        outline: none;
-        box-shadow: none;
-        border-bottom-color: #f7f7f7;
-      }
-
-      &::placeholder {
-        color: color-mix(in srgb, #26c7d9, transparent 50%);
-      }
     }
   }
 
