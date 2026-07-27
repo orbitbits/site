@@ -109,6 +109,14 @@
     &:hover {
       background: color-mix(in srgb, #f7f7f7, transparent 90%);
     }
+
+    &-label {
+      color: #f7f7f7;
+    }
+
+    &-desc {
+      color: rgba(247, 247, 247, 0.62);
+    }
   }
 
   &__search {

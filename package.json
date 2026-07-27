@@ -12,6 +12,8 @@
     "post:draft": "bundle exec rake post:draft",
     "list:products": "bundle exec rake list:products",
     "list:posts": "cross-env bundle exec rake list:posts --",
+    "blog:enable": "bundle exec rake blog:enable",
+    "blog:disable": "bundle exec rake blog:disable",
     "minify:files": "node tools/js/minify.mjs",
     "jekyll:build": "cross-env JEKYLL_ENV=production bundle exec jekyll build",
     "jekyll:serve": "cross-env JEKYLL_ENV=development bundle exec jekyll serve --host 0.0.0.0 --port 4000 --drafts",

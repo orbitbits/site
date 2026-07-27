@@ -40,7 +40,9 @@
         &-item {
           transition: all 0.2s ease;
           white-space: normal;
-          background-color: color-mix(in srgb, rgba(10,15,20,.62), transparent 90%);
+          background-color: rgba(10, 15, 20, 0.58);
+          border: 1px solid transparent;
+          color: #f7f7f7 !important;
           &:after {
             background-color: #26c7d9;
           }
@@ -58,15 +60,25 @@
             }
           }
           &:hover {
-            background-color: rgba(186, 186, 186, 0.1);
+            background-color: rgba(38, 199, 217, 0.12);
+            border-color: rgba(38, 199, 217, 0.3);
+            color: #f7f7f7 !important;
             .icon-box { transform: scale(1.1); }
             i {
-              color: #000000 !important;
+              color: #26c7d9 !important;
             }
           }
         }
         &-menu {
           animation: fadeIn 0.3s ease-out;
+          background: rgba(10, 15, 20, 0.92);
+          border: 1px solid rgba(38, 199, 217, 0.22) !important;
+          border-radius: 8px;
+          backdrop-filter: blur(16px);
+          box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36) !important;
+        }
+        &-small {
+          color: rgba(247, 247, 247, 0.66) !important;
         }
         &-toggle {
           &::after {

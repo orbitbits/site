@@ -1,9 +1,25 @@
-{% assign posts_published = site.posts | where: "published", true | size %}
+{% assign posts_published = site.posts | where_exp: "post", "post.published != false" | size %}
 {% assign nav_items = site.data.nav[include.menu] | default: site.data.nav.default %}
 
 
 {% for item in nav_items %}
-  {% if item.submenu and item.enable != false %}
+  {% assign visible_sub_count = 0 %}
+  {% if item.submenu %}
+    {% for sub in item.submenu %}
+      {% assign show_sub = true %}
+      {% if sub.enable == false %}
+        {% assign show_sub = false %}
+      {% endif %}
+      {% if sub.href == "/blog/" and posts_published == 0 %}
+        {% assign show_sub = false %}
+      {% endif %}
+      {% if show_sub %}
+        {% assign visible_sub_count = visible_sub_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% if item.submenu and item.enable != false and visible_sub_count > 0 %}
 
     {% if include.context == 'mobile' %}
 
@@ -31,8 +47,11 @@
           <ul class="menu-mobile__list m-0 p-0 list-unstyled">
             {% for sub in item.submenu %}
               {% assign show_sub = true %}
+              {% if sub.enable == false %}
+                {% assign show_sub = false %}
+              {% endif %}
               {% if sub.href == "/blog/" %}
-                {% if sub.enable == false or posts_published == 0 %}
+                {% if posts_published == 0 %}
                   {% assign show_sub = false %}
                 {% endif %}
               {% endif %}
@@ -43,8 +62,8 @@
                       <i class="{{ sub.icon }} menu-icons"></i>
                     </div>
                     <div>
-                      <span class="d-block fw-bold small text-dark">{{ sub.label }}</span>
-                      <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">{{ sub.desc }}</small>
+                      <span class="d-block fw-bold small menu-mobile__subitem-label">{{ sub.label }}</span>
+                      <small class="d-block mt-1 menu-mobile__subitem-desc" style="font-size: 0.75rem;">{{ sub.desc }}</small>
                     </div>
                   </a>
                 </li>
@@ -64,8 +83,11 @@
           <div class="row g-2" style="min-width: 280px;">
             {% for sub in item.submenu %}
               {% assign show_sub = true %}
+              {% if sub.enable == false %}
+                {% assign show_sub = false %}
+              {% endif %}
               {% if sub.href == "/blog/" %}
-                {% if sub.enable == false or posts_published == 0 %}
+                {% if posts_published == 0 %}
                   {% assign show_sub = false %}
                 {% endif %}
               {% endif %}

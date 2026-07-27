@@ -43,6 +43,19 @@ namespace :post do
   end
 end
 
+# Namespace Blog
+namespace :blog do
+  desc 'Enable the blog'
+  task :enable do
+    Paginae::Blog.enable
+  end
+
+  desc 'Disable the blog'
+  task :disable do
+    Paginae::Blog.disable
+  end
+end
+
 # Namespace Lists
 namespace :list do
   desc 'List all products and their publication status'
