@@ -1,4 +1,5 @@
 {% include assign.liquid %}
+{% assign requested_menu = include.menu | default: page.nav_menu | default: page.key %}
 {% assign menu_name = "default" %}
 {% if include.menu == "maintenance" %}
   {% assign menu_name = "maintenance" %}
@@ -6,6 +7,14 @@
 {% unless site.data.nav[menu_name] %}
   {% assign menu_name = "default" %}
 {% endunless %}
+{% assign product_context_menu = nil %}
+{% assign requested_nav_items = site.data.nav[requested_menu] %}
+{% if requested_nav_items %}
+  {% assign requested_product_home = requested_nav_items | where_exp: "item", "item.url == true" | first %}
+  {% if requested_product_home %}
+    {% assign product_context_menu = requested_menu %}
+  {% endif %}
+{% endif %}
 
 <!-- Navbar - border-bottom shadow-sm -->
 <nav class="navbar navbar-default {{ include.class }}">
@@ -40,6 +49,9 @@
 
     {% if maintenance.enable == false %}
       <div class="d-none d-lg-flex navbar-default__nav-right">
+        {% if product_context_menu %}
+          {% include product-page-nav.html menu=product_context_menu %}
+        {% endif %}
         {% include nav-items.html menu=menu_name %}
       </div>
 
@@ -102,10 +114,16 @@
         <!-- Main Panel -->
         <div class="nv-mobile-panel nv-mobile-panel--main">
           <ul class="list-unstyled menu-mobile__list">
+            {% if product_context_menu %}
+              {% include product-page-nav.html menu=product_context_menu context='mobile' panel='main' %}
+            {% endif %}
             {% include nav-items.html menu=menu_name context='mobile' panel='main' %}
           </ul>
         </div>
         <!-- Sub Panels generated from items that have submenus -->
+        {% if product_context_menu %}
+          {% include product-page-nav.html menu=product_context_menu context='mobile' panel='sub' %}
+        {% endif %}
         {% include nav-items.html menu=menu_name context='mobile' panel='sub' %}
       </div>
     {% endif %}

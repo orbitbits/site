@@ -91,6 +91,10 @@
           min-width: min(680px, calc(100vw - 32px));
           padding: 10px;
         }
+        &-menu--page {
+          min-width: min(430px, calc(100vw - 32px));
+          padding: 10px;
+        }
         &-small {
           color: rgba(247, 247, 247, 0.66) !important;
           font-size: 0.72rem;
@@ -141,6 +145,53 @@
 
       .navbar-default__mega-item {
         min-height: 48px;
+      }
+
+      .navbar-default__page-card {
+        display: grid;
+        gap: 8px;
+      }
+
+      .navbar-default__page-card-head {
+        border-bottom: 1px solid rgba(247, 247, 247, 0.08);
+        color: #f7f7f7;
+        display: grid;
+        gap: 3px;
+        margin: 0 2px 4px;
+        padding: 5px 6px 8px;
+
+        .navbar-default__mega-title {
+          margin: 0;
+        }
+
+        strong {
+          font-size: 0.88rem;
+          line-height: 1.2;
+        }
+      }
+
+      .navbar-default__page-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .navbar-default__page-card-item {
+        align-items: center !important;
+        background: rgba(247, 247, 247, 0.035);
+        border-color: rgba(247, 247, 247, 0.07);
+        min-height: 58px;
+        padding: 9px;
+
+        .navbar-default__dropdown-small {
+          color: rgba(247, 247, 247, 0.48) !important;
+          font-size: 0.68rem;
+        }
+
+        &:hover {
+          background: rgba(38, 199, 217, 0.12);
+          border-color: rgba(38, 199, 217, 0.32);
+        }
       }
     }
   }
