@@ -11,17 +11,22 @@ default:
     title: Principles
     icon: bi bi-layers-fill
     enable: true
-  - label: Learn
-    aria_label: Learn
-    title: Learn
-    icon: "bi bi-collection-fill"
+  - label: Blog
+    href: "/blog/"
+    desc: News and tutorials.
+    icon: bi bi-newspaper
     enable: true
-    submenu:
-      - label: Blog & News
-        href: "/blog/"
-        desc: News and tutorials.
-        icon: bi bi-newspaper
-        enable: true
+  # - label: Learn
+  #   aria_label: Learn
+  #   title: Learn
+  #   icon: "bi bi-collection-fill"
+  #   enable: true
+  #   submenu:
+  #     - label: Blog & News
+  #       href: "/blog/"
+  #       desc: News and tutorials.
+  #       icon: bi bi-newspaper
+  #       enable: true
   - label: Products
     href: "/products/"
     aria_label: Products
