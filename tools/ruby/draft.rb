@@ -19,9 +19,12 @@ module Paginae
           description: |
             Your description
           socials:
+            - title: # Personal Page
+              icon: # bi bi-globe
+              url: # https://example.com
             - title: # GitHub
               icon: # bi bi-github
-              url: # https://x.com/williamcanin
+              url: # https://github.com/ussername
         tags: [tag1, tag2, tag3]
         update_date:
         comments: false
