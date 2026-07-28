@@ -271,9 +271,15 @@
     .navbar-default__dropdown-toggle {
       color: #252525 !important;
 
-      &:hover {
+      &:hover,
+      &:focus,
+      &:active {
         color: #000 !important;
       }
+    }
+
+    .navbar-default__dropdown:hover > .navbar-default__dropdown-toggle {
+      color: #000 !important;
     }
 
     .navbar-default__dropdown-item {

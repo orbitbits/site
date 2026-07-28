@@ -304,3 +304,20 @@
     }
   }
 }
+
+@media (max-width: 991.98px) {
+  [data-key="legal"],
+  [data-key="legal-page"],
+  [data-key="license"],
+  [data-key="doc"],
+  [data-key="error"] {
+    .navbar-default {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .navbar-default__mobile__menu-btn i {
+      color: #181818 !important;
+    }
+  }
+}
