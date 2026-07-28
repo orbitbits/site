@@ -115,6 +115,22 @@
 
     &-desc {
       color: rgba(247, 247, 247, 0.62);
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+  }
+
+  &__group-title {
+    color: rgba(247, 247, 247, 0.54);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1;
+    padding: 1rem 1.25rem 0.35rem;
+    text-transform: uppercase;
+
+    & + .nav-item {
+      border-top: 1px solid color-mix(in srgb, #f7f7f7, transparent 92%);
     }
   }
 

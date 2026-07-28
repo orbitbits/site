@@ -18,8 +18,24 @@
       {% endif %}
     {% endfor %}
   {% endif %}
+  {% if item.submenu_groups %}
+    {% for group in item.submenu_groups %}
+      {% for sub in group.items %}
+        {% assign show_sub = true %}
+        {% if sub.enable == false %}
+          {% assign show_sub = false %}
+        {% endif %}
+        {% if sub.href == "/blog/" and posts_published == 0 %}
+          {% assign show_sub = false %}
+        {% endif %}
+        {% if show_sub %}
+          {% assign visible_sub_count = visible_sub_count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
 
-  {% if item.submenu and item.enable != false and visible_sub_count > 0 %}
+  {% if item.enable != false and visible_sub_count > 0 %}
 
     {% if include.context == 'mobile' %}
 
@@ -45,30 +61,58 @@
             </button>
           </div>
           <ul class="menu-mobile__list m-0 p-0 list-unstyled">
-            {% for sub in item.submenu %}
-              {% assign show_sub = true %}
-              {% if sub.enable == false %}
-                {% assign show_sub = false %}
-              {% endif %}
-              {% if sub.href == "/blog/" %}
-                {% if posts_published == 0 %}
+            {% if item.submenu_groups %}
+              {% for group in item.submenu_groups %}
+                <li class="menu-mobile__group-title">{{ group.label }}</li>
+                {% for sub in group.items %}
+                  {% assign show_sub = true %}
+                  {% if sub.enable == false %}
+                    {% assign show_sub = false %}
+                  {% endif %}
+                  {% if sub.href == "/blog/" and posts_published == 0 %}
+                    {% assign show_sub = false %}
+                  {% endif %}
+                  {% if show_sub %}
+                    <li class="nav-item">
+                      <a class="nav-link d-flex align-items-start menu-mobile__subitem" href="{{ sub.href | relative_url }}">
+                        <div class="icon-box me-3 navbar-default__dropdown-item__icon-box">
+                          <i class="{{ sub.icon }} menu-icons"></i>
+                        </div>
+                        <div>
+                          <span class="d-block fw-bold small menu-mobile__subitem-label">{{ sub.label }}</span>
+                          <small class="d-block mt-1 menu-mobile__subitem-desc">{{ sub.desc }}</small>
+                        </div>
+                      </a>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            {% else %}
+              {% for sub in item.submenu %}
+                {% assign show_sub = true %}
+                {% if sub.enable == false %}
                   {% assign show_sub = false %}
                 {% endif %}
-              {% endif %}
-              {% if show_sub %}
-                <li class="nav-item">
-                  <a class="nav-link d-flex align-items-start menu-mobile__subitem" href="{{ sub.href | relative_url }}">
-                    <div class="icon-box me-3 navbar-default__dropdown-item__icon-box">
-                      <i class="{{ sub.icon }} menu-icons"></i>
-                    </div>
-                    <div>
-                      <span class="d-block fw-bold small menu-mobile__subitem-label">{{ sub.label }}</span>
-                      <small class="d-block mt-1 menu-mobile__subitem-desc" style="font-size: 0.75rem;">{{ sub.desc }}</small>
-                    </div>
-                  </a>
-                </li>
-              {% endif %}
-            {% endfor %}
+                {% if sub.href == "/blog/" %}
+                  {% if posts_published == 0 %}
+                    {% assign show_sub = false %}
+                  {% endif %}
+                {% endif %}
+                {% if show_sub %}
+                  <li class="nav-item">
+                    <a class="nav-link d-flex align-items-start menu-mobile__subitem" href="{{ sub.href | relative_url }}">
+                      <div class="icon-box me-3 navbar-default__dropdown-item__icon-box">
+                        <i class="{{ sub.icon }} menu-icons"></i>
+                      </div>
+                      <div>
+                        <span class="d-block fw-bold small menu-mobile__subitem-label">{{ sub.label }}</span>
+                        <small class="d-block mt-1 menu-mobile__subitem-desc">{{ sub.desc }}</small>
+                      </div>
+                    </a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
           </ul>
         </div>
       {% endif %}
@@ -79,33 +123,61 @@
         <a class="nav-link dropdown-toggle navbar-default__dropdown-toggle" href="#" id="supportDropdown{{ forloop.index }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
           <i class="menu-icons {{ item.icon }} me-1"></i> {{ item.label }}
         </a>
-        <div class="dropdown-menu dropdown-menu-end shadow border-0 p-3 mt-2 navbar-default__dropdown-menu" aria-labelledby="supportDropdown{{ forloop.index }}">
-          <div class="row g-2" style="min-width: 280px;">
-            {% for sub in item.submenu %}
-              {% assign show_sub = true %}
-              {% if sub.enable == false %}
-                {% assign show_sub = false %}
-              {% endif %}
-              {% if sub.href == "/blog/" %}
-                {% if posts_published == 0 %}
+        <div class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 navbar-default__dropdown-menu {% if item.submenu_style == 'mega' and item.submenu_groups %}navbar-default__dropdown-menu--mega{% else %}navbar-default__dropdown-menu--compact{% endif %}" aria-labelledby="supportDropdown{{ forloop.index }}">
+          {% if item.submenu_style == 'mega' and item.submenu_groups %}
+            <div class="navbar-default__mega-grid">
+              {% for group in item.submenu_groups %}
+                <div class="navbar-default__mega-column">
+                  <div class="navbar-default__mega-title">{{ group.label }}</div>
+                  {% for sub in group.items %}
+                    {% assign show_sub = true %}
+                    {% if sub.enable == false %}
+                      {% assign show_sub = false %}
+                    {% endif %}
+                    {% if sub.href == "/blog/" and posts_published == 0 %}
+                      {% assign show_sub = false %}
+                    {% endif %}
+                    {% if show_sub %}
+                      <a class="dropdown-item d-flex align-items-start navbar-default__dropdown-item navbar-default__mega-item" href="{{ sub.href | relative_url }}">
+                        <div class="icon-box navbar-default__dropdown-item__icon-box">
+                          <i class="{{ sub.icon }} menu-icons"></i>
+                        </div>
+                        <div class="navbar-default__dropdown-copy">
+                          <span class="d-block fw-bold small">{{ sub.label }}</span>
+                          <small class="text-muted d-block navbar-default__dropdown-small">{{ sub.desc }}</small>
+                        </div>
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="navbar-default__dropdown-stack">
+              {% for sub in item.submenu %}
+                {% assign show_sub = true %}
+                {% if sub.enable == false %}
                   {% assign show_sub = false %}
                 {% endif %}
-              {% endif %}
-              {% if show_sub %}
-                <div class="col-12">
-                  <a class="dropdown-item d-flex align-items-start p-2 rounded-3 navbar-default__dropdown-item" href="{{ sub.href | relative_url }}">
-                    <div class="icon-box me-3 navbar-default__dropdown-item__icon-box">
+                {% if sub.href == "/blog/" %}
+                  {% if posts_published == 0 %}
+                    {% assign show_sub = false %}
+                  {% endif %}
+                {% endif %}
+                {% if show_sub %}
+                  <a class="dropdown-item d-flex align-items-start navbar-default__dropdown-item" href="{{ sub.href | relative_url }}">
+                    <div class="icon-box navbar-default__dropdown-item__icon-box">
                       <i class="{{ sub.icon }} menu-icons"></i>
                     </div>
-                    <div>
+                    <div class="navbar-default__dropdown-copy">
                       <span class="d-block fw-bold small">{{ sub.label }}</span>
-                      <small class="text-muted d-block mt-1 navbar-default__dropdown-small" style="font-size: 0.75rem;">{{ sub.desc }}</small>
+                      <small class="text-muted d-block navbar-default__dropdown-small">{{ sub.desc }}</small>
                     </div>
                   </a>
-                </div>
-              {% endif %}
-            {% endfor %}
-          </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
         </div>
       </li>
     {% endif %}

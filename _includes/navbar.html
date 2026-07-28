@@ -1,5 +1,8 @@
 {% include assign.liquid %}
-{% assign menu_name = include.menu | default: page.nav_menu | default: page.key | default: "default" %}
+{% assign menu_name = "default" %}
+{% if include.menu == "maintenance" %}
+  {% assign menu_name = "maintenance" %}
+{% endif %}
 {% unless site.data.nav[menu_name] %}
   {% assign menu_name = "default" %}
 {% endunless %}

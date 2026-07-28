@@ -43,6 +43,7 @@ module NavGating
       nav_menu.each do |item|
         add_item_rule(disabled, item)
         add_submenu_rules(disabled, item['submenu'], posts_published)
+        add_submenu_group_rules(disabled, item['submenu_groups'], posts_published)
       end
     end
 
@@ -58,6 +59,12 @@ module NavGating
 
         disabled << normalize(href) if sub['enable'] == false
         disabled << normalize(href) if href == '/blog/' && posts_published.zero?
+      end
+    end
+
+    def add_submenu_group_rules(disabled, submenu_groups, posts_published)
+      Array(submenu_groups).each do |group|
+        add_submenu_rules(disabled, group['items'], posts_published)
       end
     end
 
