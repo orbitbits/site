@@ -41,7 +41,7 @@
         font-size: 1rem;
       }
 
-      a {
+      > .nav-item:not(.dropdown) > a.nav-link {
         margin-left: 10px;
         margin-right: 10px;
         color: #333 !important;
