@@ -1,11 +1,9 @@
 {%- include assign.liquid -%}
 
 {%- if maintenance.enable == false -%}
-  {%- assign column_brand = "col-12 col-md-4 mb-3" -%}
-  {%- assign column_legal = "col-12 col-md-2 mb-3 text-end ms-auto" -%}
+  {%- assign column_brand = "col-12 col-md-5 mb-3" -%}
 {%- else -%}
   {%- assign column_brand = "col-10" -%}
-  {%- assign column_legal = "col-12 ms-auto" -%}
 {%- endif -%}
 
 <footer class="py-5 mt-auto footer {{ include.class }}">
@@ -17,7 +15,6 @@
           href="{{ '/' | relative_url }}"
           class="d-inline-flex align-items-center mb-2 text-dark text-decoration-none brand"
         >
-          <!-- Brand footer -->
           <img class="footer__brand-image"
             src="{{ include.brand }}"
             data-light="{{ base_data.brand.light | default: "/assets/images/orbitbits-transparent-light.svg" }}"
@@ -57,86 +54,35 @@
         </p>
       </div>
 
-      <!-- Products Column  -->
-      {% for item in site.data.nav[include.menu] %}
-        {%- if maintenance.enable == false and item.href == "/products/" and item.enable == true -%}
-        <div class="col-12 col-md-2 text-start ms-auto mb-3 footer__col footer__col--products">
-          <h5 class="footer__col-heading">Products</h5>
-          <ul class="nav flex-column">
-            <li class="nav-item mb-2">
-              <a href="{{ item.href | relative_url }}" class="nav-link p-0 d-inline-block">
-                {{ item.title }}
-              </a>
-            </li>
-            <li class="nav-item mb-2">
-              <a
-                href="https://packages.orbitbits.com/"
-                class="nav-link p-0 d-inline-block"
-                rel="noopener noreferrer"
-              >
-                Linux Packages
-              </a>
-            </li>
-          </ul>
-        </div>
-        {%- endif -%}
-      {% endfor %}
-
-      <!-- Learn Column  -->
-      {% for item in site.data[include.data].nav.menu %}
-        {% for subitem in item.submenu %}
-          {%- if maintenance.enable == false and
-            item.label == "Learn" and
-            subitem.enable == true -%}
-            <div class="col-12 col-md-2 mb-3 footer__col footer__col--learn">
-              <h5 class="footer__col-heading">Learn</h5>
-              <ul class="nav flex-column">
-                {% if item.label == "Learn" %}
-                  <li class="nav-item mb-2">
-                    <a href="{{ subitem.href | relative_url }}" class="nav-link p-0 d-inline-block links">
-                      {{ subitem.label }}
+      <!-- Dynamic Columns from footer.yml -->
+      {% if maintenance.enable == false %}
+        {% for column in footer_data.columns %}
+          <div class="col-12 col-md-{{ column.width | default: 2 }} mb-3 footer__col {{ column.class }}">
+            <h5 class="footer__col-heading">{{ column.heading }}</h5>
+            <ul class="nav flex-column">
+              {% for link in column.links %}
+                {% if link.enable != false %}
+                <li class="nav-item mb-2">
+                  {% if link.external %}
+                    <a
+                      href="{{ link.href }}"
+                      class="nav-link p-0 d-inline-block"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ link.label }}
                     </a>
-                  </li>
+                  {% else %}
+                    <a href="{{ link.href | relative_url }}" class="nav-link p-0 d-inline-block">
+                      {{ link.label }}
+                    </a>
+                  {% endif %}
+                </li>
                 {% endif %}
-              </ul>
-            </div>
-          {%- endif -%}
+              {% endfor %}
+            </ul>
+          </div>
         {% endfor %}
-      {% endfor %}
-
-      <!-- Legal -->
-      {% if legal_page.enable == true %}
-        <div class="{{ column_legal }}">
-          <h5 class="footer__col-heading">Legal</h5>
-          <ul class="nav flex-column">
-            <li class="nav-item mb-2">
-              <a
-                href="{{ legal_privacy_url }}"
-                class="nav-link p-0 d-inline-block links"
-              >
-                Privacy Policy
-              </a>
-            </li>
-
-            <li class="nav-item mb-2">
-              <a
-                href="{{ legal_terms_url }}"
-                class="nav-link d-inline-block p-0 links"
-              >
-                Terms of Service
-              </a>
-            </li>
-
-            <li class="nav-item mb-2">
-              <a
-                href="{{ legal_url }}"
-                class="nav-link d-inline-block p-0 links"
-              >
-                Legal Information
-              </a>
-            </li>
-          </ul>
-        </div>
       {%- endif -%}
     </div>
 
