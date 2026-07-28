@@ -607,6 +607,16 @@
           object-fit: cover;
           border-color: color-mix(in srgb, #26c7d9, transparent 55%) !important;
         }
+
+        .socials-links {
+          color: #495057 !important;
+          transition: color 0.2s ease, transform 0.2s ease;
+
+          &:hover {
+            color: #26c7d9 !important;
+            transform: translateY(-2px);
+          }
+        }
       }
     }
   }
