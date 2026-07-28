@@ -48,6 +48,29 @@
     </div>
 
     {% if maintenance.enable == false %}
+      {% if page.layout == 'doc' %}
+        <div class="d-none d-lg-flex navbar-default__doc-search-wrap">
+          <button id="search-default-btn" class="navbar-default__search-btn">
+            <span class="bi bi-search"></span>
+          </button>
+          <div id="search-overlay" class="navbar-default__search-overlay" aria-hidden="true">
+            {% comment %} <i class="navbar-default__search-overlay-icon" aria-hidden="true"></i> {% endcomment %}
+            <input
+              id="search-overlay-input"
+              class="navbar-default__search-overlay-input"
+              type="search"
+              placeholder="Search the documentation..."
+              autocomplete="off"
+              aria-label="Search the documentation..."
+            />
+            <kbd class="navbar-default__search-kbd">Esc</kbd>
+            <button id="search-overlay-close" class="navbar-default__search-overlay-close" aria-label="Close search">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+
       <div class="d-none d-lg-flex navbar-default__nav-right">
         {% if product_context_menu %}
           {% include product-page-nav.html menu=product_context_menu %}
@@ -64,28 +87,6 @@
             <option value="dark">Dark</option>
             <option value="system">System</option>
           </select>
-          {% comment %} BEGIN SEARCH {% endcomment %}
-          <div class="navbar-default__doc-search-wrap">
-            <button id="search-default-btn" class="navbar-default__search-btn">
-              <span class="bi bi-search"></span>
-            </button>
-            <div id="search-overlay" class="navbar-default__search-overlay" aria-hidden="true">
-              {% comment %} <i class="navbar-default__search-overlay-icon" aria-hidden="true"></i> {% endcomment %}
-              <input
-                id="search-overlay-input"
-                class="navbar-default__search-overlay-input"
-                type="search"
-                placeholder="Search the documentation..."
-                autocomplete="off"
-                aria-label="Search the documentation..."
-              />
-              <kbd class="navbar-default__search-kbd">Esc</kbd>
-              <button id="search-overlay-close" class="navbar-default__search-overlay-close" aria-label="Close search">
-                <i class="bi bi-x-lg"></i>
-              </button>
-            </div>
-          </div>
-          {% comment %} SEARCH END {% endcomment %}
         </div>
       {% endif %}
 
