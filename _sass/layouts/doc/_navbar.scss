@@ -29,7 +29,6 @@
       align-items: center;
       flex: 1 1 auto;
       flex-wrap: nowrap;
-      gap: 2px;
       justify-content: flex-end;
       min-width: 0;
 
@@ -43,21 +42,21 @@
       }
 
       a {
-        margin-left: 5px;
-        margin-right: 5px;
+        margin-left: 10px;
+        margin-right: 10px;
         color: #333 !important;
         &:hover   { color: #000 !important; }
         &::after  { background-color: #000 !important; }
       }
 
       .navbar-default__dropdown {
-        margin-left: 2px;
-        margin-right: 2px;
+        margin-left: 8px;
+        margin-right: 8px;
       }
 
       .navbar-default__dropdown-toggle {
-        margin-left: 5px;
-        margin-right: 5px;
+        margin-left: 10px;
+        margin-right: 10px;
         white-space: nowrap;
       }
     }

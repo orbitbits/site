@@ -104,6 +104,8 @@
         &-menu--mega {
           min-width: min(680px, calc(100vw - 32px));
           padding: 10px;
+          left: auto !important;
+          right: 0 !important;
         }
         &-menu--page {
           min-width: min(430px, calc(100vw - 32px));
@@ -250,6 +252,13 @@
         &:hover {
           background: rgba(38, 199, 217, 0.12);
           border-color: rgba(38, 199, 217, 0.32);
+        }
+      }
+
+      .navbar-default__dropdown--page {
+        .navbar-default__dropdown-menu--page {
+          left: auto !important;
+          right: 0 !important;
         }
       }
     }
