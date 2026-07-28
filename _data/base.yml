@@ -37,6 +37,7 @@ csp:
   connect-src:
     - https://github.com
     - https://disqus.com
+    - https://giscus.app
     - https://www.google.com
     - https://api.follow.it
     - https://www.google-analytics.com
@@ -55,6 +56,7 @@ csp:
     - https://follow.it
     - https://referrer.disqus.com
     - https://disqus.com
+    - https://giscus.app
     - https://github.com
     - https://img.shields.io
     - https://media0.giphy.com
@@ -87,6 +89,7 @@ csp:
     - https://disqus.com
   font-src:
     - https://github.com
+    - https://giscus.app
     - https://disqus.com
     - https://fonts.gstatic.com
     - https://cdnjs.cloudflare.com
