@@ -8,6 +8,7 @@
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
 
     > .container {
+      align-items: center;
       flex-wrap: nowrap;
       max-width: none;
       padding-left: clamp(16px, 1.6vw, 32px);
@@ -38,7 +39,7 @@
       }
 
       .nav-link {
-        font-size: 0.92rem;
+        font-size: 1rem;
       }
 
       a {
@@ -66,6 +67,7 @@
       flex: 0 0 auto;
       gap: 6px;
       margin-left: 0.5rem !important;
+      min-height: 36px;
       white-space: nowrap;
     }
 
@@ -84,7 +86,11 @@
 
     // ------- Begin Search --------
     &__search-btn {
-      position: absolute;
+      align-items: center;
+      display: inline-flex;
+      flex: 0 0 32px;
+      justify-content: center;
+      position: static !important;
       color: #161616;
       background: none !important;
       border: none !important;
@@ -93,7 +99,8 @@
       width: 32px;
       height: 32px;
       font-size: 1rem;
-      margin-left: 15px;
+      margin: 0 !important;
+      padding: 0;
       transition: all .5s ease;
       i, span {
         pointer-events: none !important;
@@ -105,7 +112,13 @@
     }
 
     &__doc-search-wrap {
+      align-items: center;
+      display: inline-flex;
+      flex: 0 0 32px;
+      height: 32px;
+      justify-content: center;
       position: relative;
+      width: 32px;
     }
 
     &__search-overlay {
