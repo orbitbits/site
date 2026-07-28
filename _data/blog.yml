@@ -12,6 +12,21 @@ post:
   related_posts:
     enable: true
     title: Related posts
-  disqus:
-    enable: false
-    shortname: "orbitbits"
+  comments:
+    enable: true
+    title: Comments
+    provider: "disqus" # choose between: giscus | disqus
+    giscus:
+      repo: "orbitbits/orbitbits.github.io" # your repository, e.g: username/repo-name
+      repo_id: "" # copied from giscus.app, e.g: R_kgD...
+      repo_category: "Comments" # copied category name GitHub
+      category_id: "" # copied from giscus.app, e.g: DIC_kwD...
+      mapping: "pathname"
+      reactions_enabled: 1
+      theme: "light"
+      theme_light: "light"
+      theme_dark: "dark"
+      lang: "en"
+    disqus:
+      enable: false
+      shortname: "orbitbits"

@@ -1,7 +1,7 @@
 ---
 layout: base
 key: post
-script: [post.js, disqus.js]
+script: [post.js, disqus.js, giscus.js]
 ---
 
 {% include assign.liquid %}
@@ -107,7 +107,7 @@ script: [post.js, disqus.js]
           </div>
         </section>
 
-        {% include disqus.html %}
+        {% include comments.html %}
 
       </article>
 
