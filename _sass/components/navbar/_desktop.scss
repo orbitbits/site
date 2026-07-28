@@ -447,3 +447,54 @@
     }
   }
 }
+
+[data-key="tildr"],
+[data-key="smog"],
+[data-key="seedctl"] {
+  @media (min-width: 992px) and (max-width: 1399.98px) {
+    .navbar-default {
+      > .container {
+        max-width: none;
+        padding-left: clamp(14px, 2vw, 28px);
+        padding-right: clamp(14px, 2vw, 28px);
+        width: 100%;
+      }
+
+      .navbar-default__brand-wrapper {
+        margin-right: 0.85rem !important;
+      }
+
+      .navbar-default__brand-image {
+        width: 38px;
+      }
+
+      .navbar-default__brand-text {
+        font-size: 1.35rem;
+        margin-left: -7px;
+      }
+
+      .navbar-default__nav-right {
+        justify-content: flex-end;
+        padding-top: 0 !important;
+      }
+
+      .navbar-default__nav-right a,
+      .navbar-default__dropdown-toggle {
+        margin-left: 5px;
+        margin-right: 5px;
+      }
+
+      .navbar-default__dropdown {
+        margin-left: 2px;
+        margin-right: 2px;
+      }
+
+      .navbar-default__nav-right > .nav-item > a[href="/#use-case"],
+      .navbar-default__nav-right > .nav-item > a[href="/#principles"],
+      .navbar-default__nav-right > .nav-item > a[href="/#about"],
+      .navbar-default__nav-right > .nav-item > a[href="/contact/"] {
+        display: none !important;
+      }
+    }
+  }
+}
