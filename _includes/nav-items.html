@@ -120,9 +120,9 @@
     {% else %}
       {% comment %} Desktop: standard Bootstrap dropdown {% endcomment %}
       <li class="nav-item dropdown d-inline-block navbar-default__dropdown">
-        <a class="nav-link dropdown-toggle navbar-default__dropdown-toggle" href="#" id="supportDropdown{{ forloop.index }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <button class="nav-link dropdown-toggle navbar-default__dropdown-toggle" id="supportDropdown{{ forloop.index }}" type="button" aria-expanded="false">
           <i class="menu-icons {{ item.icon }} me-1"></i> {{ item.label }}
-        </a>
+        </button>
         <div class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 navbar-default__dropdown-menu {% if item.submenu_style == 'mega' and item.submenu_groups %}navbar-default__dropdown-menu--mega{% else %}navbar-default__dropdown-menu--compact{% endif %}" aria-labelledby="supportDropdown{{ forloop.index }}">
           {% if item.submenu_style == 'mega' and item.submenu_groups %}
             <div class="navbar-default__mega-grid">
