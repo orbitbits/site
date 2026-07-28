@@ -75,7 +75,7 @@
       width: auto;
     }
 
-    @media (min-width: 992px) and (max-width: 1279.98px) {
+    @media (min-width: 992px) and (max-width: 1399.98px) {
       .navbar-default__nav-right > .nav-item > a[href="/#use-case"],
       .navbar-default__nav-right > .nav-item > a[href="/#principles"],
       .navbar-default__nav-right > .nav-item > a[href="/#about"],
@@ -137,7 +137,7 @@
       pointer-events: none;
       transition: opacity .2s ease;
       background: color-mix(in srgb, rgba(255, 255, 255, 0.95), transparent 10%) !important;
-      // z-index: 99990;
+      z-index: 2075;
 
       &.is-open {
         opacity: 1;
@@ -248,5 +248,31 @@
       color: #3f3f3f;
     }
     // ------- End Search
+  }
+
+  @media (max-width: 991.98px) {
+    .navbar-default {
+      &__doc-search-wrap {
+        flex: 0 0 34px;
+        height: 34px;
+        margin-left: auto;
+        margin-right: 0.5rem;
+        width: 34px;
+      }
+
+      &__search-btn {
+        flex-basis: 34px;
+        height: 34px;
+        width: 34px;
+      }
+
+      &__search-overlay {
+        height: 60px;
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        z-index: 2075;
+      }
+    }
   }
 }
