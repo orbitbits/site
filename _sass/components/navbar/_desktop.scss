@@ -106,6 +106,7 @@
           padding: 10px;
           left: auto !important;
           right: 0 !important;
+          padding-right: 30px;
         }
         &-menu--page {
           min-width: min(430px, calc(100vw - 32px));
@@ -235,6 +236,7 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
+        padding-right: 20px;
       }
 
       .navbar-default__page-card-item {
