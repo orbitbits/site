@@ -49,6 +49,7 @@ csp:
     - https://challenges.cloudflare.com
     - https://ipapi.co
   img-src:
+    - https://williamcanin.github.io
     - https://www.google.com
     - https://c.disquscdn.com
     - https://follow.it

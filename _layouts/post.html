@@ -74,8 +74,14 @@ script: [post.js, disqus.js]
         <section class="bg-white border rounded-2 p-4 mt-5 shadow-sm post__author">
           <div class="d-flex align-items-center flex-column flex-md-row text-center text-md-start">
             {% if page.author.avatar %}
-              {% assign author_name = page.author.avatar | default: 'your_avatar.jpg' %}
-              {% assign path_author = blog_authors_avatar_url | append: author_name %}
+              {% assign author_avatar_first_char = page.author.avatar | slice: 0, 1 %}
+              {% if page.author.avatar contains "://" %}
+                {% assign path_author = page.author.avatar %}
+              {% elsif author_avatar_first_char == "/" %}
+                {% assign path_author = page.author.avatar | relative_url %}
+              {% else %}
+                {% assign path_author = blog_authors_avatar_url | append: page.author.avatar %}
+              {% endif %}
               <img src="{{ path_author }}" class="rounded-circle mb-3 mb-md-0 me-md-4 border border-3">
             {% endif %}
             <div>
@@ -111,6 +117,8 @@ script: [post.js, disqus.js]
     </div>
   </div>
 
+  {% assign published_posts_count = site.posts | where_exp: "p", "p.published != false" | size %}
+  {% if published_posts_count > 1 %}
   <section class="container-fluid mt-5 pb-5 posts__related">
     <div class="mb-4">
       <h6 class="fw-bold text-uppercase my-5 posts__related-title">Related Posts</h6>
@@ -155,7 +163,14 @@ script: [post.js, disqus.js]
 
               <div class="mt-auto d-flex align-items-center text-muted posts__related-card-author">
                 {% if post.author.avatar %}
-                  {% assign path_author = blog_authors_avatar_url | append: post.author.avatar %}
+                  {% assign author_avatar_first_char = post.author.avatar | slice: 0, 1 %}
+                  {% if post.author.avatar contains "://" %}
+                    {% assign path_author = post.author.avatar %}
+                  {% elsif author_avatar_first_char == "/" %}
+                    {% assign path_author = post.author.avatar | relative_url %}
+                  {% else %}
+                    {% assign path_author = blog_authors_avatar_url | append: post.author.avatar %}
+                  {% endif %}
                   <img src="{{ path_author }}" class="rounded-circle me-2">
                 {% endif %}
                 <span class="fw-semibold text-dark me-auto posts__related-card-author-name">
@@ -171,6 +186,7 @@ script: [post.js, disqus.js]
 
     <div id="related-dots" class="text-center mt-3 posts__related-dots"></div>
   </section>
+  {% endif %}
 
 
 
