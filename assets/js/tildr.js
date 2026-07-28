@@ -147,10 +147,10 @@ auto_commit = true`,
     { type: "output", text: "Created repo at ~/.dotfiles", className: "is-muted" },
     { type: "output", text: "Created config at ~/.config/tildr/config.toml", className: "is-muted" },
     { type: "spacer" },
-    { type: "command", text: "tildr add .config/nvim" },
+    { type: "command", text: "tildr add ~/.config/nvim" },
     { type: "output", text: "ACTION    FILE", className: "is-strong" },
-    { type: "output", text: "Added     .config/nvim/init.lua", className: "is-info" },
-    { type: "output", text: "Added     .config/nvim/lua/plugins.lua", className: "is-info" },
+    { type: "output", text: "Added     ~/.config/nvim/init.lua", className: "is-info" },
+    { type: "output", text: "Added     ~/.config/nvim/lua/plugins.lua", className: "is-info" },
     { type: "output", text: "2 files added", className: "is-success" },
     { type: "spacer" },
     { type: "command", text: "tildr status --counter" },
@@ -218,10 +218,10 @@ auto_commit = true`,
       appendLine("Created repo at ~/.dotfiles", "is-muted");
       appendLine("Created config at ~/.config/tildr/config.toml", "is-muted");
       appendLine("", "");
-      appendLine("$ tildr add .config/nvim", "is-command");
+      appendLine("$ tildr add ~/.config/nvim", "is-command");
       appendLine("ACTION    FILE", "is-strong");
-      appendLine("Added     .config/nvim/init.lua", "is-info");
-      appendLine("Added     .config/nvim/lua/plugins.lua", "is-info");
+      appendLine("Added     ~/.config/nvim/init.lua", "is-info");
+      appendLine("Added     ~/.config/nvim/lua/plugins.lua", "is-info");
       appendLine("2 files added", "is-success");
       appendLine("", "");
       appendLine("$ tildr status --counter", "is-command");
