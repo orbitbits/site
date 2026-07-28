@@ -18,7 +18,7 @@ columns:
         href: /blog/
       - label: Linux Packages
         href: https://packages.orbitbits.com/
-        external: true
+        external: false
 
   - heading: Legal
     class: footer__col--legal
