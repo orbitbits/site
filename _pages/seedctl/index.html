@@ -448,6 +448,44 @@ script: [seedctl.js, effects.js]
             </div>
           </div>
         </article>
+        <article class="install-card">
+          <div class="install-card-header">
+            {%- include apple-logo.html -%}
+            <h3>macOS</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="macos-install-tab" data-bs-toggle="tab" data-bs-target="#macos-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="macos-uninstall-tab" data-bs-toggle="tab" data-bs-target="#macos-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="macos-install" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/macos.sh)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="macos-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
       <div class="release-archive">
         <div class="release-archive-content">
