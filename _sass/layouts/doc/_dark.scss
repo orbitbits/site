@@ -95,7 +95,11 @@
       .navbar-default__brand-text-link { color: #f0f0f0 !important; }
 
       .navbar-default__nav-right {
-        .nav-link,
+        .nav-link {
+          color: $fg-color !important;
+          &:hover  { color: #fff !important; }
+        }
+
         > .nav-item:not(.dropdown) > a.nav-link {
           color: $fg-color !important;
           &:hover  { color: #fff !important; }
