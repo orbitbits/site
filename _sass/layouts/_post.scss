@@ -275,6 +275,14 @@
           color: inherit;
         }
 
+        a {
+          color: #26c7d9;
+
+          &:hover {
+            color: #116b78 !important;
+          }
+        }
+
         .orbitbits-btn {
           display: inline-flex;
           align-items: center;
@@ -586,6 +594,11 @@
             }
           }
           font-size: 1.2rem;
+          color: #495057 !important;
+
+          &:hover {
+            color: #26c7d9 !important;
+          }
         }
 
         &:hover {
