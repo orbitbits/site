@@ -64,6 +64,13 @@ npm run push
 
 ---
 
+## AI-assisted development
+
+This project includes specialized AI agents for frontend, backend, documentation, and code review.
+See [DEVELOPMENT.md](./DEVELOPMENT.md) for the full guide on how to use them with opencode.
+
+---
+
 ## Configuration
 
 The configuration for your project will be in the `_data` directory, where you have to edit the values.
