@@ -99,10 +99,10 @@
   "files.exclude": {
     "**/.vscode": false,
     "**/.bundle-cache": true,
-    ".agents": true,
+    ".agents": false,
     ".codex": true,
     ".cspell": true,
-    ".opencode": true,
+    ".opencode": false,
   },
   "git.openRepositoryInParentFolders": "never",
   "diffEditor.ignoreTrimWhitespace": false,
