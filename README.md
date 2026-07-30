@@ -2,7 +2,7 @@
 <!-- markdownlint-disable MD041 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/SVG/orbitbits-logo-dark.svg" alt="orbitbits Logo" width="120"/>
+  <img src="https://raw.githubusercontent.com/orbitbits/orbitbits-logo/refs/heads/main/svg/site/orbitbits-transparent-dark.svg" alt="OrbitBits Logo" width="120"/>
 </div>
 
 ## Introduction
