@@ -84,7 +84,7 @@ sudo dnf install tildr`,
 sudo dnf remove tildr
 
 # Remove repository
-sudo dnf config-manager --delete-repo orbitbits`,
+sudo rm /etc/yum.repos.d/orbitbits.repo`,
   };
 
   document.querySelectorAll(".tab-pane").forEach((panel) => {
