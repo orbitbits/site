@@ -222,6 +222,37 @@ script: [home.js, effects.js, mouse.js, announcement.js]
       </div>
     </section>
 
+    {% comment %} PROJECTS {% endcomment %}
+    <section id="projects" class="container scroll-anchor home__section" data-reveal>
+      <div class="home__section-head text-center text-lg-start">
+        <p class="home__hero__badge">OrbitBits Ecosystem</p>
+        <h2 class="home__section__title">{{ projects_data.title }}</h2>
+        <p class="home__section__lead">{{ projects_data.intro }}</p>
+      </div>
+
+      <div class="project-group mb-4">
+        <h3 class="project-group__title">Desktop Environments</h3>
+        <p class="project-group__lead">{{ projects_data.argvus.statement }}</p>
+        {% include project-card.html project=projects_data.argvus primary_class="btn home__btn home__btn--primary" secondary_class="btn home__btn home__btn--secondary" %}
+      </div>
+
+      {% if published_count > 0 %}
+      <div class="project-group">
+        <h3 class="project-group__title">System Tools</h3>
+        <ul class="project-list">
+          {% for item in published_products %}
+          <li>
+            <a class="project-list__link" href="{{ item.url | relative_url }}">
+              <strong>{{ item.title }}</strong>
+              <span class="project-list__text">{{ item.description }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </section>
+
     {% if carousel_count > 0 %}
     <section id="featured" class="container scroll-anchor home__section" data-reveal>
       <div class="home__section-head text-center text-lg-start">
@@ -397,7 +428,7 @@ script: [home.js, effects.js, mouse.js, announcement.js]
             <p class="page__hero__badge">About OrbitBits</p>
             <h2 class="page__hero__title">An ecosystem for people who do not trust chance.</h2>
             <p class="page__hero__subtitle">
-              {{ home_data.about.intro }} Built with Rust and shaped by Unix philosophy, the ecosystem prioritizes transparency, predictable behavior, and software that stays close to the operator.
+              {{ home_data.about.intro }} Shaped by Unix philosophy, with system tools built in Rust, the ecosystem prioritizes transparency, predictable behavior, and software that stays close to the operator.
             </p>
           </div>
         </div>
@@ -417,6 +448,19 @@ script: [home.js, effects.js, mouse.js, announcement.js]
 
     <section class="container page__section" data-reveal>
       <div class="row g-4">
+        <div class="col-12">
+          <article class="page__card" data-reveal>
+            <h3 class="page__card__title">{{ projects_data.title }}</h3>
+            {% for paragraph in projects_data.about.paragraphs %}
+            <p class="page__card__text">{{ paragraph }}</p>
+            {% endfor %}
+            <p class="page__card__text">{{ projects_data.argvus.about }}</p>
+            <p class="page__card__text"><strong>{{ projects_data.argvus.statement }}</strong></p>
+            <a class="home__card__link" href="{{ projects_data.argvus.url }}" target="_blank" rel="noopener noreferrer">
+              Visit the ARGVUS website <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </article>
+        </div>
         <div class="col-12">
           <article class="page__card" data-reveal>
             <h3 class="page__card__title">Mission</h3>
