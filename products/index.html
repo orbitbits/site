@@ -32,11 +32,11 @@ script: [products.js, effects.js, mouse.js]
               <p class="header__eyebrow">OrbitBits Product Catalog</p>
               <h1 class="display-2 fw-bold title">Sharp tools for workflows where getting it wrong is not an option.</h1>
               <p class="lead">
-                Every product in this catalog was built around a specific, high-trust problem — secure data destruction,
+                Every system tool in this catalog was built around a specific, high-trust problem — secure data destruction,
                 multichain wallet generation, environment control. No filler, no feature bloat.
               </p>
               <p class="header__support">
-                Each tool ships as a focused CLI: inspectable, composable, and built on Rust for native performance
+                Each system tool ships as a focused CLI: inspectable, composable, and built on Rust for native performance
                 and predictable behavior across any system it runs on.
               </p>
               <div class="header__actions">
@@ -118,7 +118,7 @@ script: [products.js, effects.js, mouse.js]
         <span class="hero__badge">Why OrbitBits</span>
         <h2 class="hero__title">Built for the operator who needs to trust every step of the process.</h2>
         <p class="hero__subtitle">
-          OrbitBits products share a common design principle: explicit behavior over convenience, native performance over abstraction,
+          OrbitBits system tools share a common design principle: explicit behavior over convenience, native performance over abstraction,
           and full visibility into what the tool is actually doing on your system.
         </p>
       </div>
@@ -134,7 +134,7 @@ script: [products.js, effects.js, mouse.js]
           <div class="philosophy-card reveal">
             <i class="bi bi-activity"></i>
             <h3>Native performance by default</h3>
-            <p>Every binary is Rust-native. That means fast startup, low memory overhead, and binaries that behave the same way regardless of the environment they run in.</p>
+            <p>Every system tool is Rust-native. That means fast startup, low memory overhead, and binaries that behave the same way regardless of the environment they run in.</p>
           </div>
         </div>
         <div class="col-md-4">
@@ -191,6 +191,9 @@ script: [products.js, effects.js, mouse.js]
     </section>
 
   <section class="container content px-lg-5" data-reveal>
+    <div class="project-group">
+      <h3 class="project-group__title">System Tools</h3>
+    </div>
     <div class="row g-4 mb-5 product-grid">
 
       {% for item in published_products %}
@@ -256,6 +259,14 @@ script: [products.js, effects.js, mouse.js]
 
         {% endunless %}
       {% endfor %}
+    </div>
+  </section>
+
+  <section id="desktop-environments" class="container content scroll-anchor px-lg-5 mb-5" data-reveal>
+    <div class="project-group">
+      <h3 class="project-group__title">Desktop Environments</h3>
+      <p class="project-group__lead">{{ projects_data.argvus.statement }}</p>
+      {% include project-card.html project=projects_data.argvus primary_class="btn products__btn products__btn--primary" secondary_class="btn products__btn products__btn--secondary" %}
     </div>
   </section>
 

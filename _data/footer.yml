@@ -10,6 +10,9 @@ columns:
         href: /smog/
       - label: SeedCTL
         href: /seedctl/
+      - label: ARGVUS
+        href: https://argvus.github.io
+        external: true
 
   - heading: Resources
     class: footer__col--resources
