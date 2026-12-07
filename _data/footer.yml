@@ -17,6 +17,8 @@ columns:
   - heading: Resources
     class: footer__col--resources
     links:
+      - label: About
+        href: /about/
       - label: Blog
         href: /blog/
       - label: Linux Packages

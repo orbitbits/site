@@ -84,7 +84,7 @@ default:
     enable: true
     external: false
   - label: About
-    href: "#about"
+    href: "/about/"
     aria_label: About
     title: About
     icon: bi bi-info-circle-fill
@@ -124,7 +124,7 @@ products:
     icon: bi bi-collection-fill
     enable: true
   - label: About
-    href: "/#about"
+    href: "/about/"
     aria_label: About
     title: About
     icon: bi bi-info-circle-fill
@@ -158,7 +158,7 @@ contact:
     icon: "bi bi-box-seam-fill"
     enable: true
   - label: About
-    href: "/#about"
+    href: "/about/"
     aria_label: About
     title: About
     icon: bi bi-info-circle-fill
