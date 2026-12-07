@@ -9,6 +9,8 @@
   <title>{{ site_title | replace: "/", "" | default: 'OrbitBits' }} | {{ description }}</title>
   {%- elsif page.url contains "/documentation/" -%}
   <title>{{ page.title  | escape }} - {{ layout.title }} | {{ site_title | default: 'OrbitBits' }}</title>
+  {%- elsif page.seo_title -%}
+  <title>{{ page.seo_title | escape }}</title>
   {%- else -%}
   <title>{{ page.title  | escape }} | {{ site_title | default: 'OrbitBits' }}</title>
   {%- endif -%}

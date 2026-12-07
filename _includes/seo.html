@@ -2,6 +2,7 @@
 
 <!-- SEO -->
 {% assign share_image = page.image | default: base_data.brand.share %}
+{% assign share_title = page.seo_title | default: page.title | default: site_title %}
 <meta
   name="description"
   content="{{ page.description | default: description | strip_html | truncate: 160 | escape }}"
@@ -9,7 +10,7 @@
 <meta name="author" content="{{ author_name }}"/>
 <meta
   property="og:title"
-  content="{{ page.title | default: site_title | escape }}"
+  content="{{ share_title | escape }}"
 />
 <meta property="og:locale" content="{{ base_data.lang }}"/>
 <meta property="og:locale:alternate" content="en_US"/>
@@ -30,7 +31,7 @@
 <meta property="og:image" content="{{ share_image | absolute_url }}"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="{{ share_image | absolute_url }}"/>
-<meta name="twitter:title" content="{{ page.title | default: site_title | escape }}"/>
+<meta name="twitter:title" content="{{ share_title | escape }}"/>
 
 {% for item in socials %}
   {% if item.url contains "x.com" %}
@@ -43,7 +44,7 @@
 {% endfor %}
 <meta
   property="twitter:title"
-  content="{{ page.title | default: site_title | escape }}"
+  content="{{ share_title | escape }}"
 />
 <meta name="robots" content="{{ include.robots | default: 'index, follow' }}" />
 <script type="application/ld+json">
@@ -62,7 +63,7 @@
     "@type": "WebSite",
     {% endif %}
     "description": "{{ page.description | default: description | strip_html | truncate: 160 | escape }}",
-    "headline": "{{ page.title | default: site_title | escape }}",
+    "headline": {{ share_title | jsonify }},
     "name": "{{ site_title }}",
     "url": "{{ page.url | prepend: site.url }}"
   }
