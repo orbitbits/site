@@ -1,0 +1,127 @@
+@use "../abstracts" as *;
+
+.project-group {
+  &__title {
+    margin: 0 0 0.4rem;
+    color: #f4faf9;
+    font-family: var(--font-family-secondary);
+    font-size: 1.35rem;
+  }
+
+  &__lead {
+    margin: 0 0 1.1rem;
+    color: #aab4bf;
+    line-height: 1.75;
+  }
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  border: 1px solid rgba(38, 199, 217, 0.18);
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+    linear-gradient(145deg, rgba(7, 12, 18, 0.96), rgba(9, 17, 24, 0.93));
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.24);
+
+  &__visual {
+    flex: 0 0 auto;
+  }
+
+  &__logo {
+    display: block;
+    width: clamp(110px, 14vw, 160px);
+    height: auto;
+  }
+
+  &__category {
+    display: inline-block;
+    margin-bottom: 0.7rem;
+    padding: 0.34rem 0.68rem;
+    border: 1px solid rgba(38, 199, 217, 0.28);
+    border-radius: 999px;
+    background: rgba(38, 199, 217, 0.08);
+    color: #8fe7ec;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0 0 0.5rem;
+    color: #f4faf9;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  &__description {
+    margin: 0 0 0.35rem;
+    color: #adc0cd;
+    line-height: 1.75;
+  }
+
+  &__attribution {
+    margin: 0 0 1.1rem;
+    color: #8fdde6;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    a:focus-visible {
+      outline: 2px solid #8fe7ec;
+      outline-offset: 3px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: block;
+    height: 100%;
+    padding: 1.05rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.04);
+    line-height: 1.65;
+    text-decoration: none;
+
+    strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #eef7fb;
+    }
+
+    &:hover {
+      border-color: rgba(38, 199, 217, 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #8fe7ec;
+      outline-offset: 3px;
+    }
+  }
+
+  &__text {
+    color: #aab4bf;
+  }
+}

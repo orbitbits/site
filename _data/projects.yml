@@ -1,0 +1,28 @@
+---
+# OrbitBits projects that are not product pages in `_pages/`.
+# The system tools are listed from the pages with `category: products`.
+title: Our Projects
+intro: >-
+  OrbitBits develops and maintains open-source software across different areas of computing.
+  Our projects range from focused system utilities to complete desktop experiences, each built
+  with an emphasis on quality, transparency, and user control.
+
+about:
+  paragraphs:
+    - "OrbitBits is the organization behind a growing ecosystem of open-source software."
+    - "We develop and maintain projects across different areas of computing, from focused system utilities to complete desktop environments."
+    - "Each project has its own identity, purpose, and development presence while remaining part of the broader OrbitBits ecosystem."
+
+argvus:
+  name: ARGVUS
+  category: Desktop Environment
+  description: "An open-source modular desktop environment for Linux, built on Wayland and Hyprland."
+  attribution: "Owned and maintained by OrbitBits."
+  statement: "ARGVUS is an independent open-source project owned and maintained by OrbitBits."
+  about: >-
+    ARGVUS is one of our open-source projects: a modular desktop environment for Linux built on
+    Wayland and Hyprland. It is owned and maintained by OrbitBits while retaining its own website,
+    documentation, repositories, and community.
+  url: https://argvus.github.io
+  repository: https://github.com/argvus/argvus
+  logo: /assets/images/products/argvus/argvus-logo.svg
