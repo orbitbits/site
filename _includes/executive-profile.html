@@ -1,0 +1,17 @@
+{%- comment -%}
+  Parameters: executive (item of _data/leadership.yml).
+{%- endcomment -%}
+<article class="page__card executive" id="{{ include.executive.id }}" data-reveal>
+  <img
+    class="executive__image"
+    src="{{ include.executive.image | relative_url }}"
+    alt="{{ include.executive.image_alt | escape }}"
+    width="960"
+    height="960"
+  >
+  <div class="executive__content">
+    <h3 class="executive__name">{{ include.executive.name }}</h3>
+    <p class="executive__role">{{ include.executive.role }}</p>
+    <p class="executive__bio">{{ include.executive.bio }}</p>
+  </div>
+</article>

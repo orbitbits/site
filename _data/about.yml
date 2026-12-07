@@ -1,0 +1,17 @@
+---
+vision: >-
+  A growing ecosystem of open-source software that people can inspect, understand, and stay in
+  control of, from focused system utilities to complete desktop experiences.
+
+activities:
+  - title: Software development
+    text: "Focused system tools built in Rust for security, privacy, and operator control."
+    icon: "bi bi-terminal"
+
+  - title: Desktop environments
+    text: "ARGVUS, a modular desktop environment for Linux built on Wayland and Hyprland."
+    icon: "bi bi-window-desktop"
+
+  - title: Software distribution
+    text: "Official Linux repositories with signed .deb and .rpm packages."
+    icon: "bi bi-box-seam"

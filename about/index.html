@@ -1,0 +1,125 @@
+---
+layout: base
+key: about
+title: About
+seo_title: "About OrbitBits | Company, Mission & Vision"
+description: Learn about OrbitBits, its purpose, vision, and open-source projects, and meet its Founder and CEO.
+image: /assets/images/orbitbits-dark.png
+permalink: /about/
+script: [effects.js]
+---
+
+{% include assign.liquid %}
+
+{% include preloader.html type="spinner" %}
+
+{% include progress-container.html %}
+
+{% include navbar.html menu="default" class="sticky-top" brand=base_data.brand.light %}
+
+<main class="flex-shrink-0 container-fluid main">
+  <div class="home">
+    <section class="container page__section" data-reveal>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-7">
+          <div class="page__hero page__hero--inline text-center text-lg-start">
+            <p class="page__hero__badge">About OrbitBits</p>
+            <h1 class="page__hero__title">An ecosystem for people who do not trust chance.</h1>
+            <p class="page__hero__subtitle">
+              {{ home_data.about.intro }} Shaped by Unix philosophy, with system tools built in Rust, the ecosystem prioritizes transparency, predictable behavior, and software that stays close to the operator.
+            </p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <article class="page__card home__quote-card h-100" data-reveal>
+            <p class="home__quote-card__label">OrbitBits Positioning</p>
+            <blockquote class="home__quote-card__quote">
+              Bits that orbit in perfect sync. OrbitBits builds software that protects data, respects operator intent, and keeps workflows understandable through Rust precision and Unix philosophy.
+            </blockquote>
+            <p class="page__card__text mb-0">
+              That idea guides the way the organization ships software: less noise, more control, and no compromise on clarity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page__section" data-reveal>
+      <div class="row g-4">
+        <div class="col-12">
+          <article class="page__card" data-reveal>
+            <h2 class="page__card__title">Vision</h2>
+            <p class="page__card__text mb-0">{{ site.data.about.vision }}</p>
+          </article>
+        </div>
+        {% for activity in site.data.about.activities %}
+        <div class="col-12 col-lg-4">
+          <article class="page__card h-100" data-reveal>
+            <i class="{{ activity.icon }} home__card__icon" aria-hidden="true"></i>
+            <h2 class="page__card__title">{{ activity.title }}</h2>
+            <p class="page__card__text mb-0">{{ activity.text }}</p>
+          </article>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="container page__section" data-reveal>
+      <div class="row g-4">
+        <div class="col-12">
+          <article class="page__card" data-reveal>
+            <h2 class="page__card__title">{{ projects_data.title }}</h2>
+            {% for paragraph in projects_data.about.paragraphs %}
+            <p class="page__card__text">{{ paragraph }}</p>
+            {% endfor %}
+            <p class="page__card__text">{{ projects_data.argvus.about }}</p>
+            <p class="page__card__text"><strong>{{ projects_data.argvus.statement }}</strong></p>
+            <a class="home__card__link" href="{{ projects_data.argvus.url }}" target="_blank" rel="noopener noreferrer">
+              Visit the ARGVUS website <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          </article>
+        </div>
+        <div class="col-12">
+          <article class="page__card" data-reveal>
+            <h2 class="page__card__title">Mission</h2>
+            <p class="page__card__text">{{ home_data.about.mission }}</p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-6">
+          <article class="page__card h-100" data-reveal>
+            <h2 class="page__card__title">Philosophy</h2>
+            <ul class="page__list mb-0">
+              {% for line in home_data.about.philosophy %}
+              <li>{{ line }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        </div>
+        <div class="col-12 col-lg-6">
+          <article class="page__card h-100" data-reveal>
+            <h2 class="page__card__title">Contributing</h2>
+            <p class="page__card__text">{{ home_data.about.collaboration.text }}</p>
+            <ol class="page__steps mb-0">
+              {% for step in home_data.about.collaboration.steps %}
+              <li>{{ step }}</li>
+              {% endfor %}
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="container page__section scroll-anchor" aria-labelledby="leadership-title" data-reveal>
+      <h2 id="leadership-title" class="page__section__title mb-4">{{ leadership_data.title }}</h2>
+      <div class="row g-4">
+        {% for executive in leadership_data.executives %}
+        <div class="col-12">
+          {% include executive-profile.html executive=executive %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</main>
+
+{% include footer.html menu="default" brand=base_data.brand.light %}
