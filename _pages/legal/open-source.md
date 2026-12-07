@@ -3,7 +3,7 @@ layout: legal_page
 title: Open Source
 description: Information about open-source projects maintained by OrbitBits.
 eyebrow: Open Source
-updated_at: March 4, 2026
+updated_at: December 7, 2026
 intro: |
   This Open Source Policy explains how OrbitBits develops and maintains open-source software intended to be useful, transparent, and accessible to the developer community.
 published: true
@@ -46,11 +46,17 @@ At this time, contributions may be limited while projects are evolving.
 Current {{ site_title }} projects include:
 
 1. [SeedCTL](https://github.com/{{ site.data.base.github.user }}/seedctl){:target="_blank"}
+2. [ARGVUS]({{ site.data.projects.argvus.url }}){:target="_blank"}, a modular desktop environment for Linux, built on Wayland and Hyprland
+
+{{ site.data.projects.argvus.statement }}
 
 More projects may be published in the future.
 
 ## GitHub Organization
 
-All official {{ site_title }} projects are available at:
+{{ site_title }} projects are available at:
 
 [https://github.com/{{ site.data.base.github.user }}](https://github.com/{{ site.data.base.github.user }}){:target="_blank"}
+
+ARGVUS keeps its own repositories at
+[{{ site.data.projects.argvus.repository }}]({{ site.data.projects.argvus.repository }}){:target="_blank"}.

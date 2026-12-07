@@ -67,5 +67,25 @@
     "url": "{{ page.url | prepend: site.url }}"
   }
 </script>
+{% if page.url == "/" or page.url == "/products/" %}
+{% assign argvus = projects_data.argvus %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ argvus.name | jsonify }},
+    "description": {{ argvus.description | jsonify }},
+    "url": {{ argvus.url | jsonify }},
+    "sameAs": {{ argvus.repository | jsonify }},
+    "applicationCategory": {{ argvus.category | jsonify }},
+    "operatingSystem": "Linux",
+    "maintainer": {
+      "@type": "Organization",
+      "name": {{ site_title | jsonify }},
+      "url": {{ site.url | jsonify }}
+    }
+  }
+</script>
+{% endif %}
 <!-- End SEO -->
 
