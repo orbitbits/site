@@ -45,6 +45,7 @@ exclude:
   - installers/ # IMPORTANT!!!
   - _docs/tildr/model
   - __TUTORIALS__
+  - temporary/
   - temp/
   - tmp/
   - node_modules/
