@@ -1,0 +1,176 @@
+---
+import { render } from 'astro:content';
+import Comments from '../../components/Comments.astro';
+import CubeCluster from '../../components/CubeCluster.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Picture from '../../components/Picture.astro';
+import Preloader from '../../components/Preloader.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+import Share from '../../components/Share.astro';
+import Base from '../../layouts/Base.astro';
+import { base, blog, SITE_URL } from '../../lib/data';
+import { postUrl, publishedPosts } from '../../lib/posts';
+import { avatarPath, bannerPath, parseDate, readingTime } from '../../lib/text';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: posts.filter((other) => other.id !== post.id), total: posts.length },
+  }));
+}
+
+const { post, related, total } = Astro.props;
+const { Content, headings } = await render(post);
+const data = post.data;
+const banner = bannerPath(data.banner);
+const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 4);
+const page = {
+  url: postUrl(post),
+  key: 'post',
+  title: data.title,
+  description: data.description,
+  image: data.image,
+  date: data.date,
+  layoutScripts: ['post.js', 'disqus.js', 'giscus.js'],
+};
+---
+
+<Base page={page}>
+  <Preloader />
+  <ProgressBar />
+  <Navbar menu="default" class="navbar--post sticky-top" brand={base.brand.light} />
+
+  <main class="flex-shrink-0 pb-5 main main-post">
+    <div class="post__hero-abstract">
+      <CubeCluster count={10} />
+    </div>
+
+    <div class="container position-relative post" id="layout-wrapper">
+      <div class="row justify-content-center transition-row">
+        <article class="col-12 transition-col shadow-lg border-0 p-4 p-lg-5 post__article" id="main-content">
+          <header class="mb-5 border-bottom pb-4">
+            <div class="row mb-3 post__metadata">
+              <div class="col-5 text-center col-md-3 post__metadata-date">
+                <i class="bi bi-calendar3 me-2"></i>
+                <time>{parseDate(data.date).long}</time>
+              </div>
+              {blog.post.read_time.enable && (
+                <div class="col-7 text-end col-md-9 post__metadata-read-time">
+                  <i class="bi bi-clock me-1 text-muted" />
+                  <span class="text-muted">{readingTime(post.rendered?.html ?? '', blog.post.read_time)}</span>
+                </div>
+              )}
+            </div>
+
+            <h1 class="display-4 fw-bold mb-3 post__title">{data.title}</h1>
+            {data.description && <p class="lead text-muted">{data.description}</p>}
+            {banner && (
+              <figure class="post__banner">
+                <Picture class="post__banner-image" path={banner} alt={data.title} />
+              </figure>
+            )}
+          </header>
+
+          <div class="lh-lg post-content">
+            <Content />
+          </div>
+
+          <Share url={`${SITE_URL}${page.url}`} title={data.title} />
+
+          <section class="bg-white border rounded-2 p-4 mt-5 shadow-sm post__author">
+            <div class="d-flex align-items-center flex-column flex-md-row text-center text-md-start">
+              {data.author.avatar && <img src={avatarPath(data.author.avatar)} class="rounded-circle mb-3 mb-md-0 me-md-4 border border-3" />}
+              <div>
+                <h4 class="fw-bold mb-1">{data.author.name}</h4>
+                <p class="text-muted small mb-3">{data.author.description}</p>
+                <div class="socials">
+                  <ul class="list-unstyled d-flex mb-2">
+                    {data.author.socials.map((item) => (
+                      <li class="me-3">
+                        <a class="socials-links" href={item.url} title={item.title} target="_blank" rel="noopener noreferrer">
+                          <i class={item.icon} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <Comments enabled={data.comments} />
+        </article>
+
+        {toc.length > 0 && (
+          <div class="toc-floating-minimap">
+            <div class="toc-minimap-lines">
+              {toc.map(() => <div class="toc-line" />)}
+            </div>
+            <div class="toc-popover shadow-lg">
+              <div class="toc-widget">
+                <h6 class="fw-bold text-uppercase small mb-3">Table of Contents</h6>
+                <nav id="toc-container">
+                  <ul class="nav flex-column ps-0" id="toc-list">
+                    {toc.map((heading) => (
+                      <li class={`nav-item level-h${heading.depth}`}>
+                        <a class="nav-link py-1 small" href={`#${heading.slug}`}>{heading.text}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    {total > 1 && (
+      <section class="container-fluid mt-5 pb-5 posts__related">
+        <div class="mb-4">
+          <h6 class="fw-bold text-uppercase my-5 posts__related-title">Related Posts</h6>
+        </div>
+
+        <div id="related-carousel" class="posts__related-carousel pb-3">
+          {related.slice(0, 6).map((item) => {
+            const image = bannerPath(item.data.banner);
+            const date = parseDate(item.data.date);
+            return (
+              <a href={postUrl(item)} class="text-decoration-none posts__related-card-link">
+                <div class="rounded-3 border shadow-sm transition-all d-flex flex-column h-100 overflow-hidden posts__related-card">
+                  {image ? (
+                    <div class="posts__related-card-image">
+                      <Picture style="height: 180px; object-fit: cover;" class="w-100" path={image} alt={item.data.title} />
+                    </div>
+                  ) : (
+                    <div class="posts__related-card-image bg-light d-flex align-items-center justify-content-center" style="height: 180px;">
+                      <i class="bi bi-image" style="font-size: 3rem; color: #dee2e6;" />
+                    </div>
+                  )}
+                  <div class="p-4 d-flex flex-column flex-grow-1 posts__related-card-content">
+                    <h5 class="fw-bold border-0 mb-2 posts__related-card-title">{item.data.title}</h5>
+                    <p class="text-muted mb-4 flex-grow-1 posts__related-card-description">{item.data.description}</p>
+                    <div class="mb-3 d-flex flex-wrap badge rounded-pill posts__related-card-tags">
+                      {item.data.tags.slice(0, 2).map((tag) => [<span class="fw-bold me-3 badge rounded-pill posts__related-card-tag">{tag}</span>, '\n'])}
+                    </div>
+                    <div class="mt-auto d-flex align-items-center text-muted posts__related-card-author">
+                      {item.data.author.avatar && <img src={avatarPath(item.data.author.avatar)} class="rounded-circle me-2" />}
+                      <span class="fw-semibold text-dark me-auto posts__related-card-author-name">{item.data.author.name}</span>
+                      <time class="small posts__related-card-date">{date.short}</time>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        <div id="related-dots" class="text-center mt-3 posts__related-dots"></div>
+      </section>
+    )}
+  </main>
+
+  <Footer brand={base.brand.light} />
+</Base>

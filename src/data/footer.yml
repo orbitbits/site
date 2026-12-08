@@ -1,0 +1,36 @@
+columns:
+  - heading: Products
+    class: footer__col--products
+    links:
+      - label: Discover our products
+        href: /products/
+      - label: Tildr
+        href: /tildr/
+      - label: Smog
+        href: /smog/
+      - label: SeedCTL
+        href: /seedctl/
+      - label: ARGVUS
+        href: https://argvus.orbitbits.com
+        external: true
+
+  - heading: Resources
+    class: footer__col--resources
+    links:
+      - label: About
+        href: /about/
+      - label: Blog
+        href: /blog/
+      - label: Linux Packages
+        href: https://packages.orbitbits.com/
+        external: false
+
+  - heading: Legal
+    class: footer__col--legal
+    links:
+      - label: Privacy Policy
+        href: /legal/privacy/
+      - label: Terms of Service
+        href: /legal/terms/
+      - label: Legal Information
+        href: /legal/

@@ -1,0 +1,70 @@
+---
+import { relativeUrl } from '../lib/page';
+import { announcement } from '../lib/data';
+---
+
+<div id="orbitAnnouncementModal" class="modal fade" tabindex="-1" aria-labelledby="orbitAnnouncementModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content home__announcement-modal">
+      <div class="home__announcement-modal__grid"></div>
+      <div class="home__announcement-modal__halo home__announcement-modal__halo--one"></div>
+      <div class="home__announcement-modal__halo home__announcement-modal__halo--two"></div>
+      <div class="home__announcement-modal__particles">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button type="button" class="btn-close btn-close-white home__announcement-modal__close"
+        data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal-body p-0">
+        <div class="row g-0 align-items-stretch">
+          <!-- LEFT -->
+          <div class="col-12 col-lg-5">
+            <div class="home__announcement-modal__visual">
+              {(announcement.product.image) ? (<>
+                <img src={relativeUrl(announcement.product.image)}
+                  alt={announcement.product.title}
+                  class="home__announcement-modal__image">
+              </>) : (<>
+                <div class="home__announcement-modal__fallback">
+                  <i class="bi bi-box-seam"></i>
+                </div>
+              </>)}
+              <div class="home__announcement-modal__scanlines"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="col-12 col-lg-7">
+            <div class="home__announcement-modal__content">
+              <p class="home__announcement-modal__eyebrow">
+                {announcement.product.eyebrow}
+              </p>
+              <h2 id="orbitAnnouncementModalLabel" class="home__announcement-modal__title">
+                {announcement.product.title}
+              </h2>
+              <div class="home__announcement-modal__meta">
+                <span class="home__announcement-modal__version">
+                  Version: {announcement.product.version}
+                </span>
+              </div>
+              <p class="home__announcement-modal__text">
+                {announcement.product.description}
+              </p>
+              <div class="home__announcement-modal__actions">
+                <a href={announcement.product.url} class="btn home__btn home__btn--primary">
+                  View product
+                </a>
+                {(announcement.product.changelog.enable) ? (<>
+                  <a href={announcement.product.changelog.url} class="btn home__btn home__btn--secondary">
+                  View CHANGELOG
+                </a>
+                </>) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

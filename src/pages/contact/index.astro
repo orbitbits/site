@@ -1,0 +1,96 @@
+---
+import ContactForm from '../../components/ContactForm.astro';
+import CubeCluster from '../../components/CubeCluster.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Preloader from '../../components/Preloader.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+import Base from '../../layouts/Base.astro';
+import { base, contact } from '../../lib/data';
+
+const page = { url: '/contact/', key: 'contact', title: 'Contact', scripts: ['mouse.js'] };
+---
+
+<Base page={page}>
+<!-- Preloader -->
+<Preloader />
+
+<ProgressBar />
+
+<!-- Navbar -->
+<Navbar menu={page.key} class="sticky-top" brand={base.brand.light} />
+
+
+<div id="snake-bits"></div>
+
+<main class="flex-shrink-0 main">
+  
+  <div class="container contact">
+    <div class="content header text-md-start" {...{ reveal: true }}>
+      <div class="row align-items-center mb-5">
+        <div class="col-12 col-md-8">
+          <h1 class="title">
+             {(contact?.title || "Contact")}
+          </h1>
+          <p class="text">
+            {(contact?.text || "Use the form below to send your message. Anyone can contact us: users, creators, partners, or curious visitors.")}
+          </p>
+        </div>
+      </div>
+
+      <CubeCluster count={9} />
+    </div>
+    <div class="boxes">
+      <div class="row">
+        <div class="col-lg-5 col-12">
+          <div class="h-lg-100 direct">
+            <div class="row direct__group">
+              <p class="direct__title">
+                {(contact?.direct?.title || "Direct Contact")}
+              </p>
+              <p class="direct__text">
+                {(contact?.direct?.text || "You can also contact us directly by email or social channels.")}
+              </p>
+              <a class="direct-email" href={`mailto:${base.email}`}>
+                <span class="direct-dot" aria-hidden="true"></span>
+                <span>{base.email}</span>
+              </a>
+            </div>
+            <div class="row direct__group">
+              <p class="direct__title">
+                {(contact?.socials?.title || "Social Media")}
+              </p>
+              <p class="direct__text">
+                {(contact?.socials?.text || "Follow updates and announcements on official profiles.")}
+              </p>
+              <ul class="socials mb-2">
+                {base.socials.links.map((item: any, index: number) => (<>
+                <li class="socials-list">
+                  <a
+                    class="socials-link no-external-icon"
+                    href={item.url}
+                    title={item.title}
+                    target="_blank"
+                  >
+                    <i class={item.icon}></i>
+                    <span>&nbsp;{item.title}</span>
+                  </a>
+                </li>
+                </>))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {(contact?.form?.enable) ? (<>
+          <div class="col-lg-7 col-12">
+            <div class="h-lg-100  my-4 my-lg-0 form-wrap"><ContactForm /></div>
+          </div>
+        </>) : null}
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<Footer brand={base.brand.light} />
+</Base>

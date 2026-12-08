@@ -1,0 +1,45 @@
+---
+// Shown on every page when `enable: true` in data/maintenance.yml.
+import Navbar from '../components/Navbar.astro';
+import Preloader from '../components/Preloader.astro';
+import { base, maintenance } from '../lib/data';
+---
+
+<Preloader class="preloader-maintenance" />
+<Navbar menu="default" class="navbar-maintenance sticky-top" brand={base.brand.dark} />
+
+<main class="main flex-grow-1 d-flex align-items-center justify-content-center maintenance-main">
+  <div class="container">
+    {maintenance.avatar && (
+      <div class="row">
+        <div class="col-sm text-center">
+          <img class="maintenance__avatar" src={maintenance.avatar} alt={maintenance.title} />
+        </div>
+      </div>
+    )}
+    {maintenance.title && (
+      <div class="row mt-5 text-center">
+        <h1 class="maintenance__title">{maintenance.title}</h1>
+      </div>
+    )}
+    {maintenance.subtitle && (
+      <div class="row text-center">
+        <h3 class="maintenance__subtitle"><p>{maintenance.subtitle}</p></h3>
+      </div>
+    )}
+    {maintenance.socials === true && (
+      <div class="row justify-content-center maintenance__socials">
+        <span>Social networks:</span>
+        <ul class="list-unstyled d-flex mb-2 justify-content-center">
+          {base.socials.links.map((item: any) => (
+            <li class="me-3 text-center">
+              <a class="text-muted maintenance__socials-links" href={item.url} title={item.title} target="_blank" rel="noopener noreferrer">
+                <i class={item.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</main>

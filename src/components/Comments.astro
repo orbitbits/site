@@ -1,0 +1,31 @@
+---
+// Comments are only rendered in production builds.
+import { blog } from '../lib/data';
+
+const { enabled = true } = Astro.props;
+const comments = blog.post.comments;
+const giscus = comments.giscus;
+const disqus = comments.disqus;
+---
+
+{comments.enable && import.meta.env.PROD && enabled && (
+  <section class="container post__comments mt-5" id="comments">
+    <div class="card shadow-sm border-0 p-4 p-md-5 post__comments-card">
+      <h3 class="fw-bold mb-4 post__comments-title">{comments.title ?? 'Comments'}</h3>
+      {comments.provider === 'giscus' && giscus.repo && giscus.category_id && (
+        <div id="giscus" class="post__comments-giscus">
+          <script is:inline src="https://giscus.app/client.js" data-repo={giscus.repo} data-repo-id={giscus.repo_id} data-category={giscus.repo_category} data-category-id={giscus.category_id} data-mapping={giscus.mapping ?? 'pathname'} data-strict="0" data-reactions-enabled={giscus.reactions_enabled ?? 1} data-emit-metadata="0" data-input-position="bottom" data-theme={giscus.theme_light ?? 'light'} data-lang={giscus.lang ?? 'en'} crossorigin="anonymous" async></script>
+        </div>
+      )}
+      {comments.provider === 'disqus' && disqus.enable && disqus.shortname && (
+        <>
+          <div id="disqus_thread" class="post__comments-disqus" />
+          <noscript>
+            Please enable JavaScript to view the
+            <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+          </noscript>
+        </>
+      )}
+    </div>
+  </section>
+)}

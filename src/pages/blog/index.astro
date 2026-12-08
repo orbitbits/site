@@ -1,0 +1,130 @@
+---
+import CubeCluster from '../../components/CubeCluster.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Picture from '../../components/Picture.astro';
+import Preloader from '../../components/Preloader.astro';
+import Base from '../../layouts/Base.astro';
+import { base, blog } from '../../lib/data';
+import { postUrl, publishedPosts } from '../../lib/posts';
+import { bannerPath, parseDate, stripHtml, truncate } from '../../lib/text';
+
+const posts = await publishedPosts();
+const page = {
+  url: '/blog/',
+  key: 'blog',
+  title: 'Blog & News',
+  description: 'Technical articles, news about software and updates.',
+  scripts: ['blog.js', 'effects.js', 'mouse.js'],
+};
+---
+
+<Base page={page}>
+  <Preloader />
+  <Navbar menu="default" class="sticky-top" brand={base.brand.light} />
+
+  <div id="snake-bits"></div>
+
+  <main class="flex-shrink-0 flex-grow-1 main main--blog">
+    <div class="blog">
+      <div class="blog__bits-bg" aria-hidden="true">
+        <CubeCluster count={8} />
+      </div>
+
+      <header class="container-fluid blog__header">
+        <div class="container">
+          <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+              <p class="blog__eyebrow">OrbitBits Learn</p>
+              <h1 class="display-4 fw-bold blog__title">{page.title}</h1>
+              <p class="lead blog__lead">Technical articles, product notes, and practical updates for people building close to the system.</p>
+            </div>
+            <div class="col-lg-4">
+              <div class="blog__header-panel">
+                <span class="blog__header-panel-label">Published articles</span>
+                <strong class="blog__header-panel-value">{posts.length}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="container blog__content" aria-labelledby="blog-posts-title" data-reveal>
+        <div class="blog__toolbar">
+          <div>
+            <p class="blog__toolbar-kicker">Articles</p>
+            <h2 id="blog-posts-title" class="blog__toolbar-title">Latest from OrbitBits</h2>
+          </div>
+
+          <div class="blog__search" role="search">
+            <i class="bi bi-search blog__search-icon" aria-hidden="true"></i>
+            <input id="blog-page-search-input" class="blog__search-input" type="search" placeholder="Search by title, tag, or description" autocomplete="off" spellcheck="false" aria-label="Search blog articles" />
+            <button id="blog-page-search-clear" class="blog__search-clear" type="button" aria-label="Clear search" hidden>
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="blog__results-meta">
+          <span id="blog-results-count">
+            {posts.length === 1 ? '1 article' : `${posts.length} articles`}
+          </span>
+        </div>
+
+        <div id="blog-posts-grid" class="row g-4 mb-5 blog__grid">
+          {posts.map((post) => {
+            const date = parseDate(post.data.date);
+            const banner = bannerPath(post.data.banner);
+            const description = stripHtml(post.data.description ?? '');
+            return (
+              <section class="col-md-6 col-lg-4 blog-post-card" data-title={post.data.title.toLowerCase()} data-tags={post.data.tags.join(' ').toLowerCase()} data-description={description.toLowerCase()} data-reveal>
+                <article class="card h-100 border-0 blog__card">
+                  <div class="position-relative overflow-hidden blog__card-media">
+                    {banner ? (
+                      <div class="related-post-image">
+                        <Picture class="card-img-top blog__card-banner" path={banner} alt={post.data.title} />
+                      </div>
+                    ) : (
+                      <div class="blog__card-placeholder">
+                        <i class="bi bi-newspaper" aria-hidden="true" />
+                      </div>
+                    )}
+                    <div class="blog__card-date-badge">
+                      <span class="blog__card-day">{date.day}</span>
+                      <span class="blog__card-month">{date.monthShortUpper}</span>
+                    </div>
+                  </div>
+
+                  <div class="card-body p-4 blog__card-body">
+                    <div class="blog__card-tags">
+                      {post.data.tags.slice(0, 3).map((tag) => [<span class="badge blog__card-badge-tag">{tag}</span>, '\n'])}
+                    </div>
+                    <h3 class="h5 card-title fw-bold blog__card-title">
+                      <a href={postUrl(post)} class="stretched-link text-decoration-none">
+                        {post.data.title}
+                      </a>
+                    </h3>
+                    <p class="card-text blog__card-description">{truncate(description, 130)}</p>
+                  </div>
+
+                  <div class="card-footer border-0 bg-transparent px-4 pb-4 pt-0 blog__card-footer">
+                    <span>Read the full article</span>
+                    <i class="bi bi-arrow-right ms-2" aria-hidden="true" />
+                  </div>
+                </article>
+              </section>
+            );
+          })}
+
+          <div id="blog-no-results" class="col-12 blog__empty" hidden>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h3>No articles found</h3>
+            <p>{blog.search.not_found}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer brand={base.brand.light} />
+</Base>

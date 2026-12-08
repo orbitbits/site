@@ -7,113 +7,81 @@
 
 ## Introduction
 
-Source code of the site [orbitbits.github.io](https://orbitbits.github.io).
+Source code of the site [orbitbits.com](https://orbitbits.com), built with [Astro](https://astro.build) and TypeScript. Product documentation uses [Starlight](https://starlight.astro.build). The output is static.
 
 ## Requirements
 
-- Ruby >= 3.2.2
-- Bundler >= 2.4.22
-- Node.js >= 18.x
-- npm >= 9.x
-- Jekyll >= 4.4.1
+- Node.js >= 24
+- npm
 
 ## Usage
-
-**1. Clone and enter folder:**
 
 ```shell
 git clone https://github.com/orbitbits/site.git
 cd site
-```
-
-**2. Install dependencies:**
-
-```shell
 npm install
 ```
 
-**3. Start server:**
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Development server on `http://localhost:4000` |
+| `npm run stop` | Stop a running development server |
+| `npm run check` | Type check (`astro check`) |
+| `npm run build` | Production build into `dist/` (styles, Astro, minification) |
+| `npm run preview` | Serves the last build |
+| `npm run verify` | Checks internal links and anchors of `dist/` |
+| `npm run verify -- <dir>` | Also compares `dist/` with a previous build |
+| `npm run commit` / `npm run push` | Automatic commit and push |
 
-```shell
-npm run serve
-```
+The build downloads each product `LICENSE` from GitHub and fails if that is not possible.
 
-**4. Build for deploy:**
+## Layout
 
-```sh
-npm run build
-```
+| Path | Content |
+|------|---------|
+| `src/data/*.yml` | Texts, menus, products, versions and settings |
+| `src/pages/` | Institutional and product pages, feeds and search indexes |
+| `src/layouts/`, `src/components/` | Page structure |
+| `src/components/starlight/` | Documentation layout (Starlight overrides) |
+| `src/content/docs/<product>/documentation/<version>/` | Versioned documentation |
+| `src/content/posts/`, `legal/`, `licenses/` | Blog, legal and license pages |
+| `src/styles/` | Dart Sass, compiled to `/assets/css/styles.css` |
+| `src/scripts/` | Browser scripts that receive build-time values (`__NAME__`) |
+| `src/installers/<product>/` | Installers published at `/<product>/` |
+| `src/integrations.mjs` | Redirect pages, `sitemap.xml` and installers |
+| `public/` | Files published unchanged |
 
-**5. Commit automatic:**
+The ARGVUS website is a separate project ([argvus.orbitbits.com](https://argvus.orbitbits.com)).
 
-```sh
-npm run commit
-```
+## Content
 
-**6. Deploy automatic:**
+**Blog post:** add `src/content/posts/YYYY-MM-DD-slug.md`, copying the front matter of an existing post. It is published at `/blog/slug/`.
 
-```sh
-npm run push
-```
+**Documentation version:** copy the folder of the latest version to
+`src/content/docs/<product>/documentation/<new-version>/` and set `version` in
+every file. The highest version becomes the current one, unless
+`src/data/products.yml` pins `doc_versions.<product>.current`. The
+`/<product>/documentation/` URLs redirect to it. Published versions are
+historical records: do not rewrite them.
 
-> For more commands, access the `help` command:
->
-> ```sh
-> npm run help
-> ```
+**Pages of a version:** `part` sets the order and `section` the sidebar group.
+
+**Content variables:** `{{ site_title }}`, `{{ email }}` and
+`{% include version name="tildr" %}` are expanded in Markdown files
+(see `src/lib/markdown.mjs`; an unknown variable fails the build).
+
+## Deploy
+
+A push to `main` runs `.github/workflows/deploy.yml`, which builds the site and
+pushes `dist/` to `orbitbits/orbitbits.github.io` using the `DEPLOY_SSH_KEY`
+secret.
 
 ---
 
 ## AI-assisted development
 
 This project includes specialized AI agents for frontend, backend, documentation, and code review.
-See [DEVELOPMENT.md](./DEVELOPMENT.md) for the full guide on how to use them with opencode.
-
----
-
-## Configuration
-
-The configuration for your project will be in the `_data` directory, where you have to edit the values.
-
-The `_config.yml` file also has some settings you may want to adjust.
-
-## Developer configuration
-
-1 - DO NOT use `Solargraph`, use `Ruby-Lsp` with `RuboCop`
-
-2 - Manager gems in workflow:
-
-**Gems:**
-
-```sh
-gem uninstall solargraph solargraph-rails
-# gem install rubocop-performance (optional user)
-```
-
-3 - Configure environment variables for the graphical environment (systemd) to recognize, so you don't need to start the project using `code /project/path`.
-
-```sh
-cat > ~/.config/environment.d/ruby.conf << EOF
-GEM_HOME=$(ruby -e 'puts Gem.user_dir')
-GEM_PATH=$(ruby -e 'puts Gem.user_dir')
-PATH=$(ruby -e 'puts Gem.user_dir')/bin:/usr/local/bin:/usr/bin:/usr/local/sbin
-EOF
-```
-
-4 - Import and verify
-
-```sh
-systemctl --user import-environment GEM_HOME GEM_PATH PATH
-systemctl --user show-environment | grep GEM
-```
-
-5 - Log out from the graphical environment
-
-### Generate documentation gems
-
-```sh
-yard gems
-```
+See [DEVELOPMENT-IA.md](./DEVELOPMENT-IA.md) for the full guide on how to use them with opencode.
 
 ---
 

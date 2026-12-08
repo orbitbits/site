@@ -1,0 +1,69 @@
+---
+import { base, footer, maintenance, siteTitle } from '../lib/data';
+import { relativeUrl } from '../lib/page';
+
+const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
+const { class: className = '', brand = brandLight } = Astro.props;
+const full = maintenance.enable === false;
+const year = new Date().getFullYear();
+---
+
+<footer class={`py-5 mt-auto footer ${className}`}>
+  <div class="container">
+    <div class="row">
+      <div class={full ? 'col-12 col-md-5 mb-3' : 'col-10'}>
+        <a href="/" class="d-inline-flex align-items-center mb-2 text-dark text-decoration-none brand">
+          <img class="footer__brand-image" src={brand} data-light={brandLight} data-fallback-light="/assets/images/orbitbits-transparent-light.svg" alt={siteTitle} width="50" loading="lazy" />
+          <span class="footer-brand__text brand__text">{siteTitle.replace('O', '')}</span>
+        </a>
+
+        <p class="description">{base.description}</p>
+        <p class="mb-1 contact--message">{footer.contact?.message}</p>
+
+        <ul class="list-unstyled d-flex mb-2">
+          {base.socials.links.map((item: any) => (
+            <li class="me-3">
+              <a class="footer-socials" href={item.url} title={item.title} target="_blank" rel="noopener noreferrer">
+                <i class={item.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="mb-0">
+          E-mail:
+          <a href={`mailto:${base.email}`}>
+            {base.email}
+          </a>
+        </p>
+      </div>
+
+      {full && footer.columns.map((column: any) => (
+        <div class={`col-12 col-md-${column.width ?? 2} mb-3 footer__col ${column.class ?? ''}`}>
+          <h5 class="footer__col-heading">{column.heading}</h5>
+          <ul class="nav flex-column">
+            {column.links.filter((link: any) => link.enable !== false).map((link: any) => (
+              <li class="nav-item mb-2">
+                <a
+                  href={link.external ? link.href : relativeUrl(link.href)}
+                  class="nav-link p-0 d-inline-block"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="d-flex justify-content-center pt-4 mt-4 border-top">
+      <p class="text-center mb-0">
+        © {year} {siteTitle}. Created by
+        <a class="links" href={base.author.url} target="_blank" rel="noopener noreferrer">{base.author.name}</a>.
+      </p>
+    </div>
+  </div>
+</footer>

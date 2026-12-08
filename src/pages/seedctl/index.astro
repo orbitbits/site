@@ -1,0 +1,474 @@
+---
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Picture from '../../components/Picture.astro';
+import Preloader from '../../components/Preloader.astro';
+import ProductStars from '../../components/ProductStars.astro';
+import AppleLogo from '../../components/logos/AppleLogo.astro';
+import LinuxLogo from '../../components/logos/LinuxLogo.astro';
+import MicrosoftLogo from '../../components/logos/MicrosoftLogo.astro';
+import Base from '../../layouts/Base.astro';
+import { base, catalog, productVersion, seedctl } from '../../lib/data';
+import { relativeUrl } from '../../lib/page';
+
+const product = catalog.find((item) => item.key === 'seedctl')!;
+const page = {
+  url: '/seedctl/',
+  key: 'seedctl',
+  category: 'products',
+  title: product.title,
+  description: product.description,
+  scripts: ['seedctl.js', 'effects.js'],
+};
+---
+
+<Base page={page}>
+<Preloader />
+
+<Navbar menu="seedctl" class="sticky-top" brand={base.brand.light} />
+
+<main class="main">
+  <div class="backdrop" aria-hidden="true">
+    <span class="seed" data-parallax="0.06"></span>
+    <span class="seed seed--ghost" data-parallax="0.03"></span>
+  </div>
+  <section class="hero" data-reveal>
+    <div class="container-xxl">
+      <div class="hero-stage">
+        <div class="hero-abstract hero-abstract--a" data-parallax="0.22"></div>
+        <div class="hero-abstract hero-abstract--b" data-parallax="0.1"></div>
+        <div class="hero-bg" data-parallax="0.12"></div>
+        <div class="hero-overlay"></div>
+        <img class="hero-logo-mark" src={product.logo} alt="SeedCTL brand mark" data-parallax="0.26" loading="lazy">
+        <div class="hero-content">
+          <div class="product-meta-row">
+            <p class="eyebrow">
+              Latest version: <strong>{productVersion("seedctl")}</strong>
+            </p>
+            <ProductStars product="seedctl" />
+          </div>
+          <h1>{seedctl.hero.title}</h1>
+          <p class="hero-copy">{seedctl.hero.copy}</p>
+          <div class="hero-cta">
+            {seedctl.hero.ctas.map((cta) => (<>
+            <a class={`${cta.class}${cta.external ? ' external-link is-external' : ''}`} href={cta.external ? cta.href : relativeUrl(cta.href)} target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener noreferrer' : undefined}>{cta.text}</a>
+            </>))}
+          </div>
+          <ul class="hero-badges">
+            {seedctl.hero.badges.map((badge) => (<>
+            <li>{badge}</li>
+            </>))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id={seedctl.cli.id} class="d-none d-lg-block section cli-section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.cli.eyebrow}</p>
+        <h2>{seedctl.cli.title}</h2>
+      </div>
+      <div class="cli-showcase">
+        <div class="container-fluid px-0">
+          <div
+            id="seedctlCliCarousel"
+            class="carousel slide cli-carousel"
+            data-bs-ride="false"
+            data-bs-interval="false"
+            data-bs-touch="false"
+          >
+            <div class="carousel-indicators">
+              {seedctl.cli.carousel.map((item, index) => (
+<button type="button" data-bs-target="#seedctlCliCarousel" data-bs-slide-to={index} class={item.active === true ? 'active' : 'inactive'} aria-current={item.active === true ? 'true' : 'false'} aria-label={item.aria_label}></button>
+))}
+            </div>
+
+            <div class="carousel-inner">
+              {seedctl.cli.carousel.map((item) => (<>
+                {item.video ? (<>
+                  <div class={`carousel-item ${item.active === true ? ' active ' : ''}`}>
+                    <section class="video-section">
+                      <article class="video-card">
+                        <p class="eyebrow">{item.eyebrow}</p>
+                        <video-player
+                          data-video={item.video}
+                          data-thumb={relativeUrl(item.thumb)}
+                          data-label={item.aria_label}
+                          data-button={item.play_button}>
+                        </video-player>
+                      </article>
+                    </section>
+                  </div>
+                </>) : (<>
+                  <div class={`carousel-item ${item.active === true ? ' active ' : ''}`}>
+                    <article class="terminal-card">
+                      <p class="eyebrow">{item.eyebrow}</p>
+                      <div class="terminal-content">
+                        <div class="terminal-bar">
+                          <span class="dot red"></span>
+                          <span class="dot yellow"></span>
+                          <span class="dot green"></span>
+                          <span class="terminal-title">
+                            seedctl — interactive session
+                          </span>
+                        </div>
+                        <Picture path={item.thumb} alt={item.alt} />
+                      </div>
+                    </article>
+                  </div>
+                </>)}
+              </>))}
+            </div>
+            <!-- carousel-inner -->
+
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#seedctlCliCarousel"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#seedctlCliCarousel"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id={seedctl.features.id} class="section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.features.eyebrow}</p>
+        <h2>{seedctl.features.title}</h2>
+      </div>
+      <div class="features-grid">
+        {seedctl.features.items.map((feature) => (<>
+        <article class="feature-card">
+          <h3>{feature.title}</h3>
+          <p>{feature.text}</p>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+  <section class="section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.how_it_works.eyebrow}</p>
+        <h2>{seedctl.how_it_works.title}</h2>
+      </div>
+      <div class="how-grid">
+        {seedctl.how_it_works.items.map((item) => (<>
+        <article class="how-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {item.icon === 'entropy' && (<><path d="M12 3v18"></path>
+              <path d="M7 8h10"></path>
+              <path d="M7 16h10"></path>
+              <path d="M5 12h14"></path></>)}
+{item.icon === 'mnemonic' && (<><path d="M6 17V7"></path>
+              <path d="M10 17V7"></path>
+              <path d="M14 17V7"></path>
+              <path d="M18 17V7"></path></>)}
+{item.icon === 'derivation' && (<><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path>
+              <path d="M12 12l8-4.5"></path>
+              <path d="M12 12L4 7.5"></path></>)}
+{item.icon === 'check' && (<><path d="M5 13l4 4L19 7"></path></>)}
+            </svg>
+          </span>
+          <p class="step">{item.step}</p>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.entropy_modes.eyebrow}</p>
+        <h2>{seedctl.entropy_modes.title}</h2>
+      </div>
+      <div class="mode-grid">
+        {seedctl.entropy_modes.items.map((mode) => (<>
+        <article class="mode-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {mode.icon === 'triangle' ? (<><path d="M12 4l8 15H4z"></path></>) : (<><circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path></>)}
+            </svg>
+          </span>
+          <h3>{mode.title}</h3>
+          <ul>
+            {mode.points.map((point) => (<>
+            <li>{point}</li>
+            </>))}
+          </ul>
+          <p class="mode-tag">{mode.tag}</p>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.threat_model.eyebrow}</p>
+        <h2>{seedctl.threat_model.title}</h2>
+      </div>
+      <div class="threat-grid">
+        {seedctl.threat_model.cards.map((card) => (<>
+        <article class="threat-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {card.icon === 'shield' ? (<><path
+                d="M12 3l7 3v6c0 5.2-3.2 9.6-7 11-3.8-1.4-7-5.8-7-11V6z"
+              ></path></>) : (<><path d="M12 4l9 16H3z"></path>
+              <path d="M12 9v5"></path>
+              <circle cx="12" cy="17" r="1"></circle></>)}
+            </svg>
+          </span>
+          <h3>{card.title}</h3>
+          <ul>
+            {card.points.map((point) => (<>
+            <li>{point}</li>
+            </>))}
+          </ul>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+
+  <section id={seedctl.security_intro.id} class="section security-wrap" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head reveal security-intro">
+        <p class="eyebrow">{seedctl.security_intro.eyebrow}</p>
+        <h2>{seedctl.security_intro.title}</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section security" data-reveal>
+    <div class="container-xxl">
+      <div class="security-grid">
+        {seedctl.security_panels.map((panel) => (<>
+        <article class="security-panel">
+          <div class="security-panel-content">
+            <p class="eyebrow">{panel.eyebrow}</p>
+            <h2>{panel.title}</h2>
+            <ul>
+              {panel.points.map((point) => (<>
+              <li>{point}</li>
+              </>))}
+            </ul>
+            {panel.cta && <a class={`${panel.cta.class}${panel.cta.external ? ' external-link is-external' : ''} btn-standard`} href={panel.cta.external ? panel.cta.href : relativeUrl(panel.cta.href)} target={panel.cta.external ? '_blank' : undefined} rel={panel.cta.external ? 'noopener noreferrer' : undefined}>{panel.cta.text}</a>}
+          </div>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+
+  <section id={seedctl.coins.id} class="section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.coins.eyebrow}</p>
+        <h2>{seedctl.coins.title}</h2>
+      </div>
+      <div class="coins-grid">
+        {seedctl.coins.items.map((coin) => (<>
+        <article class="coin-card">
+          <Picture path={`/assets/images/products/seedctl/${coin.logo}`} alt={coin.alt} />
+          <h3>{coin.name}</h3>
+          <p>{coin.text}</p>
+        </article>
+        </>))}
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section install-section" data-reveal>
+    <div class="container-xxl">
+      <div class="section__head">
+        <p class="eyebrow">{seedctl.install.eyebrow}</p>
+        <h2>{seedctl.install.title}</h2>
+        <p class="install-copy">{seedctl.install.copy}</p>
+      </div>
+      <div class="install-grid">
+        <article class="install-card">
+          <div class="install-card-header">
+            <LinuxLogo />
+            <h3>Linux</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="linux-install-tab" data-bs-toggle="tab" data-bs-target="#linux-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="linux-uninstall-tab" data-bs-toggle="tab" data-bs-target="#linux-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="linux-install" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/linux.sh)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="linux-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/linux.sh) --uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="install-card">
+          <div class="install-card-header">
+            <MicrosoftLogo />
+            <h3>Windows</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="windows-install-tab" data-bs-toggle="tab" data-bs-target="#windows-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="windows-uninstall-tab" data-bs-toggle="tab" data-bs-target="#windows-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="windows-install" role="tabpanel">
+              <div class="command-wrapper">
+                
+                <code class="command-block">iex (irm https://orbitbits.com/seedctl/windows.ps1)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="windows-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">& ([scriptblock]::Create((irm 'https://orbitbits.com/seedctl/windows.ps1'))) -Uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="install-card">
+          <div class="install-card-header">
+            <AppleLogo />
+            <h3>macOS</h3>
+          </div>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="macos-install-tab" data-bs-toggle="tab" data-bs-target="#macos-install" type="button" role="tab">Install</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="macos-uninstall-tab" data-bs-toggle="tab" data-bs-target="#macos-uninstall" type="button" role="tab">Uninstall</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="macos-install" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/macos.sh)</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="macos-uninstall" role="tabpanel">
+              <div class="command-wrapper">
+                <code class="command-block">bash &lt;(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall</code>
+                <button class="copy-btn" aria-label="Copy command">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="release-archive">
+        <div class="release-archive-content">
+          <p class="eyebrow">{seedctl.release_archive.eyebrow}</p>
+          <h3>{seedctl.release_archive.title}</h3>
+          <p>{seedctl.release_archive.copy}</p>
+        </div>
+        <a class="btn btn-outline" href={seedctl.release_archive.link_href} target="_blank" rel="noopener noreferrer">
+          {seedctl.release_archive.link_text}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer  -->
+  <section class="footer-seedctl">
+    <div class="container-xxl">
+      <div class="row g-4">
+        <div class="col-12 col-lg-5 footer__brand">
+          <img class="footer__brand-img" src={product.logo} alt="SeedCTL brand mark">
+          <h2>{seedctl.footer.brand_title}</h2>
+          <p>{seedctl.footer.description}</p>
+        </div>
+
+        <div class="col-12 col-lg-7 footer__notice">
+          <h3>{seedctl.footer.notice_title}</h3>
+          <ul>
+            {seedctl.footer.notices.map((item) => (<>
+            <li>{item}</li>
+            </>))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<Footer brand={base.brand.light} />
+</Base>

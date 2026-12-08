@@ -1,0 +1,8 @@
+---
+// Spinner from https://github.com/tobiasahlin/SpinKit
+const { class: className = '' } = Astro.props;
+---
+
+<div id="preloader" class={`preloader ${className}`}>
+  <div class="preloader__spinner"></div>
+</div>

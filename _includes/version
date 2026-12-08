@@ -1,1 +1,0 @@
-{%- for item in site.data.products.versions -%}{%- if item.name == include.name -%}{{ item.version }}{%- endif -%}{%- endfor -%}

@@ -1,0 +1,676 @@
+---
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Preloader from '../../components/Preloader.astro';
+import ProductStars from '../../components/ProductStars.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+import AppleLogo from '../../components/logos/AppleLogo.astro';
+import ArchLinuxLogo from '../../components/logos/ArchLinuxLogo.astro';
+import DebLogo from '../../components/logos/DebLogo.astro';
+import LinuxLogo from '../../components/logos/LinuxLogo.astro';
+import RpmLogo from '../../components/logos/RpmLogo.astro';
+import Base from '../../layouts/Base.astro';
+import { base, catalog, productVersion } from '../../lib/data';
+
+const product = catalog.find((item) => item.key === 'tildr')!;
+const page = {
+  url: '/tildr/',
+  key: 'tildr',
+  category: 'products',
+  title: product.title,
+  description: product.description,
+  scripts: ['tildr.js', 'effects.js'],
+};
+---
+
+<Base page={page}>
+<Preloader />
+
+<ProgressBar />
+
+<Navbar menu="tildr" class="sticky-top" brand={base.brand.light} />
+
+<main class="main tildr-page">
+  <section id="top" class="tildr-hero position-relative overflow-hidden">
+    <div class="tildr-hero__bg" id="heroBg"></div>
+    <div class="tildr-hero__grid" id="heroGrid"></div>
+    <div class="tildr-hero__glow tildr-hero__glow--one"></div>
+    <div class="tildr-hero__glow tildr-hero__glow--two"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="tildr-hero__content" data-reveal>
+            <div class="product-meta-row">
+              <div class="tildr-eyebrow">
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
+                <span>Latest version:</span> {productVersion("tildr")}
+              </div>
+              <ProductStars product="tildr" />
+            </div>
+
+            <div class="tildr-hero__brand">
+              <img class="tildr-hero__mark" src={product.logo} alt="Tildr logo">
+              <span class="tildr-hero__brand-name">Tildr</span>
+            </div>
+
+            <h1 class="tildr-display">
+              Declare your <code class="tildr-code">$HOME</code>.
+              Keep it reproducible.
+            </h1>
+
+            <p class="tildr-lead">
+              Tildr is a Rust CLI that moves real files into a repository inside your home directory, then projects
+              them back into place with symlinks. The result is a controlled, inspectable, Git-friendly home state.
+            </p>
+
+            <div class="tildr-hero__chips">
+              <span class="tildr-chip"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Symlink-based</span>
+              <span class="tildr-chip"><i class="bi bi-house-lock" aria-hidden="true"></i> Repo stays in <code>$HOME</code></span>
+              <span class="tildr-chip"><i class="bi bi-file-earmark-minus" aria-hidden="true"></i> Supports <code>.tildrignore</code></span>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#install" class="btn tildr-btn tildr-btn--primary">
+                <i class="bi bi-download" aria-hidden="true"></i>
+                <span>Install Tildr</span>
+              </a>
+              <a href="/tildr/documentation/" class="btn tildr-btn tildr-btn--secondary">
+                <i class="bi bi-book" aria-hidden="true"></i>
+                <span>Read Documentation</span>
+              </a>
+              <a href="https://github.com/orbitbits/tildr" class="btn tildr-btn tildr-btn--ghost" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-github" aria-hidden="true"></i>
+                <span>Source Code</span>
+              </a>
+            </div>
+
+            <div class="row row-cols-2 row-cols-md-4 g-3 tildr-hero__metrics">
+              <div class="col">
+                <div class="tildr-metric">
+                  <span class="tildr-metric__value">Git</span>
+                  <span class="tildr-metric__label">Repository-backed</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="tildr-metric">
+                  <span class="tildr-metric__value">Rust</span>
+                  <span class="tildr-metric__label">Native CLI</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="tildr-metric">
+                  <span class="tildr-metric__value">JSON</span>
+                  <span class="tildr-metric__label">Status output</span>
+                </div>
+              </div>
+              <div class="col">
+                <div class="tildr-metric">
+                  <span class="tildr-metric__value">Doctor</span>
+                  <span class="tildr-metric__label">Health checks</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="tildr-hero__visual" data-reveal>
+            <div class="tildr-terminal">
+              <div class="tildr-terminal__toolbar">
+                <div class="tildr-terminal__lights" aria-hidden="true">
+                  <span class="tildr-terminal__light tildr-terminal__light--danger"></span>
+                  <span class="tildr-terminal__light tildr-terminal__light--warning"></span>
+                  <span class="tildr-terminal__light tildr-terminal__light--success"></span>
+                </div>
+                <span class="tildr-terminal__title">Terminal / tildr</span>
+              </div>
+
+              <div class="tildr-terminal__body">
+                <div class="tildr-terminal__screen" id="tildrTerminalScreen" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <article class="tildr-mini-card">
+                  <div class="tildr-mini-card__icon">
+                    <i class="bi bi-folder-symlink" aria-hidden="true"></i>
+                  </div>
+                  <h2>Repository Model</h2>
+                  <p>Real files live in the repository. Your home directory gets the symlinked applied state.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="tildr-mini-card">
+                  <div class="tildr-mini-card__icon">
+                    <i class="bi bi-device-ssd" aria-hidden="true"></i>
+                  </div>
+                  <h2>Same Filesystem</h2>
+                  <p>Tildr is designed to keep the repository inside your home directory on the same filesystem.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tildr-ribbon">
+    <div class="container">
+      <div class="row g-3 justify-content-center">
+        <div class="col-sm-6 col-lg-3">
+          <div class="tildr-ribbon__item">
+            <i class="bi bi-folder-check" aria-hidden="true"></i>
+            <div>
+              <strong>In-repo source of truth</strong>
+              <span>Manage files from a single canonical repository.</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="tildr-ribbon__item">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            <div>
+              <strong>Status visibility</strong>
+              <span>Inspect linked, broken, missing, or conflicting entries.</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="tildr-ribbon__item">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <div>
+              <strong>Safe workflows</strong>
+              <span>Use <code>--dry-run</code>, <code>unlink</code>, <code>restore</code>, and <code>del</code> intentionally.</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="tildr-ribbon__item">
+            <i class="bi bi-git" aria-hidden="true"></i>
+            <div>
+              <strong>Git-native</strong>
+              <span>Auto-commit changes and push the repository with <code>tildr sync</code>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="tildr-section" data-reveal>
+    <div class="container">
+      <div class="text-center">
+        <div class="tildr-section__tag">How It Works</div>
+        <h2 class="tildr-section__title">A practical repository for your home state.</h2>
+        <p class="tildr-section__desc">
+          Tildr does not invent a hidden state layer. It works directly on your home directory, the repository, and the symlinks between them.
+        </p>
+      </div>
+
+      <div class="row gy-4 gx-lg-5 align-items-start">
+        <div class="col-lg-6">
+          <div class="tildr-steps">
+            <article class="tildr-step" data-reveal>
+              <div class="tildr-step__index">01</div>
+              <div>
+                <h3><i class="bi bi-folder-plus" aria-hidden="true"></i> Initialize the repository</h3>
+                <p>Create a repository inside <code>$HOME</code>. Tildr can also initialize a Git repository for version tracking.</p>
+              </div>
+            </article>
+
+            <article class="tildr-step" data-reveal>
+              <div class="tildr-step__index">02</div>
+              <div>
+                <h3><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i> Add files from <code>$HOME</code></h3>
+                <p><code>tildr add</code> moves files into the repository and replaces the originals with symlinks at the same paths.</p>
+              </div>
+            </article>
+
+            <article class="tildr-step" data-reveal>
+              <div class="tildr-step__index">03</div>
+              <div>
+                <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> Re-apply the declared state</h3>
+                <p><code>tildr apply</code> recreates missing links and repairs broken ones so your home directory converges back to the repository state.</p>
+              </div>
+            </article>
+
+            <article class="tildr-step" data-reveal>
+              <div class="tildr-step__index">04</div>
+              <div>
+                <h3><i class="bi bi-search" aria-hidden="true"></i> Inspect, restore, or remove</h3>
+                <p>Use <code>status</code>, <code>doctor</code>, <code>unlink</code>, <code>restore</code>, and <code>del</code> to inspect drift and control each lifecycle step.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-4">
+            <div class="col-12" data-reveal>
+              <article class="tildr-panel">
+                <div class="tildr-panel__header">
+                  <i class="bi bi-filetype-toml" aria-hidden="true"></i>
+                  <span><code>~/.config/tildr/config.toml</code></span>
+                </div>
+                <div class="tildr-panel__body">
+                  <pre class="code-block" data-code="tildr-example"></pre>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-reveal>
+              <article class="tildr-panel tildr-panel--compact">
+                <div class="tildr-panel__header">
+                  <i class="bi bi-file-earmark-minus" aria-hidden="true"></i>
+                  <span>Ignore support</span>
+                </div>
+                <div class="tildr-panel__body">
+                  <p>Use a repository-level <code>.tildrignore</code> file to exclude artifacts, caches, and anything that should not be scanned as managed content.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6" data-reveal>
+              <article class="tildr-panel tildr-panel--compact">
+                <div class="tildr-panel__header">
+                  <i class="bi bi-terminal" aria-hidden="true"></i>
+                  <span>Daily shortcut</span>
+                </div>
+                <div class="tildr-panel__body">
+                  <p>Create <code>alias tildr-repo='cd "$(tildr repo)"'</code> on Linux to jump directly into the repository whenever you need to edit or review managed files.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12" data-reveal>
+              <article class="tildr-note">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <div>
+                  <strong>Operational boundary</strong>
+                  <p>Tildr works on the same home filesystem model. Keep the repository under <code>$HOME</code>; it is not a workflow for copying managed files from your home directory to another disk.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="tildr-section tildr-section--muted" data-reveal>
+    <div class="container">
+      <div class="text-center">
+        <div class="tildr-section__tag">CLI Capabilities</div>
+        <h2 class="tildr-section__title">Focused operations, explicit outcomes.</h2>
+        <p class="tildr-section__desc">
+          Tildr keeps the command model small and sharp, so repository state and filesystem state stay understandable.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-plus-square" aria-hidden="true"></i></div>
+            <h3>Add and link</h3>
+            <p><code>tildr add</code> moves files into the repository, creates the symlink back into <code>$HOME</code>, and can auto-commit the result.</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
+            <h3>Apply and repair</h3>
+            <p><code>tildr apply</code> restores the repository-backed shape of your home directory and can replace conflicting files with <code>--force</code>.</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-activity" aria-hidden="true"></i></div>
+            <h3>Status and diagnostics</h3>
+            <p>Use <code>status</code> for detailed link states and <code>doctor</code> for repository, permission, Git, and symlink health checks.</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-scissors" aria-hidden="true"></i></div>
+            <h3>Unlink without deleting</h3>
+            <p><code>tildr unlink</code> removes only the symlinks from <code>$HOME</code>. Repository data stays intact and can be re-applied later.</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></div>
+            <h3>Restore ownership</h3>
+            <p><code>tildr restore</code> moves the real file back from the repository into <code>$HOME</code> and removes the symlink.</p>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+          <article class="tildr-feature">
+            <div class="tildr-feature__icon"><i class="bi bi-git" aria-hidden="true"></i></div>
+            <h3>Git-integrated sync</h3>
+            <p><code>tildr sync</code> pushes the current repository branch to its remote, complementing the local auto-commit flow.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="tildr-section" data-reveal>
+    <div class="container">
+      <div class="text-center">
+        <div class="tildr-section__tag">Install</div>
+        <h2 class="tildr-section__title">Get the CLI, then start with six real commands.</h2>
+        <p class="tildr-section__desc">
+          Install from the official script or remove it cleanly later. The workflow below reflects the actual command set of Tildr.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+          <div class="tildr-install">
+            <ul class="nav nav-tabs" id="osInstallTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="linux-tab" data-bs-toggle="tab" data-bs-target="#linux-panel" type="button" role="tab" aria-controls="linux-panel" aria-selected="true">
+                  <LinuxLogo /> <span>Linux</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="macos-tab" data-bs-toggle="tab" data-bs-target="#macos-panel" type="button" role="tab" aria-controls="macos-panel" aria-selected="false">
+                  <AppleLogo /> <span>macOS</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="arch-tab" data-bs-toggle="tab" data-bs-target="#arch-panel" type="button" role="tab" aria-controls="arch-panel" aria-selected="false">
+                  <ArchLinuxLogo /> <span>Arch</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="deb-tab" data-bs-toggle="tab" data-bs-target="#deb-panel" type="button" role="tab" aria-controls="deb-panel" aria-selected="false">
+                  <DebLogo /> <span>DEB</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="rpm-tab" data-bs-toggle="tab" data-bs-target="#rpm-panel" type="button" role="tab" aria-controls="rpm-panel" aria-selected="false">
+                  <RpmLogo /> <span>RPM</span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="osInstallTabsContent">
+
+              <!-- Linux panel -->
+              <div class="tab-pane fade show active" id="linux-panel" role="tabpanel" aria-labelledby="linux-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="linux-install" type="button">Install</button>
+                  <button class="os-tab" data-os="linux-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code>curl -fsSL https://orbitbits.com/tildr/linux.sh | sh</code></pre>
+                </div>
+              </div>
+
+              <!-- macOS panel -->
+              <div class="tab-pane fade" id="macos-panel" role="tabpanel" aria-labelledby="macos-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="macos-install" type="button">Install</button>
+                  <button class="os-tab" data-os="macos-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code>curl -fsSL https://orbitbits.com/tildr/macos.sh | sh</code></pre>
+                </div>
+              </div>
+
+              <!-- Arch panel -->
+              <div class="tab-pane fade" id="arch-panel" role="tabpanel" aria-labelledby="arch-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="arch-install" type="button">Install</button>
+                  <button class="os-tab" data-os="arch-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code>yay -S tildr-bin</code></pre>
+                </div>
+              </div>
+
+              <!-- DEB panel -->
+              <div class="tab-pane fade" id="deb-panel" role="tabpanel" aria-labelledby="deb-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="deb-install" type="button">Install</button>
+                  <button class="os-tab" data-os="deb-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code># Import GPG key
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg \
+  | sudo gpg --dearmor -o /usr/share/keyrings/orbitbits.gpg
+
+# Add repository
+echo "deb [signed-by=/usr/share/keyrings/orbitbits.gpg] https://packages.orbitbits.com/deb stable main" \
+  | sudo tee /etc/apt/sources.list.d/orbitbits.list
+
+# Install
+sudo apt update && sudo apt install tildr</code></pre>
+                </div>
+              </div>
+
+              <!-- RPM panel -->
+              <div class="tab-pane fade" id="rpm-panel" role="tabpanel" aria-labelledby="rpm-tab">
+                <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
+                  <button class="os-tab active" data-os="rpm-install" type="button">Install</button>
+                  <button class="os-tab" data-os="rpm-uninstall" type="button">Uninstall</button>
+                  <button class="copy-btn ms-auto" type="button">
+                    <i class="bi bi-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div class="tildr-install__command">
+                  <pre class="install-code"><code># Import GPG key
+sudo rpm --import https://packages.orbitbits.com/keys/orbitbits.gpg
+
+# Add repository
+sudo dnf config-manager addrepo \
+  --from-repofile=https://packages.orbitbits.com/rpm/orbitbits.repo
+
+# Install
+sudo dnf install tildr</code></pre>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="tildr-command-list">
+            <article class="tildr-command-list__item reveal">
+              <code>tildr init</code>
+              <p>Initialize the repository and config file under your home directory.</p>
+            </article>
+            <article class="tildr-command-list__item reveal">
+              <code>tildr add ~/.config/nvim</code>
+              <p>Move real files into the repository and create symlinks in place.</p>
+            </article>
+            <article class="tildr-command-list__item reveal">
+              <code>tildr status --counter</code>
+              <p>Summarize linked, missing, broken, and conflicting entries.</p>
+            </article>
+            <article class="tildr-command-list__item reveal">
+              <code>tildr apply --dry-run</code>
+              <p>Preview convergence before touching the live home directory.</p>
+            </article>
+            <article class="tildr-command-list__item reveal">
+              <code>tildr apply</code>
+              <p>Create or repair symlinks from the repository into <code>$HOME</code>.</p>
+            </article>
+            <article class="tildr-command-list__item reveal">
+              <code>tildr sync</code>
+              <p>Push the current repository branch to its configured Git remote.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-12">
+              <article class="tildr-side-card">
+                <div class="tildr-side-card__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Safer change control</h3>
+                  <p>Dry-run support is available on the destructive or state-changing commands that matter, including <code>add</code>, <code>apply</code>, <code>unlink</code>, <code>restore</code>, <code>del</code>, and <code>sync</code>.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12">
+              <article class="tildr-side-card">
+                <div class="tildr-side-card__icon"><i class="bi bi-binoculars" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Interactive targeting</h3>
+                  <p>Commands like <code>cat</code>, <code>edit</code>, <code>unlink</code>, <code>restore</code>, and <code>del</code> can open a picker when you omit the target.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12">
+              <article class="tildr-side-card">
+                <div class="tildr-side-card__icon"><i class="bi bi-journal-code" aria-hidden="true"></i></div>
+                <div>
+                  <h3>Structured output when needed</h3>
+                  <p><code>tildr status --json</code> gives you machine-friendly status output for scripts, wrappers, or higher-level automation.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation" class="tildr-section tildr-section--muted" data-reveal>
+    <div class="container">
+      <div class="text-center">
+        <div class="tildr-section__tag">Documentation</div>
+        <h2 class="tildr-section__title">Keep the operational model close at hand.</h2>
+        <p class="tildr-section__desc">
+          Tildr is easiest to trust when the repository model, path rules, and command semantics stay visible.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="/tildr/documentation/" class="tildr-doc-card">
+            <div class="tildr-doc-card__icon"><i class="bi bi-book-half" aria-hidden="true"></i></div>
+            <h3>Technical documentation</h3>
+            <p>Read the full command reference, repository model, path rules, and operational constraints.</p>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="https://github.com/orbitbits/tildr/releases" class="tildr-doc-card" target="_blank" rel="noopener noreferrer">
+            <div class="tildr-doc-card__icon"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></div>
+            <h3>Releases</h3>
+            <p>Browse published binaries, version history, and release notes on GitHub.</p>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-xl-4 reveal">
+          <a href="https://github.com/orbitbits/tildr/blob/main/CHANGELOG.md" class="tildr-doc-card" target="_blank" rel="noopener noreferrer">
+            <div class="tildr-doc-card__icon"><i class="bi bi-list-check" aria-hidden="true"></i></div>
+            <h3>Changelog</h3>
+            <p>Track behavior changes, improvements, and command-level evolution over time.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="tildr-section" data-reveal>
+    <div class="container">
+      <div class="tildr-cta">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="tildr-section__tag text-start">Why Tildr</div>
+            <h2 class="tildr-section__title text-start mb-3">Your home directory should be operationally boring.</h2>
+            <p class="tildr-section__desc text-start mb-0">
+              When the repository is predictable, the links are inspectable, and recovery commands are explicit, your setup becomes something you can rebuild instead of something you have to remember.
+            </p>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="tildr-cta__stack">
+              <article class="tildr-alert-card">
+                <i class="bi bi-x-octagon" aria-hidden="true"></i>
+                <div>
+                  <strong>Manual drift</strong>
+                  <p>Configs silently diverge across machines until nobody knows which version is the real one.</p>
+                </div>
+              </article>
+
+              <article class="tildr-alert-card">
+                <i class="bi bi-x-octagon" aria-hidden="true"></i>
+                <div>
+                  <strong>Opaque ownership</strong>
+                  <p>You lose track of whether a file is local, copied, linked, generated, or safe to replace.</p>
+                </div>
+              </article>
+
+              <article class="tildr-alert-card">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                <div>
+                  <strong>Explicit recovery path</strong>
+                  <p>Tildr gives you separate tools for re-applying, unlinking, restoring, deleting, and inspecting state.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#install" class="btn tildr-btn tildr-btn--primary">
+            <i class="bi bi-download" aria-hidden="true"></i>
+            <span>Install Tildr</span>
+          </a>
+          <a href="/tildr/documentation/" class="btn tildr-btn tildr-btn--secondary">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            <span>Read Docs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer-tildr-sub" class="footer-tildr-sub">
+    <span class="footer-tildr-sub__logo">
+      <a href="#top">
+        <img src={product.logo} width="120" alt="Tildr">
+      </a>
+    </span>
+    <ul class="footer-tildr-sub__links">
+      <li><a href={`https://github.com/${base.github.user}/tildr/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer">Changelog</a></li>
+      <li><a href={`https://github.com/${base.github.user}/tildr/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">Contributing</a></li>
+      <li><a href="license/" rel="noopener">License</a></li>
+    </ul>
+  </footer>
+</main>
+
+<Footer brand={base.brand.light} />
+</Base>

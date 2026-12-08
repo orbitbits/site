@@ -1,11 +1,9 @@
 # .gitlab-ci.yml
 
-# Image Ruby e Node.js
-image: node:20-alpine
+image: node:24-slim
 
 cache:
   paths:
-    - .bundle-cache/
     - node_modules/
 
 stages:
@@ -16,15 +14,12 @@ stages:
 build_job:
   stage: build
   script:
-    - apk add --no-cache ruby ruby-dev
-    - gem install bundler
-    # - bundle config set --local path '.bundle-cache'
-    - bundle install
-    - npm install
+    - npm ci
+    - npm run check
     - npm run build
   artifacts:
     paths:
-      - _site/
+      - dist/
   only:
     - main
 
@@ -32,7 +27,9 @@ build_job:
 pages:
   stage: deploy
   script:
-    - mv _site/ public/
+    # `public/` holds the site sources; replace it with the built site.
+    - rm -rf public
+    - mv dist public
   artifacts:
     paths:
       - public

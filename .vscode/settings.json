@@ -38,10 +38,8 @@
   "files.autoSave": "onFocusChange",
   "files.associations": {
     "*.css": "scss",
-    "*.html": "liquid",
     "*.md": "markdown",
     "*.scss": "scss",
-    "*.JS": "liquid-javascript",
     "LICENSE": "plaintext",
     "CNAME": "plaintext",
   },
@@ -111,25 +109,6 @@
   "explorer.compactFolders": false,
   "explorer.fileNesting.enabled": true,
   "workbench.activityBar.location": "default",
-
-  // ========== RUBY LSP ==========
-  "rubyLsp.formatter": "rubocop",
-  "rubyLsp.rubyExecutablePath": "/usr/bin/ruby",
-  "rubyLsp.rubyVersionManager": {
-    "identifier": "none"
-  },
-
-  // ========== RUBOCOP ==========
-  "rubocop.mode": "enableViaGemfile",
-  "rubocop.autocorrect": true,
-  "rubocop.safeAutocorrect": true,
-
-  // ========== EDITOR ==========
-  "[ruby]": {
-    "editor.defaultFormatter": "rubocop.vscode-rubocop",
-    "editor.formatOnSave": true,
-    "editor.tabSize": 2
-  },
 
   "[github-actions-workflow]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"

@@ -1,0 +1,61 @@
+---
+// Version selector, sections of the product and the table of contents.
+import TableOfContents from './TableOfContents.astro';
+import { productVersions } from '../../lib/docs';
+
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { doc_product: product, version } = entry.data;
+const versions = await productVersions(product);
+const slug = entry.id.split('/').slice(3).join('/') || 'index';
+---
+
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+  <div id="sidebar-resize" class="sidebar__resize-handle" aria-hidden="true"></div>
+
+  <div class="sidebar__inner">
+    {versions.all.length > 1 && (
+      <div class="doc-version-wrapper">
+        <label for="doc-version-select" class="doc-version-label">
+          <i class="bi bi-tag me-1" aria-hidden="true" />Version
+        </label>
+        <div class="doc-version-select-wrap">
+          <select id="doc-version-select" class="doc-version-select" aria-label="Select documentation version" data-product={product} data-base-path={versions.basePath} data-current-slug={slug}>
+            {versions.all.map((item) => (
+              <option value={item} selected={item === version}>
+                v{item}{item === versions.current ? ' (latest)' : ''}
+              </option>
+            ))}
+          </select>
+          <i class="bi bi-chevron-down doc-version-chevron" aria-hidden="true" />
+        </div>
+      </div>
+    )}
+
+    <p class="sidebar__heading">
+      <i class="bi bi-journals me-2" aria-hidden="true"></i>Contents
+    </p>
+
+    <div id="sidebar-toc-container" class="sidebar__content">
+      <ul class="nav flex-column" role="list">
+        {sidebar.map((group) => group.type === 'group' && (
+          <li class="nav-item mt-2">
+            <span class="sidebar__section-title px-2 text-uppercase fw-semibold" style="font-size:.7rem; opacity:.6; display:block;">
+              {group.label}
+            </span>
+            <ul class="nav flex-column">
+              {group.entries.map((link) => link.type === 'link' && (
+                <li class="nav-item">
+                  <a class={`nav-link py-1${link.isCurrent ? ' active fw-semibold' : ''}`} href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <TableOfContents />
+    </div>
+  </div>
+</nav>

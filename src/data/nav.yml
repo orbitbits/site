@@ -1,0 +1,296 @@
+default:
+  - label: Use Cases
+    href: "#use-case"
+    aria_label: Use Cases
+    title: Use Cases
+    icon: bi bi-stars
+    enable: true
+  - label: Principles
+    href: "#principles"
+    aria_label: Principles
+    title: Principles
+    icon: bi bi-layers-fill
+    enable: true
+  - label: Blog
+    href: "/blog/"
+    desc: News and tutorials.
+    icon: bi bi-newspaper
+    enable: true
+  # - label: Learn
+  #   aria_label: Learn
+  #   title: Learn
+  #   icon: "bi bi-collection-fill"
+  #   enable: true
+  #   submenu:
+  #     - label: Blog & News
+  #       href: "/blog/"
+  #       desc: News and tutorials.
+  #       icon: bi bi-newspaper
+  #       enable: true
+  - label: Products
+    href: "/products/"
+    aria_label: Products
+    title: Discover our products
+    icon: "bi bi-box-seam-fill"
+    enable: true
+    submenu_style: mega
+    submenu_groups:
+      - label: Overview
+        items:
+          - label: Learn more
+            href: "/products/"
+            desc: Explore the OrbitBits product family.
+            icon: bi bi-arrow-right-circle
+            enable: true
+      - label: Product Sections
+        items:
+          - label: Catalog
+            href: "/products/#catalog"
+            desc: Browse the product catalog.
+            icon: bi bi-grid-1x2-fill
+            enable: true
+          - label: Portfolio
+            href: "/products/#portfolio"
+            desc: See active OrbitBits software.
+            icon: bi bi-collection-fill
+            enable: true
+      - label: Software
+        items:
+          - label: Tildr
+            href: "/tildr/"
+            desc: Dotfiles manager for reliable workstations.
+            icon: bi bi-house-heart
+            enable: true
+          - label: Smog
+            href: "/smog/"
+            desc: Terminal weather with a focused CLI flow.
+            icon: bi bi-cloud
+            enable: true
+          - label: SeedCTL
+            href: "/seedctl/"
+            desc: Multichain wallet generation for careful operators.
+            icon: bi bi-flower2
+            enable: true
+          - label: ARGVUS
+            href: "https://argvus.orbitbits.com"
+            desc: Modular Linux desktop environment.
+            icon: bi bi-window-desktop
+            enable: true
+  - label: Packages
+    href: "https://packages.orbitbits.com/"
+    aria_label: OrbitBits Linux packages
+    title: Official Linux package repositories
+    icon: bi bi-box
+    enable: true
+    external: false
+  - label: About
+    href: "/about/"
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
+    enable: true
+  - label: Contact
+    href: "/contact/"
+    aria_label: Contact
+    title: Contact
+    icon: bi bi-chat-square-text-fill
+    enable: true
+  - label: GitHub
+    href: "https://github.com/orbitbits"
+    aria_label: GitHub
+    title: OrbitBits on GitHub
+    icon: bi bi-github
+    enable: true
+    external: true
+
+
+products:
+  - label: Home
+    href: "/"
+    aria_label: Home
+    title: Home
+    icon: "bi bi-house-fill"
+    enable: true
+  - label: Catalog
+    href: "/products/#catalog"
+    aria_label: Catalog
+    title: Catalog
+    icon: bi bi-grid-1x2-fill
+    enable: true
+  - label: Portfolio
+    href: "/products/#portfolio"
+    aria_label: Portfolio
+    title: Portfolio
+    icon: bi bi-collection-fill
+    enable: true
+  - label: About
+    href: "/about/"
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
+    enable: true
+  - label: Contact
+    href: "/contact/"
+    aria_label: Contact
+    title: Contact
+    icon: bi bi-chat-square-text-fill
+    enable: true
+  - label: GitHub
+    href: "https://github.com/orbitbits"
+    aria_label: GitHub
+    title: OrbitBits on GitHub
+    icon: bi bi-github
+    enable: true
+    external: true
+
+
+contact:
+  - label: Home
+    href: "/"
+    aria_label: Home
+    title: Home
+    icon: "bi bi-house-fill"
+    enable: true
+  - label: Products
+    href: "/products/"
+    aria_label: Products
+    title: Discover our products
+    icon: "bi bi-box-seam-fill"
+    enable: true
+  - label: About
+    href: "/about/"
+    aria_label: About
+    title: About
+    icon: bi bi-info-circle-fill
+    enable: true
+
+# PRODUCTS PAGES
+seedctl:
+  - label: SeedCTL
+    href: "/seedctl/#top"
+    aria_label: SeedCTL
+    title: SeedCTL
+    icon: bi bi-flower2
+    url: true
+  - label: CLI
+    href: "/seedctl/#cli"
+    aria_label: CLI Experience
+    title: CLI Experience
+    icon: bi bi-terminal
+  - label: Features
+    href: "/seedctl/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/seedctl/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Security
+    href: "/seedctl/#security"
+    aria_label: Security
+    title: Security
+    icon: bi bi-shield-check
+  - label: Coins
+    href: "/seedctl/#coins"
+    aria_label: Coins
+    title: Coins
+    icon: bi bi-coin
+  - label: Documentation
+    href: /seedctl/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+  - label: License
+    href: /seedctl/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award
+  - label: ← Portfolio
+    special-link: true
+    href: "/products/#portfolio"
+    aria_label: Back to Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true
+
+smog:
+  - label: Smog
+    href: "/smog/#top"
+    aria_label: Smog
+    title: Smog
+    icon: bi bi-cloud
+    url: true
+  - label: How it works
+    href: "/smog/#how-it-works"
+    aria_label: How it works
+    title: How it works
+    icon: bi bi-question-lg
+  - label: Features
+    href: "/smog/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/smog/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Documentation
+    href: /smog/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+  - label: License
+    href: /smog/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award
+  - label: ← Portfolio
+    special-link: true
+    href: "/products/#portfolio"
+    aria_label: Back to Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true
+
+tildr:
+  - label: Tildr
+    href: "/tildr/#top"
+    aria_label: Tildr
+    title: Tildr
+    icon: bi bi-house-heart
+    url: true
+  - label: How it works
+    href: "/tildr/#how-it-works"
+    aria_label: How it works
+    title: How it works
+    icon: bi bi-question-lg
+  - label: Features
+    href: "/tildr/#features"
+    aria_label: Features
+    title: Features
+    icon: bi bi-grid-3x3-gap-fill
+  - label: Install
+    href: "/tildr/#install"
+    aria_label: Install
+    title: Install
+    icon: bi bi-cloud-download
+  - label: Documentation
+    href: /tildr/documentation/
+    aria_label: Documentation
+    title: Documentation
+    icon: bi bi-file-earmark-text
+  - label: License
+    href: /tildr/license/
+    aria_label: License
+    title: License
+    icon: bi bi-award
+  - label: ← Portfolio
+    special-link: true
+    href: "/products/#portfolio"
+    aria_label: Back to Portfolio
+    title: Portfolio
+    icon: "bi bi-collection-fill"
+    enable: true

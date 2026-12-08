@@ -1,0 +1,83 @@
+---
+import { base, projects, siteTitle, SITE_URL } from '../lib/data';
+import type { PageMeta } from '../lib/page';
+import { parseDate, stripHtml, truncate } from '../lib/text';
+
+interface Props {
+  page: PageMeta;
+}
+
+const { page } = Astro.props;
+const image = page.image ?? base.brand.share;
+const shareImage = new URL(image, `${SITE_URL}/`).href;
+const shareTitle = page.seoTitle ?? page.title ?? siteTitle;
+const description = truncate(stripHtml(page.description ?? base.description), 160);
+const url = `${SITE_URL}${page.url}`;
+const published = page.date ? parseDate(page.date).iso : undefined;
+const twitter = base.socials.links
+  .map((item: { url: string }) => (item.url.includes('x.com') ? item.url.replace('https://x.com/', '') : ''))
+  .filter(Boolean);
+
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+const ld = {
+  '@context': 'https://schema.org',
+  ...(published
+    ? {
+        '@type': 'BlogPosting',
+        datePublished: published,
+        author: { '@type': 'Person', name: base.author.name, url: base.author.url },
+      }
+    : { '@type': 'WebSite' }),
+  description,
+  headline: shareTitle,
+  name: siteTitle,
+  url,
+};
+const argvus = projects.argvus;
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: argvus.name,
+  description: argvus.description,
+  url: argvus.url,
+  sameAs: argvus.repository,
+  applicationCategory: argvus.category,
+  operatingSystem: 'Linux',
+  maintainer: { '@type': 'Organization', name: siteTitle, url: SITE_URL },
+};
+---
+
+<meta name="description" content={description} />
+<meta name="author" content={base.author.name} />
+<meta property="og:title" content={shareTitle} />
+<meta property="og:locale" content={base.lang} />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:description" content={description} />
+<link rel="canonical" href={url} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={siteTitle} />
+{published ? (
+  <>
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content={published} />
+    <meta property="article:author" content={base.author.url} />
+  </>
+) : (
+  <meta property="og:type" content="website" />
+)}
+<meta property="og:image" content={shareImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={shareImage} />
+<meta name="twitter:title" content={shareTitle} />
+{twitter.map((name: string) => (
+  <>
+    <meta name="twitter:site" content={`@${name}`} />
+    <meta name="twitter:creator" content={`@${name}`} />
+  </>
+))}
+<meta property="twitter:title" content={shareTitle} />
+<meta name="robots" content="index, follow" />
+<script is:inline type="application/ld+json" set:html={json(ld)} />
+{(page.url === '/' || page.url === '/products/') && (
+  <script is:inline type="application/ld+json" set:html={json(software)} />
+)}

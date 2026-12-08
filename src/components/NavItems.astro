@@ -1,0 +1,120 @@
+---
+// Main menu: desktop dropdowns and the mobile sliding panels.
+import { nav } from '../lib/data';
+import { relativeUrl } from '../lib/page';
+import { hasPublishedPosts } from '../lib/posts';
+
+const { menu, context, panel } = Astro.props;
+const posts = await hasPublishedPosts();
+const items: any[] = nav[menu] ?? nav.default;
+const visible = (sub: any) => sub.enable !== false && !(sub.href === '/blog/' && !posts);
+const subCount = (item: any) =>
+  (item.submenu ?? []).filter(visible).length +
+  (item.submenu_groups ?? []).flatMap((group: any) => group.items).filter(visible).length;
+---
+
+{items.map((item, index) => {
+  const id = `nv-sub-${index + 1}`;
+  const mega = item.submenu_style === 'mega' && item.submenu_groups;
+
+  if (item.enable !== false && subCount(item) > 0) {
+    const mobileLink = (sub: any) => (
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-start menu-mobile__subitem" href={relativeUrl(sub.href)}>
+          <div class="icon-box me-3 navbar-default__dropdown-item__icon-box">
+            <i class={`${sub.icon} menu-icons`} />
+          </div>
+          <div>
+            <span class="d-block fw-bold small menu-mobile__subitem-label">{sub.label}</span>
+            <small class="d-block mt-1 menu-mobile__subitem-desc">{sub.desc}</small>
+          </div>
+        </a>
+      </li>
+    );
+    const desktopLink = (sub: any, extra = '') => (
+      <a class={`dropdown-item d-flex align-items-start navbar-default__dropdown-item${extra}`} href={relativeUrl(sub.href)}>
+        <div class="icon-box navbar-default__dropdown-item__icon-box">
+          <i class={`${sub.icon} menu-icons`} />
+        </div>
+        <div class="navbar-default__dropdown-copy">
+          <span class="d-block fw-bold small">{sub.label}</span>
+          <small class="text-muted d-block navbar-default__dropdown-small">{sub.desc}</small>
+        </div>
+      </a>
+    );
+
+    if (context === 'mobile') {
+      if (panel === 'main') {
+        return (
+          <li class="nav-item menu-mobile__item-parent">
+            <button class="nav-link w-100 text-start d-flex align-items-center justify-content-between menu-mobile__slide-toggle" type="button" data-target={`#${id}`}>
+              <span class="fw-bold">
+                <i class={`${item.icon} menu-icons`} />{item.label}
+              </span>
+              <i class="bi bi-chevron-right menu-mobile__chevron" />
+            </button>
+          </li>
+        );
+      }
+      return (
+        <div class="nv-mobile-panel nv-mobile-panel--sub" id={id}>
+          <div class="nv-mobile-panel__header p-0 m-0">
+            <button class="nv-mobile-panel__back" type="button">
+              <i class="bi bi-chevron-left" /> {item.label}
+            </button>
+          </div>
+          <ul class="menu-mobile__list m-0 p-0 list-unstyled">
+            {item.submenu_groups
+              ? item.submenu_groups.map((group: any) => (
+                  <>
+                    <li class="menu-mobile__group-title">{group.label}</li>
+                    {group.items.filter(visible).map(mobileLink)}
+                  </>
+                ))
+              : item.submenu.filter(visible).map(mobileLink)}
+          </ul>
+        </div>
+      );
+    }
+
+    return (
+      <li class="nav-item dropdown d-inline-block navbar-default__dropdown">
+        <button class="nav-link dropdown-toggle navbar-default__dropdown-toggle" id={`supportDropdown${index + 1}`} type="button" aria-expanded="false">
+          <i class={`menu-icons ${item.icon} me-1`} /> {item.label}
+        </button>
+        <div class={`dropdown-menu dropdown-menu-end shadow border-0 mt-2 navbar-default__dropdown-menu ${mega ? 'navbar-default__dropdown-menu--mega' : 'navbar-default__dropdown-menu--compact'}`} aria-labelledby={`supportDropdown${index + 1}`}>
+          {mega ? (
+            <div class="navbar-default__mega-grid">
+              {item.submenu_groups.map((group: any) => (
+                <div class="navbar-default__mega-column">
+                  <div class="navbar-default__mega-title">{group.label}</div>
+                  {group.items.filter(visible).map((sub: any) => desktopLink(sub, ' navbar-default__mega-item'))}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div class="navbar-default__dropdown-stack">{item.submenu.filter(visible).map((sub: any) => desktopLink(sub))}</div>
+          )}
+        </div>
+      </li>
+    );
+  }
+
+  if (item.enable !== false && panel !== 'sub') {
+    return (
+      <li class="nav-item">
+        <a
+          class={`nav-link d-inline-block text-dark${item['special-link'] ? '  special-link' : ''}`}
+          href={item.external ? item.href : relativeUrl(item.href)}
+          aria-label={item.aria_label ?? ''}
+          title={item.title ?? ''}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+        >
+          <i class={`menu-icons ${item.icon} me-2`}>&nbsp;</i>{item.label}
+        </a>
+      </li>
+    );
+  }
+  return null;
+})}

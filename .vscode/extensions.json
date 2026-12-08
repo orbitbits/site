@@ -1,15 +1,11 @@
 {
   "recommendations": [
-    "shopify.ruby-lsp", // LSP Server
-    "rubocop.vscode-rubocop", // Rubocop linter
+    "astro-build.astro-vscode", // Astro
     "sst-dev.opencode", // OpenCode
     "editorconfig.editorconfig", // EditorConfig
     "ardonplay.vscode-jetbrains-icon-theme", // JetBrains Icon Theme
     "miguelsolorio.symbols", // Symbols Icons
     "seunlanlege.action-buttons", // VSCode Actions Buttons
-    "sissel.shopify-liquid", // Full Liquid support
-    "neilding.language-liquid", // Syntax Extra Liquid
-    "shortall.html-liquid-preview", // HTML+Liquid Preview
     "redhat.vscode-yaml", // Front Matter YAML
     "yzhang.markdown-all-in-one", // Markdown with shortcuts and preview
     "davidanson.vscode-markdownlint", // Markdown Linter
