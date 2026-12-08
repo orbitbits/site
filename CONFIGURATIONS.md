@@ -1,8 +1,10 @@
 # Configuração do site
 
-Este guia explica onde fica cada informação do site OrbitBits (textos, menus,
-produtos, versões, documentação, blog, instaladores, imagens e comportamento),
-qual arquivo editar e o que cada campo controla.
+Guia de configuração de **todo o site OrbitBits**: estrutura do projeto, dados
+e textos (YAML), menus, produtos, versões, documentação, blog, instaladores,
+imagens, estilos, scripts, redirecionamentos e comandos. Para cada informação,
+indica o arquivo a editar e o que cada campo controla. O blog é apenas uma das
+seções.
 
 Regra geral: edite o conteúdo nos arquivos listados aqui. Não edite arquivos
 gerados (`dist/`, `public/assets/css/`, `.astro/`), pois eles são recriados no
