@@ -618,10 +618,24 @@
     }
 
     &__carousel {
-      padding-top: 7.2rem;
+      padding-top: 0;
 
       &__indicators {
-        grid-template-columns: 1fr;
+        position: static;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+
+        [data-bs-target] {
+          padding: 0.6rem 0.65rem 0.7rem;
+        }
+      }
+
+      &__indicator-name {
+        overflow: hidden;
+        font-size: 0.78rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       &__frame {
