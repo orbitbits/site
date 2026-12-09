@@ -15,7 +15,7 @@
   banner: /assets/images/products/smog/banner.png
   title: Smog
   logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
-  description: Turn data into unreadable noise.
+  description: Secure data destruction for Linux. Turn files, free space, and devices into unreadable noise.
   tags: [CLI, Rust, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
   carousel: true
   published: true

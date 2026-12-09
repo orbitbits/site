@@ -13,7 +13,7 @@ import { productVersion, publishedProducts } from '../../lib/data';
 
 const published_products = publishedProducts.map((item) => ({ ...item, url: `/${item.key}/`, slug: '' }));
 const published_count = published_products.length;
-const page = { url: '/products/', key: 'products', title: 'Products', description: 'See all our products on this page.', scripts: ['products.js', 'effects.js', 'mouse.js'] };
+const page = { url: '/products/', key: 'products', title: 'Products', description: 'OrbitBits tools for secure data destruction, offline wallet generation and home directory control, plus the ARGVUS desktop.', scripts: ['products.js', 'effects.js', 'mouse.js'] };
 ---
 
 <Base page={page}>
@@ -35,25 +35,22 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
         <div class="row align-items-center g-4 g-xl-5 mb-5">
           <div class="col-12 col-xl-7">
             <div class="header__content">
-              <p class="header__eyebrow">OrbitBits Product Catalog</p>
+              <p class="header__eyebrow">Product Catalog</p>
               <h1 class="display-2 fw-bold title">Sharp tools for workflows where getting it wrong is not an option.</h1>
               <p class="lead">
-                Every system tool in this catalog was built around a specific, high-trust problem — secure data destruction,
-                multichain wallet generation, environment control. No filler, no feature bloat.
+                Every system tool here is built around one problem where mistakes are costly: destroying sensitive
+                data, generating wallets, and keeping your home directory reproducible.
               </p>
               <p class="header__support">
-                Each system tool ships as a focused CLI: inspectable, composable, and built on Rust for native performance
-                and predictable behavior across any system it runs on.
+                Each one ships as a focused, scriptable command-line tool written in Rust.
               </p>
               <div class="header__actions">
                 <a class="btn products__btn products__btn--primary" href="#portfolio">Explore Products</a>
                 <a
                   class="btn products__btn products__btn--secondary"
-                  href={base.github.organization.repositories}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#desktop-environments"
                 >
-                  View Repositories
+                  ARGVUS Desktop
                 </a>
               </div>
               <div class="header__stats">
@@ -63,7 +60,7 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
                 </article>
                 <article class="header__stat">
                   <span class="header__stat__value">Docs</span>
-                  <span class="header__stat__label">full documentation for every released product</span>
+                  <span class="header__stat__label">versioned documentation for every product</span>
                 </article>
                 <article class="header__stat">
                   <span class="header__stat__value">Open</span>
@@ -78,9 +75,8 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
               <div class="header__panel__head">
                 <div>
                   <p class="header__panel__label">What OrbitBits Builds</p>
-                  <h2 class="header__panel__title">Focused software for security, privacy, and operator control.</h2>
+                  <h2 class="header__panel__title">Focused software for security, privacy, and system control.</h2>
                 </div>
-                <span class="header__panel__chip">{published_count} live products</span>
               </div>
 
               <div class="header__panel__grid">
@@ -101,15 +97,15 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
                 <article class="header__panel__item">
                   <i class="bi bi-terminal-dash"></i>
                   <div>
-                    <h3>Environment and dotfile control</h3>
-                    <p>Manage home state and reproducible machine setup with the same rigor you apply to production code.</p>
+                    <h3>Home directory control</h3>
+                    <p>Keep dotfiles in a Git repository and apply them with symlinks you can inspect, repair, and restore.</p>
                   </div>
                 </article>
                 <article class="header__panel__item">
                   <i class="bi bi-boxes"></i>
                   <div>
                     <h3>An ecosystem, not a collection</h3>
-                    <p>Independent tools that compose well together — so your stack grows without becoming a maintenance burden.</p>
+                    <p>Independent tools that work well together, so your setup grows without becoming a maintenance burden.</p>
                   </div>
                 </article>
               </div>
@@ -122,7 +118,7 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
     <section id="catalog" class="container mb-5 py-5" data-reveal>
       <div class="hero hero--inline">
         <span class="hero__badge">Why OrbitBits</span>
-        <h2 class="hero__title">Built for the operator who needs to trust every step of the process.</h2>
+        <h2 class="hero__title">Built for people who need to trust every step.</h2>
         <p class="hero__subtitle">
           OrbitBits system tools share a common design principle: explicit behavior over convenience, native performance over abstraction,
           and full visibility into what the tool is actually doing on your system.
@@ -133,54 +129,22 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
           <div class="philosophy-card reveal">
             <i class="bi bi-bullseye"></i>
             <h3>One problem, done right</h3>
-            <p>Each tool owns a specific problem and solves it completely — no sprawling feature sets, no hidden behavior, no guesswork about what runs under the hood.</p>
+            <p>Each tool solves one specific problem completely, without sprawling feature sets or guesswork about what runs under the hood.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="philosophy-card reveal">
             <i class="bi bi-activity"></i>
             <h3>Native performance by default</h3>
-            <p>Every system tool is Rust-native. That means fast startup, low memory overhead, and binaries that behave the same way regardless of the environment they run in.</p>
+            <p>Every system tool is written in Rust: fast startup, low memory use, and consistent behavior on every supported system.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="philosophy-card reveal">
             <i class="bi bi-journal-richtext"></i>
             <h3>Scriptable and composable</h3>
-            <p>OrbitBits CLIs follow Unix conventions — predictable output, exit codes that mean something, and interfaces that fit naturally into pipelines and automation.</p>
+            <p>OrbitBits tools follow Unix conventions: predictable output, meaningful exit codes, and interfaces that fit into pipelines and automation.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container py-5" data-reveal>
-      <div class="row g-4 align-items-stretch">
-        <div class="col-12 col-lg-4">
-          <article class="products__lane h-100">
-            <span class="products__lane__step">01</span>
-            <h3>Security and data integrity</h3>
-            <p>
-              Tools that handle sensitive data destruction, secure overwrite patterns, and workflows built for environments where deletion is not enough.
-            </p>
-          </article>
-        </div>
-        <div class="col-12 col-lg-4">
-          <article class="products__lane h-100">
-            <span class="products__lane__step">02</span>
-            <h3>Crypto and entropy tooling</h3>
-            <p>
-              Offline wallet generation from dice entropy, with explicit derivation paths and reproducible results across ten networks.
-            </p>
-          </article>
-        </div>
-        <div class="col-12 col-lg-4">
-          <article class="products__lane h-100">
-            <span class="products__lane__step">03</span>
-            <h3>Environment and systems control</h3>
-            <p>
-              Dotfile management, home-state reproducibility, and machine setup workflows that treat your local environment like infrastructure — versioned and repeatable.
-            </p>
-          </article>
         </div>
       </div>
     </section>
@@ -188,10 +152,10 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
     <section id="portfolio" class="container scroll-anchor" data-reveal>
       <div class="hero hero--inline text-md-center">
         <span class="hero__badge">Portfolio</span>
-        <h2 class="hero__title">Every tool, ready to inspect and use today</h2>
+        <h2 class="hero__title">Ready to install and use</h2>
         <p class="hero__subtitle">
-          Open any product page for the full picture — the problem it solves, how it works, and where to get started.
-          Documentation is one click away from every card.
+          Each product page explains the problem it solves, how it works, and how to install it.
+          The documentation is one click away from every card.
         </p>
       </div>
     </section>
@@ -275,7 +239,7 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
           <p class="roadmap__eyebrow">Roadmap</p>
           <h3>Where the orbit expands next</h3>
           <p class="roadmap__lead">
-            OrbitBits is growing toward a broader ecosystem of tools that reduce friction without diluting control.
+            OrbitBits is growing toward more tools that reduce friction without giving up control.
           </p>
           <ul>
             {products.roadmap.map((item: any, index: number) => (<>
@@ -287,9 +251,9 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
       <div class="col-12 col-lg-6 mb-5">
         <div class="roadmap roadmap--soft h-100">
           <p class="roadmap__eyebrow">Value Delivered</p>
-          <h3>How we help serious workflows move faster</h3>
+          <h3>What you gain</h3>
           <p class="roadmap__lead">
-            The practical value is always the same: less guesswork, more confidence, and tools that become assets instead of overhead.
+            Less guesswork, more confidence, and tools that become assets instead of overhead.
           </p>
           <ul class="list">
             {products.highlights.map((highlight: any, index: number) => (<>
@@ -309,8 +273,7 @@ const page = { url: '/products/', key: 'products', title: 'Products', descriptio
       <p class="products__cta__eyebrow">Need the bigger picture?</p>
       <h2>Explore the organization behind the products.</h2>
       <p>
-        Browse repositories, releases, and supporting material to see how the OrbitBits ecosystem is evolving across security,
-        privacy, crypto, and operator-focused tooling.
+        Follow releases, read the source of the open-source projects, and see how the OrbitBits ecosystem evolves.
       </p>
       <div class="products__cta__actions">
         <a
