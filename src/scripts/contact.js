@@ -38,19 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
     submitButton.disabled = length < MIN_CHARS;
   }
 
-  async function getUserLocation() {
-    try {
-      const response = await fetch("https://ipapi.co/json/");
-      const data = await response.json();
-      if (data && !data.error) {
-        return `${data.city}, ${data.region}, ${data.country_name}`;
-      }
-    } catch (e) {
-      console.error("Location error:", e);
-    }
-    return "Location Unavailable";
-  }
-
   textarea.addEventListener("input", updateUI);
   updateUI();
 
@@ -74,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     data["turnstileToken"] = token;
     data["g-recaptcha-response"] = token;
     data["page_url"] = window.location.href;
-    data["location_info"] = await getUserLocation();
     data["form_duration"] = Date.now() - formStart;
 
     setFormDisabled(true);

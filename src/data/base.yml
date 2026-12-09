@@ -48,7 +48,6 @@ csp:
     - https://script.google.com
     - https://script.googleusercontent.com
     - https://challenges.cloudflare.com
-    - https://ipapi.co
   img-src:
     - https://williamcanin.github.io
     - https://www.google.com
@@ -119,8 +118,8 @@ cookies:
   banner:
     title: Privacy and Cookies
     description: |
-      We use cookies and Google Analytics to understand how you interact with our website.
-      By clicking "Accept all", you agree to the use of these technologies.
+      We store your preferences in your browser. Optional analytics and third-party features,
+      when enabled, load only if you accept them. See our Privacy Policy for details.
     buttons:
       all_accept: All Accept
       all_rejected: All rejected

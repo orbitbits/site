@@ -3,45 +3,34 @@ layout: legal_page
 title: Trademark Policy
 description: Rules governing the use of OrbitBits trademarks, logos, and brand assets.
 eyebrow: Trademark Policy
-updated_at: April 24, 2026
+updated_at: December 9, 2026
 intro: This policy defines how the OrbitBits name, logos, and brand assets may be used by third parties.
 published: true
 permalink: /legal/trademark-policy/
 ---
 
-{% include assign.liquid %}
-
 ## Overview
 
-"{{ site_title }}" and the {{ site_title }} logo are trademarks of {{ site_title }}.
+The {{ site_title }} and ARGVUS names and logos are trademarks used to identify our organization, projects and official releases. This policy protects people from confusion about what is official, without limiting the freedoms granted by our software licenses.
 
-This policy describes how third parties may reference {{ site_title }} projects while protecting the integrity of the {{ site_title }} brand.
+## You May
 
-## Allowed Uses
+- name {{ site_title }} and its projects when writing, teaching or speaking about them;
+- state truthfully that your work is compatible with, based on or built for our software;
+- link to official websites and repositories, using the unmodified logo to do so;
+- distribute unmodified official releases under their original names.
 
-You may:
+## You May Not, Without Written Permission
 
-- Refer to {{ site_title }} projects in documentation or articles
-- State that your project is "built with" or "compatible with" {{ site_title }} software
-- Link to official {{ site_title }} repositories or website
+- use our names or logos as the name or identity of your product, service, organization or domain;
+- imply that we endorse, sponsor or partner with you;
+- alter our logos or use them in a misleading way;
+- present a modified version or fork as the official project.
 
-## Prohibited Uses
+## Forks and Modified Versions
 
-You may not:
-
-- Use the {{ site_title }} name or logo to promote a product, service, or organization
-- Imply endorsement or partnership with {{ site_title }}
-- Use {{ site_title }} branding in a misleading or confusing way
-- Modify {{ site_title }} logos or visual identity
-
-## Open Source Projects
-
-Open-source licenses used in {{ site_title }} repositories apply only to the source code.
-
-They **do not grant permission to use {{ site_title }} trademarks, closed-source projects or branding**.
+Open-source licenses let you fork and modify our code. Give a modified version its own name and logo, and say clearly that it is based on our project and is not an official release. Keep the copyright and license notices.
 
 ## Permission Requests
-
-For permission to use {{ site_title }} trademarks or logos, contact:
 
 [{{ email }}](mailto:{{ email }})

@@ -3,41 +3,43 @@ layout: legal_page
 title: Security Policy
 description: Security practices and vulnerability reporting guidelines for OrbitBits projects.
 eyebrow: Security
-updated_at: March 5, 2026
+updated_at: December 9, 2026
 intro: This page describes how security vulnerabilities should be reported for OrbitBits projects and services.
 published: true
 permalink: /legal/security/
 ---
 
-{% include assign.liquid %}
+## Reporting a Vulnerability
 
-## Reporting Security Vulnerabilities
+If you find a security vulnerability in a {{ site_title }} project or service, please report it privately to [{{ email }}](mailto:{{ email }}). Do not open a public issue or disclose the details before it has been reviewed and addressed.
 
-If you discover a security vulnerability in an {{ site_title }} project or service, please report it responsibly.
+Include, when possible:
 
-Do not disclose the vulnerability publicly until it has been reviewed and addressed.
+- the affected project, version and environment;
+- a description of the problem and its impact;
+- steps to reproduce it;
+- a suggested fix.
 
-Security reports can be sent to:
+Do not send other people's personal data, private keys or other secrets.
 
-[{{ email }}](mailto:{{ email }})
+## What to Expect
 
-## Responsible Disclosure
+We review legitimate reports, keep you informed and work toward a fix. These are volunteer and independent projects, so we do not promise fixed response times or offer a bug bounty. We are glad to credit reporters who wish to be named.
 
-When reporting a vulnerability, please include:
+## Good-Faith Research
 
-- A description of the issue
-- Steps to reproduce the vulnerability
-- Potential impact
-- Suggested fixes (if available)
-
-We will review all legitimate security reports and work to resolve issues as quickly as possible.
+Test only on systems and data you own or are authorized to use. Avoid disrupting services or accessing other people's information.
 
 ## Scope
 
-This policy applies to:
+This policy covers official {{ site_title }} and ARGVUS repositories, websites and package repositories. Report problems in third-party dependencies to their maintainers.
 
-- Official {{ site_title }} repositories
-- {{ site_title }} website
-- {{ site_title }} services
+## Package Signatures
 
-Third-party dependencies should be reported to their respective maintainers.
+Packages in our official repositories are signed with the {{ site_title }} key. Check that the fingerprint matches before trusting it:
+
+```
+DE28 149E 82A4 6E51 82C4  2E71 6FC4 9061 3020 3368
+```
+
+Setup instructions are at [packages.orbitbits.com](https://packages.orbitbits.com/).
