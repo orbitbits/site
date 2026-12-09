@@ -141,23 +141,7 @@
     min-height: 44px;
 
       -webkit-overflow-scrolling: touch;
-
-      &::-webkit-scrollbar {
-        height: 4px;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: transparent;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background-color: rgba(121, 247, 255, 0.3);
-        border-radius: 2px;
-      }
-
-      &::-webkit-scrollbar-thumb:hover {
-        background-color: rgba(121, 247, 255, 0.5);
-      }
+      @include command-scrollbar(rgba(121, 247, 255, 0.3), rgba(121, 247, 255, 0.55));
 
   }
 

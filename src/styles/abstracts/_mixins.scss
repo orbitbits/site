@@ -16,3 +16,38 @@
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+// Thin, rounded horizontal scrollbar for command and code boxes on dark surfaces.
+// Chromium and Safari use the ::-webkit-scrollbar parts; Firefox, which lacks them,
+// gets the standard properties (in Chromium those would disable the custom parts).
+@mixin command-scrollbar($thumb: rgba(255, 255, 255, 0.22), $thumb-hover: rgba(255, 255, 255, 0.42)) {
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: $thumb transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $thumb-hover;
+  }
+
+  &::-webkit-scrollbar-button,
+  &::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+  }
+}

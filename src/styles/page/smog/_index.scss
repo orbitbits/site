@@ -1,3 +1,5 @@
+@use "../../abstracts" as *;
+
 [data-key="smog"] {
   $void: #020202;
   $void-soft: #070709;
@@ -820,6 +822,7 @@
       display: block;
       overflow-x: auto;
       white-space: nowrap;
+      padding-bottom: 6px;
       font-family: $mono;
       font-size: 0.82rem;
       color: $ash;
@@ -939,6 +942,7 @@
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.06);
     overflow-x: auto;
+    @include command-scrollbar;
   }
 
   .integrity-card.code code {
@@ -949,7 +953,8 @@
   }
 
   .integrity-card.code code, .install-cmd code {
-    overflow-x: scroll;
+    overflow-x: auto;
+    @include command-scrollbar;
     width: 100% !important;
     border: none !important;
     background-color: transparent !important;
