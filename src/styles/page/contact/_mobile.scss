@@ -5,6 +5,12 @@
     .contact {
       padding: 20px;
 
+      // Cards inside cards: give the inner content the width back.
+      .direct,
+      .form-wrap {
+        padding: 1.25rem;
+      }
+
       .textarea {
         min-height: 120px !important;
       }

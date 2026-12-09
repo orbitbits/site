@@ -7,7 +7,7 @@
   $color-links: #f1f1f2;
   $ash: #f1f1f2;
   $ash-soft: #d2d2d7;
-  $ash-muted: #94949d;
+  $ash-muted: #a9a9b2;
   $success: #b7d8c4;
   $mono: "JetBrains Mono", monospace;
   // $display: "Bebas Neue", sans-serif;
@@ -401,7 +401,7 @@
   .hero-point-label {
     display: block;
     margin-bottom: 10px;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     color: $ash-muted;
   }
 
@@ -475,6 +475,11 @@
   .btn-ghost {
     color: #ebebeb !important;
     background-color: #000 !important;
+    border-color: rgba(255, 255, 255, 0.28);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
   }
 
   .hero-terminal {
@@ -584,7 +589,7 @@
 
   .stat-label {
     display: block;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     color: $ash-muted;
   }
 
@@ -593,7 +598,7 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 14px;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     color: $ash-muted;
 
     &::before {
@@ -665,7 +670,7 @@
     font-size: 2.4rem;
     line-height: 1;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.45);
   }
 
   .step-text h3,
@@ -833,9 +838,9 @@
 
   .install-notes {
     .blockquote {
-      opacity: .64 !important;
+      color: $ash-soft;
       background-color: rgba(0, 0, 0, 0.379);
-      border: 1px solid #7e7e7e;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       max-width: 250px;
       border-radius: 5px;
       margin-left: 10px;
@@ -979,7 +984,7 @@
 
   .risk-index {
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.34);
+    color: rgba(255, 255, 255, 0.55);
     display: inline-flex;
     align-items: center;
   }
@@ -1121,7 +1126,7 @@
     }
 
     .section-title {
-      font-size: clamp(2.1rem, 13vw, 3.1rem);
+      font-size: clamp(1.7rem, 9.5vw, 3.1rem);
     }
 
     .card-body,
