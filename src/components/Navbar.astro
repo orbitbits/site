@@ -1,0 +1,90 @@
+---
+import { base, maintenance, nav, siteTitle } from '../lib/data';
+import NavItems from './NavItems.astro';
+import ProductPageNav from './ProductPageNav.astro';
+
+const { menu, class: className = '', brand, isDoc = false } = Astro.props;
+const productMenu = nav[menu]?.some((item: any) => item.url === true) ? menu : null;
+const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
+const brandDark = base.brand.dark ?? '/assets/images/orbitbits-transparent-dark.svg';
+const brandText = siteTitle.replace('O', '');
+const enabled = maintenance.enable === false;
+---
+
+<nav class={`navbar navbar-default ${className}`}>
+  <div class="container">
+    <div class="d-flex align-items-center me-auto navbar-default__brand-wrapper">
+      <div class="navbar-default__brand-logo">
+        <a class="navbar-default__brand-link" href="/">
+          <img id="brand" class="navbar-default__brand-image" src={brand} data-light={brandLight} data-dark={brandDark} alt={siteTitle} loading="lazy" />
+        </a>
+      </div>
+      <div class="navbar-default__brand-text">
+        <a class="navbar-default__brand-text-link brand__text" href="/">
+          {brandText}
+        </a>
+      </div>
+    </div>
+
+    {enabled && isDoc && (
+      <div class="d-flex navbar-default__doc-search-wrap">
+        <button id="search-default-btn" class="navbar-default__search-btn">
+          <span class="bi bi-search" />
+        </button>
+        <div id="search-overlay" class="navbar-default__search-overlay" aria-hidden="true">
+          <input id="search-overlay-input" class="navbar-default__search-overlay-input" type="search" placeholder="Search the documentation..." autocomplete="off" aria-label="Search the documentation..." />
+          <kbd class="navbar-default__search-kbd">Esc</kbd>
+          <button id="search-overlay-close" class="navbar-default__search-overlay-close" aria-label="Close search">
+            <i class="bi bi-x-lg" />
+          </button>
+        </div>
+      </div>
+    )}
+
+    {enabled && (
+      <div class="d-none d-lg-flex navbar-default__nav-right">
+        {productMenu && <ProductPageNav menu={productMenu} />}
+        <NavItems menu="default" />
+      </div>
+    )}
+
+    {enabled && isDoc && (
+      <div class="ms-3 d-none d-lg-flex navbar-default__theme-toggle">
+        <i id="theme-icon" class="bi bi-sun-fill navbar-default__theme-icon" />
+        <select id="theme-select" class="form-select form-select-sm navbar-default__theme-select" aria-label="Theme Select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </div>
+    )}
+
+    <div class="d-lg-none navbar-default__mobile">
+      <button class="btn navbar-default__mobile__menu-btn" data-bs-toggle="offcanvas" data-bs-target="#nvMenuMobile">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end d-lg-none menu-mobile" tabindex="-1" id="nvMenuMobile">
+  <div class="offcanvas-header menu-mobile__header">
+    <button type="button" class="btn menu-mobile__btn-close ms-auto" data-bs-dismiss="offcanvas" aria-label="Close">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <div class="offcanvas-body p-0">
+    {enabled && (
+      <div class="nv-mobile-panels" id="nv-mobile-panels">
+        <div class="nv-mobile-panel nv-mobile-panel--main">
+          <ul class="list-unstyled menu-mobile__list">
+            {productMenu && <ProductPageNav menu={productMenu} context="mobile" panel="main" />}
+            <NavItems menu="default" context="mobile" panel="main" />
+          </ul>
+        </div>
+        {productMenu && <ProductPageNav menu={productMenu} context="mobile" panel="sub" />}
+        <NavItems menu="default" context="mobile" panel="sub" />
+      </div>
+    )}
+  </div>
+</div>

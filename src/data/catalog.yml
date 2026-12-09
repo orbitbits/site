@@ -1,0 +1,42 @@
+# Product pages listed on the home page and in the catalog.
+- key: tildr
+  order: 1
+  title: Tildr
+  banner: /assets/images/products/tildr/banner.png
+  logo: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo/compact/tildr-variation-4.svg
+  description: Manage and reproduce your HOME directory declaratively.
+  tags: [CLI, Rust, Declarative, Dotfiles, Synchronization, Reproducible]
+  carousel: true
+  published: true
+  stars: { show_min: 5, platform: github }
+  forks: { show_min: 5, platform: github }
+- key: smog
+  order: 2
+  banner: /assets/images/products/smog/banner.png
+  title: Smog
+  logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
+  description: Turn data into unreadable noise.
+  tags: [CLI, Rust, Data Destruction, Security, Privacy, Entropy, Secure Deletion]
+  carousel: true
+  published: true
+  stars:
+    show_min: 5
+    platform: github
+  forks:
+    show_min: 5
+    platform: github
+- key: seedctl
+  order: 3
+  banner: /assets/images/products/seedctl/banner.png
+  title: SeedCTL
+  logo: https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-brand-transparent.svg
+  description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.
+  tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
+  carousel: true
+  published: true
+  stars:
+    show_min: 5
+    platform: github
+  forks:
+    show_min: 5
+    platform: github

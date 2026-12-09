@@ -1,0 +1,14 @@
+---
+const { count = 9, parallax = false } = Astro.props;
+const faces = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+---
+
+<div class="cube-cluster" data-cube-cluster={parallax ? '' : undefined} aria-hidden="true">
+  {Array.from({ length: count }, () => (
+    <div class="cube">
+      <span class="cube__solid">
+        {faces.map((face) => <span class={`cube__face cube__face--${face}`} />)}
+      </span>
+    </div>
+  ))}
+</div>

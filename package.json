@@ -1,50 +1,41 @@
 {
-  "name": "paginae",
+  "name": "orbitbits-site",
   "version": "0.1.0",
-  "description": "Create Jekyll layouts with this full-featured skeleton.",
+  "private": true,
+  "description": "Source of https://orbitbits.com (Astro + Starlight).",
   "type": "module",
-  "scripts": {
-    "postinstall": "bundle install",
-    "new:draft": "bundle exec rake new:draft",
-    "new:page": "bundle exec rake new:page",
-    "new:product": "bundle exec rake new:product",
-    "new:doc": "bundle exec rake new:doc",
-    "post:draft": "bundle exec rake post:draft",
-    "list:products": "bundle exec rake list:products",
-    "list:posts": "cross-env bundle exec rake list:posts --",
-    "blog:enable": "bundle exec rake blog:enable",
-    "blog:disable": "bundle exec rake blog:disable",
-    "minify:files": "node tools/js/minify.mjs",
-    "jekyll:build": "cross-env JEKYLL_ENV=production bundle exec jekyll build",
-    "jekyll:serve": "cross-env JEKYLL_ENV=development bundle exec jekyll serve --host 0.0.0.0 --port 4000 --drafts",
-    "clean:cache": "node tools/js/clean.mjs --cache",
-    "clean:all": "node tools/js/clean.mjs --all",
-    "build": "npm-run-all clean:cache jekyll:build minify:files",
-    "serve": "npm run clean:cache && npm run jekyll:serve",
-    "help": "node tools/js/help.mjs",
-    "commit": "cross-env sh tools/shell/run commit",
-    "push": "cross-env sh tools/shell/run push",
-    "ruby:fmt": "rubocop -A"
+  "engines": {
+    "node": ">=24"
   },
-  "repository": "git+https://github.com/williamcanin/paginae.git",
-  "keywords": [
-    "skeleton",
-    "paginae",
-    "site",
-    "jekyll"
-  ],
-  "author": "William C. Canin <https://williamcanin.github.io>",
-  "license": "https://github.com/williamcanin/paginae/?tab=License-1-ov-file",
-  "homepage": "https://github.com/williamcanin/paginae",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 4000",
+    "stop": "astro dev stop",
+    "styles": "node tools/js/styles.mjs",
+    "check": "astro check",
+    "build": "npm run styles && astro build --force && node tools/js/minify.mjs",
+    "preview": "astro preview --host 0.0.0.0 --port 4000",
+    "verify": "node tools/js/verify.mjs",
+    "commit": "sh tools/shell/run commit",
+    "push": "sh tools/shell/run push"
+  },
+  "repository": "git+https://github.com/orbitbits/site.git",
+  "homepage": "https://orbitbits.com",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "~7.4",
+    "highlight.js": "^11.12.0",
+    "remark-smartypants": "^3.1.0",
+    "sass": "^1.108.2",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
+  },
   "devDependencies": {
-    "@napi-rs/image": "^1.12.0",
-    "cross-env": "^10.0.0",
-    "del": "^8.0.1",
-    "esbuild": "^0.27.3",
-    "execa": "^9.6.0",
-    "glob": "^13.0.6",
+    "@astrojs/check": "^0.9.12",
+    "@napi-rs/image": "^1.16.1",
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0",
-    "kleur": "^4.1.5",
-    "npm-run-all": "^4.1.5"
+    "typescript": "^5.9.3"
   }
 }

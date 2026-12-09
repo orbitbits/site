@@ -1,0 +1,18 @@
+---
+import type { PageMeta } from '../../lib/page';
+import SiteHead from '../Head.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const page: PageMeta = {
+  url: `/${entry.id}/`,
+  key: 'doc',
+  isDoc: true,
+  title: entry.data.title,
+  description: entry.data.description,
+  date: entry.data.date,
+  menu: entry.data.menu,
+  version: entry.data.version,
+};
+---
+
+<SiteHead page={page} />

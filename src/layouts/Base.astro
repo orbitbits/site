@@ -1,0 +1,24 @@
+---
+import Head from '../components/Head.astro';
+import PageEnd from '../components/PageEnd.astro';
+import { base, maintenance } from '../lib/data';
+import type { PageMeta } from '../lib/page';
+import Maintenance from './Maintenance.astro';
+
+interface Props {
+  page: PageMeta;
+}
+
+const { page } = Astro.props;
+---
+
+<!doctype html>
+<html lang={base.lang} data-theme="light">
+  <head>
+    <Head page={page} />
+  </head>
+  <body id="top" class="d-flex flex-column min-vh-100" data-key={maintenance.enable ? 'maintenance' : page.key}>
+    {maintenance.enable ? <Maintenance /> : <slot />}
+    <PageEnd page={page} />
+  </body>
+</html>

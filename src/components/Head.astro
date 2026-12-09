@@ -1,0 +1,107 @@
+---
+// Contents of <head>; shared by the site layout and the documentation (Starlight).
+import { base, siteTitle } from '../lib/data';
+import type { PageMeta } from '../lib/page';
+import Seo from './Seo.astro';
+
+interface Props {
+  page: PageMeta;
+}
+
+const { page } = Astro.props;
+
+let title: string;
+if (page.url === '/') title = `${siteTitle} | ${base.description}`;
+else if (page.isDoc) title = `${page.title} - Documentation | ${siteTitle}`;
+else if (page.seoTitle) title = page.seoTitle;
+else title = `${page.title} | ${siteTitle}`;
+
+const list = (name: string) => (base.csp[name] ?? []).join(' ');
+const csp = `
+      default-src 'self';
+      img-src 'self' data: ${list('img-src')};
+      script-src 'self' 'unsafe-inline' ${list('script-src')};
+      style-src 'self' 'unsafe-inline' ${list('style-src')};
+      font-src 'self' ${list('font-src')} data:;
+      connect-src 'self' ${list('connect-src')};
+      frame-src ${list('frame-src')};
+      form-action 'self' ${list('form-action')};
+      object-src 'none';
+      base-uri 'self';
+  `;
+
+const css = '/assets/css/styles.css';
+const bootstrap = '/assets/vendors/bootstrap-5.3.8/css/bootstrap.min.css';
+const ga = base.google.analytics;
+const analytics =
+  import.meta.env.PROD && ga.enable === true && ga.id
+    ? `var ga_id = ${JSON.stringify(ga.id)};
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + ga_id;
+      document.head.appendChild(script);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', ga_id, { 'cookie_domain': 'orbitbits.com', 'anonymize_ip': true, 'cookie_flags': 'SameSite=None;Secure', 'update': true });`
+    : '';
+
+const boot = `
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/assets/js/sw.js')
+          .catch(function (err) { console.warn('SW registration failed:', err); });
+      });
+    }
+    // Prevent clickjacking
+    if (window.top !== window.self) {
+      window.top.location = window.self.location;
+    }
+`;
+const trackers = `
+    window.activeTrackers = function() {
+      ${analytics}
+      // --- Disqus ---
+      if (typeof loadDisqus === "function") {
+        console.log("Consent received: Loading Disqus...");
+        loadDisqus();
+      }
+    };
+    const CONSENT_ID = "cookies_consent";
+    if (localStorage.getItem(CONSENT_ID) === "true") {
+      window.addEventListener('load', function() {
+        window.activeTrackers();
+      });
+    }
+`;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="doc-menu" content={page.menu ?? ''} />
+<meta name="doc-version" content={page.version ?? ''} />
+<meta name="theme-color" content="#ffffff" />
+<Seo page={page} />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload" />
+{base.google.site_verification && <meta name="google-site-verification" content={base.google.site_verification} />}
+<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+<link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" href={css} as="style" />
+<link rel="preload" href={bootstrap} as="style" />
+<link href={base.google.fonts} rel="stylesheet" />
+<link rel="stylesheet" href={bootstrap} />
+<!-- fixes FOUC/flicker in firefox -->
+<script is:inline src="/assets/js/theme_load.js"></script>
+<link href={base.bootstrap.icons.css} rel="stylesheet" />
+<link rel="stylesheet" href={css} />
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+<link rel="manifest" href="/assets/manifest.json" />
+<link rel="alternate" type="application/atom+xml" title={siteTitle} href="/feed.xml" />
+<script is:inline set:html={boot} />
+<script is:inline set:html={trackers} />

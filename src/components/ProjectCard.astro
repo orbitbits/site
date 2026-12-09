@@ -1,0 +1,35 @@
+---
+// `project` is an entry of data/projects.yml.
+import { relativeUrl } from '../lib/page';
+
+const { project, primaryClass, secondaryClass } = Astro.props;
+---
+
+<article class="project-card">
+  {project.logo && (
+    <div class="project-card__visual">
+      <img class="project-card__logo" src={relativeUrl(project.logo)} alt={`${project.name} logo`} width="160" height="160" loading="lazy" />
+    </div>
+  )}
+
+  <div class="project-card__content">
+    <span class="project-card__category">{project.category}</span>
+    <h4 class="project-card__title">{project.name}</h4>
+    <p class="project-card__description">{project.description}</p>
+    <p class="project-card__attribution">{project.attribution}</p>
+
+    <div class="project-card__actions">
+      <a class={primaryClass} href={project.url} target="_blank" rel="noopener noreferrer">
+        Visit {project.name} website
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+      {project.repository && (
+        <a class={secondaryClass} href={project.repository} target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-github" aria-hidden="true" />
+          {project.name} on GitHub
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>

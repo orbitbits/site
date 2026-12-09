@@ -1,0 +1,26 @@
+---
+import { base, catalog } from '../lib/data';
+
+const { product } = Astro.props;
+const entry = catalog.find((item) => item.key === product);
+const stars = entry?.stars;
+const platform = stars?.platform?.toLowerCase();
+const show = stars && platform && stars.show_min !== undefined && ['github', 'gitlab'].includes(platform);
+const owner =
+  stars?.owner || (platform === 'gitlab' ? (base.gitlab.user ?? base.github.user) : base.github.user);
+const project = stars?.project ?? stars?.repository ?? `${owner}/${product}`;
+const forksMin = (entry?.forks ?? stars)?.show_min ?? stars?.show_min;
+---
+
+{show && (
+  <span class="product-repo-stats" data-product-repo-stats data-stars-platform={platform} data-stars-project={project} data-stars-show-min={stars.show_min} data-forks-show-min={forksMin} hidden>
+    <span class="product-repo-stats__item product-repo-stats__item--stars" data-stars-item hidden>
+      <i class="bi bi-star-fill" aria-hidden="true" />
+      <span data-stars-value />
+    </span>
+    <span class="product-repo-stats__item product-repo-stats__item--forks" data-forks-item hidden>
+      <i class="bi bi-diagram-2-fill" aria-hidden="true" />
+      <span data-forks-value />
+    </span>
+  </span>
+)}

@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import Preloader from '../../components/Preloader.astro';
+import Base from '../../layouts/Base.astro';
+import { base } from '../../lib/data';
+import { fetchLicense } from '../../lib/license';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('licenses', (entry) => entry.data.published);
+  return entries.map((entry) => ({ params: { product: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const license = await fetchLicense(entry.id);
+const page = {
+  url: `/${entry.id}/license/`,
+  key: 'license',
+  title: entry.data.title,
+  date: entry.data.date,
+};
+---
+
+<Base page={page}>
+  <Preloader />
+  <Navbar menu={entry.data.menu} class="sticky-top" brand={base.brand.dark} />
+  <main class="flex-shrink-0 main">
+    <div class="container license">
+      <div class="license__wrap" style={`max-width: ${entry.data.width ?? '100%'}; margin: 0 auto;`}>
+        <Content />
+        <pre set:text={`\n${license}`} />
+      </div>
+    </div>
+  </main>
+  <Footer brand={base.brand.light} />
+</Base>

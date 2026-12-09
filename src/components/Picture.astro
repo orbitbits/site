@@ -1,0 +1,16 @@
+---
+// Local raster images get the AVIF/WebP variants created by tools/js/minify.mjs.
+const { path, alt = '', class: className, width, style } = Astro.props;
+const external = path.includes('://');
+const stem = path.replace('.png', '').replace('.jpg', '').replace('.jpeg', '');
+---
+
+<picture>
+  {import.meta.env.PROD && !external && (
+    <>
+      <source srcset={`${stem}.avif`} type="image/avif" />
+      <source srcset={`${stem}.webp`} type="image/webp" />
+    </>
+  )}
+  <img style={style} class={className} src={path} alt={alt} width={width} loading="lazy" />
+</picture>

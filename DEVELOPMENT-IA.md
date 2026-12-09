@@ -41,9 +41,9 @@ O opencode é uma ferramenta que conecta você a uma IA que edita os arquivos do
 
 | @comando | Arquivo | Quando usar |
 |----------|---------|-------------|
-| `@frontend` | `.agents/frontend.md` | Alterar HTML, SCSS, JS, Liquid, Bootstrap, templates |
-| `@backend` | `.agents/backend.md` | Alterar Ruby, Shell, plugins Jekyll, Rake tasks, CI |
-| `@docs` | `.agents/documentation.md` | Criar/editar documentação em `_docs/` |
+| `@frontend` | `.agents/frontend.md` | Alterar Astro, SCSS, JS, Bootstrap, componentes |
+| `@backend` | `.agents/backend.md` | Alterar TypeScript do build, Shell, integrações do Astro, CI |
+| `@docs` | `.agents/documentation.md` | Criar/editar documentação em `src/content/docs/` |
 | `@reviewer` | `.agents/reviewer.md` | Revisar o que foi feito antes de finalizar |
 
 Você pode chamar múltiplos agentes em uma mesma conversa se a tarefa exigir (ex.: `@frontend` + `@docs` para criar um componente e documentá-lo).
@@ -72,19 +72,15 @@ A IA vai:
 Quero criar um post sobre o lançamento da versão 0.3.0 do Smog.
 
 ```
-Crie um draft de post sobre o Smog 0.3.0.
-
-Primeiro, execute o comando npm run new:draft para gerar o arquivo.
-Depois, edite o arquivo gerado com estas informações:
+Crie um post sobre o Smog 0.3.0 em src/content/posts/, com published: false.
 - Título: "Smog 0.3.0: Nova versão disponível"
 - Tags: smog, release
-- Conteúdo: parabenizando a equipe e destacando as melhorias
 ```
 
 A IA vai:
-1. Rodar `npm run new:draft` (ela pode executar comandos)
-2. Identificar o arquivo gerado
-3. Editar o front matter e o conteúdo
+1. Copiar o front matter de um post existente
+2. Criar `src/content/posts/AAAA-MM-DD-smog-030.md`
+3. Editar o conteúdo
 
 ### Corrigir um bug no CSS
 
@@ -103,7 +99,7 @@ Corrija o hover dos links dentro de .post__article para #116b78.
 
 Preciso de uma página "Entropy Modes" para o SeedCTL 0.2.5.
 Deve vir depois da página "Quick Start" na sidebar.
-Cria o arquivo em _docs/seedctl/0.2.5/entropy-modes.md.
+Cria o arquivo em src/content/docs/seedctl/documentation/0.2.5/entropy-modes.md.
 O front matter deve ter part: 2, section: "Getting Started".
 Explica os modos: diceware, coin flip, e random byte.
 ```
@@ -127,11 +123,11 @@ A IA vai inspecionar o diff e apontar problemas com severidade BLOCKER, WARNING 
 
 | Comando | O que faz |
 |---------|-----------|
-| `npm run serve` | Inicia servidor local em `http://localhost:4000` com drafts |
-| `npm run build` | Build de produção (limpa cache + compila + minifica) |
-| `npm run new:draft` | Cria um novo draft de post (assistente interativo) |
-| `npm run post:draft` | Publica um draft movendo para `_posts/` |
-| `npm run ruby:fmt` | Formata arquivos Ruby com RuboCop |
+| `npm run dev` | Inicia servidor local em `http://localhost:4000` |
+| `npm run stop` | Para o servidor de desenvolvimento em execução |
+| `npm run check` | Verificação de tipos |
+| `npm run build` | Build de produção em `dist/` |
+| `npm run verify` | Verifica links e âncoras internas de `dist/` |
 
 ## Regras importantes
 
