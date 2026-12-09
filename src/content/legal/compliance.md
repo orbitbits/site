@@ -17,6 +17,7 @@ permalink: /legal/compliance/
 ## Related Policies
 
 - [Privacy Policy](/legal/privacy/): what data we process and your rights.
+- [Cookie Policy](/legal/cookies/): what the website stores in your browser.
 - [Acceptable Use Policy](/legal/acceptable-use/): behavior on our services and infrastructure.
 - [Security Policy](/legal/security/): how to report vulnerabilities.
 - [Open Source](/legal/open-source/) and [Closed Source](/legal/closed-source/): how our software is licensed.
