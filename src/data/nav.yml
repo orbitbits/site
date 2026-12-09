@@ -63,7 +63,7 @@ default:
             enable: true
           - label: Smog
             href: "/smog/"
-            desc: Terminal weather with a focused CLI flow.
+            desc: Secure data destruction for Linux.
             icon: bi bi-cloud
             enable: true
           - label: SeedCTL

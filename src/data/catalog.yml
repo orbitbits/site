@@ -30,7 +30,7 @@
   banner: /assets/images/products/seedctl/banner.png
   title: SeedCTL
   logo: https://raw.githubusercontent.com/orbitbits/seedctl/refs/heads/main/.github/logo/compact/seedctl-brand-transparent.svg
-  description: Cryptocurrency multichain wallet generator focused on automation and reproducible execution.
+  description: Offline multichain wallet generator with dice-based entropy and reproducible results.
   tags: [CLI, Rust, Cryptocurrency, Seed Generator, Bip39, Multichain]
   carousel: true
   published: true

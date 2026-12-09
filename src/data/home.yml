@@ -1,4 +1,4 @@
-badge: "Tools for everyone"
+badge: "Built in Rust"
 headline: "Tools for operators who need to trust every step."
 subheadline: "OrbitBits builds focused CLI utilities for security, privacy, and systems control — designed for people who inspect what they run."
 
@@ -62,7 +62,7 @@ pillars:
     icon: "bi bi-boxes"
 
 about:
-  intro: "OrbitBits is a growing ecosystem of open-source software, from focused CLI tools to a complete Linux desktop environment, built for people who need clarity, control, and confidence in what runs on their systems."
+  intro: "OrbitBits is a growing ecosystem of software, mostly open source, from focused CLI tools to a complete Linux desktop environment, built for people who need clarity, control, and confidence in what runs on their systems."
 
   mission: "Build lightweight, inspectable, and dependable tools that respect operator time, stay close to real workflows, and never compromise on transparency."
 
