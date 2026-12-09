@@ -3,34 +3,37 @@ layout: legal_page
 title: Acceptable Use Policy (AUP)
 description: Rules governing acceptable use of OrbitBits services and resources.
 eyebrow: Acceptable Use
-updated_at: March 5, 2026
-intro: This Acceptable Use Policy defines the rules for using OrbitBits services, software, and online resources.
+updated_at: December 9, 2026
+intro: |
+  This policy defines acceptable behavior on OrbitBits websites, services and infrastructure.
 published: true
 permalink: /legal/acceptable-use/
 ---
 
-{% include assign.liquid %}
+## Scope
 
-## Purpose
+This policy applies to the websites, services and infrastructure operated by {{ site_title }}, such as this website, its forms and comments, package repositories and project spaces.
 
-This Acceptable Use Policy (AUP) defines acceptable and prohibited uses of {{ site_title }} services, software, and online resources.
+It does **not** limit how you may use, study, modify or share open-source software. Those rights come from each project's license.
 
 ## Prohibited Activities
 
-You may not use {{ site_title }} resources to:
+When using our services and infrastructure, you may not:
 
-- Violate any applicable laws or regulations
-- Distribute malware or malicious software
-- Perform unauthorized access to systems or networks
-- Harass, abuse, or harm other individuals
-- Infringe intellectual property rights
+- break applicable laws;
+- distribute malware or malicious content;
+- access systems, accounts or data without authorization;
+- disrupt or overload services, or abuse forms and automated access;
+- harass, threaten or harm other people;
+- infringe the rights of others;
+- impersonate {{ site_title }}, its projects or its maintainers.
 
-## Abuse and Misuse
+Good-faith security research reported as described in our [Security Policy](/legal/security/) is welcome. It must not harm users, expose other people's data or degrade services.
 
-Activities that attempt to exploit or misuse {{ site_title }} infrastructure, services, or open-source projects may result in restriction or removal of access.
+## Enforcement
+
+We may remove content and restrict access to our services and project spaces in response to violations.
 
 ## Reporting Abuse
-
-If you encounter abuse involving {{ site_title }} resources, please report it to:
 
 [{{ email }}](mailto:{{ email }})

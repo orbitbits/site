@@ -3,86 +3,73 @@ layout: legal_page
 title: Terms of Service
 description: Terms governing access to and use of the OrbitBits website and related services.
 eyebrow: Terms
-updated_at: April 24, 2026
+updated_at: December 9, 2026
 intro: |
   These Terms of Service govern your access to and use of the OrbitBits website, including all content, resources, and related services provided through this site.
 published: true
 permalink: /legal/terms/
 ---
 
-{% include assign.liquid %}
-
-# Terms of Service
-
-Welcome to {{ site_title }}.
-
-By accessing or using this website, you agree to the following Terms of Service.
+Welcome to {{ site_title }}. By accessing or using this website, you agree to these Terms of Service.
 
 ---
 
 ## 1. About {{ site_title }}
 
-{{ site_title }} is a technology organization that includes both open-source and closed-source projects.
+{{ site_title }} is a software organization maintained by [{{ author_name }}]({{ author_url }}). It publishes open-source projects and, in some cases, proprietary software.
 
 ---
 
-## 2. Use of the Website
+## 2. Use of the Website and Services
 
-You agree to:
-
-- Use this website only for lawful purposes.
-- Not attempt to disrupt, hack, or misuse the website.
-- Not use content in a misleading or harmful way.
+You agree to use this website and the services linked to it lawfully and as described in our [Acceptable Use Policy](/legal/acceptable-use/).
 
 ---
 
-## 3. Intellectual Property
+## 3. Software Licenses Come First
 
-All branding elements, including the {{ site_title }} name and logo, are protected by trademark law.
+Every {{ site_title }} project is governed by the license distributed with it. Nothing in these Terms limits, replaces or adds conditions to the rights granted by an open-source license. If these Terms and a software license differ about that software, the license prevails.
 
-All original content on this website, including texts, graphics, and design, is protected by copyright law.
-
-Open-source projects presented on this website are distributed under their respective open-source licenses, as defined in their repositories.
-
-Closed-source projects presented on this website remain proprietary software and are subject to their own license terms.
-
-Nothing on this website grants any license or right to use any trademark, copyright, or proprietary material without explicit permission from the owner or the applicable license.
-
-Use of the {{ site_title }} name or logo is subject to our Trademark Policy.
+Proprietary software is governed by its own license, as described in the [Closed Source Policy](/legal/closed-source/).
 
 ---
 
-## 4. External Links
+## 4. Website Content and Brand
 
-This website may contain links to third-party platforms (e.g., GitHub).
-
-We are not responsible for the content, policies, or practices of third-party websites.
+The source code, design and content of this website are protected as described in the [Website License](/legal/license/). The {{ site_title }} name and logos are subject to the [Trademark Policy](/legal/trademark-policy/).
 
 ---
 
-## 5. Disclaimer
+## 5. External Links
 
-This website and its content are provided "as is" without warranties of any kind.
-
-We do not guarantee uninterrupted availability or error-free operation.
+This website links to third-party platforms, such as GitHub. We are not responsible for their content, policies or practices.
 
 ---
 
-## 6. Limitation of Liability
+## 6. Disclaimer
 
-{{ site_title }} shall not be liable for any damages arising from the use or inability to use this website.
-
----
-
-## 7. Changes to These Terms
-
-We may update these Terms at any time.
-Continued use of the website constitutes acceptance of any changes.
+To the extent permitted by applicable law, this website and its content are provided "as is", without warranties of any kind. We do not guarantee uninterrupted availability or error-free operation.
 
 ---
 
-## 8. Contact
+## 7. Limitation of Liability
 
-For questions regarding these Terms, contact:
+To the extent permitted by applicable law, {{ site_title }} and its maintainers are not liable for damages arising from the use of, or inability to use, this website.
+
+---
+
+## 8. Governing Law
+
+These Terms are governed by the laws of Brazil. This does not remove any mandatory right or protection you have under the consumer or data protection laws that apply to you.
+
+---
+
+## 9. Changes to These Terms
+
+We may update these Terms. The date at the top of this page shows the latest revision. Continued use of the website after a change means you accept the updated Terms.
+
+---
+
+## 10. Contact
 
 [{{ email }}](mailto:{{ email }})

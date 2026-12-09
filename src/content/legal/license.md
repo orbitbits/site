@@ -3,7 +3,7 @@ layout: legal_page
 title: Website license
 description: Proprietary license governing the OrbitBits site source code, design, and assets.
 eyebrow: License
-updated_at: March 13, 2026
+updated_at: December 9, 2026
 intro: |
   This license governs the use of the OrbitBits site source code, including all HTML templates, stylesheets, scripts, layout files, configuration files, data files, static assets, and design elements contained in this repository.
 published: true
@@ -12,10 +12,12 @@ permalink: /legal/license/
 
 {% include assign.liquid %}
 
+This license covers only the website. The website source code is visible for transparency, but it is **not** open source. It does not apply to {{ site_title }} software projects, which have their own licenses.
+
 ## 1. Ownership
 
 The Website and all of its constituent files, code, and content are the exclusive intellectual property of
-[{{ author_name }}]({{ author_url }}){:target="\_blank"}. No ownership rights are transferred to any party under any circumstances.
+[{{ author_name }}]({{ author_url }}){:target="\_blank"}, and are used by {{ site_title }}. Third-party components keep their own licenses. No ownership rights are transferred to any party under any circumstances.
 
 ## 2. Restrictions
 
