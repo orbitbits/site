@@ -19,7 +19,7 @@
 
     const shortname = __DISQUS_SHORTNAME__;
     if (!shortname) {
-        console.warn("Disqus shortname not configured in _data/blog.yml");
+        console.warn("Disqus shortname not configured in src/data/blog.yml");
         return;
     }
 
