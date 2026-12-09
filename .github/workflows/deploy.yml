@@ -3,6 +3,10 @@ name: Build and Deploy Site
 on:
   push:
     branches: [main]
+  # Sent by the product repositories when their docs/site/ changes on main.
+  repository_dispatch:
+    types: [docs-updated]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,6 +18,10 @@ concurrency:
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+    env:
+      # The documentation is downloaded from the product repositories.
+      DOCS_SOURCE: remote
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - uses: actions/checkout@v4
