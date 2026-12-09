@@ -1,6 +1,8 @@
+// Marks the brand name as not translatable on every page.
 // Starlight owns the <html> and <body> tags of documentation pages. The site
 // styles are scoped by attributes on them, so they are restored here.
 import { defineMiddleware } from 'astro:middleware';
+import { protectBrand } from './lib/notranslate.mjs';
 
 // `locals.starlightRoute` throws outside of Starlight pages.
 function isDocumentation(locals: App.Locals): boolean {
@@ -14,7 +16,7 @@ function isDocumentation(locals: App.Locals): boolean {
 export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
   if (!response.headers.get('content-type')?.includes('text/html')) return response;
-  const html = await response.text();
+  const html = protectBrand(await response.text());
   if (!isDocumentation(context.locals)) return new Response(html, response);
   return new Response(
     html

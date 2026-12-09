@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       <div class={full ? 'col-12 col-md-5 mb-3' : 'col-10'}>
         <a href="/" class="d-inline-flex align-items-center mb-2 text-dark text-decoration-none brand">
           <img class="footer__brand-image" src={brand} data-light={brandLight} data-fallback-light="/assets/images/orbitbits-transparent-light.svg" alt={siteTitle} width="50" loading="lazy" />
-          <span class="footer-brand__text brand__text">{siteTitle.replace('O', '')}</span>
+          <span class="footer-brand__text brand__text notranslate" translate="no">{siteTitle.replace('O', '')}</span>
         </a>
 
         <p class="description">{base.description}</p>
