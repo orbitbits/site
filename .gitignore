@@ -30,3 +30,6 @@ ANNOTATIONS.txt
 dist/
 .astro/
 public/assets/css/
+
+# Product documentation, copied from the product repositories by `npm run docs`.
+/src/content/docs/
