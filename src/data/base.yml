@@ -119,10 +119,10 @@ cookies:
     title: Privacy and Cookies
     description: |
       We store your preferences in your browser. Optional analytics and third-party features,
-      when enabled, load only if you accept them. See our Privacy Policy for details.
+      when enabled, load only if you accept them. Details:
     buttons:
-      all_accept: All Accept
-      all_rejected: All rejected
+      all_accept: Accept all
+      all_rejected: Reject all
 
 # Bootstrap
 bootstrap:
