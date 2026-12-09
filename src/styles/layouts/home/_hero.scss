@@ -84,6 +84,7 @@
 
     &__panel {
       position: relative;
+      text-align: left;
       padding: clamp(1.45rem, 3vw, 2rem);
       border-radius: 1.5rem;
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -258,10 +259,23 @@
     }
   }
 
-  @media (max-width: 991.98px) {
+  @media (max-width: 575.98px) {
     &__hero {
       &__metrics {
-        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+    }
+
+    &__metric {
+      padding: 0.8rem 0.7rem;
+
+      &__value {
+        font-size: 1.25rem;
+      }
+
+      &__label {
+        font-size: 0.78rem;
+        line-height: 1.4;
       }
     }
   }

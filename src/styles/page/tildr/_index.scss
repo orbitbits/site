@@ -1,4 +1,5 @@
 @use "sass:color";
+@use "../../abstracts" as *;
 
 $tildr-bg: #0f1115;
 $tildr-bg-soft: #161920;
@@ -7,7 +8,7 @@ $tildr-surface-strong: #222732;
 $tildr-line: rgba(233, 238, 244, 0.08);
 $tildr-line-strong: rgba(233, 238, 244, 0.14);
 $tildr-text: #edf2f7;
-$tildr-text-muted: #9ea7b3;
+$tildr-text-muted: #aab3bf;
 $tildr-text-soft: #cfd6df;
 $tildr-primary: #91d34f;
 $tildr-primary-strong: #75b33d;
@@ -203,7 +204,7 @@ $border-radius-boxes: .5rem;
 
   .tildr-btn--ghost {
     background: transparent;
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.16);
     color: $tildr-text-muted !important;
 
     &:hover {
@@ -584,7 +585,7 @@ $border-radius-boxes: .5rem;
   }
 
   .tildr-step__index {
-    color: rgba(145, 211, 79, 0.5);
+    color: rgba(145, 211, 79, 0.85);
     font-family: var(--font-family-secondary);
     font-size: 2rem;
     line-height: 1;
@@ -840,21 +841,7 @@ $border-radius-boxes: .5rem;
       word-wrap: break-word;
       overflow-x: auto !important;
       width: 100%;
-      scrollbar-color: #d1d1d1 transparent;
-
-      &::-webkit-scrollbar {
-        height: 5px !important;
-      }
-      &::-webkit-scrollbar-track {
-         background: #d1d1d1 !important;
-      }
-      &::-webkit-scrollbar-thumb {
-        background: #d1d1d1 !important;
-        border-radius: 0 !important;
-      }
-      &::-webkit-scrollbar-button {
-        display: none;
-      }
+      @include command-scrollbar(rgba(145, 211, 79, 0.35), rgba(145, 211, 79, 0.6));
 
       code {
         background: transparent !important;

@@ -1,6 +1,15 @@
 @use "../../abstracts" as *;
 
 [data-key="doc"] {
+  @media (max-width: 767.98px) {
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
   table {
     width: 100%;
     color: #1a1a1a !important;

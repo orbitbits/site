@@ -21,8 +21,8 @@
 }
 
 #nvMenuMobile {
-  --bs-offcanvas-bg: rgba(10,15,20,.62);
-  background-color: rgba(10,15,20,.62) !important;
+  --bs-offcanvas-bg: rgba(10,15,20,.97);
+  background-color: rgba(10,15,20,.97) !important;
   color: #f7f7f7;
 }
 
@@ -168,7 +168,7 @@
 
 #nvMenuMobile {
   z-index: 9999 !important;
-  background-color: rgba(10,15,20,.62) !important;
+  background-color: rgba(10,15,20,.97) !important;
   --bs-offcanvas-width: min(85vw, 340px);
 }
 
@@ -176,7 +176,8 @@
   .navbar-default {
     backdrop-filter: none !important;
     transition: none !important;
-    background: rgba(10,15,20,.62) !important;
+    // No blur on phones, so the bar needs to be nearly opaque to keep the brand readable.
+    background: rgba(10,15,20,.95) !important;
     border-bottom: 1px solid color-mix(in srgb, #f7f7f7, transparent 85%);
 
     * {

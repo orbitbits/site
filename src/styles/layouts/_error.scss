@@ -48,5 +48,7 @@
   &__button {
     margin-top: 50px;
     @extend %btn-standard;
+    border-color: #0b7480;
+    color: #0b7480 !important;
   }
 }

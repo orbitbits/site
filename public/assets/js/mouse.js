@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Touch screens have no pointer to follow, and some people prefer less motion.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reducedMotion) return;
+
   const snakeBits = document.getElementById("snake-bits");
   const snakeBitsExplosion = document.getElementById("snake-bits-explosion");
   const swarmBits = document.getElementById("swarm-bits");
