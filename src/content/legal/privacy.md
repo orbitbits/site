@@ -41,7 +41,7 @@ Some of these providers process data outside Brazil.
 
 ## 4. Storage in Your Browser
 
-The website saves preferences in your browser's local storage, such as the theme, your cookie choice, dismissed announcements and the documentation sidebar. A service worker keeps copies of website files for faster loading. You can clear all of it in your browser settings.
+The website saves preferences in your browser's local storage, such as the theme, your cookie choice, dismissed announcements and the documentation sidebar. A service worker keeps copies of website files for faster loading. You can clear all of it in your browser settings. Details are in the [Cookie Policy](/legal/cookies/).
 
 If we enable optional analytics or similar features, they will load only after you accept them, and this policy will be updated.
 
