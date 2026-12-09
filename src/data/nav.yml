@@ -71,6 +71,8 @@ default:
             desc: Multichain wallet generation for careful operators.
             icon: bi bi-flower2
             enable: true
+      - label: Desktop
+        items:
           - label: ARGVUS
             href: "https://argvus.orbitbits.com"
             desc: Modular Linux desktop environment.
