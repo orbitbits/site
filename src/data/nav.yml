@@ -13,7 +13,7 @@ default:
     enable: true
   - label: Blog
     href: "/blog/"
-    desc: News and tutorials.
+    desc: News, releases, and technical articles.
     icon: bi bi-newspaper
     enable: true
   # - label: Learn
@@ -51,24 +51,24 @@ default:
             enable: true
           - label: Portfolio
             href: "/products/#portfolio"
-            desc: See active OrbitBits software.
+            desc: Browse the released products.
             icon: bi bi-collection-fill
             enable: true
       - label: Software
         items:
           - label: Tildr
             href: "/tildr/"
-            desc: Dotfiles manager for reliable workstations.
+            desc: Declarative management of your home directory.
             icon: bi bi-house-heart
             enable: true
           - label: Smog
             href: "/smog/"
-            desc: Terminal weather with a focused CLI flow.
+            desc: Secure data destruction for Linux.
             icon: bi bi-cloud
             enable: true
           - label: SeedCTL
             href: "/seedctl/"
-            desc: Multichain wallet generation for careful operators.
+            desc: Offline multichain wallet generation.
             icon: bi bi-flower2
             enable: true
       - label: Desktop

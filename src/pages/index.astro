@@ -47,15 +47,14 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
         <div class="col-12 col-xl-7">
           <div class="home__hero__content">
             <p class="home__hero__badge">{home.badge}</p>
-            <p class="home__hero__eyebrow reveal">Rust-native software for security, privacy, and operator control.</p>
             <h1 class="home__hero__title text-center text-xl-start">
               Control your workflow. Protect your data.
             </h1>
             <p class="home__hero__subtitle text-center text-xl-start">
-              Rust-native tools designed to stay fast, transparent, and scriptable.
+              Focused tools for security, privacy, and system control, plus a modular desktop for Linux.
             </p>
             <p class="home__hero__summary text-center text-xl-start">
-              {home.headline} {home.subheadline}
+              {home.subheadline}
             </p>
             <div class="home__hero__actions justify-content-center justify-content-xl-start">
               {(home.cta_primary.href) ? (<>
@@ -80,7 +79,7 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
             <div class="home__hero__metrics">
               <article class="home__metric" data-reveal>
                 <span class="home__metric__value">{published_count}</span>
-                <span class="home__metric__label">Public products already shipping</span>
+                <span class="home__metric__label">Products released and maintained</span>
               </article>
               <article class="home__metric" data-reveal>
                 <span class="home__metric__value">Rust</span>
@@ -88,7 +87,7 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
               </article>
               <article class="home__metric" data-reveal>
                 <span class="home__metric__value">CLI</span>
-                <span class="home__metric__label">Built for automation, reproducibility, and depth</span>
+                <span class="home__metric__label">Scriptable tools built for automation</span>
               </article>
             </div>
           </div>
@@ -99,52 +98,51 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
             <div class="home__hero__panel-head">
               <div>
                 <p class="home__hero__panel-label">Inside The Orbit</p>
-                <h2 class="home__hero__panel-title">A tighter stack for sensitive workflows.</h2>
+                <h2 class="home__hero__panel-title">How OrbitBits works.</h2>
               </div>
-              <span class="home__hero__panel-chip">{published_count} live products</span>
             </div>
 
             <div class="home__orbit-list">
               <article class="home__orbit-item">
-                <span class="home__orbit-item__icon"><i class="bi bi-shield-lock"></i></span>
+                <span class="home__orbit-item__icon"><i class="bi bi-unlock"></i></span>
                 <div>
-                  <h3>Security by design</h3>
-                  <p>Explicit behavior, native execution, and workflows made for people who inspect what they run.</p>
+                  <h3>Open source first</h3>
+                  <p>Most projects are free software, developed in public under GPL and AGPL licenses.</p>
                 </div>
               </article>
               <article class="home__orbit-item">
-                <span class="home__orbit-item__icon"><i class="bi bi-stars"></i></span>
+                <span class="home__orbit-item__icon"><i class="bi bi-journal-text"></i></span>
                 <div>
-                  <h3>Entropy that matters</h3>
-                  <p>Crypto tooling focused on wallet generation and execution paths that respect determinism and control.</p>
+                  <h3>Documented</h3>
+                  <p>Every product has versioned documentation, kept in step with its releases.</p>
                 </div>
               </article>
               <article class="home__orbit-item">
                 <span class="home__orbit-item__icon"><i class="bi bi-terminal-dash"></i></span>
                 <div>
-                  <h3>Unix-minded CLI flow</h3>
-                  <p>Composable commands, practical output, and interfaces that stay close to real operator habits.</p>
+                  <h3>Linux first</h3>
+                  <p>Built and tested on Linux, with macOS support where it makes sense.</p>
                 </div>
               </article>
               <article class="home__orbit-item">
-                <span class="home__orbit-item__icon"><i class="bi bi-boxes"></i></span>
+                <span class="home__orbit-item__icon"><i class="bi bi-people"></i></span>
                 <div>
-                  <h3>Ecosystem thinking</h3>
-                  <p>Independent tools that still fit together, so your stack grows without turning into a maze.</p>
+                  <h3>Independent</h3>
+                  <p>Growth comes from quality and community, never from purchased stars or engagement.</p>
                 </div>
               </article>
             </div>
 
             <div class="home__hero__panel-footer">
               <p>
-                Bits that orbit in sync: software that protects your data, stores your secrets,
-                and helps organize your digital universe without compromise.
+                Bits that orbit in sync: independent projects that share the same standards
+                for clarity, control, and care with your data.
               </p>
               <a
                 href={relativeUrl('/products/')}
                 class="home__hero__panel-link"
               >
-                Explore the product line <i class="bi bi-arrow-right"></i>
+                Explore the products <i class="bi bi-arrow-right"></i>
               </a>
             </div>
           </aside>
@@ -156,15 +154,15 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
       <div class="home__trust-band">
         <article class="home__trust-band__item" data-reveal>
           <span class="home__trust-band__label">Built for</span>
-          <strong>Security, privacy, and crypto operations</strong>
+          <strong>Security, privacy, and system control</strong>
         </article>
         <article class="home__trust-band__item" data-reveal>
           <span class="home__trust-band__label">Approach</span>
-          <strong>Direct tools, sharp boundaries, minimal ceremony</strong>
+          <strong>Focused tools with clear boundaries</strong>
         </article>
         <article class="home__trust-band__item" data-reveal>
-          <span class="home__trust-band__label">Philosophy</span>
-          <strong>Every bit matters when trust and recovery costs are real</strong>
+          <span class="home__trust-band__label">Principle</span>
+          <strong>Every bit matters when trust is at stake</strong>
         </article>
       </div>
     </section>
@@ -174,8 +172,8 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
         <p class="home__hero__badge">High-Trust Use Cases</p>
         <h2 class="home__section__title">Built for the moments where shortcuts are too expensive.</h2>
         <p class="home__section__lead">
-          OrbitBits is not trying to be generic. The portfolio is shaped around workflows where precision, repeatability,
-          and operator trust have visible consequences.
+          OrbitBits does not try to be generic. Each tool is shaped around a workflow where precision and
+          repeatability have visible consequences.
         </p>
       </div>
       <div class="row g-4 justify-content-center">
@@ -184,7 +182,7 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
             <i class="bi bi-incognito home__card__icon"></i>
             <h2 class="home__card__title">Data Sanitization</h2>
             <p class="home__card__text">
-              Destroy sensitive information with explicit overwrite workflows instead of relying on deletion theater.
+              Overwrite files, free space, and entire devices instead of only removing references to them.
             </p>
           </article>
         </div>
@@ -193,16 +191,16 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
             <i class="bi bi-coin home__card__icon"></i>
             <h2 class="home__card__title">Wallet Generation</h2>
             <p class="home__card__text">
-              Generate multichain wallets with real entropy and a CLI flow that stays auditable from start to finish.
+              Generate multichain wallets offline from dice entropy, with derivation paths you can verify.
             </p>
           </article>
         </div>
         <div class="col-12 col-lg-4">
           <article class="home__card h-100" data-reveal>
             <i class="bi bi-folder-symlink home__card__icon"></i>
-            <h2 class="home__card__title">Environment Control</h2>
+            <h2 class="home__card__title">Home Directory Control</h2>
             <p class="home__card__text">
-              Manage home-state, dotfiles, and reproducible machine setup with the same rigor applied to code.
+              Keep dotfiles in a Git repository and apply them with symlinks you can inspect and repair.
             </p>
           </article>
         </div>
@@ -264,29 +262,23 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
     {(carousel_count > 0) ? (<>
     <section id="featured" class="container scroll-anchor home__section" data-reveal>
       <div class="home__section-head text-center text-lg-start">
-        <p class="home__hero__badge">Featured Orbit</p>
-        <h2 class="home__section__title">Featured tools from across the OrbitBits ecosystem.</h2>
-        <p class="home__section__lead">
-          Not every tool needs the spotlight here. This sequence highlights the flagship releases that best express the
-          OrbitBits philosophy right now, while the full catalog stays on the products page.
-        </p>
+        <p class="home__hero__badge">Featured</p>
+        <h2 class="home__section__title">The tools that define OrbitBits.</h2>
       </div>
 
       <div class="home__showcase">
         <div class="row g-4 align-items-center">
           <div class="col-12 col-xl-4">
             <div class="home__showcase__intro" data-reveal>
-              <p class="home__showcase__eyebrow">Flagship Products</p>
-              <h3>The tools that define what OrbitBits stands for.</h3>
+              <h3>Built to solve real problems.</h3>
               <p>
-                Each product here was built to solve a real problem without compromise — sharp CLIs,
-                predictable behavior, and full operator control from the first command to the last.
-                This is the best of the orbit.
+                Sharp command-line tools with predictable behavior and full control, from the first
+                command to the last. The full catalog is on the products page.
               </p>
               <ul class="home__showcase__notes">
-                <li>Production-ready and actively maintained.</li>
-                <li>Designed to compose well with your existing stack.</li>
-                <li>Each one ships with full documentation and source available on GitHub.</li>
+                <li>Actively maintained, with versioned releases.</li>
+                <li>Designed to fit into your existing workflow.</li>
+                <li>Documented on this site, with source code on GitHub for the open-source tools.</li>
               </ul>
             </div>
           </div>
@@ -424,7 +416,7 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
     <section id="about" class="container page__section scroll-anchor" data-reveal>
       <div class="page__hero page__hero--inline text-center text-lg-start">
         <p class="page__hero__badge">About OrbitBits</p>
-        <h2 class="page__hero__title">An ecosystem for people who do not trust chance.</h2>
+        <h2 class="page__hero__title">Software you can understand and control.</h2>
         <p class="page__hero__subtitle ms-lg-0">{home.about.intro}</p>
         <a class="btn home__btn home__btn--secondary" href={relativeUrl('/about/')}>More about OrbitBits</a>
       </div>
@@ -433,11 +425,10 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
     
     <section class="container home__section" data-reveal>
       <div class="home__cta">
-        <p class="home__cta__eyebrow">Open organization, expanding catalog</p>
-        <h2>See all public work</h2>
+        <p class="home__cta__eyebrow">Open development</p>
+        <h2>Follow the work on GitHub</h2>
         <p>
-          Visit the OrbitBits repositories to track releases, roadmap updates, product pages,
-          and collaboration opportunities across the organization.
+          Track releases, report issues, and contribute to the OrbitBits projects.
         </p>
         <a
           class="btn home__btn home__btn--primary"
@@ -449,9 +440,9 @@ const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', '
         </a>
         <a
           class="btn home__btn home__btn--secondary"
-          href={relativeUrl('/legal/')}
+          href={relativeUrl('/contact/')}
         >
-          Legal Information
+          Contact Us
         </a>
       </div>
     </section>

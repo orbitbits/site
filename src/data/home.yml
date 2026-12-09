@@ -1,6 +1,5 @@
-badge: "Tools for everyone"
-headline: "Tools for operators who need to trust every step."
-subheadline: "OrbitBits builds focused CLI utilities for security, privacy, and systems control — designed for people who inspect what they run."
+badge: "Built in Rust"
+subheadline: "Built for people who want to understand what runs on their machines: predictable behavior, clear output, and nothing hidden."
 
 cta_primary:
   label: "Explore Products"
@@ -11,9 +10,9 @@ cta_secondary:
   href: "/contact/"
 
 packages:
-  eyebrow: "Official Linux Repositories"
+  eyebrow: "Packages"
   title: "Official Linux Package Repositories"
-  text: "OrbitBits publishes signed .deb and .rpm packages from one central repository, giving operators a predictable place to install and update official tools."
+  text: "OrbitBits publishes signed .deb and .rpm packages from one central repository, so you can install and update official tools with your system package manager."
 
   ctas:
     - label: "Open Packages"
@@ -33,43 +32,43 @@ packages:
 
   facts:
     - label: "APT"
-      text: "Debian and Ubuntu repository metadata."
+      text: "For Debian, Ubuntu, and their derivatives."
       icon: "bi bi-box"
 
     - label: "RPM"
-      text: "Architecture-based RPM repository metadata."
+      text: "For Fedora and other dnf-based distributions."
       icon: "bi bi-box-seam"
 
     - label: "Signed"
-      text: "Packages and metadata signed by OrbitBits."
+      text: "Packages and repository metadata signed by OrbitBits."
       icon: "bi bi-key-fill"
 
 pillars:
   - title: "Native performance"
-    text: "Native binaries with fast initialization, low overhead, and consistent behavior across all environments."
+    text: "Native binaries that start fast, use little memory, and behave the same on every supported system."
     icon: "bi bi-terminal"
 
   - title: "Focused by design"
-    text: "Each tool owns one problem and solves it completely — no feature bloat, no hidden behavior."
+    text: "Each tool solves one problem well, without feature bloat or hidden behavior."
     icon: "bi bi-bullseye"
 
   - title: "Explicit behavior"
-    text: "Clear interfaces, predictable output, and workflows that never hide what they are doing to your system."
+    text: "Clear interfaces and predictable output. Nothing changes on your system without you knowing."
     icon: "bi bi-eye"
 
-  - title: "Ecosystem compatible"
-    text: "Composable commands that follow convention — pipe-friendly, scriptable, and built for real operator habits."
+  - title: "Composable"
+    text: "Scriptable commands with meaningful exit codes that fit into pipelines and automation."
     icon: "bi bi-boxes"
 
 about:
-  intro: "OrbitBits is a growing ecosystem of open-source software, from focused CLI tools to a complete Linux desktop environment, built for people who need clarity, control, and confidence in what runs on their systems."
+  intro: "OrbitBits is a growing ecosystem of software, mostly open source, built for people who want clarity, control, and confidence in what runs on their systems."
 
-  mission: "Build lightweight, inspectable, and dependable tools that respect operator time, stay close to real workflows, and never compromise on transparency."
+  mission: "Build lightweight, dependable software that respects people's time, fits real workflows, and never compromises on transparency."
 
   philosophy:
     - "Software should solve specific, concrete problems."
-    - "Tools must behave predictably under every condition."
-    - "Operators deserve full visibility into what runs on their systems."
+    - "Software should behave predictably, even when something goes wrong."
+    - "People deserve visibility into what runs on their systems."
     - "Performance and clarity are not trade-offs."
 
   collaboration:

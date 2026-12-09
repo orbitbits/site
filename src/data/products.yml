@@ -14,14 +14,14 @@ doc_versions:
   smog:
     current: 0.3.2
 highlights:
-- title: Workflow simplification
-  text: Automating repetitive tasks and reducing everyday operational effort.
-- title: Problem-oriented tooling
-  text: Focused on solving concrete real-world bottlenecks.
-- title: Productivity leverage
-  text: Helping users spend less time on setup and more time on results.
+- title: Less manual work
+  text: Automate repetitive and error-prone tasks.
+- title: Fewer surprises
+  text: Predictable behavior, dry runs, and clear output before anything changes.
+- title: Recoverable setups
+  text: Rebuild environments and wallets from what you declared, not from memory.
 roadmap:
 - Expanded sanitization targets and verification modes across the security toolchain
-- Offline-first workflows for crypto operations that require air-gapped environments
+- More air-gapped workflows for crypto operations
 - Deeper system integration for environment management and reproducible setups
 - New utilities focused on secrets handling and access transparency

@@ -1,11 +1,11 @@
 ---
 vision: >-
-  A growing ecosystem of open-source software that people can inspect, understand, and stay in
-  control of, from focused system utilities to complete desktop experiences.
+  Software that people can inspect, understand, and stay in control of, from focused system
+  utilities to complete desktop environments.
 
 activities:
   - title: Software development
-    text: "Focused system tools built in Rust for security, privacy, and operator control."
+    text: "Focused system tools built in Rust for security, privacy, and system control."
     icon: "bi bi-terminal"
 
   - title: Desktop environments
