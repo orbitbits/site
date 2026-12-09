@@ -8,10 +8,6 @@ export interface PageMeta {
   image?: string;
   /** Original front matter date; marks the page as an article. */
   date?: string;
-  /** Documentation scope used by the search. */
-  menu?: string;
-  version?: string;
-  isDoc?: boolean;
   category?: string;
   scripts?: string[];
   layoutScripts?: string[];

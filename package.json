@@ -8,11 +8,12 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev --host 0.0.0.0 --port 4000",
+    "docs": "node tools/js/docs.mjs",
+    "dev": "npm run docs && astro dev --host 0.0.0.0 --port 4000",
     "stop": "astro dev stop",
     "styles": "node tools/js/styles.mjs",
-    "check": "astro check",
-    "build": "npm run styles && astro build --force && node tools/js/minify.mjs",
+    "check": "npm run docs && astro check",
+    "build": "npm run docs && npm run styles && astro build --force && node tools/js/minify.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4000",
     "verify": "node tools/js/verify.mjs",
     "commit": "sh tools/shell/run commit",

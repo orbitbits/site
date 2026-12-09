@@ -1,0 +1,167 @@
+/* OrbitBits identity for the documentation (Starlight). Loaded only on
+   documentation pages through `customCss` in astro.config.mjs. */
+
+:root {
+  --sl-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ob-font-heading: 'Sora', var(--sl-font);
+  --ob-font-brand: 'Baloo 2', var(--sl-font);
+  --ob-cyan: #26c7d9;
+}
+
+/* Dark: brand cyan on the OrbitBits near-black. This file is not in a cascade
+   layer, so these values must not reach the light theme. */
+:root:not([data-theme='light']) {
+  --sl-color-accent-low: #063f46;
+  --sl-color-accent: #26c7d9;
+  --sl-color-accent-high: #b9f1f7;
+  --sl-color-black: #04080d;
+  --sl-color-gray-6: #0a0f14;
+  --sl-color-gray-5: #1b2530;
+}
+
+/* Light: darker cyan, which keeps 4.5:1 on white. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #c9f1f6;
+  --sl-color-accent: #0b7480;
+  --sl-color-accent-high: #063f46;
+}
+
+/* Headings */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+h1#_top {
+  font-family: var(--ob-font-heading);
+  letter-spacing: -0.01em;
+}
+
+/* Header: OrbitBits logo and product name */
+.ob-site-title {
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ob-site-title__brand {
+  align-items: center;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.ob-site-title__logo {
+  width: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+  height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+  flex: 0 0 auto;
+}
+
+.ob-site-title__text {
+  margin-left: -0.45rem;
+  margin-top: 0.4rem;
+  font-family: var(--ob-font-brand);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ob-site-title__brand:hover .ob-site-title__bits {
+  color: var(--sl-color-accent);
+}
+
+.ob-site-title__product {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--sl-color-hairline-shade);
+  font-family: var(--ob-font-heading);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  color: var(--sl-color-white);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ob-site-title__docs {
+  color: var(--sl-color-text-accent);
+}
+
+@media (max-width: 30rem) {
+  .ob-site-title__text {
+    display: none;
+  }
+}
+
+/* Sidebar: product and version selectors */
+.ob-docs-switch {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.ob-docs-switch__field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ob-docs-switch__label {
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+
+.ob-docs-switch__select {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.4rem;
+  background-color: var(--sl-color-bg-nav);
+  color: var(--sl-color-white);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  cursor: pointer;
+}
+
+.ob-docs-switch__select:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 1px;
+}
+
+/* Footer: links back to the site and copyright */
+.ob-docs-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.ob-docs-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.ob-docs-footer__links a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.ob-docs-footer__links a:hover {
+  color: var(--sl-color-text-accent);
+}
+
+.ob-docs-footer__copyright {
+  margin: 0;
+}
+
+/* Long code and tables scroll inside their own box on small screens. */
+.sl-markdown-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}

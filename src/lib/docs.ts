@@ -37,3 +37,30 @@ export async function productVersions(product: string) {
     basePath: `/${product}/documentation`,
   };
 }
+
+/** Products that have documentation, in catalog order, for the product selector. */
+export async function docProducts() {
+  const docs = await allDocs();
+  const withDocs = new Set(docs.map((doc) => doc.data.doc_product));
+  return [...catalog]
+    .filter((item) => item.published !== false && withDocs.has(item.key))
+    .sort((a, b) => a.order - b.order)
+    .map((item) => ({ key: item.key, title: item.title, href: `/${item.key}/documentation/` }));
+}
+
+/**
+ * The same page in every version of a product, for the version selector. A
+ * version that lacks the page links to its first page instead.
+ */
+export async function versionLinks(product: string, page: string) {
+  const { all, current, basePath } = await productVersions(product);
+  const docs = await allDocs();
+  return all.map((version) => {
+    const exists = docs.some((doc) => doc.id === `${product}/documentation/${version}${page ? `/${page}` : ''}`);
+    return {
+      version,
+      current: version === current,
+      href: exists && page ? `${basePath}/${version}/${page}/` : `${basePath}/${version}/`,
+    };
+  });
+}

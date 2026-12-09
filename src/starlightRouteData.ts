@@ -1,11 +1,25 @@
-// Replaces Starlight's global sidebar with one per product and version.
+// Replaces Starlight's global sidebar with one per product and version, and
+// marks the pages of older versions (banner, left out of the search).
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
-import { docUrl, versionDocs } from './lib/docs';
+import { docUrl, productVersions, versionDocs } from './lib/docs';
 
 export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute;
-  const { menu, version } = route.entry.data;
+  // The site writes sitemap.xml itself (see integrations.mjs), not sitemap-index.xml.
+  for (const tag of route.head) {
+    if (tag.tag === 'link' && tag.attrs?.rel === 'sitemap') tag.attrs.href = '/sitemap.xml';
+  }
+  const { menu, version, doc_product: product } = route.entry.data;
   if (!menu || !version) return;
+
+  const latest = await productVersions(product);
+  if (version !== latest.current) {
+    // Search covers only the latest version of each product.
+    route.entry.data.pagefind = false;
+    route.entry.data.banner = {
+      content: `You are reading the documentation of version ${version}. <a href="${latest.basePath}/${latest.current}/">Read the latest version (${latest.current})</a>.`,
+    };
+  }
 
   const docs = await versionDocs(menu, version);
   const links = docs.map((doc) => ({

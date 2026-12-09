@@ -17,7 +17,6 @@ export function renderScript(source: string): string {
     CONTACT_BUTTON: form.button.text,
     DISQUS_SHORTNAME: blog.post.comments.disqus?.shortname ?? '',
     GISCUS_CONFIG: blog.post.comments.giscus,
-    DOC_SEARCH_JSON: '/assets/json/doc_search.json',
     PRODUCTION: import.meta.env.PROD,
     BUILD_ID: buildId,
   };

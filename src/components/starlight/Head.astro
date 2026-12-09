@@ -1,18 +1,16 @@
 ---
-import type { PageMeta } from '../../lib/page';
-import SiteHead from '../Head.astro';
-
-const { entry } = Astro.locals.starlightRoute;
-const page: PageMeta = {
-  url: `/${entry.id}/`,
-  key: 'doc',
-  isDoc: true,
-  title: entry.data.title,
-  description: entry.data.description,
-  date: entry.data.date,
-  menu: entry.data.menu,
-  version: entry.data.version,
-};
+// Starlight's <head> plus the parts the whole site shares: security policy,
+// fonts, service worker and the consent-gated trackers.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { base } from '../../lib/data';
+import { bootScript, contentSecurityPolicy, trackersScript } from '../../lib/head';
 ---
 
-<SiteHead page={page} />
+<meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy({ wasm: true })} />
+<Default />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href={base.google.fonts} rel="stylesheet" />
+<link rel="manifest" href="/assets/manifest.json" />
+<script is:inline set:html={bootScript} />
+<script is:inline set:html={trackersScript} />

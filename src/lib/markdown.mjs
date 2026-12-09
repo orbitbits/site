@@ -225,9 +225,30 @@ function highlight(code, language) {
 
 const escapeCode = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const isDocumentation = (file) => /[\\/]src[\\/]content[\\/]docs[\\/]/.test(String(file?.path ?? ''));
+
+/**
+ * Starlight shows the page title as the <h1>. Many documentation pages open with
+ * a heading that repeats it; that first heading is dropped when rendering (the
+ * Markdown files stay as published).
+ */
+export function rehypeDocumentationTitle() {
+  return (tree, file) => {
+    if (!isDocumentation(file)) return;
+    const title = String(file.data?.astro?.frontmatter?.title ?? '').trim().toLowerCase();
+    const index = tree.children.findIndex((node) => node.type === 'element');
+    const first = tree.children[index];
+    if (title && first && /^h[1-6]$/.test(first.tagName) && textOf(first).trim().toLowerCase() === title) {
+      tree.children.splice(index, 1);
+    }
+  };
+}
+
 /** Emits the same wrapper markup as Rouge; the copy button and styles depend on it. */
 export function rehypeRougeMarkup() {
-  return (tree) => {
+  return (tree, file) => {
+    // Documentation pages use Starlight's code blocks (Expressive Code).
+    if (isDocumentation(file)) return;
     visit(tree, 'element', (node, index, parent) => {
       if (node.tagName === 'pre' && node.children[0]?.tagName === 'code') {
         const code = node.children[0];

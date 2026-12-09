@@ -1,0 +1,22 @@
+---
+// OrbitBits logo (back to the home page) and the name of the current product.
+import { docProducts } from '../../lib/docs';
+
+const { siteTitle, siteTitleHref, entry } = Astro.locals.starlightRoute;
+const product = (await docProducts()).find((item) => item.key === entry.data.doc_product);
+---
+
+<div class="ob-site-title sl-flex">
+  <a href={siteTitleHref} class="ob-site-title__brand sl-flex" aria-label={`${siteTitle} home`}>
+    <img class="ob-site-title__logo light:sl-hidden" src="/assets/images/orbitbits-transparent-light.svg" alt="" width="40" height="40" />
+    <img class="ob-site-title__logo dark:sl-hidden" src="/assets/images/orbitbits-transparent-dark.svg" alt="" width="40" height="40" />
+    {/* The symbol is the "O": the text continues from it. */}
+    <span class="ob-site-title__text notranslate" translate="no" aria-hidden="true">rbit<span class="ob-site-title__bits">Bits</span></span>
+    <span class="sr-only notranslate" translate="no">{siteTitle}</span>
+  </a>
+  {product && (
+    <a href={product.href} class="ob-site-title__product">
+      {product.title} <span class="ob-site-title__docs">Docs</span>
+    </a>
+  )}
+</div>

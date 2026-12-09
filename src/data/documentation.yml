@@ -1,0 +1,22 @@
+# Where the product documentation comes from. Every product keeps its own
+# documentation in `<path>/<version>/*.md`; `npm run docs` copies it into
+# src/content/docs/<product>/documentation/<version>/ before dev, check and build.
+#
+# DOCS_SOURCE=auto (default) reads `<local_root>/<repository>/<path>` when that
+# folder exists and downloads the branch from GitHub otherwise. DOCS_SOURCE=local
+# or DOCS_SOURCE=remote forces one of them. GITHUB_TOKEN is used when set.
+owner: orbitbits
+local_root: ../../products
+projects:
+  - product: tildr
+    repository: tildr
+    path: docs/site
+    branch: main
+  - product: seedctl
+    repository: seedctl
+    path: docs/site
+    branch: main
+  - product: smog
+    repository: smog
+    path: docs/site
+    branch: main

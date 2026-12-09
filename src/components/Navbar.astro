@@ -3,7 +3,7 @@ import { base, maintenance, nav, siteTitle } from '../lib/data';
 import NavItems from './NavItems.astro';
 import ProductPageNav from './ProductPageNav.astro';
 
-const { menu, class: className = '', brand, isDoc = false } = Astro.props;
+const { menu, class: className = '', brand } = Astro.props;
 const productMenu = nav[menu]?.some((item: any) => item.url === true) ? menu : null;
 const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
 const brandDark = base.brand.dark ?? '/assets/images/orbitbits-transparent-dark.svg';
@@ -26,36 +26,10 @@ const enabled = maintenance.enable === false;
       </div>
     </div>
 
-    {enabled && isDoc && (
-      <div class="d-flex navbar-default__doc-search-wrap">
-        <button id="search-default-btn" class="navbar-default__search-btn">
-          <span class="bi bi-search" />
-        </button>
-        <div id="search-overlay" class="navbar-default__search-overlay" aria-hidden="true">
-          <input id="search-overlay-input" class="navbar-default__search-overlay-input" type="search" placeholder="Search the documentation..." autocomplete="off" aria-label="Search the documentation..." />
-          <kbd class="navbar-default__search-kbd">Esc</kbd>
-          <button id="search-overlay-close" class="navbar-default__search-overlay-close" aria-label="Close search">
-            <i class="bi bi-x-lg" />
-          </button>
-        </div>
-      </div>
-    )}
-
     {enabled && (
       <div class="d-none d-lg-flex navbar-default__nav-right">
         {productMenu && <ProductPageNav menu={productMenu} />}
         <NavItems menu="default" />
-      </div>
-    )}
-
-    {enabled && isDoc && (
-      <div class="ms-3 d-none d-lg-flex navbar-default__theme-toggle">
-        <i id="theme-icon" class="bi bi-sun-fill navbar-default__theme-icon" />
-        <select id="theme-select" class="form-select form-select-sm navbar-default__theme-select" aria-label="Theme Select">
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-          <option value="system">System</option>
-        </select>
       </div>
     )}
 

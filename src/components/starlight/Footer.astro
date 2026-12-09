@@ -1,0 +1,21 @@
+---
+// Starlight's footer (pagination) plus the OrbitBits links and copyright.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { siteTitle } from '../../lib/data';
+
+const year = new Date().getFullYear();
+---
+
+<Default />
+<div class="ob-docs-footer">
+  <nav class="ob-docs-footer__links" aria-label="OrbitBits">
+    <a href="/">Home</a>
+    <a href="/products/">Products</a>
+    <a href="/blog/">Blog</a>
+    <a href="/legal/">Legal</a>
+    <a href="https://packages.orbitbits.com/">Linux packages</a>
+  </nav>
+  <p class="ob-docs-footer__copyright">
+    © {year} <span class="notranslate" translate="no">{siteTitle}</span>. All rights reserved.
+  </p>
+</div>

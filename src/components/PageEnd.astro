@@ -17,9 +17,9 @@ const needsConsent = Boolean(
   (comments.enable && comments.provider === 'disqus' && comments.disqus.enable && comments.disqus.shortname),
 );
 const scripts = page.scripts ?? [];
-const withSearch = page.url.includes('/blog/') || page.url.includes('/documentation/');
+const withSearch = page.url.includes('/blog/');
 const withCodeTools =
-  ['/blog/', '/products/', '/contact/'].some((part) => page.url.includes(part)) || scripts.includes('doc.js');
+  ['/blog/', '/products/', '/contact/'].some((part) => page.url.includes(part));
 ---
 
 {needsConsent && (
