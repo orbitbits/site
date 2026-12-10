@@ -1,0 +1,60 @@
+// Sun and moon button of the global navigation.
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin-left: 0.5rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-toggle-color, #c4d2dc);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover { border-color: var(--color-accent); }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-link) !important;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  &__moon { display: none; }
+
+  // Not taller than the desktop navigation links.
+  @media (min-width: 992px) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// Pages with a light navigation in the dark theme.
+body[data-key="legal"],
+body[data-key="license"] {
+  --theme-toggle-color: #33414d;
+}
+
+:root[data-theme="light"] {
+  .theme-toggle {
+    --theme-toggle-color: var(--color-text-secondary);
+
+    &__sun { display: none; }
+    &__moon { display: block; }
+  }
+}
+
+// Brand artwork: each theme shows the variant drawn for its background.
+.brand-light-theme { display: none !important; }
+
+:root[data-theme="light"] {
+  .brand-dark-theme { display: none !important; }
+  .brand-light-theme { display: inline-block !important; }
+}

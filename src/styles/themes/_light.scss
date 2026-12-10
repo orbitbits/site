@@ -1,0 +1,116 @@
+// Hand-tuned light values, where the colors derived by tools/js/theme.mjs are not enough.
+
+:root[data-theme="light"] {
+  body { background-color: var(--color-background); }
+
+  // Pages built on the shared design tokens.
+  body[data-key="home"],
+  body[data-key="about"],
+  body[data-key="blog"],
+  body[data-key="products"],
+  body[data-key="post"] {
+    --ob-cyan: #0a6a76;
+    --ob-mint: #0b7a6d;
+    --ob-ice: #0a5f6a;
+    --ob-ground: var(--color-background);
+    --ob-surface: #ffffff;
+    --ob-line: #deded9;
+    --ob-line-strong: rgba(10, 106, 118, 0.34);
+    --ob-heading: var(--color-text);
+    --ob-body: #3c4146;
+    --ob-muted: var(--color-text-muted);
+  }
+
+  // The pointer trail keeps the brand cyan, with a firmer edge instead of a glow.
+  .snake-bits,
+  .snake-bits-explosion,
+  .swarm-bits {
+    border-color: rgba(10, 106, 118, 0.72);
+    background: rgba(38, 199, 217, 0.3);
+    box-shadow: 0 1px 6px rgba(10, 106, 118, 0.22);
+
+    &::after { background: rgba(14, 140, 156, 0.82); }
+  }
+
+  // The ambient glows of the dark background become a faint tint on warm paper.
+  .home::before {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(38, 199, 217, 0.06), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(38, 199, 217, 0.045), transparent 36%),
+      var(--color-background);
+  }
+
+  .home__bits-bg { opacity: 0.45; }
+
+  .ob-page::before {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(38, 199, 217, 0.06), transparent 40%),
+      radial-gradient(circle at 88% 4%, rgba(38, 199, 217, 0.045), transparent 34%),
+      var(--color-background);
+  }
+
+  .ob-page::after { opacity: 0.45; }
+
+  // Product accents, dark enough to be read as text.
+  [data-product="tildr"] { --ob-accent: #23703f; }
+  [data-product="smog"] { --ob-accent: #4f5b67; }
+  [data-product="seedctl"] { --ob-accent: #9a4f08; }
+
+  // Code and terminal panels stay dark, so the tokens inside them do too.
+  body .products__terminal,
+  body .products__networks,
+  body .code-block__container {
+    --ob-cyan: #26c7d9;
+    --ob-ice: #9ce9f2;
+    --ob-heading: #f4faf9;
+    --ob-body: #c4d2dc;
+    --ob-muted: #98a9b6;
+    --ob-line: rgba(156, 233, 242, 0.13);
+    --ob-line-strong: rgba(38, 199, 217, 0.36);
+    color: #c4d2dc;
+  }
+
+  [data-product="tildr"] .products__terminal { --ob-accent: #5ad98a; }
+  [data-product="smog"] .products__terminal { --ob-accent: #cbd5df; }
+  [data-product="seedctl"] .products__networks { --ob-accent: #f7a04b; }
+
+  // Cubes keep their geometry and cyan, with lighter shadowed faces.
+  .cube__face { border-color: rgba(10, 106, 118, 0.45); }
+
+  .cube__face--front {
+    background: linear-gradient(160deg, #5fdbe8 0%, #1f9fb0 55%, #0f6571 100%);
+  }
+
+  .cube__face--back,
+  .cube__face--bottom { background: #0b4a54; }
+
+  .cube__face--right { background: linear-gradient(160deg, #1c8a99 0%, #0d5863 100%); }
+  .cube__face--left { background: linear-gradient(160deg, #24a5b6 0%, #10707d 100%); }
+  .cube__face--top { background: linear-gradient(160deg, #b9f3f9 0%, #4ccfde 100%); }
+
+  .preloader { background-color: rgba(245, 245, 243, 0.85); }
+  .preloader__spinner { border-color: var(--color-link) var(--color-link) transparent; }
+
+  // The other dark panels (listed in tools/js/theme.mjs) set the text they inherit.
+  .tildr-terminal,
+  .tildr-panel__body,
+  .tildr-install__command,
+  .hero-terminal,
+  [data-key="seedctl"] .hero-stage,
+  [data-key="seedctl"] .terminal-card,
+  [data-key="seedctl"] .video-card,
+  [data-key="seedctl"] .command-wrapper {
+    --color-text: #f4faf9;
+    --color-text-secondary: #c4d2dc;
+    --color-text-muted: #98a9b6;
+    --color-link: #26c7d9;
+    color: #e3edf3;
+  }
+
+  .tildr-panel__body,
+  .tildr-install__command { background-color: #12161d; }
+
+  [data-key="tildr"] .os-tab.active,
+  [data-key="tildr"] .os-tab.active span,
+  [data-key="tildr"] .nav-link.active span { color: #3c6318; }
+}

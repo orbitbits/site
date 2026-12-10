@@ -2,6 +2,7 @@
 import { base, maintenance, nav, siteTitle } from '../lib/data';
 import NavItems from './NavItems.astro';
 import ProductPageNav from './ProductPageNav.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const { menu, class: className = '', brand } = Astro.props;
 const productMenu = nav[menu]?.some((item: any) => item.url === true) ? menu : null;
@@ -16,7 +17,8 @@ const enabled = maintenance.enable === false;
     <div class="d-flex align-items-center me-auto navbar-default__brand-wrapper">
       <div class="navbar-default__brand-logo">
         <a class="navbar-default__brand-link" href="/">
-          <img id="brand" class="navbar-default__brand-image" src={brand} data-light={brandLight} data-dark={brandDark} alt={siteTitle} loading="lazy" />
+          <img id="brand" class="navbar-default__brand-image brand-dark-theme" src={brand} data-light={brandLight} data-dark={brandDark} alt={siteTitle} loading="lazy" />
+          <img class="navbar-default__brand-image brand-light-theme" src={brandDark} alt={siteTitle} loading="lazy" />
         </a>
       </div>
       <div class="navbar-default__brand-text">
@@ -32,6 +34,8 @@ const enabled = maintenance.enable === false;
         <NavItems menu="default" />
       </div>
     )}
+
+    <ThemeToggle />
 
     <div class="d-lg-none navbar-default__mobile">
       <button class="btn navbar-default__mobile__menu-btn" type="button" aria-label="Open menu" aria-controls="nvMenuMobile" data-bs-toggle="offcanvas" data-bs-target="#nvMenuMobile">

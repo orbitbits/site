@@ -49,12 +49,24 @@ The build downloads each product `LICENSE` from GitHub and fails if that is not 
 | `tools/js/docs.mjs` | Copies and checks the product documentation |
 | `src/content/posts/`, `legal/`, `licenses/` | Blog, legal and license pages |
 | `src/styles/` | Dart Sass, compiled to `/assets/css/styles.css` |
+| `src/styles/themes/` | Theme tokens and the light theme (see [Themes](#themes)) |
 | `src/scripts/` | Browser scripts that receive build-time values (`__NAME__`) |
 | `src/installers/<product>/` | Installers published at `/<product>/` |
 | `src/integrations.mjs` | Redirect pages, `sitemap.xml` and installers |
 | `public/` | Files published unchanged |
 
 The ARGVUS website is a separate project ([argvus.orbitbits.com](https://argvus.orbitbits.com)).
+
+## Themes
+
+The site has two themes: dark (default) and light. Visitors switch with the sun/moon button in the navigation, or with the theme select in the documentation. The operating system preference is not consulted. The choice is saved in `localStorage` under `orbitbits-theme` (`dark` or `light`) and applied before the page is painted by `public/assets/js/theme_load.js`; switching is in `public/assets/js/theme.js`.
+
+Stylesheets are written with the dark colors. At build time, `tools/js/theme.mjs` turns literal colors into variables whose light value it derives, so the dark theme renders exactly what was written.
+
+- Semantic tokens: `src/styles/themes/_tokens.scss`. Use them in new components.
+- Hand-tuned light values: `src/styles/themes/_light.scss`.
+- Panels that stay dark in the light theme (code, terminals) are listed in `DARK_PANELS` in `tools/js/theme.mjs`. Add new dark panels there.
+- Documentation (Starlight) colors: `src/styles/starlight.css`.
 
 ## Content
 

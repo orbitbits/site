@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as sass from 'sass';
+import { themeCss } from './theme.mjs';
 
 const SOURCES = 'src/styles';
 
@@ -15,7 +16,7 @@ export function compileStyles() {
     silenceDeprecations: ['import'],
   });
   mkdirSync('public/assets/css', { recursive: true });
-  writeFileSync('public/assets/css/styles.css', `${result.css}\n/*# sourceMappingURL=styles.css.map */\n`);
+  writeFileSync('public/assets/css/styles.css', `${themeCss(result.css)}\n/*# sourceMappingURL=styles.css.map */\n`);
   writeFileSync('public/assets/css/styles.css.map', JSON.stringify(result.sourceMap));
 }
 

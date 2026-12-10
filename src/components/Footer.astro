@@ -3,6 +3,7 @@ import { base, footer, maintenance, SITE_URL, siteTitle } from '../lib/data';
 import { relativeUrl } from '../lib/page';
 
 const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
+const brandDark = base.brand.dark ?? '/assets/images/orbitbits-transparent-dark.svg';
 const { class: className = '', brand = brandLight } = Astro.props;
 const full = maintenance.enable === false;
 const year = new Date().getFullYear();
@@ -13,7 +14,8 @@ const year = new Date().getFullYear();
     <div class="row">
       <div class={full ? 'col-12 col-md-5 mb-3' : 'col-10'}>
         <a href="/" class="d-inline-flex align-items-center mb-2 text-dark text-decoration-none brand">
-          <img class="footer__brand-image" src={brand} data-light={brandLight} data-fallback-light="/assets/images/orbitbits-transparent-light.svg" alt={siteTitle} width="50" loading="lazy" />
+          <img class="footer__brand-image brand-dark-theme" src={brand} data-light={brandLight} data-fallback-light="/assets/images/orbitbits-transparent-light.svg" alt={siteTitle} width="50" loading="lazy" />
+          <img class="footer__brand-image brand-light-theme" src={brandDark} alt={siteTitle} width="50" loading="lazy" />
           <span class="footer-brand__text brand__text notranslate" translate="no">{siteTitle.replace('O', '')}</span>
         </a>
 

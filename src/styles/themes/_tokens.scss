@@ -1,0 +1,47 @@
+// Semantic color tokens. The dark theme is the default and describes the colors the
+// styles are written with; the light theme is the optional warm-neutral palette.
+// New components should use these variables. Literal colors in other stylesheets
+// are themed at build time by tools/js/theme.mjs.
+
+:root,
+:root[data-theme="dark"] {
+  --color-background: #0b0f14;
+  --color-background-secondary: #0a0f14;
+  --color-surface: #121920;
+  --color-surface-elevated: #17212a;
+  --color-text: #f4faf9;
+  --color-text-secondary: #c4d2dc;
+  --color-text-muted: #98a9b6;
+  --color-border: #243039;
+  --color-border-subtle: #1b2530;
+  --color-accent: #26c7d9;
+  --color-accent-hover: #5fe4d3;
+  --color-link: #26c7d9;
+  --color-link-hover: #9ce9f2;
+  --color-button-background: #26c7d9;
+  --color-button-text: #04181b;
+  --color-input-background: #0a0f14;
+  --color-code-background: #0a1016;
+}
+
+:root[data-theme="light"] {
+  --color-background: #f5f5f3;
+  --color-background-secondary: #eeeeeb;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #fafaf8;
+  --color-text: #202124;
+  --color-text-secondary: #4a4e53;
+  --color-text-muted: #62666b;
+  --color-border: #deded9;
+  --color-border-subtle: #e8e8e4;
+  --color-accent: #26c7d9;
+  --color-accent-hover: #1fb4c5;
+  --color-link: #0a6a76;
+  --color-link-hover: #06444c;
+  --color-button-background: #26c7d9;
+  --color-button-text: #04181b;
+  --color-input-background: #ffffff;
+  --color-code-background: #0e141b;
+
+  color-scheme: light;
+}
