@@ -1,6 +1,7 @@
 ---
 import { base, footer, maintenance, SITE_URL, siteTitle } from '../lib/data';
 import { relativeUrl } from '../lib/page';
+import LanguageSwitch from './LanguageSwitch.astro';
 
 const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
 const brandDark = base.brand.dark ?? '/assets/images/orbitbits-transparent-dark.svg';
@@ -61,10 +62,11 @@ const year = new Date().getFullYear();
       ))}
     </div>
 
-    <div class="d-flex justify-content-center pt-4 mt-4 border-top">
+    <div class="footer__bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pt-4 mt-4 border-top">
       <p class="text-center mb-0">
         © {year} <a href={SITE_URL} class="notranslate" translate="no">{siteTitle}</a>. All rights reserved.
       </p>
+      <LanguageSwitch footer />
     </div>
   </div>
 </footer>

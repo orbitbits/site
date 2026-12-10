@@ -5,6 +5,8 @@ import { isAvailable } from '../i18n/html.mjs';
 import { basePath, isLocalizedPage, localeOfPath, LOCALES } from '../i18n/locales.mjs';
 import { translate } from '../i18n/translate.mjs';
 
+// The navigation shows only the globe; the footer also names the current language.
+const { footer = false } = Astro.props;
 const current = localeOfPath(Astro.url.pathname);
 const here = basePath(Astro.url.pathname).replace(/\/?$/, '/');
 const label = translate(current.id, 'Language');
@@ -18,9 +20,15 @@ const choices = LOCALES.map((locale) => {
 });
 ---
 
-<details class="lang-switch" data-i18n="keep">
-  <summary class="navbar-default__tool" aria-label={`${label}: ${current.name}`}>
+<details class={`lang-switch${footer ? ' lang-switch--footer' : ''}`} data-i18n="keep">
+  <summary class={footer ? undefined : 'navbar-default__tool'} aria-label={`${label}: ${current.name}`}>
     <i class="bi bi-globe2" aria-hidden="true"></i>
+    {footer && (
+      <>
+        <span>{current.name}</span>
+        <i class="bi bi-chevron-up lang-switch__chevron" aria-hidden="true"></i>
+      </>
+    )}
   </summary>
   <ul aria-label={label}>
     {choices.map((choice) => (

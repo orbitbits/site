@@ -1,14 +1,19 @@
-// Closes the language menu on an outside click or Escape.
+// Closes the language menus (navigation and footer) on an outside click or Escape.
 (function () {
-  const menu = () => document.querySelector('.lang-switch[open]');
+  // The component loads this once per menu; listen only once.
+  if (window.obLanguageMenus) return;
+  window.obLanguageMenus = true;
+  const open = () => document.querySelectorAll('.lang-switch[open]');
   document.addEventListener('click', (event) => {
-    const open = menu();
-    if (open && !open.contains(event.target)) open.open = false;
+    open().forEach((menu) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
   });
   document.addEventListener('keydown', (event) => {
-    const open = menu();
-    if (event.key !== 'Escape' || !open) return;
-    open.open = false;
-    open.querySelector('summary').focus();
+    if (event.key !== 'Escape') return;
+    open().forEach((menu) => {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
   });
 })();
