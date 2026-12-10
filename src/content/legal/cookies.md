@@ -3,7 +3,7 @@ layout: legal_page
 title: Cookie Policy
 description: How the OrbitBits website uses cookies and similar browser storage.
 eyebrow: Cookies
-updated_at: December 9, 2026
+updated_at: December 10, 2026
 intro: This policy explains what the OrbitBits website stores in your browser and why.
 published: true
 permalink: /legal/cookies/
@@ -23,7 +23,7 @@ A **cookie** is a small file a website saves in your browser, which is sent back
 
 These entries are created only when the related feature is used:
 
-- `theme`: the light, dark or system appearance you chose.
+- `orbitbits-theme`: the light or dark appearance you chose.
 - `doc_sidebar_collapsed` and `doc_sidebar_width`: how you arranged the documentation sidebar.
 - `announcement-product`: the announcement you have already seen, so it is not shown again.
 - `cookies_consent`: your answer to the consent banner, when the banner is shown.
