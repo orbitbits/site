@@ -1,8 +1,10 @@
-// Navbar and footer refinements, limited to the home and about pages.
+// Navbar and footer refinements, limited to the home, about, blog and products pages.
 @use "../../abstracts" as *;
 
 body[data-key="home"],
-body[data-key="about"] {
+body[data-key="about"],
+body[data-key="blog"],
+body[data-key="products"] {
   .navbar-default {
     border-bottom-color: transparent;
     background: transparent !important;

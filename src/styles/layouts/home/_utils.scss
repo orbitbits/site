@@ -1,8 +1,10 @@
-// Design tokens and typographic primitives shared by the home and about pages.
+// Design tokens and typographic primitives shared by the home, about, blog and products pages.
 @use "../../abstracts" as *;
 
 body[data-key="home"],
-body[data-key="about"] {
+body[data-key="about"],
+body[data-key="blog"],
+body[data-key="products"] {
   --ob-cyan: #26c7d9;
   --ob-mint: #5fe4d3;
   --ob-ice: #9ce9f2;
@@ -19,7 +21,8 @@ body[data-key="about"] {
 
   // The global reset removes outlines; keyboard users need them back.
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  input:focus-visible {
     outline: 2px solid var(--ob-ice) !important;
     outline-offset: 3px;
   }
@@ -149,7 +152,9 @@ body[data-key="about"] {
   gap: 0.75rem;
 }
 
-.home .ob-link {
+.home .ob-link,
+.blog .ob-link,
+.products .ob-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -190,9 +195,46 @@ body[data-key="about"] {
 [data-product="seedctl"] { --ob-accent: #f7a04b; }
 
 @media (prefers-reduced-motion: reduce) {
-  .home *,
-  .home *::before,
-  .home *::after {
+  :is(.home, .blog, .products) *,
+  :is(.home, .blog, .products) *::before,
+  :is(.home, .blog, .products) *::after {
     transition: none !important;
   }
+}
+
+// Page ground used by the blog and the product catalog (the home draws its own).
+.ob-page {
+  position: relative;
+  color: var(--ob-body);
+
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(38, 199, 217, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(38, 199, 217, 0.1), transparent 36%),
+      var(--ob-ground);
+  }
+
+  &::after {
+    background-image:
+      linear-gradient(rgba(38, 199, 217, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 199, 217, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.5;
+  }
+
+  // The rotated orbit rings may reach a few pixels past the edge.
+  overflow-x: clip;
+
+  [hidden] { display: none !important; }
+
+  [id] { scroll-margin-top: 5rem; }
 }

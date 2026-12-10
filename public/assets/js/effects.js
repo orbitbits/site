@@ -145,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const navbar = document.querySelector(".navbar-default");
 
-  if (navbar && ["home", "about"].includes(document.body.dataset.key)) {
+  if (navbar && ["home", "about", "blog", "products"].includes(document.body.dataset.key)) {
     const updateNavbar = () =>
       navbar.classList.toggle("navbar-scrolled", window.scrollY > 24);
 
