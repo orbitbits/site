@@ -4,13 +4,13 @@ default:
     aria_label: Use Cases
     title: Use Cases
     icon: bi bi-stars
-    enable: true
+    enable: false
   - label: Principles
     href: "#principles"
     aria_label: Principles
     title: Principles
     icon: bi bi-layers-fill
-    enable: true
+    enable: false
   - label: Blog
     href: "/blog/"
     desc: News, releases, and technical articles.
