@@ -42,7 +42,7 @@ Temporary exports. Wallet files. Private notes. Old credentials. Build artifacts
 
 The problem is not only that these files exist. The problem is that removing them casually can create a false sense of security.
 
-Smog exists for people who want a sharper tool for those moments: a CLI that targets files, folders, trash, free space, and storage devices with deliberate overwrite behavior instead of relying on the default delete path.
+Smog exists for people who want a sharper tool for those moments: a CLI that targets files, folders, trash, and storage devices with deliberate overwrite behavior instead of relying on the default delete path.
 
 It is built for operators who prefer explicit actions, visible progress, and tools that say what they are doing.
 
@@ -104,7 +104,7 @@ That gives you a tool you can keep around for real operational use, not just a o
 
 Smog is shaped for different cleanup surfaces.
 
-Files and directories are the obvious targets, but sensitive traces do not always stay neatly inside the current file tree. Deleted data can leave remnants in free space. Removable media may need deliberate handling. Trash directories can become a quiet pile of things that were "deleted" but never truly treated as sensitive.
+Files and directories are the obvious targets, but sensitive traces do not always stay neatly inside the current file tree. Removable media may need deliberate handling. Trash directories can become a quiet pile of things that were "deleted" but never truly treated as sensitive.
 
 Smog gives those cases a single mental model:
 
