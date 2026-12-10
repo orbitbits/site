@@ -16,5 +16,10 @@ const { executive } = Astro.props;
     <h3 class="executive__name">{executive.name}</h3>
     <p class="executive__role">{executive.role}</p>
     <p class="executive__bio">{executive.bio}</p>
+    {executive.url && (
+      <a class="executive__link" href={executive.url} target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-globe" aria-hidden="true" /> {executive.name}'s website
+      </a>
+    )}
   </div>
 </article>

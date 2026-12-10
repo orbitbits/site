@@ -15,7 +15,8 @@ gitlab:
 
 author:
   name: William C. Canin
-  url: https://williamcanin.github.io
+  # Plain URL, or a `https://raw.` pointer whose file content is the real URL (resolved at build time).
+  url: https://raw.githubusercontent.com/williamcanin/URL/refs/heads/main/content
 
 # GPG FingerPrint Key Public
 # Search in: https://keys.openpgp.org

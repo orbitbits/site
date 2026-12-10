@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { resolveUrl } from './resolve-url.mjs';
 
 export const SITE_URL = 'https://orbitbits.com';
 
@@ -18,6 +19,12 @@ export const contact = load('contact');
 export const footer = load('footer');
 export const home = load('home');
 export const leadership = load('leadership');
+
+// `url` values may be plain URLs or `https://raw.` pointers; resolve them once here.
+base.author.url = await resolveUrl(base.author.url);
+for (const executive of leadership.executives) {
+  executive.url = await resolveUrl(executive.url);
+}
 export const maintenance = load('maintenance');
 export const nav = load('nav');
 export const page = load('page');

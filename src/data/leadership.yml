@@ -1,5 +1,6 @@
 ---
 # Add an executive by appending an item to `executives`; the order here is the page order.
+# `url` is the executive's website: a plain URL, or a `https://raw.` pointer whose file content is the real URL.
 title: Leadership
 
 executives:
@@ -8,7 +9,6 @@ executives:
     role: Founder & Chief Executive Officer (CEO)
     image: /assets/images/ceo.jpg
     image_alt: "Personal monogram of William C. Canin: a yellow stylized W on a dark background"
+    url: https://raw.githubusercontent.com/williamcanin/URL/refs/heads/main/content
     bio: >-
-      William C. Canin is the founder and CEO of OrbitBits. He leads the organization's technical
-      direction and product development, and created its first projects, including Tildr, Smog,
-      SeedCTL, and ARGVUS.
+      William C. Canin is the founder and CEO of OrbitBits, where he leads the organization’s strategic vision, technical direction, and product development. He is responsible for the conception and creation of the company’s initial projects, including Tildr, Smog, SeedCTL, and ARGVUS. He holds a degree in Systems Analysis and Development and has over 10 years of experience in software development, with a focus on architecture, engineering, and the creation of technological solutions.

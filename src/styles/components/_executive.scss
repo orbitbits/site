@@ -38,6 +38,21 @@
     margin: 0;
   }
 
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    color: #8fe7ec;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
   @media (max-width: 767.98px) {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
