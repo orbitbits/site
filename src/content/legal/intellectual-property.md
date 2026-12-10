@@ -12,7 +12,7 @@ permalink: /legal/intellectual-property/
 
 ## Original Authorship
 
-{{ site_title }} was founded by [**{{ author_name }}**]({{ author_url }}), who created its name, brand identity and original logo, as well as the projects initially published by the organization, unless stated otherwise.
+{{ site_title }} was founded by its original creator, who created its name, brand identity and original logo, as well as the projects initially published by the organization, unless stated otherwise.
 
 ## Brand Assets
 
@@ -20,7 +20,7 @@ The {{ site_title }} and ARGVUS names, logos and brand marks identify {{ site_ti
 
 ## This Website
 
-The source code, design and content of this website belong to [{{ author_name }}]({{ author_url }}) and are used by {{ site_title }}. They are covered by the [Website License](/legal/license/) and are not open source.
+The source code, design and content of this website belong to {{ site_title }}. They are covered by the [Website License](/legal/license/) and are not open source.
 
 ## Software Projects
 

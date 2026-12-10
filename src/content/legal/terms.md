@@ -16,7 +16,7 @@ Welcome to {{ site_title }}. By accessing or using this website, you agree to th
 
 ## 1. About {{ site_title }}
 
-{{ site_title }} is a software organization maintained by [{{ author_name }}]({{ author_url }}). It publishes open-source projects and, in some cases, proprietary software.
+{{ site_title }} is a software organization. It publishes open-source projects and, in some cases, proprietary software.
 
 ---
 

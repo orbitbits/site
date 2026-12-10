@@ -23,8 +23,6 @@ function variables() {
   return {
     site_title: base.title.text,
     email: base.email,
-    author_name: base.author.name,
-    author_url: base.author.url,
     url_full: 'https://orbitbits.com',
     'site.url': 'https://orbitbits.com',
     'site.data.base.github.user': base.github.user,

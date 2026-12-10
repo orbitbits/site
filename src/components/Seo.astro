@@ -13,6 +13,8 @@ const shareImage = new URL(image, `${SITE_URL}/`).href;
 const shareTitle = page.seoTitle ?? page.title ?? siteTitle;
 const description = truncate(stripHtml(page.description ?? base.description), 160);
 const url = `${SITE_URL}${page.url}`;
+// Legal pages name the organization only, never a person.
+const metaAuthor = page.url?.startsWith('/legal/') ? siteTitle : base.author.name;
 const published = page.date ? parseDate(page.date).iso : undefined;
 const twitter = base.socials.links
   .map((item: { url: string }) => (item.url.includes('x.com') ? item.url.replace('https://x.com/', '') : ''))
@@ -48,7 +50,7 @@ const software = {
 ---
 
 <meta name="description" content={description} />
-<meta name="author" content={base.author.name} />
+<meta name="author" content={metaAuthor} />
 <meta property="og:title" content={shareTitle} />
 <meta property="og:locale" content={base.lang} />
 <meta property="og:locale:alternate" content="en_US" />

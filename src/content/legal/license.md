@@ -17,7 +17,7 @@ This license covers only the website. The website source code is visible for tra
 ## 1. Ownership
 
 The Website and all of its constituent files, code, and content are the exclusive intellectual property of
-[{{ author_name }}]({{ author_url }}){:target="\_blank"}, and are used by {{ site_title }}. Third-party components keep their own licenses. No ownership rights are transferred to any party under any circumstances.
+{{ site_title }}. Third-party components keep their own licenses. No ownership rights are transferred to any party under any circumstances.
 
 ## 2. Restrictions
 
@@ -45,7 +45,7 @@ The Website is provided "as is", without warranty of any kind, express or implie
 
 ## 5. Limitation of Liability
 
-In no event shall {{ author_name }} be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including but not limited to loss of data, loss of profits, or business interruption) arising out of or in connection with the use or inability to use the Website, even if advised of the possibility of such damages.
+In no event shall {{ site_title }} be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including but not limited to loss of data, loss of profits, or business interruption) arising out of or in connection with the use or inability to use the Website, even if advised of the possibility of such damages.
 
 ## 6. Termination
 
@@ -53,4 +53,4 @@ Any rights granted or implied under this license terminate automatically and imm
 
 ---
 
-Copyright (c) 2026 {{ author_name }}. All rights reserved.
+Copyright (c) 2026 {{ site_title }}. All rights reserved.

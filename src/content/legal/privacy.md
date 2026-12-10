@@ -13,7 +13,7 @@ permalink: /legal/privacy/
 
 ## 1. Who Is Responsible
 
-{{ site_title }} is maintained by [{{ author_name }}]({{ author_url }}), who is responsible for the personal data described here. Contact: [{{ email }}](mailto:{{ email }}).
+{{ site_title }} is responsible for the personal data described here. Contact: [{{ email }}](mailto:{{ email }}).
 
 ## 2. When You Use the Contact Form
 
