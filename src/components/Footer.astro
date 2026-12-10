@@ -1,5 +1,5 @@
 ---
-import { base, footer, maintenance, siteTitle } from '../lib/data';
+import { base, footer, maintenance, SITE_URL, siteTitle } from '../lib/data';
 import { relativeUrl } from '../lib/page';
 
 const brandLight = base.brand.light ?? '/assets/images/orbitbits-transparent-light.svg';
@@ -61,7 +61,7 @@ const year = new Date().getFullYear();
 
     <div class="d-flex justify-content-center pt-4 mt-4 border-top">
       <p class="text-center mb-0">
-        © {year} {siteTitle}. All rights reserved.
+        © {year} <a href={SITE_URL} class="notranslate" translate="no">{siteTitle}</a>. All rights reserved.
       </p>
     </div>
   </div>
