@@ -72,6 +72,7 @@ page:
       repository:
         label: Source code
         url: https://github.com/orbitbits/tildr
+      releases: https://github.com/orbitbits/tildr/releases
       traits:
         - title: Declared state
           text: Apply recreates missing links and repairs broken ones, with a dry run first.
@@ -102,6 +103,7 @@ page:
       repository:
         label: Releases repository
         url: https://github.com/orbitbits/smog
+      releases: https://github.com/orbitbits/smog/tree/binaries
       traits:
         - title: Explicit targets
           text: Files, folders, glob patterns, and the trash.
@@ -133,6 +135,7 @@ page:
       repository:
         label: Source code
         url: https://github.com/orbitbits/seedctl
+      releases: https://github.com/orbitbits/seedctl/releases
       traits:
         - title: Two entropy modes
           text: Deterministic dice input, or dice combined with the system RNG.

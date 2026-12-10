@@ -8,6 +8,9 @@ export interface PageMeta {
   image?: string;
   /** Original front matter date; marks the page as an article. */
   date?: string;
+  /** Article author and tags, from the front matter. */
+  author?: { name: string; url?: string };
+  tags?: string[];
   category?: string;
   scripts?: string[];
   layoutScripts?: string[];

@@ -7,16 +7,15 @@ import Preloader from '../../components/Preloader.astro';
 import Base from '../../layouts/Base.astro';
 import { base, blog, publishedProducts } from '../../lib/data';
 import { relativeUrl } from '../../lib/page';
-import { postUrl, publishedPosts, type Post } from '../../lib/posts';
+import { postProduct, postUrl, publishedPosts, type Post } from '../../lib/posts';
 import { bannerPath, parseDate, readingTime, stripHtml } from '../../lib/text';
 
 const text = blog.page;
 
 // Everything shown about an article comes from its front matter or content.
-// The product is the one whose name appears in the title.
 function describe(post: Post) {
   const description = stripHtml(post.data.description ?? '');
-  const product = publishedProducts.find((item) => post.data.title.toLowerCase().includes(item.key));
+  const product = postProduct(post);
   return {
     title: post.data.title,
     url: postUrl(post),

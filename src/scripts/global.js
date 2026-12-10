@@ -238,6 +238,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const header = document.createElement("div");
     header.className = "code-block__header";
 
+    highlightBlock.parentNode.insertBefore(container, highlightBlock);
+    container.appendChild(header);
+    container.appendChild(highlightBlock);
+
+    // Blog articles fill the header themselves (assets/js/post.js).
+    if (highlightBlock.closest("[data-article]")) return;
+
     // adding button copy
     const button = document.createElement("button");
     button.className = "copy-btn";
@@ -252,10 +259,6 @@ document.addEventListener("DOMContentLoaded", () => {
     button.appendChild(icon);
 
     header.appendChild(button);
-
-    highlightBlock.parentNode.insertBefore(container, highlightBlock);
-    container.appendChild(header);
-    container.appendChild(highlightBlock);
 
     new bootstrap.Tooltip(button);
 

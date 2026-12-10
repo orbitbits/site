@@ -39,6 +39,8 @@ const posts = defineCollection({
     banner: z.string().optional(),
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    // Key of the related product in data/catalog.yml; guessed from the title when absent.
+    product: z.string().optional(),
     author: z.object({
       name: z.string(),
       avatar: z.string().optional(),

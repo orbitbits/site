@@ -1,24 +1,13 @@
 (function() {
-  function getGiscusTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) return savedTheme;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
   function setGiscusTheme() {
     const iframe = document.querySelector('iframe.giscus-frame');
     if (!iframe) return;
 
-    const theme = getGiscusTheme();
+    // Article pages are dark, whatever the system preference is.
     const giscusConfig = __GISCUS_CONFIG__;
 
-    const themeMap = {
-      light: giscusConfig.theme_light || 'light',
-      dark: giscusConfig.theme_dark || 'dark'
-    };
-
     iframe.contentWindow.postMessage(
-      { giscus: { setConfig: { theme: themeMap[theme] || theme } } },
+      { giscus: { setConfig: { theme: giscusConfig.theme_dark || 'dark' } } },
       'https://giscus.app'
     );
   }

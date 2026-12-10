@@ -4,7 +4,8 @@
 body[data-key="home"],
 body[data-key="about"],
 body[data-key="blog"],
-body[data-key="products"] {
+body[data-key="products"],
+body[data-key="post"] {
   .navbar-default {
     border-bottom-color: transparent;
     background: transparent !important;

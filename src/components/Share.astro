@@ -1,27 +1,27 @@
 ---
+// Article actions. The buttons are revealed by post.js only when they can work.
 const { url, title } = Astro.props;
-// Form encoding: spaces become `+` and every other reserved character is escaped.
-const bluesky = encodeURIComponent(`${title} ${url}`)
-  .replace(/[!'()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)
-  .replace(/%20/g, '+');
+const link = encodeURIComponent(url);
+const text = encodeURIComponent(title);
 const links = [
-  { name: 'Facebook', icon: 'bi-facebook', title: 'Compartilhar no Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
-  { name: 'LinkedIn', icon: 'bi-linkedin', title: 'Compartilhar no LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
-  { name: 'Postar', icon: 'bi-twitter-x', title: 'Compartilhar no X', href: `https://twitter.com/intent/tweet?text=${title}&url=${url}` },
-  { name: 'Bluesky', icon: 'bi-bluesky', title: 'Compartilhar no Bluesky', href: `https://bsky.app/intent/compose?text=${bluesky}` },
+  { name: 'Facebook', icon: 'bi-facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${link}` },
+  { name: 'LinkedIn', icon: 'bi-linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${link}` },
+  { name: 'X', icon: 'bi-twitter-x', href: `https://twitter.com/intent/tweet?text=${text}&url=${link}` },
+  { name: 'Bluesky', icon: 'bi-bluesky', href: `https://bsky.app/intent/compose?text=${text}%20${link}` },
 ];
 ---
 
-<div class="post__share-socials" aria-label="Share this post">
-  <div class="post__share-socials-label">
-    <span>Share this post</span>
-  </div>
-  <div class="post__share-socials-actions">
-    {links.map((link) => (
-      <a href={link.href} target="_blank" rel="noopener noreferrer" class="post__share-socials-link" title={link.title}>
-        <i class={`bi ${link.icon}`} />
-        <span>{link.name}</span>
-      </a>
-    ))}
-  </div>
+<div class="article__share" data-share data-url={url} data-title={title}>
+  <button type="button" class="article__action" data-copy-link hidden>
+    <i class="bi bi-link-45deg" aria-hidden="true"></i> Copy link
+  </button>
+  <button type="button" class="article__action" data-native-share hidden>
+    <i class="bi bi-share" aria-hidden="true"></i> Share
+  </button>
+  {links.map((item) => (
+    <a class="article__action article__action--icon no-external-icon" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${item.name} (opens in a new tab)`}>
+      <i class={`bi ${item.icon}`} aria-hidden="true"></i>
+    </a>
+  ))}
+  <span class="article__share-status" data-share-status role="status"></span>
 </div>

@@ -10,6 +10,9 @@ page:
     lead: See the products these articles are about, who builds them, and where the code lives.
 
 post:
+  cta:
+    title: More from the OrbitBits blog
+    lead: Releases, product notes, and technical articles from the people building the software.
   read_time:
     enable: true
     equal_1_min: "1 min read"
@@ -19,7 +22,7 @@ post:
     title: Post updated on
   related_posts:
     enable: true
-    title: Related posts
+    title: Related articles
   comments:
     enable: true
     title: Comments

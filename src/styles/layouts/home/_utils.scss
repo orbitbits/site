@@ -4,7 +4,8 @@
 body[data-key="home"],
 body[data-key="about"],
 body[data-key="blog"],
-body[data-key="products"] {
+body[data-key="products"],
+body[data-key="post"] {
   --ob-cyan: #26c7d9;
   --ob-mint: #5fe4d3;
   --ob-ice: #9ce9f2;
@@ -154,7 +155,8 @@ body[data-key="products"] {
 
 .home .ob-link,
 .blog .ob-link,
-.products .ob-link {
+.products .ob-link,
+.article-page .ob-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -195,9 +197,9 @@ body[data-key="products"] {
 [data-product="seedctl"] { --ob-accent: #f7a04b; }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.home, .blog, .products) *,
-  :is(.home, .blog, .products) *::before,
-  :is(.home, .blog, .products) *::after {
+  :is(.home, .blog, .products, .article-page) *,
+  :is(.home, .blog, .products, .article-page) *::before,
+  :is(.home, .blog, .products, .article-page) *::after {
     transition: none !important;
   }
 }

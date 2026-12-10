@@ -58,7 +58,7 @@ The ARGVUS website is a separate project ([argvus.orbitbits.com](https://argvus.
 
 ## Content
 
-**Blog post:** add `src/content/posts/YYYY-MM-DD-slug.md`, copying the front matter of an existing post. It is published at `/blog/slug/`.
+**Blog post:** add `src/content/posts/YYYY-MM-DD-slug.md`, copying the front matter of an existing post. It is published at `/blog/slug/`. The optional front matter field `product` takes the key of an entry in `src/data/catalog.yml` (`tildr`, `smog` or `seedctl`) and associates the article with that product (product label and closing call to action); when it is absent, the product is recognized by its name in the post title.
 
 **Documentation:** written in the product repositories, never in this site:
 `products/<repo>/docs/site/<version>/*.md`. A new version is a new folder there,

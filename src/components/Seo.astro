@@ -27,7 +27,11 @@ const ld = {
     ? {
         '@type': 'BlogPosting',
         datePublished: published,
-        author: { '@type': 'Person', name: base.author.name, url: base.author.url },
+        author: { '@type': 'Person', ...(page.author ?? { name: base.author.name, url: base.author.url }) },
+        publisher: { '@type': 'Organization', name: siteTitle, url: SITE_URL },
+        image: shareImage,
+        mainEntityOfPage: url,
+        ...(page.tags?.length ? { keywords: page.tags.join(', ') } : {}),
       }
     : { '@type': 'WebSite' }),
   description,

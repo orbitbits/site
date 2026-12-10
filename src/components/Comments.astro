@@ -14,7 +14,7 @@ const disqus = comments.disqus;
       <h3 class="fw-bold mb-4 post__comments-title">{comments.title ?? 'Comments'}</h3>
       {comments.provider === 'giscus' && giscus.repo && giscus.category_id && (
         <div id="giscus" class="post__comments-giscus">
-          <script is:inline src="https://giscus.app/client.js" data-repo={giscus.repo} data-repo-id={giscus.repo_id} data-category={giscus.repo_category} data-category-id={giscus.category_id} data-mapping={giscus.mapping ?? 'pathname'} data-strict="0" data-reactions-enabled={giscus.reactions_enabled ?? 1} data-emit-metadata="0" data-input-position="bottom" data-theme={giscus.theme_light ?? 'light'} data-lang={giscus.lang ?? 'en'} crossorigin="anonymous" async></script>
+          <script is:inline src="https://giscus.app/client.js" data-repo={giscus.repo} data-repo-id={giscus.repo_id} data-category={giscus.repo_category} data-category-id={giscus.category_id} data-mapping={giscus.mapping ?? 'pathname'} data-strict="0" data-reactions-enabled={giscus.reactions_enabled ?? 1} data-emit-metadata="0" data-input-position="bottom" data-theme={giscus.theme_dark ?? 'dark'} data-lang={giscus.lang ?? 'en'} crossorigin="anonymous" async></script>
         </div>
       )}
       {comments.provider === 'disqus' && disqus.enable && disqus.shortname && (
