@@ -8,11 +8,11 @@ author:
   avatar: https://williamcanin.github.io/assets/images/avatars/wcanin_back.png
   name: William C. Canin
   description: |
-    Software Engineer
+    Founder and CEO of OrbitBits, where he leads the organization’s strategic vision, technical direction, and product development. He is responsible for the conception and creation of the company’s initial projects, including Tildr, Smog, SeedCTL, and ARGVUS. He holds a degree in Systems Analysis and Development and has over 10 years of experience in software development, with a focus on architecture, engineering, and the creation of technological solutions.
   socials:
     - title: Personal Page
       icon: bi bi-globe
-      url: https://williamcanin.github.io
+      url: https://raw.githubusercontent.com/williamcanin/URL/refs/heads/main/content
     - title: GitHub
       icon: bi bi-github
       url: https://github.com/williamcanin
