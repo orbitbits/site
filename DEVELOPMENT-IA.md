@@ -123,7 +123,7 @@ A IA vai inspecionar o diff e apontar problemas com severidade BLOCKER, WARNING 
 
 | Comando | O que faz |
 |---------|-----------|
-| `npm run dev` | Inicia servidor local em `http://localhost:4000` |
+| `npm run dev` | Inicia servidor local em `http://localhost:4321` |
 | `npm run stop` | Para o servidor de desenvolvimento em execução |
 | `npm run check` | Verificação de tipos |
 | `npm run build` | Build de produção em `dist/` |

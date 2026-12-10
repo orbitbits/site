@@ -194,7 +194,7 @@ Cada post é um arquivo `src/content/posts/AAAA-MM-DD-slug.md`.
 | Comando | Para que serve |
 |---|---|
 | `npm install` | Instala as dependências (na primeira vez) |
-| `npm run dev` | Servidor de desenvolvimento em `http://localhost:4000` |
+| `npm run dev` | Servidor de desenvolvimento em `http://localhost:4321` |
 | `npm run stop` | Para o servidor de desenvolvimento |
 | `npm run check` | Verificação de tipos e do conteúdo |
 | `npm run build` | Gera a pasta `dist/` |

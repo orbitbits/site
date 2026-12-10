@@ -25,7 +25,7 @@ npm install
 | Command | What it does |
 |---------|--------------|
 | `npm run docs` | Copies the product documentation (`DOCS_SOURCE=auto`, `local` or `remote`); run before `dev`, `check` and `build` |
-| `npm run dev` | Development server on `http://localhost:4000` |
+| `npm run dev` | Development server on `http://localhost:4321` |
 | `npm run stop` | Stop a running development server |
 | `npm run check` | Type check (`astro check`) |
 | `npm run build` | Production build into `dist/` (styles, Astro, minification) |

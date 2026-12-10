@@ -54,6 +54,6 @@ You are a Frontend specialist. You write and maintain all code that runs in the 
 
 ## Build
 
-- To preview: `npm run dev` (serves on `0.0.0.0:4000`)
+- To preview: `npm run dev` (serves on `0.0.0.0:4321`)
 - To build: `npm run build` (production build with minification)
 - SCSS changes are recompiled automatically by `npm run dev`.
