@@ -49,6 +49,7 @@ export interface CatalogEntry {
   description: string;
   logo: string;
   banner?: string;
+  license?: string;
   tags: string[];
   carousel: boolean;
   published: boolean;
