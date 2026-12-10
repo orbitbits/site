@@ -2,6 +2,7 @@
 import { base, maintenance, nav, siteTitle } from '../lib/data';
 import NavItems from './NavItems.astro';
 import ProductPageNav from './ProductPageNav.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const { menu, class: className = '', brand } = Astro.props;
@@ -35,7 +36,10 @@ const enabled = maintenance.enable === false;
       </div>
     )}
 
-    <ThemeToggle />
+    <div class="navbar-default__tools">
+      <LanguageSwitch />
+      <ThemeToggle />
+    </div>
 
     <div class="d-lg-none navbar-default__mobile">
       <button class="btn navbar-default__mobile__menu-btn" type="button" aria-label="Open menu" aria-controls="nvMenuMobile" data-bs-toggle="offcanvas" data-bs-target="#nvMenuMobile">

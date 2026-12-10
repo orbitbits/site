@@ -110,14 +110,14 @@ sudo rm /etc/yum.repos.d/orbitbits.repo`,
         copyBtn.classList.add("copied");
 
         if (label) {
-          label.textContent = "Copied";
+          label.textContent = window.obT("Copied");
         }
 
         window.setTimeout(() => {
           copyBtn.classList.remove("copied");
 
           if (label) {
-            label.textContent = "Copy";
+            label.textContent = window.obT("Copy");
           }
         }, 1800);
       });

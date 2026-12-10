@@ -1,13 +1,14 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProductStars from '../../components/ProductStars.astro';
-import ProgressBar from '../../components/ProgressBar.astro';
-import ArchLinuxLogo from '../../components/logos/ArchLinuxLogo.astro';
-import LinuxLogo from '../../components/logos/LinuxLogo.astro';
-import Base from '../../layouts/Base.astro';
-import { base, catalog, productVersion } from '../../lib/data';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProductStars from '../../../components/ProductStars.astro';
+import ProgressBar from '../../../components/ProgressBar.astro';
+import ArchLinuxLogo from '../../../components/logos/ArchLinuxLogo.astro';
+import LinuxLogo from '../../../components/logos/LinuxLogo.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, catalog, productVersion } from '../../../lib/data';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const product = catalog.find((item) => item.key === 'smog')!;
 const page = {
@@ -18,6 +19,8 @@ const page = {
   description: product.description,
   scripts: ['smog.js', 'effects.js'],
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>
@@ -94,7 +97,7 @@ const page = {
               <a href="#install" class="btn-primary">
                 <span>Install Now</span>
               </a>
-              <a href="documentation/" class="btn-secondary">
+              <a href="/smog/documentation/" class="btn-secondary">
                 <span>Read Docs</span>
               </a>
               <a href={`https://github.com/${base.github.user}/smog/`} class="btn-ghost" target="_blank" rel="noopener noreferrer">
@@ -490,7 +493,7 @@ const page = {
               <p>The full reference includes examples for target paths, trash cleanup, Zenity, and progress-bar mode.</p>
             </div>
             <div class="card-footer">
-              <a class="btn-secondary" href="documentation/" rel="noopener noreferrer">View</a>
+              <a class="btn-secondary" href="/smog/documentation/" rel="noopener noreferrer">View</a>
             </div>
           </div>
         </div>
@@ -605,9 +608,9 @@ $ sha256sum -c SHA256SUMS</code></pre>
           </a>
         </span>
         <ul class="footer-smog-sub__links">
-          <li><a href="documentation/">Documentation</a></li>
+          <li><a href="/smog/documentation/">Documentation</a></li>
           <li><a href={`https://github.com/${base.github.user}/smog/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">Contributing</a></li>
-          <li><a href="license/" rel="noopener">License</a></li>
+          <li><a href="/smog/license/" rel="noopener">License</a></li>
         </ul>
       </div>
     </div>

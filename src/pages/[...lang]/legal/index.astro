@@ -1,10 +1,11 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import Preloader from '../../components/Preloader.astro';
-import Base from '../../layouts/Base.astro';
-import { relativeUrl } from '../../lib/page';
-import { base } from '../../lib/data';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Preloader from '../../../components/Preloader.astro';
+import Base from '../../../layouts/Base.astro';
+import { relativeUrl } from '../../../lib/page';
+import { base } from '../../../lib/data';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const page = {
   url: '/legal/',
@@ -12,6 +13,8 @@ const page = {
   title: 'Legal Information',
   description: 'Policies and legal information for the OrbitBits website, software, and services.',
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

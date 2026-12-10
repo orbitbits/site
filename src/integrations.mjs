@@ -4,6 +4,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { slugOf } from './i18n/content.mjs';
+import { isAvailable } from './i18n/html.mjs';
+import { basePath, isLocalizedPage, LOCALES } from './i18n/locales.mjs';
 
 const SITE_URL = 'https://orbitbits.com';
 const DOCS = 'src/content/docs';
@@ -100,10 +103,18 @@ function sitemap(dist) {
     .map((file) => `/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`)
     .sort()
     .map((path) => {
-      const date = dates.get(path);
-      return `<url>\n<loc>${SITE_URL}${path}</loc>\n${date ? `<lastmod>${date}</lastmod>\n` : ''}</url>`;
+      const original = basePath(path);
+      const date = dates.get(original);
+      const alternates = isLocalizedPage(original)
+        ? LOCALES.filter((locale) => isAvailable(locale.id, original))
+            .map((locale) => [locale.tag, `${locale.prefix}${original}`])
+            .concat([['x-default', original]])
+            .map(([tag, href]) => `<xhtml:link rel="alternate" hreflang="${tag}" href="${SITE_URL}${href}"/>\n`)
+            .join('')
+        : '';
+      return `<url>\n<loc>${SITE_URL}${path}</loc>\n${date ? `<lastmod>${date}</lastmod>\n` : ''}${alternates}</url>`;
     });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 export function legacyOutputs() {
@@ -134,6 +145,13 @@ export function legacyOutputs() {
           cpSync(join('src/installers', product), join(dist, product), { recursive: true });
         }
         writeFileSync(join(dist, 'sitemap.xml'), sitemap(dist));
+        // Read by `npm run i18n`: the messages the build needed and who lacked them.
+        mkdirSync('.astro', { recursive: true });
+        const messages = [...(globalThis.orbitbitsMessages ?? [])].map(([key, missing]) => [key, [...missing]]);
+        writeFileSync('.astro/i18n-keys.json', JSON.stringify(messages));
+        // A missing translation shows English and must not block the deploy of a fix.
+        const missing = messages.filter(([, locales]) => locales.length > 0).length;
+        if (missing) console.warn(`[i18n] ${missing} messages are not translated; run \`npm run i18n\``);
         logger.info(`${map.size} redirects, sitemap and installers written to ${relative('.', dist)}`);
       },
     },

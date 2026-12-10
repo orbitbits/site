@@ -11,7 +11,7 @@
 
   function render() {
     const theme = current();
-    const label = `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`;
+    const label = window.obT(theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
       button.setAttribute('aria-label', label);
       button.title = label;

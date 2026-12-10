@@ -1,30 +1,40 @@
 ---
 // Layout of every blog article. Content comes from the Markdown file and its front matter.
 import { render } from 'astro:content';
-import Comments from '../../components/Comments.astro';
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import OrbitStage from '../../components/OrbitStage.astro';
-import Picture from '../../components/Picture.astro';
-import Preloader from '../../components/Preloader.astro';
-import Share from '../../components/Share.astro';
-import Base from '../../layouts/Base.astro';
-import { base, blog, leadership, products, productVersion, SITE_URL } from '../../lib/data';
-import { relativeUrl } from '../../lib/page';
-import { postProduct, postUrl, publishedPosts, type Post } from '../../lib/posts';
-import { avatarPath, bannerPath, parseDate, readingTime, stripHtml } from '../../lib/text';
+import Comments from '../../../components/Comments.astro';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import OrbitStage from '../../../components/OrbitStage.astro';
+import Picture from '../../../components/Picture.astro';
+import Preloader from '../../../components/Preloader.astro';
+import Share from '../../../components/Share.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, blog, leadership, products, productVersion, SITE_URL } from '../../../lib/data';
+import { relativeUrl } from '../../../lib/page';
+import { localeOfPath, localePaths } from '../../../i18n/locales.mjs';
+import { postProduct, postUrl, type Post } from '../../../lib/posts';
+import { bodyIn, postsIn } from '../../../lib/translations';
+import { avatarPath, bannerPath, parseDate, readingTime, stripHtml } from '../../../lib/text';
 
 export async function getStaticPaths() {
-  const posts = await publishedPosts();
-  return posts.map((post, index) => ({
-    params: { slug: post.id },
-    // `posts` is sorted from newest to oldest.
-    props: { post, posts, newer: posts[index - 1], older: posts[index + 1] },
-  }));
+  const paths = [];
+  for (const { params } of localePaths()) {
+    // Only the articles written in the language get a page.
+    const posts = await postsIn(params.lang ?? 'en');
+    paths.push(
+      ...posts.map((post, index) => ({
+        params: { ...params, slug: post.id },
+        // `posts` is sorted from newest to oldest.
+        props: { post, posts, newer: posts[index - 1], older: posts[index + 1] },
+      })),
+    );
+  }
+  return paths;
 }
 
 const { post, posts, newer, older } = Astro.props;
-const { Content, headings } = await render(post);
+const locale = localeOfPath(Astro.url.pathname);
+const { Content, headings } = await render(await bodyIn('postTranslations', locale.id, post));
 const data = post.data;
 const url = postUrl(post);
 const date = parseDate(data.date);
@@ -127,7 +137,7 @@ const page = {
                   On this page <i class="bi bi-chevron-down" aria-hidden="true"></i>
                 </button>
                 <p class="article__toc-title">On this page</p>
-                <ol id="article-toc-list">
+                <ol id="article-toc-list" data-i18n="off">
                   {toc.map((heading) => (
                     <li class={`article__toc-h${heading.depth}`}>
                       <a href={`#${heading.slug}`}>{heading.text}</a>
@@ -143,11 +153,11 @@ const page = {
               <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Blog
             </a>
 
-            <div class="article__content post-content" data-article-content>
+            <div class="article__content post-content" data-article-content data-i18n="off">
               <Content />
             </div>
 
-            <Share url={`${SITE_URL}${url}`} title={data.title} />
+            <Share url={`${SITE_URL}${locale.prefix}${url}`} title={data.title} />
           </div>
         </div>
       </article>
@@ -219,7 +229,7 @@ const page = {
 
         <section class="article__author" aria-labelledby="article-author-name">
           <div class="article__portrait">
-            <span aria-hidden="true">{monogram}</span>
+            <span aria-hidden="true" translate="no">{monogram}</span>
             {portrait && <img src={portrait} alt="" width="72" height="72" loading="lazy" data-portrait />}
           </div>
           <div>

@@ -1,0 +1,37 @@
+---
+// Links to the same page in every language. Nothing is remembered or redirected:
+// the address says which language is shown.
+import { isAvailable } from '../i18n/html.mjs';
+import { basePath, isLocalizedPage, localeOfPath, LOCALES } from '../i18n/locales.mjs';
+import { translate } from '../i18n/translate.mjs';
+
+const current = localeOfPath(Astro.url.pathname);
+const here = basePath(Astro.url.pathname).replace(/\/?$/, '/');
+const label = translate(current.id, 'Language');
+// Looked up on every page, so `npm run i18n` requires it even while nothing is untranslated.
+const englishOnly = translate(current.id, 'English only');
+const choices = LOCALES.map((locale) => {
+  // Pages without translations (licenses, 404) lead to the language's home.
+  const path = isLocalizedPage(here) ? here : '/';
+  const available = isAvailable(locale.id, path);
+  return { ...locale, available, href: available ? `${locale.prefix}${path}` : path };
+});
+---
+
+<details class="lang-switch" data-i18n="keep">
+  <summary aria-label={`${label}: ${current.name}`}>
+    <i class="bi bi-globe2" aria-hidden="true"></i>
+  </summary>
+  <ul aria-label={label}>
+    {choices.map((choice) => (
+      <li>
+        <a href={choice.href} hreflang={choice.available ? choice.tag : 'en'} aria-current={choice.id === current.id ? 'true' : undefined}>
+          <span lang={choice.tag}>{choice.name}</span>
+          {!choice.available && <small>{englishOnly}</small>}
+          {choice.id === current.id && <i class="bi bi-check2" aria-hidden="true"></i>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+<script is:inline src="/assets/js/language.js" defer></script>

@@ -108,11 +108,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       navigator.clipboard.writeText(text).catch(() => {});
 
-      btn.textContent = 'Copied!';
+      btn.textContent = window.obT('Copied!');
       btn.classList.add('copied');
 
       setTimeout(() => {
-        btn.textContent = 'Copy';
+        btn.textContent = window.obT('Copy');
         btn.classList.remove('copied');
       }, 2000);
     });

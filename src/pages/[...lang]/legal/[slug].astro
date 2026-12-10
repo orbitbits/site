@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Preloader from '../../../components/Preloader.astro';
+import Base from '../../../layouts/Base.astro';
+import { localeOfPath, localePaths } from '../../../i18n/locales.mjs';
+import { bodyIn } from '../../../lib/translations';
+import { base, page as pageData } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  if (pageData.legal.enable === false) return [];
+  const entries = await getCollection('legal', (entry) => entry.data.published);
+  const translated = new Set((await getCollection('legalTranslations')).map((entry) => entry.id));
+  return localePaths().flatMap(({ params }) =>
+    entries
+      .filter((entry) => !params.lang || translated.has(`${params.lang}/${entry.id}`))
+      .map((entry) => ({ params: { ...params, slug: entry.id }, props: { entry } })),
+  );
+}
+
+const { entry } = Astro.props;
+const locale = localeOfPath(Astro.url.pathname);
+const { Content } = await render(await bodyIn('legalTranslations', locale.id, entry));
+const updated = entry.data.updated_at && new Date(`${entry.data.updated_at} UTC`).toISOString().slice(0, 10);
+const page = {
+  url: `/legal/${entry.id}/`,
+  key: 'legal-page',
+  title: entry.data.title,
+  description: entry.data.description,
+};
+---
+
+<Base page={page}>
+  <Preloader />
+  <Navbar menu="default" class="sticky-top" brand={base.brand.dark} />
+  <main class="flex-shrink-0 main">
+    <div class="container legal-page">
+      <div class="row mb-5 legal-page__header">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold">{entry.data.title}</h1>
+          <p class="text-muted small">
+            Last updated: <time datetime={updated}>{entry.data.updated_at}</time>
+          </p>
+          {entry.data.intro && <p class="lead text-muted">{entry.data.intro}</p>}
+        </div>
+      </div>
+      <div class="row g-4 legal-page__body">
+        <article class="legal-page__article">
+          {locale.id !== 'en' && (
+            <p class="legal-page__notice">
+              This is a courtesy translation. If it differs from the English version, the English text prevails.
+              <a href={`/legal/${entry.id}/`} hreflang="en" data-i18n="keep">English version</a>
+            </p>
+          )}
+          <div class="legal-page__content" data-i18n="off"><Content /></div>
+        </article>
+      </div>
+    </div>
+  </main>
+  <Footer brand={base.brand.light} />
+</Base>

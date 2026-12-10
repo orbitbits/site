@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const length = textarea.value.trim().length;
     const remaining = Math.max(MIN_CHARS - length, 0);
     const progress = Math.min((length / MIN_CHARS) * 100, 100);
-    counter.textContent = `Minimum ${MIN_CHARS} characters (${remaining} remaining)`;
+    counter.textContent = window.obT("Minimum {min} characters ({remaining} remaining)", { min: MIN_CHARS, remaining });
     progressBar.style.width = progress + "%";
     submitButton.disabled = length < MIN_CHARS;
   }
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const token = (turnstileToken ? turnstileToken.value : null) || (recaptchaToken ? recaptchaToken.value : null);
 
     if (!token) {
-      showToast("Verify captcha", "error");
+      showToast(window.obT("Verify captcha"), "error");
       return;
     }
 
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     data["form_duration"] = Date.now() - formStart;
 
     setFormDisabled(true);
-    submitButton.textContent = __CONTACT_STATUS__;
+    submitButton.textContent = window.obT(__CONTACT_STATUS__);
 
     try {
       const response = await fetch(endpoint, {
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Because we're using 'no-cors', we can't read the response JSON (it's a Google limitation)
       // But if the fetch didn't fall into the catch block, it was sent.
-      showToast(__CONTACT_SUCCESS__, "success");
+      showToast(window.obT(__CONTACT_SUCCESS__), "success");
       form.reset();
       updateUI();
 
@@ -87,10 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } catch (err) {
       console.error(err);
-      showToast(__CONTACT_NETWORK_ERROR__, "error");
+      showToast(window.obT(__CONTACT_NETWORK_ERROR__), "error");
     } finally {
       setFormDisabled(false);
-      submitButton.textContent = __CONTACT_BUTTON__;
+      submitButton.textContent = window.obT(__CONTACT_BUTTON__);
       updateUI();
     }
   });
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
     } else {
-      preview.innerHTML = "<em>Markdown preview is unavailable.</em><br><br>" + editor.value.replace(/\n/g, '<br>');
+      preview.innerHTML = `<em>${window.obT("Markdown preview is unavailable.")}</em><br><br>` + editor.value.replace(/\n/g, '<br>');
     }
   };
 

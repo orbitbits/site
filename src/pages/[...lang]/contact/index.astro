@@ -1,14 +1,17 @@
 ---
-import ContactForm from '../../components/ContactForm.astro';
-import CubeCluster from '../../components/CubeCluster.astro';
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProgressBar from '../../components/ProgressBar.astro';
-import Base from '../../layouts/Base.astro';
-import { base, contact } from '../../lib/data';
+import ContactForm from '../../../components/ContactForm.astro';
+import CubeCluster from '../../../components/CubeCluster.astro';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProgressBar from '../../../components/ProgressBar.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, contact } from '../../../lib/data';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const page = { url: '/contact/', key: 'contact', title: 'Contact', scripts: ['mouse.js'] };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

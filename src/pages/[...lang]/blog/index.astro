@@ -1,16 +1,20 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import OrbitStage from '../../components/OrbitStage.astro';
-import Picture from '../../components/Picture.astro';
-import Preloader from '../../components/Preloader.astro';
-import Base from '../../layouts/Base.astro';
-import { base, blog, publishedProducts } from '../../lib/data';
-import { relativeUrl } from '../../lib/page';
-import { postProduct, postUrl, publishedPosts, type Post } from '../../lib/posts';
-import { bannerPath, parseDate, readingTime, stripHtml } from '../../lib/text';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import OrbitStage from '../../../components/OrbitStage.astro';
+import Picture from '../../../components/Picture.astro';
+import Preloader from '../../../components/Preloader.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, blog, publishedProducts } from '../../../lib/data';
+import { relativeUrl } from '../../../lib/page';
+import { postProduct, postUrl, publishedPosts, type Post } from '../../../lib/posts';
+import { bannerPath, parseDate, readingTime, stripHtml } from '../../../lib/text';
+import { localeOfPath, localePaths } from '../../../i18n/locales.mjs';
+import { translate } from '../../../i18n/translate.mjs';
+import { postsIn } from '../../../lib/translations';
 
 const text = blog.page;
+const locale = localeOfPath(Astro.url.pathname);
 
 // Everything shown about an article comes from its front matter or content.
 function describe(post: Post) {
@@ -25,11 +29,16 @@ function describe(post: Post) {
     tags: post.data.tags,
     product,
     minutes: readingTime(post.rendered?.html ?? '', blog.post.read_time),
-    search: [post.data.title, post.data.tags.join(' '), description].join(' ').toLowerCase(),
+    // Searched in the page language.
+    search: [translate(locale.id, post.data.title), post.data.tags.join(' '), translate(locale.id, description)].join(' ').toLowerCase(),
   };
 }
 
-const articles = (await publishedPosts()).map(describe);
+const articles = (await postsIn(locale.id)).map(describe);
+// Articles not yet written in this language are not listed as if they were.
+const untranslated = (await publishedPosts()).length - articles.length;
+// Looked up even when unused, so the notice is translated before it is ever needed.
+translate(locale.id, 'Some articles are available only in English.');
 const [featured] = articles;
 const filters = publishedProducts.filter((item) => articles.some((article) => article.product?.key === item.key));
 const countLabel = (count: number) => (count === 1 ? '1 article' : `${count} articles`);
@@ -41,6 +50,8 @@ const page = {
   description: 'News, releases, and technical articles from OrbitBits.',
   scripts: ['blog.js', 'effects.js', 'mouse.js'],
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>
@@ -83,6 +94,13 @@ const page = {
           </div>
         </div>
 
+        {untranslated > 0 && (
+          <p class="blog__untranslated">
+            Some articles are available only in English.
+            <a class="ob-link" href="/blog/" hreflang="en" data-i18n="keep">English blog</a>
+          </p>
+        )}
+
         {featured && (
           <section id="blog-featured" class="blog__featured" data-product={featured.product?.key} aria-labelledby="featured-title">
             {featured.banner && (
@@ -107,7 +125,7 @@ const page = {
                 ))}
               </ul>
               <a class="btn home__btn home__btn--primary" href={relativeUrl(featured.url)}>
-                Read article<span class="visually-hidden">: {featured.title}</span>
+                Read article<span class="visually-hidden" data-i18n="keep">: {translate(locale.id, featured.title)}</span>
               </a>
             </div>
           </section>
@@ -139,7 +157,7 @@ const page = {
                     ))}
                   </ul>
                   <a class="ob-link" href={relativeUrl(article.url)}>
-                    Read article<span class="visually-hidden">: {article.title}</span>
+                    Read article<span class="visually-hidden" data-i18n="keep">: {translate(locale.id, article.title)}</span>
                     <i class="bi bi-arrow-right" aria-hidden="true"></i>
                   </a>
                 </article>

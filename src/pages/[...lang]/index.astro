@@ -1,20 +1,23 @@
 ---
-import AnnouncementModal from '../components/AnnouncementModal.astro';
-import Footer from '../components/Footer.astro';
-import Navbar from '../components/Navbar.astro';
-import OrbitStage from '../components/OrbitStage.astro';
-import Preloader from '../components/Preloader.astro';
-import ProductFeature from '../components/ProductFeature.astro';
-import ProgressBar from '../components/ProgressBar.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Base from '../layouts/Base.astro';
-import { relativeUrl } from '../lib/page';
-import { announcement, base, home, projects, publishedProducts } from '../lib/data';
+import AnnouncementModal from '../../components/AnnouncementModal.astro';
+import Footer from '../../components/Footer.astro';
+import Navbar from '../../components/Navbar.astro';
+import OrbitStage from '../../components/OrbitStage.astro';
+import Preloader from '../../components/Preloader.astro';
+import ProductFeature from '../../components/ProductFeature.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+import { relativeUrl } from '../../lib/page';
+import { announcement, base, home, projects, publishedProducts } from '../../lib/data';
+import { localePaths } from '../../i18n/locales.mjs';
 
 const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', 'mouse.js', 'announcement.js'] };
 const repositories = base.github.organization.repositories;
 const productTitle = (key: string) => publishedProducts.find((item) => item.key === key)?.title;
 const { hero, ecosystem, principles, use_cases: useCases, packages, cta } = home;
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

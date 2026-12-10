@@ -3,6 +3,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { slugOf } from './i18n/content.mjs';
 
 // Dates stay as written ("2026-04-26 19:27:05 -0300") to keep the author's offset.
 const date = z.union([z.string(), z.date().transform((value) => value.toISOString())]);
@@ -74,4 +75,27 @@ const licenses = defineCollection({
   }),
 });
 
-export const collections = { docs, posts, legal, licenses };
+// Translations live in a folder per language: <collection>/<locale>/<slug>.md. Only
+// what differs from the English original is written; the rest comes from it.
+const translations = (base: string, extend: z.ZodRawShape) =>
+  defineCollection({
+    loader: glob({
+      base,
+      pattern: '*/*.md',
+      generateId: ({ entry }) => {
+        const [locale, file] = entry.split('/');
+        return `${locale}/${slugOf(file)}`;
+      },
+    }),
+    schema: z.strictObject({
+      title: z.string().min(1),
+      description: z.string().min(1).optional(),
+      source_hash: z.string().length(12),
+      ...extend,
+    }),
+  });
+
+const postTranslations = translations('./src/content/posts', { author_description: z.string().optional() });
+const legalTranslations = translations('./src/content/legal', { intro: z.string().optional() });
+
+export const collections = { docs, posts, legal, licenses, postTranslations, legalTranslations };

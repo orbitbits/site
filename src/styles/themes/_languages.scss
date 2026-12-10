@@ -1,0 +1,135 @@
+// Language menu of the navigation, and typography of the other writing systems.
+
+// The language and theme buttons stay together wherever the navigation puts them.
+.navbar-default__tools {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switch {
+  position: relative;
+  flex: 0 0 auto;
+  margin-left: 0.5rem;
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+    border-radius: 999px;
+    color: var(--theme-toggle-color, #c4d2dc);
+    font-size: 0.95rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:hover { border-color: var(--color-accent); }
+  }
+
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-link) !important;
+    outline-offset: 2px;
+  }
+
+  ul {
+    position: absolute;
+    right: 0;
+    z-index: 1060;
+    min-width: 13rem;
+    max-height: min(70vh, 28rem);
+    margin: 0.5rem 0 0;
+    padding: 0.35rem;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-text-secondary) !important;
+    text-decoration: none;
+
+    &:hover { background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+
+    &[aria-current] {
+      background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+      color: var(--color-link) !important;
+      font-weight: 700;
+    }
+
+    small { font-size: 0.72rem; color: var(--color-text-muted); }
+  }
+
+  @media (max-width: 991.98px) {
+    summary { width: 44px; height: 44px; }
+    ul { right: -6rem; }
+  }
+}
+
+// Links to pages that only exist in English.
+a[data-english-only]::after {
+  content: " (EN)";
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
+.legal-page__notice,
+.blog__untranslated {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+// Writing systems the web fonts do not cover use the fonts of the system.
+:root:lang(ja-JP) {
+  --font-family-primary: "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", Meiryo, sans-serif;
+  --font-family-secondary: var(--font-family-primary);
+}
+
+:root:lang(zh-CN) {
+  --font-family-primary: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-family-secondary: var(--font-family-primary);
+}
+
+:root:lang(ko-KR) {
+  --font-family-primary: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --font-family-secondary: var(--font-family-primary);
+}
+
+// Sora has no Cyrillic.
+:root:lang(ru-RU) { --font-family-secondary: "Inter", sans-serif; }
+
+:root:lang(ja-JP),
+:root:lang(zh-CN) {
+  body { line-break: strict; }
+  h1, h2, h3 { letter-spacing: 0 !important; }
+}
+
+:root:lang(ko-KR) body { word-break: keep-all; overflow-wrap: anywhere; }
+
+:root:lang(de-DE),
+:root:lang(ru-RU),
+:root:lang(fr-FR),
+:root:lang(es-ES),
+:root:lang(pt-BR) {
+  // `anywhere` also lets grid and flex columns shrink below a long word.
+  h1, h2, h3, dt { hyphens: auto; overflow-wrap: anywhere; }
+}
+
+// Longer labels move the copy button to a second line on narrow screens.
+.tildr-install__tabs { flex-wrap: wrap; }

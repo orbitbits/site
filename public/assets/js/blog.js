@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (featured) featured.hidden = filtering;
     archive.hidden = !filtering && listed === 0;
-    title.textContent = filtering ? "Results" : "More articles";
-    count.textContent = matches === 1 ? "1 article" : `${matches} articles`;
+    title.textContent = window.obT(filtering ? "Results" : "More articles");
+    count.textContent = matches === 1 ? window.obT("1 article") : window.obT("{n} articles", { n: matches });
     empty.hidden = matches !== 0;
     clear.hidden = input.value === "";
   }

@@ -4,9 +4,18 @@ import Navbar from '../components/Navbar.astro';
 import Preloader from '../components/Preloader.astro';
 import Base from '../layouts/Base.astro';
 import { base, page as pageData } from '../lib/data';
+import { TRANSLATED } from '../i18n/locales.mjs';
+import { translate } from '../i18n/translate.mjs';
 
 const page = { url: '/404.html', key: 'error', title: 'Page Not Found' };
 const error = pageData.error;
+// GitHub Pages serves this one file for every language; the script picks by the address.
+const messages = Object.fromEntries(
+  TRANSLATED.map((locale) => [
+    locale.id,
+    { lang: locale.tag, title: translate(locale.id, error.title), description: translate(locale.id, error.description), button: translate(locale.id, error.button.text) },
+  ]),
+);
 ---
 
 <Base page={page}>
@@ -35,4 +44,6 @@ const error = pageData.error;
     </div>
   </main>
   <Footer brand={base.brand.light} />
+  <script is:inline type="application/json" id="error-messages" set:html={JSON.stringify(messages).replace(/</g, '\\u003c')} />
+  <script is:inline src="/assets/js/not-found.js" defer></script>
 </Base>

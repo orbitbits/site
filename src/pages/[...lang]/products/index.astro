@@ -1,14 +1,15 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import OrbitStage from '../../components/OrbitStage.astro';
-import Picture from '../../components/Picture.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProgressBar from '../../components/ProgressBar.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import Base from '../../layouts/Base.astro';
-import { base, products, productVersion, projects, publishedProducts, seedctl } from '../../lib/data';
-import { relativeUrl } from '../../lib/page';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import OrbitStage from '../../../components/OrbitStage.astro';
+import Picture from '../../../components/Picture.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProgressBar from '../../../components/ProgressBar.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, products, productVersion, projects, publishedProducts, seedctl } from '../../../lib/data';
+import { relativeUrl } from '../../../lib/page';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const text = products.page;
 const items = publishedProducts.map((product) => ({
@@ -29,6 +30,8 @@ const page = {
   description: 'OrbitBits tools for secure data destruction, offline wallet generation and home directory control, plus the ARGVUS desktop.',
   scripts: ['effects.js', 'mouse.js'],
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

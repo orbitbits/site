@@ -1,15 +1,16 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import Picture from '../../components/Picture.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProductStars from '../../components/ProductStars.astro';
-import AppleLogo from '../../components/logos/AppleLogo.astro';
-import LinuxLogo from '../../components/logos/LinuxLogo.astro';
-import MicrosoftLogo from '../../components/logos/MicrosoftLogo.astro';
-import Base from '../../layouts/Base.astro';
-import { base, catalog, productVersion, seedctl } from '../../lib/data';
-import { relativeUrl } from '../../lib/page';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Picture from '../../../components/Picture.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProductStars from '../../../components/ProductStars.astro';
+import AppleLogo from '../../../components/logos/AppleLogo.astro';
+import LinuxLogo from '../../../components/logos/LinuxLogo.astro';
+import MicrosoftLogo from '../../../components/logos/MicrosoftLogo.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, catalog, productVersion, seedctl } from '../../../lib/data';
+import { relativeUrl } from '../../../lib/page';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const product = catalog.find((item) => item.key === 'seedctl')!;
 const page = {
@@ -20,6 +21,8 @@ const page = {
   description: product.description,
   scripts: ['seedctl.js', 'effects.js'],
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

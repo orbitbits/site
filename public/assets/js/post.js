@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     label.textContent = NAMES[language] ?? language;
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "Copy";
+    button.textContent = window.obT("Copy");
     const status = document.createElement("span");
     status.className = "visually-hidden";
     status.setAttribute("role", "status");
@@ -112,10 +112,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     button.addEventListener("click", async () => {
       const done = await copy(pre.innerText.trimEnd());
-      button.textContent = done ? "Copied" : "Select and copy";
-      status.textContent = done ? "Code copied to clipboard" : "Copy failed. Select the code and copy it manually.";
+      button.textContent = window.obT(done ? "Copied" : "Select and copy");
+      status.textContent = window.obT(done ? "Code copied to clipboard" : "Copy failed. Select the code and copy it manually.");
       setTimeout(() => {
-        button.textContent = "Copy";
+        button.textContent = window.obT("Copy");
         status.textContent = "";
       }, 2500);
     });
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
     copyLink.hidden = false;
     copyLink.addEventListener("click", async () => {
       const done = await copy(share.dataset.url);
-      status.textContent = done ? "Link copied" : "Could not copy the link";
+      status.textContent = window.obT(done ? "Link copied" : "Could not copy the link");
       setTimeout(() => (status.textContent = ""), 2500);
     });
 

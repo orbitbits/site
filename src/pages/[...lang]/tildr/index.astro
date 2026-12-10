@@ -1,16 +1,17 @@
 ---
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProductStars from '../../components/ProductStars.astro';
-import ProgressBar from '../../components/ProgressBar.astro';
-import AppleLogo from '../../components/logos/AppleLogo.astro';
-import ArchLinuxLogo from '../../components/logos/ArchLinuxLogo.astro';
-import DebLogo from '../../components/logos/DebLogo.astro';
-import LinuxLogo from '../../components/logos/LinuxLogo.astro';
-import RpmLogo from '../../components/logos/RpmLogo.astro';
-import Base from '../../layouts/Base.astro';
-import { base, catalog, productVersion } from '../../lib/data';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProductStars from '../../../components/ProductStars.astro';
+import ProgressBar from '../../../components/ProgressBar.astro';
+import AppleLogo from '../../../components/logos/AppleLogo.astro';
+import ArchLinuxLogo from '../../../components/logos/ArchLinuxLogo.astro';
+import DebLogo from '../../../components/logos/DebLogo.astro';
+import LinuxLogo from '../../../components/logos/LinuxLogo.astro';
+import RpmLogo from '../../../components/logos/RpmLogo.astro';
+import Base from '../../../layouts/Base.astro';
+import { base, catalog, productVersion } from '../../../lib/data';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const product = catalog.find((item) => item.key === 'tildr')!;
 const page = {
@@ -21,6 +22,8 @@ const page = {
   description: product.description,
   scripts: ['tildr.js', 'effects.js'],
 };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>
@@ -667,7 +670,7 @@ sudo dnf install tildr</code></pre>
     <ul class="footer-tildr-sub__links">
       <li><a href={`https://github.com/${base.github.user}/tildr/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer">Changelog</a></li>
       <li><a href={`https://github.com/${base.github.user}/tildr/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer">Contributing</a></li>
-      <li><a href="license/" rel="noopener">License</a></li>
+      <li><a href="/tildr/license/" rel="noopener">License</a></li>
     </ul>
   </footer>
 </main>

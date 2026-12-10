@@ -92,11 +92,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (hasVisibleStat) {
       const visibleLabels = [];
-      if (!starsItem?.hidden) visibleLabels.push(`${stats.stars} stars`);
-      if (!forksItem?.hidden) visibleLabels.push(`${stats.forks} forks`);
+      if (!starsItem?.hidden) visibleLabels.push(`${stats.stars} ${window.obT('stars')}`);
+      if (!forksItem?.hidden) visibleLabels.push(`${stats.forks} ${window.obT('forks')}`);
 
       const platformLabel = platform === 'gitlab' ? 'GitLab' : 'GitHub';
-      badge.setAttribute('aria-label', `${visibleLabels.join(', ')} on ${platformLabel}`);
+      badge.setAttribute('aria-label', window.obT('{labels} on {platform}', { labels: visibleLabels.join(', '), platform: platformLabel }));
       badge.hidden = false;
     }
   });

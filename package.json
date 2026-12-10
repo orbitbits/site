@@ -16,6 +16,7 @@
     "build": "npm run docs && npm run styles && astro build --force && node tools/js/minify.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4000",
     "verify": "node tools/js/verify.mjs",
+    "i18n": "node tools/js/i18n.mjs",
     "commit": "sh tools/shell/run commit",
     "push": "sh tools/shell/run push"
   },

@@ -251,8 +251,8 @@ document.addEventListener("DOMContentLoaded", () => {
     button.type = "button";
     button.setAttribute("data-bs-toggle", "tooltip");
     button.setAttribute("data-bs-placement", "top");
-    button.setAttribute("title", "Copy to clipboard");
-    button.setAttribute("aria-label", "Copy to clipboard");
+    button.setAttribute("title", window.obT("Copy to clipboard"));
+    button.setAttribute("aria-label", window.obT("Copy to clipboard"));
 
     const icon = document.createElement("i");
     icon.className = "bi bi-clipboard";
@@ -278,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(() => {
           icon.className = "bi bi-clipboard";
-          button.setAttribute('data-bs-original-title', 'Copy to clipboard');
+          button.setAttribute('data-bs-original-title', window.obT('Copy to clipboard'));
           tip.hide();
         }, 2000);
       });

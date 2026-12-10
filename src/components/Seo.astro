@@ -1,4 +1,5 @@
 ---
+import { basePath, isLocalizedPage } from '../i18n/locales.mjs';
 import { base, projects, siteTitle, SITE_URL } from '../lib/data';
 import type { PageMeta } from '../lib/page';
 import { parseDate, stripHtml, truncate } from '../lib/text';
@@ -56,8 +57,8 @@ const software = {
 <meta name="description" content={description} />
 <meta name="author" content={metaAuthor} />
 <meta property="og:title" content={shareTitle} />
-<meta property="og:locale" content={base.lang} />
-<meta property="og:locale:alternate" content="en_US" />
+{/* Translated pages get their language tags from the middleware. */}
+{!isLocalizedPage(basePath(Astro.url.pathname).replace(/\/?$/, '/')) && <meta property="og:locale" content="en_US" />}
 <meta property="og:description" content={description} />
 <link rel="canonical" href={url} />
 <meta property="og:url" content={url} />

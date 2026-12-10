@@ -1,14 +1,15 @@
 ---
-import ExecutiveProfile from '../../components/ExecutiveProfile.astro';
-import Footer from '../../components/Footer.astro';
-import Navbar from '../../components/Navbar.astro';
-import OrbitStage from '../../components/OrbitStage.astro';
-import Preloader from '../../components/Preloader.astro';
-import ProgressBar from '../../components/ProgressBar.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import Base from '../../layouts/Base.astro';
-import { relativeUrl } from '../../lib/page';
-import { about, base, home, leadership, projects, publishedProducts } from '../../lib/data';
+import ExecutiveProfile from '../../../components/ExecutiveProfile.astro';
+import Footer from '../../../components/Footer.astro';
+import Navbar from '../../../components/Navbar.astro';
+import OrbitStage from '../../../components/OrbitStage.astro';
+import Preloader from '../../../components/Preloader.astro';
+import ProgressBar from '../../../components/ProgressBar.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import Base from '../../../layouts/Base.astro';
+import { relativeUrl } from '../../../lib/page';
+import { about, base, home, leadership, projects, publishedProducts } from '../../../lib/data';
+import { localePaths } from '../../../i18n/locales.mjs';
 
 const page = {
   url: '/about/',
@@ -20,6 +21,8 @@ const page = {
   scripts: ['effects.js', 'mouse.js'],
 };
 const argvus = { ...projects.argvus, description: projects.argvus.about, attribution: projects.argvus.statement };
+
+export const getStaticPaths = localePaths;
 ---
 
 <Base page={page}>

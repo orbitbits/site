@@ -1,6 +1,6 @@
 // Markdown behaviour carried over from the previous kramdown pipeline, so that
 // existing content, heading anchors and styles keep working unchanged.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import hljs from 'highlight.js/lib/core';
 import bash from 'highlight.js/lib/languages/bash';
@@ -9,6 +9,7 @@ import ini from 'highlight.js/lib/languages/ini';
 import json from 'highlight.js/lib/languages/json';
 import { visit } from 'unist-util-visit';
 import { parse } from 'yaml';
+import { translate } from '../i18n/translate.mjs';
 
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('dos', dos);
@@ -17,7 +18,7 @@ hljs.registerLanguage('json', json);
 
 const data = (name) => parse(readFileSync(join(process.cwd(), 'src/data', `${name}.yml`), 'utf8'));
 
-function variables() {
+function variables(locale) {
   const base = data('base');
   const projects = data('projects');
   return {
@@ -28,13 +29,15 @@ function variables() {
     'site.data.base.github.user': base.github.user,
     'site.data.projects.argvus.url': projects.argvus.url,
     'site.data.projects.argvus.repository': projects.argvus.repository,
-    'site.data.projects.argvus.statement': projects.argvus.statement,
+    'site.data.projects.argvus.statement': translate(locale, projects.argvus.statement),
   };
 }
 
 /** Expands the `{{ variable }}` and `{% ... %}` markers used inside content files. */
-export function expandContent(source) {
-  const values = variables();
+export function expandContent(source, path = '') {
+  // Translated files live in a folder named after the language.
+  const locale = /[\\/]content[\\/](?:posts|legal)[\\/]([a-z]{2}-[a-z]{2})[\\/]/.exec(path)?.[1] ?? 'en';
+  const values = variables(locale);
   const versions = data('products').versions;
   return source
     .replace(/\{%-?\s*include assign\.liquid\s*-?%\}/g, '')
@@ -61,7 +64,7 @@ export function remarkContentVariables() {
   const parser = this.parser;
   // The colon of `{:...}` is escaped so it is not read as a directive (`:target`).
   this.parser = (document, file) =>
-    parser(expandContent(String(document)).replace(/(\]\([^)\n]*\)\{)(?=:)/g, '$1\\'), file);
+    parser(expandContent(String(document), file?.path).replace(/(\]\([^)\n]*\)\{)(?=:)/g, '$1\\'), file);
 }
 
 /** kramdown inline attribute lists: `[text](url){:.class key="value"}`. */
@@ -140,14 +143,32 @@ function headingId(text) {
     .replace(/[ \t]/g, '-');
 }
 
+// Translated posts and legal pages keep the heading ids of the English original,
+// so anchors and links keep working in every language.
+function originalHeadings(path = '') {
+  const match = /^(.*[\\/]content[\\/](?:posts|legal))[\\/][a-z]{2}-[a-z]{2}[\\/]([^\\/]+)\.md$/.exec(path);
+  if (!match) return null;
+  const [, root, slug] = match;
+  const file = readdirSync(root).find((name) => name.replace(/^\d{4}-\d\d-\d\d-/, '') === `${slug}.md`);
+  if (!file) return null;
+  return readFileSync(join(root, file), 'utf8')
+    .replace(/^(```|~~~)[\s\S]*?^\1/gm, '')
+    .split('\n')
+    .map((line) => /^#{1,6}\s+(.*?)\s*#*$/.exec(line)?.[1])
+    .filter(Boolean)
+    .map((text) => text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, ''));
+}
+
 export function rehypeKramdownIds() {
-  return (tree) => {
+  return (tree, file) => {
     const seen = new Map();
+    const english = originalHeadings(file.path);
+    let heading = 0;
     visit(tree, 'element', (node) => {
       if (!/^h[1-6]$/.test(node.tagName) || node.properties.id) return;
       // Smart punctuation is applied after kramdown computes ids. Dashes need no
       // reversal: content writes them literally and non-letters are dropped.
-      const raw = textOf(node)
+      const raw = (english?.[heading++] ?? textOf(node))
         .replace(/[“”]/g, '"')
         .replace(/[‘’]/g, "'")
         .replace(/…/g, '...');
