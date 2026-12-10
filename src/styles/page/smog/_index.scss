@@ -49,21 +49,20 @@
       box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
     }
 
-    .navbar-default__nav-right {
-      a {
+    .navbar-default__nav-right a,
+    .navbar-default__tool {
+      color: $ash-soft !important;
+
+      &:hover {
+        color: $ash !important;
+      }
+
+      &:after {
+        background-color: $ash !important;
+      }
+
+      i {
         color: $ash-soft !important;
-
-        &:hover {
-          color: $ash !important;
-        }
-
-        &:after {
-          background-color: $ash !important;
-        }
-
-        i {
-          color: $ash-soft !important;
-        }
       }
     }
   }

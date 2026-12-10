@@ -18,15 +18,11 @@
     width: 40px;
     height: 40px;
     padding: 0;
-    border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
-    border-radius: 999px;
-    color: var(--theme-toggle-color, #c4d2dc);
     font-size: 0.95rem;
     cursor: pointer;
     list-style: none;
 
     &::-webkit-details-marker { display: none; }
-    &:hover { border-color: var(--color-accent); }
   }
 
   summary:focus-visible,

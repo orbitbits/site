@@ -63,7 +63,8 @@ $border-radius-boxes: .5rem;
       color: $tildr-text !important;
     }
 
-    .navbar-default__nav-right a {
+    .navbar-default__nav-right a,
+    .navbar-default__tool {
       color: $tildr-text-muted !important;
 
       &:hover {

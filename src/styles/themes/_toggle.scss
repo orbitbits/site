@@ -1,4 +1,28 @@
 // Sun and moon button of the global navigation.
+@use "../components/hover" as *;
+
+// The language and theme buttons look and react like the links of the menu.
+// Pages that recolor the links add these buttons to the same rule.
+.navbar-default__tool {
+  position: relative;
+  color: #f7f7f7;
+  transition: color 0.5s ease;
+
+  @extend %underline-animation;
+
+  &::after {
+    bottom: 6px;
+    left: 8px;
+  }
+
+  &:hover {
+    color: #26c7d9;
+
+    &::after { width: calc(100% - 16px); }
+  }
+}
+
+.navbar-default__tools .lang-switch[open] summary { color: #26c7d9; }
 
 .theme-toggle {
   display: inline-grid;
@@ -6,16 +30,10 @@
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  margin-left: 0.5rem;
   padding: 0;
-  border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
-  border-radius: 999px;
+  border: 0;
   background: transparent;
-  color: var(--theme-toggle-color, #c4d2dc);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-
-  &:hover { border-color: var(--color-accent); }
 
   &:focus-visible {
     outline: 2px solid var(--color-link) !important;
@@ -36,19 +54,9 @@
   }
 }
 
-// Pages with a light navigation in the dark theme.
-body[data-key="legal"],
-body[data-key="license"] {
-  --theme-toggle-color: #33414d;
-}
-
-:root[data-theme="light"] {
-  .theme-toggle {
-    --theme-toggle-color: var(--color-text-secondary);
-
-    &__sun { display: none; }
-    &__moon { display: block; }
-  }
+:root[data-theme="light"] .theme-toggle {
+  &__sun { display: none; }
+  &__moon { display: block; }
 }
 
 // Brand artwork: each theme shows the variant drawn for its background.

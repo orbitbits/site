@@ -5,18 +5,17 @@
     background: color-mix(in srgb, white, transparent 30%) !important;
     border-bottom: unset !important;
 
-    .navbar-default__nav-right {
-      a {
-        color: #1c1c1c !important;
-        &:hover {
-          color: #333333 !important;
-        }
-        &:after {
-          background-color: #333333 !important;
-        }
-        i {
-          color: #333333 !important;
-        }
+    .navbar-default__nav-right a,
+    .navbar-default__tool {
+      color: #1c1c1c !important;
+      &:hover {
+        color: #333333 !important;
+      }
+      &:after {
+        background-color: #333333 !important;
+      }
+      i {
+        color: #333333 !important;
       }
     }
 
