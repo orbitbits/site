@@ -1,299 +1,254 @@
 ---
-import CubeCluster from '../../components/CubeCluster.astro';
 import Footer from '../../components/Footer.astro';
 import Navbar from '../../components/Navbar.astro';
+import OrbitStage from '../../components/OrbitStage.astro';
+import Picture from '../../components/Picture.astro';
 import Preloader from '../../components/Preloader.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Base from '../../layouts/Base.astro';
+import { base, products, productVersion, projects, publishedProducts, seedctl } from '../../lib/data';
 import { relativeUrl } from '../../lib/page';
-import { truncate } from '../../lib/text';
-import { base, products, projects } from '../../lib/data';
-import { productVersion, publishedProducts } from '../../lib/data';
 
-const published_products = publishedProducts.map((item) => ({ ...item, url: `/${item.key}/`, slug: '' }));
-const published_count = published_products.length;
-const page = { url: '/products/', key: 'products', title: 'Products', description: 'OrbitBits tools for secure data destruction, offline wallet generation and home directory control, plus the ARGVUS desktop.', scripts: ['products.js', 'effects.js', 'mouse.js'] };
+const text = products.page;
+const items = publishedProducts.map((product) => ({
+  ...product,
+  ...{ info: text.items[product.key] },
+  version: productVersion(product.key),
+  url: `/${product.key}/`,
+}));
+
+// Hero figures are derived from the data, never typed in.
+const platforms = [...new Set(items.flatMap((item) => item.info.platforms as string[]))];
+const openSource = items.filter((item) => item.license !== 'Proprietary').length;
+
+const page = {
+  url: '/products/',
+  key: 'products',
+  title: 'Products',
+  description: 'OrbitBits tools for secure data destruction, offline wallet generation and home directory control, plus the ARGVUS desktop.',
+  scripts: ['effects.js', 'mouse.js'],
+};
 ---
 
 <Base page={page}>
-<div id="snake-bits"></div>
+  <div id="snake-bits"></div>
+  <Preloader />
+  <ProgressBar />
+  <Navbar menu="default" class="sticky-top" brand={base.brand.light} />
 
-<Preloader />
-
-<ProgressBar />
-
-<Navbar menu={page.key} class="sticky-top" brand={base.brand.light} />
-
-<main class="main">
-  <div class="products">
-    <div class="products__bits-bg" aria-hidden="true">
-      <CubeCluster count={8} parallax={true} />
-    </div>
-    <section class="header" data-reveal>
-      <div class="container-xxl">
-        <div class="row align-items-center g-4 g-xl-5 mb-5">
-          <div class="col-12 col-xl-7">
-            <div class="header__content">
-              <p class="header__eyebrow">Product Catalog</p>
-              <h1 class="display-2 fw-bold title">Sharp tools for workflows where getting it wrong is not an option.</h1>
-              <p class="lead">
-                Every system tool here is built around one problem where mistakes are costly: destroying sensitive
-                data, generating wallets, and keeping your home directory reproducible.
-              </p>
-              <p class="header__support">
-                Each one ships as a focused, scriptable command-line tool written in Rust.
-              </p>
-              <div class="header__actions">
-                <a class="btn products__btn products__btn--primary" href="#portfolio">Explore Products</a>
-                <a
-                  class="btn products__btn products__btn--secondary"
-                  href="#desktop-environments"
-                >
-                  ARGVUS Desktop
-                </a>
-              </div>
-              <div class="header__stats">
-                <article class="header__stat">
-                  <span class="header__stat__value">{published_count}</span>
-                  <span class="header__stat__label">products released and maintained</span>
-                </article>
-                <article class="header__stat">
-                  <span class="header__stat__value">Docs</span>
-                  <span class="header__stat__label">versioned documentation for every product</span>
-                </article>
-                <article class="header__stat">
-                  <span class="header__stat__value">Open</span>
-                  <span class="header__stat__label">open source for most tools, public releases for all</span>
-                </article>
-              </div>
+  <main class="flex-shrink-0 flex-grow-1 main">
+    <div class="products ob-page">
+      <div class="ob-wrap">
+        <header class="products__hero">
+          <div>
+            <p class="ob-kicker"><span>{text.hero.kicker}</span></p>
+            <h1 class="ob-display products__headline">{text.hero.title}</h1>
+            <p class="ob-lead">{text.hero.lead} {text.hero.note}</p>
+            <div class="ob-actions">
+              <a class="btn home__btn home__btn--primary" href="#portfolio">Explore the tools</a>
+              <a class="btn home__btn home__btn--secondary" href="#catalog">Find the right one</a>
+              <a class="btn home__btn home__btn--secondary" href="#desktop-environments">ARGVUS Desktop</a>
             </div>
+            <dl class="products__facts">
+              <div>
+                <dt>Command-line tools</dt>
+                <dd>{items.length}</dd>
+              </div>
+              <div>
+                <dt>Open source</dt>
+                <dd>{openSource} of {items.length}</dd>
+              </div>
+              <div>
+                <dt>Platforms</dt>
+                <dd>{platforms.join(', ')}</dd>
+              </div>
+            </dl>
+          </div>
+          <OrbitStage labels={[...items.map((item) => item.title), projects.argvus.name]} />
+        </header>
+
+        <section id="catalog" class="ob-section" aria-labelledby="catalog-title" data-reveal>
+          <div class="ob-head">
+            <h2 id="catalog-title" class="ob-title">{text.discovery.title}</h2>
+            <p class="ob-text">{text.discovery.lead}</p>
           </div>
 
-          <div class="col-12 col-xl-5">
-            <aside class="header__panel">
-              <div class="header__panel__head">
-                <div>
-                  <p class="header__panel__label">What OrbitBits Builds</p>
-                  <h2 class="header__panel__title">Focused software for security, privacy, and system control.</h2>
+          <table class="products__compare">
+            <caption class="visually-hidden">OrbitBits tools by need</caption>
+            <thead>
+              <tr>
+                <th scope="col">If you need to</th>
+                <th scope="col">Use</th>
+                <th scope="col">Platforms</th>
+                <th scope="col">Interface</th>
+                <th scope="col">License</th>
+                <th scope="col">Docs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr data-product={item.key}>
+                  <th scope="row">{item.info.need}</th>
+                  <td data-label="Use">
+                    <a class="products__compare-name" href={`#${item.key}`}>{item.title}</a>
+                    <span>{item.info.category}</span>
+                  </td>
+                  <td data-label="Platforms">{item.info.platforms.join(', ')}</td>
+                  <td data-label="Interface">{item.info.interface}</td>
+                  <td data-label="License">{item.license}</td>
+                  <td data-label="Docs">
+                    <a class="ob-link" href={relativeUrl(`${item.url}documentation/`)}>
+                      Read<span class="visually-hidden"> the {item.title} documentation</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <section id="portfolio" class="ob-section" aria-labelledby="portfolio-title">
+          <div class="ob-head">
+            <h2 id="portfolio-title" class="ob-title">{text.software.title}</h2>
+            <p class="ob-text">{text.software.lead}</p>
+          </div>
+
+          {items.map((item) => (
+            <article id={item.key} class="products__item" data-product={item.key} aria-labelledby={`${item.key}-name`} data-reveal>
+              <div class="products__info">
+                <header class="products__head">
+                  <img src={relativeUrl(item.logo)} alt={`${item.title} logo`} width="72" height="72" loading="lazy" />
+                  <div>
+                    <h3 id={`${item.key}-name`} class="products__name">{item.title}</h3>
+                    <p class="products__meta">
+                      <span>{item.info.category}</span>
+                      {item.version && <span>v{item.version}</span>}
+                      <span>{item.license}</span>
+                    </p>
+                  </div>
+                </header>
+
+                <p class="products__positioning">{item.info.positioning}</p>
+                <p class="ob-text">{item.info.description}</p>
+                <p class="products__problem"><strong>The problem:</strong> {item.info.problem}</p>
+
+                <dl class="products__traits">
+                  {item.info.traits.map((trait: any) => (
+                    <div>
+                      <dt>{trait.title}</dt>
+                      <dd>{trait.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                {item.info.notice && <p class="products__notice">{item.info.notice}</p>}
+
+                <div class="ob-actions">
+                  <a class="btn home__btn home__btn--primary" href={relativeUrl(item.url)}>Explore {item.title}</a>
+                  <a class="btn home__btn home__btn--secondary" href={relativeUrl(`${item.url}documentation/`)}>
+                    Documentation<span class="visually-hidden"> of {item.title}</span>
+                  </a>
+                </div>
+                <div class="products__links">
+                  <a class="ob-link" href={relativeUrl(`${item.url}#install`)}>
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    Install<span class="visually-hidden"> {item.title}</span>
+                  </a>
+                  <a class="ob-link" href={item.info.repository.url} target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    {item.info.repository.label}
+                    <span class="visually-hidden"> of {item.title} (opens in a new tab)</span>
+                  </a>
+                  <span class="products__install">{item.info.install}</span>
                 </div>
               </div>
 
-              <div class="header__panel__grid">
-                <article class="header__panel__item">
-                  <i class="bi bi-shield-lock"></i>
-                  <div>
-                    <h3>Secure data destruction</h3>
-                    <p>Overwrite files, free space, and entire devices with repeated passes instead of only deleting references.</p>
-                  </div>
-                </article>
-                <article class="header__panel__item">
-                  <i class="bi bi-coin"></i>
-                  <div>
-                    <h3>Multichain wallet generation</h3>
-                    <p>Generate wallets for ten networks offline from dice entropy, with every derivation path visible and reproducible.</p>
-                  </div>
-                </article>
-                <article class="header__panel__item">
-                  <i class="bi bi-terminal-dash"></i>
-                  <div>
-                    <h3>Home directory control</h3>
-                    <p>Keep dotfiles in a Git repository and apply them with symlinks you can inspect, repair, and restore.</p>
-                  </div>
-                </article>
-                <article class="header__panel__item">
-                  <i class="bi bi-boxes"></i>
-                  <div>
-                    <h3>An ecosystem, not a collection</h3>
-                    <p>Independent tools that work well together, so your setup grows without becoming a maintenance burden.</p>
-                  </div>
-                </article>
+              <div class="products__visual">
+                {item.info.commands ? (
+                  <figure class="products__terminal">
+                    <figcaption>Commands from the {item.title} documentation</figcaption>
+                    <ol>
+                      {item.info.commands.map((command: any) => (
+                        <li>
+                          <span># {command.note}</span>
+                          <code translate="no">{command.run}</code>
+                        </li>
+                      ))}
+                    </ol>
+                  </figure>
+                ) : (
+                  <figure class="products__networks">
+                    <figcaption>{seedctl.coins.items.length} supported networks</figcaption>
+                    <ul>
+                      {seedctl.coins.items.map((coin: any) => (
+                        <li>
+                          <Picture path={`/assets/images/products/seedctl/${coin.logo}`} alt="" />
+                          <span translate="no">{coin.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </figure>
+                )}
               </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="container mb-5 py-5" data-reveal>
-      <div class="hero hero--inline">
-        <span class="hero__badge">Why OrbitBits</span>
-        <h2 class="hero__title">Built for people who need to trust every step.</h2>
-        <p class="hero__subtitle">
-          OrbitBits system tools share a common design principle: explicit behavior over convenience, native performance over abstraction,
-          and full visibility into what the tool is actually doing on your system.
-        </p>
-      </div>
-      <div class="row g-4 justify-content-center">
-        <div class="col-md-4">
-          <div class="philosophy-card reveal">
-            <i class="bi bi-bullseye"></i>
-            <h3>One problem, done right</h3>
-            <p>Each tool solves one specific problem completely, without sprawling feature sets or guesswork about what runs under the hood.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="philosophy-card reveal">
-            <i class="bi bi-activity"></i>
-            <h3>Native performance by default</h3>
-            <p>Every system tool is written in Rust: fast startup, low memory use, and consistent behavior on every supported system.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="philosophy-card reveal">
-            <i class="bi bi-journal-richtext"></i>
-            <h3>Scriptable and composable</h3>
-            <p>OrbitBits tools follow Unix conventions: predictable output, meaningful exit codes, and interfaces that fit into pipelines and automation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio" class="container scroll-anchor" data-reveal>
-      <div class="hero hero--inline text-md-center">
-        <span class="hero__badge">Portfolio</span>
-        <h2 class="hero__title">Ready to install and use</h2>
-        <p class="hero__subtitle">
-          Each product page explains the problem it solves, how it works, and how to install it.
-          The documentation is one click away from every card.
-        </p>
-      </div>
-    </section>
-
-  <section class="container content px-lg-5" data-reveal>
-    <div class="project-group">
-      <h3 class="project-group__title">System Tools</h3>
-    </div>
-    <div class="row g-4 mb-5 product-grid">
-
-      {published_products.map((item: any, index: number) => (<>
-        {(!(item.url === "/products/" || item.url === "/products/index.html")) ? (<>
-
-          <div class="col-lg-6 col-xl-4">
-            <article class="product-card h-100">
-              <a href={relativeUrl(item.url)} class="product-card__main text-decoration-none">
-                <div class="product-card__brand">
-                  <div class="product-card__logo-wrapper">
-                    {(item.banner) ? (<>
-                      <img src={relativeUrl(item.banner)} alt={item.title} class={`img-fluid product-card__logo card-logo--${item.slug}`}>
-                    </>) : (<>
-                      <i class="bi bi-box-seam product-card__fallback-icon"></i>
-                    </>)}
-                  </div>
-                  <span class="product-card__launch">
-                    <i class="bi bi-arrow-up-right"></i>
-                  </span>
-                </div>
-
-                <div class="product-card__content">
-                  <div class="product-card__meta">
-                    {(productVersion(item.key) !== "") ? (<>
-                      <span class="product-card__version">Latest version: {productVersion(item.key)}</span>
-                    </>) : (<>
-                      <span class="product-card__version">public</span>
-                    </>)}
-                  </div>
-                  <h3 class="product-card__title">
-                    {item.title}
-                  </h3>
-                  <p class="product-card__description">
-                    {truncate((item.description || "Click to learn more about this product."), 120)}
-                  </p>
-                </div>
-
-                <div class="product-card__tags">
-                  {item.tags.map((tag: any, index: number) => (<>
-                  <span class="badge rounded-pill card-badge">
-                    {tag}
-                  </span>
-                  </>))}
-                </div>
-              </a>
-
-              <a href={relativeUrl((item.url + 'documentation/'))} class="product-card__docs text-decoration-none">
-                <span class="product-card__docs-label">
-                  <i class="bi bi-journal-code"></i>Documentation
-                </span>
-                <i class="bi bi-arrow-right product-card__docs-icon"></i>
-              </a>
             </article>
+          ))}
+        </section>
+
+        <section id="desktop-environments" class="ob-section" aria-labelledby="desktop-title" data-reveal>
+          <div class="ob-head">
+            <h2 id="desktop-title" class="ob-title">{text.desktop.title}</h2>
+            <p class="ob-text">{text.desktop.lead} {projects.argvus.statement}</p>
           </div>
+          <ProjectCard project={{ ...projects.argvus, description: projects.argvus.about }} />
+        </section>
 
-        </>) : null}
-      </>))}
-    </div>
-  </section>
+        <section id="principles" class="ob-section" aria-labelledby="principles-title" data-reveal>
+          <h2 id="principles-title" class="ob-title products__section-title">{text.principles.title}</h2>
+          <ul class="products__principles">
+            {text.principles.items.map((principle: any) => (
+              <li>
+                <h3 class="ob-subtitle">{principle.title}</h3>
+                <p>{principle.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-  <section id="desktop-environments" class="container content scroll-anchor px-lg-5 mb-5" data-reveal>
-    <div class="project-group">
-      <h3 class="project-group__title">Desktop Environments</h3>
-      <p class="project-group__lead">{projects.argvus.statement}</p>
-      <ProjectCard project={projects.argvus} primaryClass="btn products__btn products__btn--primary" secondaryClass="btn products__btn products__btn--secondary" />
-    </div>
-  </section>
-
-  <section class="container" data-reveal>
-    <div class="row g-4 align-items-stretch">
-      <div class="col-12 col-lg-6 mb-5">
-        <div class="roadmap h-100">
-          <p class="roadmap__eyebrow">Roadmap</p>
-          <h3>Where the orbit expands next</h3>
-          <p class="roadmap__lead">
-            OrbitBits is growing toward more tools that reduce friction without giving up control.
-          </p>
+        <section id="roadmap" class="ob-section products__roadmap" aria-labelledby="roadmap-title" data-reveal>
+          <div>
+            <h2 id="roadmap-title" class="ob-title ob-title--small">{text.roadmap.title}</h2>
+            <p class="ob-text">{text.roadmap.note}</p>
+          </div>
           <ul>
-            {products.roadmap.map((item: any, index: number) => (<>
-              <li>{item}</li>
-            </>))}
+            {products.roadmap.map((entry: string) => <li>{entry}</li>)}
           </ul>
-        </div>
-      </div>
-      <div class="col-12 col-lg-6 mb-5">
-        <div class="roadmap roadmap--soft h-100">
-          <p class="roadmap__eyebrow">Value Delivered</p>
-          <h3>What you gain</h3>
-          <p class="roadmap__lead">
-            Less guesswork, more confidence, and tools that become assets instead of overhead.
-          </p>
-          <ul class="list">
-            {products.highlights.map((highlight: any, index: number) => (<>
-            <li class="list__item">
-              <h3>{highlight.title}</h3>
-              <p>{highlight.text}</p>
-            </li>
-            </>))}
-          </ul>
-        </div>
+        </section>
+
+        <section class="ob-section products__closing" aria-labelledby="closing-title" data-reveal>
+          <h2 id="closing-title" class="ob-title">{text.cta.title}</h2>
+          <p class="ob-lead">{text.cta.lead}</p>
+          <div class="ob-actions">
+            <a class="btn home__btn home__btn--primary" href={base.github.organization.repositories} target="_blank" rel="noopener noreferrer">
+              View Repositories
+            </a>
+            <a class="btn home__btn home__btn--secondary" href={relativeUrl('/blog/')}>Read the Blog</a>
+            <a class="btn home__btn home__btn--secondary" href={relativeUrl('/about/')}>About OrbitBits</a>
+            <a class="btn home__btn home__btn--secondary" href={relativeUrl('/contact/')}>Contact OrbitBits</a>
+          </div>
+          <nav class="products__docs" aria-label="Product documentation">
+            {items.map((item) => (
+              <a class="ob-link" href={relativeUrl(`${item.url}documentation/`)}>
+                {item.title} documentation
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            ))}
+          </nav>
+        </section>
       </div>
     </div>
-  </section>
+  </main>
 
-  <section class="container" data-reveal>
-    <div class="products__cta mb-5">
-      <p class="products__cta__eyebrow">Need the bigger picture?</p>
-      <h2>Explore the organization behind the products.</h2>
-      <p>
-        Follow releases, read the source of the open-source projects, and see how the OrbitBits ecosystem evolves.
-      </p>
-      <div class="products__cta__actions">
-        <a
-          class="btn products__btn products__btn--primary"
-          href={base.github.organization.repositories}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View Repositories
-        </a>
-        <a class="btn products__btn products__btn--secondary" href={relativeUrl('/contact/')}>
-          Contact OrbitBits
-        </a>
-      </div>
-    </div>
-  </section>
-
-  </div>
-
-</main>
-
-<Footer brand={base.brand.light} />
+  <Footer brand={base.brand.light} />
 </Base>

@@ -362,7 +362,8 @@
 
 // ---- Project card --------------------------------------------------------------
 // A project with its own brand (ARGVUS), restyled for the home and about pages.
-.home .project-card {
+.home .project-card,
+.products .project-card {
   display: flex;
   align-items: center;
   box-shadow: none;

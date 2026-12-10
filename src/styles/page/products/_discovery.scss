@@ -1,0 +1,81 @@
+// "Which tool do you need?": a table on wide screens, stacked blocks below.
+.products {
+  &__compare {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 1.1rem 1rem 1.1rem 0;
+      border-bottom: 1px solid var(--ob-line);
+      color: var(--ob-body);
+      font-size: 0.92rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      color: var(--ob-muted);
+      font-family: var(--font-family-tertiary);
+      font-size: 0.76rem;
+      font-weight: 400;
+    }
+
+    tbody th {
+      max-width: 18rem;
+      color: var(--ob-heading);
+      font-family: var(--font-family-secondary);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    span:not(.visually-hidden) {
+      display: block;
+      color: var(--ob-muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 991.98px) {
+      display: block;
+
+      thead { display: none; }
+      tbody, tr, th, td { display: block; }
+
+      tr {
+        padding-block: 1.25rem;
+        border-top: 2px solid var(--ob-accent);
+      }
+
+      th,
+      td {
+        max-width: none;
+        padding: 0.25rem 0;
+        border: 0;
+      }
+
+      tbody th {
+        max-width: none;
+        margin-bottom: 0.5rem;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: inline-block;
+        min-width: 6.5rem;
+        color: var(--ob-muted);
+        font-family: var(--font-family-tertiary);
+        font-size: 0.76rem;
+        vertical-align: top;
+      }
+
+      td > span:not(.visually-hidden) { margin-left: 6.5rem; }
+    }
+  }
+
+  &__compare-name {
+    display: inline-block;
+    min-height: 24px;
+    color: var(--ob-accent) !important;
+    font-weight: 700;
+  }
+}

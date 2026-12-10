@@ -13,15 +13,133 @@ doc_versions:
     current: 0.3.3
   smog:
     current: 0.3.2
-highlights:
-- title: Less manual work
-  text: Automate repetitive and error-prone tasks.
-- title: Fewer surprises
-  text: Predictable behavior, dry runs, and clear output before anything changes.
-- title: Recoverable setups
-  text: Rebuild environments and wallets from what you declared, not from memory.
 roadmap:
 - Expanded sanitization targets and verification modes across the security toolchain
 - More air-gapped workflows for crypto operations
 - Deeper system integration for environment management and reproducible setups
 - New utilities focused on secrets handling and access transparency
+
+# Texts of the /products/ catalog. Keep every claim in line with the product
+# source and documentation; block device wiping in Smog is experimental.
+page:
+  hero:
+    kicker: Product catalog
+    title: Sharp tools for workflows where getting it wrong is not an option.
+    lead: Focused software designed around security, privacy, system control, and dependable workflows.
+    note: Each one is a focused, scriptable command-line tool written in Rust.
+  discovery:
+    title: Which tool do you need?
+    lead: Start from the problem. Each tool does one job and works on its own.
+  software:
+    title: The software
+    lead: What each tool solves, how it behaves, and where to get it.
+  desktop:
+    title: Desktop
+    lead: A complete environment, not a command-line tool.
+  principles:
+    title: Why the software is built this way.
+    items:
+      - title: One concrete problem
+        text: Each tool solves one specific problem, without sprawling feature sets.
+      - title: Explicit behavior
+        text: Targets, passes, paths, and links are visible before and while a tool acts.
+      - title: Operator control
+        text: You choose what runs and where. Tools ask or preview when the action is hard to undo.
+      - title: Security and data integrity
+        text: Offline key generation, deliberate overwriting, and repository-backed recovery.
+      - title: Transparency
+        text: Documentation is public for every tool, and so is the source of the open-source ones.
+      - title: Native performance
+        text: "Written in Rust: fast startup, low memory use, and no runtime to install."
+      - title: Scriptable and composable
+        text: Unix conventions and command-line interfaces that fit into pipelines and automation.
+  roadmap:
+    title: Development direction
+    note: Not released yet. These are directions, with no dates attached.
+  cta:
+    title: Explore the tools. Inspect the source. Build with confidence.
+    lead: Read the documentation, follow the releases, and open an issue where something should work better.
+  items:
+    tildr:
+      category: Environment and dotfile management
+      need: Rebuild my HOME directory on any machine
+      positioning: Manage and reproduce your HOME directory declaratively.
+      description: Tildr keeps your real files in a Git repository inside your home directory and puts them back in place with symlinks you can inspect, repair, and restore.
+      problem: Configurations drift between machines until nobody knows which version is the real one.
+      platforms: [Linux, macOS]
+      interface: CLI
+      install: Script, AUR, APT, and RPM
+      repository:
+        label: Source code
+        url: https://github.com/orbitbits/tildr
+      traits:
+        - title: Declared state
+          text: Apply recreates missing links and repairs broken ones, with a dry run first.
+        - title: Git-backed
+          text: Optional auto-commit, and sync with your own remote.
+        - title: Secrets
+          text: GPG encryption for sensitive files.
+        - title: Machine profiles
+          text: Different variants for work, personal, or laptop setups.
+      commands:
+        - run: tildr init
+          note: Create the repository
+        - run: tildr add ~/.config/nvim
+          note: Move files in and link them back
+        - run: tildr apply --dry-run
+          note: Preview the changes
+        - run: tildr status
+          note: Inspect every managed entry
+    smog:
+      category: Security and data sanitization
+      need: Destroy data instead of only deleting it
+      positioning: Turn data into unreadable noise.
+      description: Smog overwrites files, directories, trash contents, and block devices with repeated passes, on targets and with an iteration count you choose.
+      problem: Deleting a file removes the reference. The content can stay on disk until something overwrites it.
+      platforms: [Linux]
+      interface: CLI, optional Zenity dialogs
+      install: Script and AUR
+      repository:
+        label: Releases repository
+        url: https://github.com/orbitbits/smog
+      traits:
+        - title: Explicit targets
+          text: Files, folders, glob patterns, and the trash.
+        - title: Controlled passes
+          text: Three by default for files and folders, adjustable with -n.
+        - title: Visible progress
+          text: Terminal output, a single progress bar, or Zenity dialogs.
+        - title: Device safeguards
+          text: Requires root and a typed confirmation, and refuses the system disk.
+      notice: Block device wiping is experimental. The result depends on the hardware, especially on SSDs and flash drives, and complete destruction cannot be guaranteed.
+      commands:
+        - run: smog report.pdf
+          note: Overwrite and remove a file
+        - run: smog my_folder --confirm
+          note: Ask before removing
+        - run: smog -n 7 notes.txt
+          note: Set the number of passes
+        - run: smog --trash
+          note: Empty the trash securely
+    seedctl:
+      category: Cryptocurrency and multichain wallets
+      need: Generate wallets offline and reproduce them later
+      positioning: Generate cryptocurrency wallets through auditable and reproducible workflows.
+      description: A deterministic, offline-first wallet generator with dice-based entropy, an optional BIP39 passphrase, and derivation paths you can see.
+      problem: A generator that hides its entropy and derivation cannot be audited or reproduced.
+      platforms: [Linux, macOS, Windows]
+      interface: CLI
+      install: Install script or release binaries
+      repository:
+        label: Source code
+        url: https://github.com/orbitbits/seedctl
+      traits:
+        - title: Two entropy modes
+          text: Deterministic dice input, or dice combined with the system RNG.
+        - title: BIP39 mnemonics
+          text: Generate new ones or import yours for verification and recovery.
+        - title: Cold signing
+          text: Sign Bitcoin PSBTs and EVM raw transactions offline.
+        - title: Visible paths
+          text: Choose the network, derivation style, and address range.
+      notice: SeedCTL is non-custodial. It does not store, transmit, or recover keys; the host and the backups are your responsibility.

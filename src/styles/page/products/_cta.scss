@@ -1,0 +1,21 @@
+.products {
+  &__closing {
+    .ob-title {
+      max-width: 22ch;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 575.98px) {
+      .ob-actions .btn { width: 100%; }
+    }
+  }
+
+  &__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ob-line);
+  }
+}
