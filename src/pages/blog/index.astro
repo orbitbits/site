@@ -1,15 +1,40 @@
 ---
-import CubeCluster from '../../components/CubeCluster.astro';
 import Footer from '../../components/Footer.astro';
 import Navbar from '../../components/Navbar.astro';
+import OrbitStage from '../../components/OrbitStage.astro';
 import Picture from '../../components/Picture.astro';
 import Preloader from '../../components/Preloader.astro';
 import Base from '../../layouts/Base.astro';
-import { base, blog } from '../../lib/data';
-import { postUrl, publishedPosts } from '../../lib/posts';
-import { bannerPath, parseDate, stripHtml, truncate } from '../../lib/text';
+import { base, blog, publishedProducts } from '../../lib/data';
+import { relativeUrl } from '../../lib/page';
+import { postUrl, publishedPosts, type Post } from '../../lib/posts';
+import { bannerPath, parseDate, readingTime, stripHtml } from '../../lib/text';
 
-const posts = await publishedPosts();
+const text = blog.page;
+
+// Everything shown about an article comes from its front matter or content.
+// The product is the one whose name appears in the title.
+function describe(post: Post) {
+  const description = stripHtml(post.data.description ?? '');
+  const product = publishedProducts.find((item) => post.data.title.toLowerCase().includes(item.key));
+  return {
+    title: post.data.title,
+    url: postUrl(post),
+    date: parseDate(post.data.date),
+    banner: bannerPath(post.data.banner),
+    description,
+    tags: post.data.tags,
+    product,
+    minutes: readingTime(post.rendered?.html ?? '', blog.post.read_time),
+    search: [post.data.title, post.data.tags.join(' '), description].join(' ').toLowerCase(),
+  };
+}
+
+const articles = (await publishedPosts()).map(describe);
+const [featured] = articles;
+const filters = publishedProducts.filter((item) => articles.some((article) => article.product?.key === item.key));
+const countLabel = (count: number) => (count === 1 ? '1 article' : `${count} articles`);
+
 const page = {
   url: '/blog/',
   key: 'blog',
@@ -25,104 +50,131 @@ const page = {
 
   <div id="snake-bits"></div>
 
-  <main class="flex-shrink-0 flex-grow-1 main main--blog">
-    <div class="blog">
-      <div class="blog__bits-bg" aria-hidden="true">
-        <CubeCluster count={8} />
-      </div>
-
-      <header class="container-fluid blog__header">
-        <div class="container">
-          <div class="row align-items-end g-4">
-            <div class="col-lg-8">
-              <p class="blog__eyebrow">OrbitBits Blog</p>
-              <h1 class="display-4 fw-bold blog__title">{page.title}</h1>
-              <p class="lead blog__lead">Technical articles, product notes, and practical updates for people building close to the system.</p>
-            </div>
-            <div class="col-lg-4">
-              <div class="blog__header-panel">
-                <span class="blog__header-panel-label">Published articles</span>
-                <strong class="blog__header-panel-value">{posts.length}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <section class="container blog__content" aria-labelledby="blog-posts-title" data-reveal>
-        <div class="blog__toolbar">
+  <main class="flex-shrink-0 flex-grow-1 main">
+    <div class="blog ob-page">
+      <div class="ob-wrap">
+        <header class="blog__hero">
           <div>
-            <p class="blog__toolbar-kicker">Articles</p>
-            <h2 id="blog-posts-title" class="blog__toolbar-title">Latest from OrbitBits</h2>
+            <p class="ob-kicker"><span>{text.kicker}</span></p>
+            <h1 class="ob-display blog__headline">
+              {text.title.map((line: string, index: number) => [
+                <span class={index === text.title.length - 1 ? 'ob-display__accent' : 'blog__line'}>{line}</span>,
+                ' ',
+              ])}
+            </h1>
+            <p class="ob-lead">{text.lead}</p>
           </div>
+          <OrbitStage count={5} class="ob-orbit--compact" />
+        </header>
 
-          <div class="blog__search" role="search">
-            <i class="bi bi-search blog__search-icon" aria-hidden="true"></i>
-            <input id="blog-page-search-input" class="blog__search-input" type="search" placeholder="Search by title, tag, or description" autocomplete="off" spellcheck="false" aria-label="Search blog articles" />
-            <button id="blog-page-search-clear" class="blog__search-clear" type="button" aria-label="Clear search" hidden>
-              <i class="bi bi-x-lg"></i>
+        <div class="blog__tools" role="search">
+          <div class="blog__search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="blog-search" type="search" placeholder="Search by title, tag, or description" autocomplete="off" spellcheck="false" aria-label="Search blog articles" />
+            <button id="blog-search-clear" type="button" aria-label="Clear search" hidden>
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
             </button>
           </div>
-        </div>
 
-        <div class="blog__results-meta">
-          <span id="blog-results-count">
-            {posts.length === 1 ? '1 article' : `${posts.length} articles`}
-          </span>
-        </div>
-
-        <div id="blog-posts-grid" class="row g-4 mb-5 blog__grid">
-          {posts.map((post) => {
-            const date = parseDate(post.data.date);
-            const banner = bannerPath(post.data.banner);
-            const description = stripHtml(post.data.description ?? '');
-            return (
-              <section class="col-md-6 col-lg-4 blog-post-card" data-title={post.data.title.toLowerCase()} data-tags={post.data.tags.join(' ').toLowerCase()} data-description={description.toLowerCase()} data-reveal>
-                <article class="card h-100 border-0 blog__card">
-                  <div class="position-relative overflow-hidden blog__card-media">
-                    {banner ? (
-                      <div class="related-post-image">
-                        <Picture class="card-img-top blog__card-banner" path={banner} alt={post.data.title} />
-                      </div>
-                    ) : (
-                      <div class="blog__card-placeholder">
-                        <i class="bi bi-newspaper" aria-hidden="true" />
-                      </div>
-                    )}
-                    <div class="blog__card-date-badge">
-                      <span class="blog__card-day">{date.day}</span>
-                      <span class="blog__card-month">{date.monthShortUpper}</span>
-                    </div>
-                  </div>
-
-                  <div class="card-body p-4 blog__card-body">
-                    <div class="blog__card-tags">
-                      {post.data.tags.slice(0, 3).map((tag) => [<span class="badge blog__card-badge-tag">{tag}</span>, '\n'])}
-                    </div>
-                    <h3 class="h5 card-title fw-bold blog__card-title">
-                      <a href={postUrl(post)} class="stretched-link text-decoration-none">
-                        {post.data.title}
-                      </a>
-                    </h3>
-                    <p class="card-text blog__card-description">{truncate(description, 130)}</p>
-                  </div>
-
-                  <div class="card-footer border-0 bg-transparent px-4 pb-4 pt-0 blog__card-footer">
-                    <span>Read the full article</span>
-                    <i class="bi bi-arrow-right ms-2" aria-hidden="true" />
-                  </div>
-                </article>
-              </section>
-            );
-          })}
-
-          <div id="blog-no-results" class="col-12 blog__empty" hidden>
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <h3>No articles found</h3>
-            <p>{blog.search.not_found}</p>
+          <div class="blog__filters" role="group" aria-label="Filter by product">
+            <button class="blog__filter" type="button" data-filter="" aria-pressed="true">All</button>
+            {filters.map((item) => (
+              <button class="blog__filter" type="button" data-filter={item.key} data-product={item.key} aria-pressed="false">{item.title}</button>
+            ))}
           </div>
         </div>
-      </section>
+
+        {featured && (
+          <section id="blog-featured" class="blog__featured" data-product={featured.product?.key} aria-labelledby="featured-title">
+            {featured.banner && (
+              <a class="blog__featured-media" href={relativeUrl(featured.url)} tabindex="-1" aria-hidden="true">
+                <Picture path={featured.banner} alt="" />
+              </a>
+            )}
+            <div class="blog__featured-body">
+              <p class="blog__meta">
+                <span class="blog__flag">Latest article</span>
+                {featured.product && <span class="blog__product">{featured.product.title}</span>}
+                <time datetime={featured.date.iso}>{featured.date.long}</time>
+                {featured.minutes && <span>{featured.minutes}</span>}
+              </p>
+              <h2 id="featured-title" class="blog__featured-title">
+                <a href={relativeUrl(featured.url)}>{featured.title}</a>
+              </h2>
+              <p class="blog__featured-text">{featured.description}</p>
+              <ul class="blog__tags" aria-label="Tags">
+                {featured.tags.map((tag) => (
+                  <li><button type="button" data-tag={tag}>{tag}</button></li>
+                ))}
+              </ul>
+              <a class="btn home__btn home__btn--primary" href={relativeUrl(featured.url)}>
+                Read article<span class="visually-hidden">: {featured.title}</span>
+              </a>
+            </div>
+          </section>
+        )}
+
+        <section id="blog-archive" class="blog__archive" aria-labelledby="archive-title">
+          <div class="blog__archive-head">
+            <h2 id="archive-title" class="ob-title ob-title--small">More articles</h2>
+            <p id="blog-count" class="blog__count" aria-live="polite">{countLabel(articles.length)}</p>
+          </div>
+
+          <ol class="blog__list">
+            {articles.map((article, index) => (
+              <li class="blog__entry" data-search={article.search} data-topic={article.product?.key ?? ''} data-product={article.product?.key} data-featured={index === 0 ? '' : undefined} hidden={index === 0}>
+                <p class="blog__meta blog__entry-meta">
+                  <time datetime={article.date.iso}>{article.date.short}</time>
+                  {article.minutes && <span>{article.minutes}</span>}
+                </p>
+
+                <article class="blog__entry-body">
+                  {article.product && <p class="blog__product">{article.product.title}</p>}
+                  <h3 class="blog__entry-title">
+                    <a href={relativeUrl(article.url)}>{article.title}</a>
+                  </h3>
+                  <p class="blog__entry-text">{article.description}</p>
+                  <ul class="blog__tags" aria-label="Tags">
+                    {article.tags.slice(0, 4).map((tag) => (
+                      <li><button type="button" data-tag={tag}>{tag}</button></li>
+                    ))}
+                  </ul>
+                  <a class="ob-link" href={relativeUrl(article.url)}>
+                    Read article<span class="visually-hidden">: {article.title}</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </article>
+
+                {article.banner && (
+                  <a class="blog__entry-media" href={relativeUrl(article.url)} tabindex="-1" aria-hidden="true">
+                    <Picture path={article.banner} alt="" />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div id="blog-empty" class="blog__empty" hidden>
+            <h3 class="ob-subtitle">No articles found</h3>
+            <p class="ob-text">{blog.search.not_found}</p>
+            <button id="blog-reset" class="btn home__btn home__btn--secondary" type="button">Clear search and filters</button>
+          </div>
+        </section>
+
+        <section class="blog__closing ob-section" aria-labelledby="closing-title" data-reveal>
+          <div>
+            <h2 id="closing-title" class="ob-title">{text.cta.title}</h2>
+            <p class="ob-lead">{text.cta.lead}</p>
+          </div>
+          <div class="ob-actions">
+            <a class="btn home__btn home__btn--primary" href={relativeUrl('/products/')}>Explore Products</a>
+            <a class="btn home__btn home__btn--secondary" href={relativeUrl('/about/')}>About OrbitBits</a>
+            <a class="btn home__btn home__btn--secondary" href={base.github.organization.repositories} target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i> GitHub repositories
+            </a>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 

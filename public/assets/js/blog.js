@@ -1,66 +1,85 @@
+// Search and product filter of /blog/. The featured article is shown only while
+// nothing is filtered; otherwise it joins the list like any other result.
 document.addEventListener("DOMContentLoaded", () => {
-  const cards = Array.from(document.querySelectorAll(".blog-post-card"));
-  const pageInput = document.getElementById("blog-page-search-input");
-  const pageClear = document.getElementById("blog-page-search-clear");
-  const resultCount = document.getElementById("blog-results-count");
-  const noResults = document.getElementById("blog-no-results");
+  const input = document.getElementById("blog-search");
+  const clear = document.getElementById("blog-search-clear");
+  const reset = document.getElementById("blog-reset");
+  const featured = document.getElementById("blog-featured");
+  const archive = document.getElementById("blog-archive");
+  const title = document.getElementById("archive-title");
+  const count = document.getElementById("blog-count");
+  const empty = document.getElementById("blog-empty");
+  const entries = Array.from(document.querySelectorAll(".blog__entry"));
+  const filters = Array.from(document.querySelectorAll("[data-filter]"));
+  if (!input || !archive) return;
 
-  function normalize(value) {
-    return value.toLowerCase().trim();
-  }
+  let product = "";
 
-  function cardText(card) {
-    return [
-      card.dataset.title || "",
-      card.dataset.tags || "",
-      card.dataset.description || ""
-    ].join(" ");
-  }
+  function render() {
+    const query = input.value.toLowerCase().trim();
+    const filtering = query !== "" || product !== "";
+    let matches = 0;
+    let listed = 0;
 
-  function resultLabel(count) {
-    return count === 1 ? "1 article" : `${count} articles`;
-  }
-
-  function updateClearButton(term) {
-    if (!pageClear) return;
-    pageClear.hidden = term.length === 0;
-  }
-
-  function filterPosts(term) {
-    const query = normalize(term);
-    let visibleCount = 0;
-
-    cards.forEach((card) => {
-      const matches = query.length === 0 || cardText(card).includes(query);
-      card.hidden = !matches;
-      card.classList.toggle("d-none", !matches);
-      if (matches) visibleCount += 1;
+    entries.forEach((entry) => {
+      const match =
+        entry.dataset.search.includes(query) &&
+        (product === "" || entry.dataset.topic === product);
+      const show = match && (filtering || !entry.hasAttribute("data-featured"));
+      entry.hidden = !show;
+      if (match) matches += 1;
+      if (show) listed += 1;
     });
 
-    if (resultCount) resultCount.textContent = resultLabel(visibleCount);
-    if (noResults) noResults.hidden = visibleCount !== 0;
+    if (featured) featured.hidden = filtering;
+    archive.hidden = !filtering && listed === 0;
+    title.textContent = filtering ? "Results" : "More articles";
+    count.textContent = matches === 1 ? "1 article" : `${matches} articles`;
+    empty.hidden = matches !== 0;
+    clear.hidden = input.value === "";
+  }
 
-    updateClearButton(query);
+  function setProduct(value) {
+    product = value;
+    filters.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.filter === value)),
+    );
   }
 
   function clearSearch() {
-    if (pageInput) pageInput.value = "";
-    filterPosts("");
-    pageInput?.focus();
+    input.value = "";
+    render();
+    input.focus();
   }
 
-  pageInput?.addEventListener("input", (event) => {
-    filterPosts(event.target.value);
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    clearSearch();
+  });
+  clear.addEventListener("click", clearSearch);
+
+  reset.addEventListener("click", () => {
+    setProduct("");
+    clearSearch();
   });
 
-  pageInput?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      clearSearch();
-    }
-  });
+  filters.forEach((button) =>
+    button.addEventListener("click", () => {
+      setProduct(button.dataset.filter);
+      render();
+    }),
+  );
 
-  pageClear?.addEventListener("click", clearSearch);
+  document.querySelectorAll("[data-tag]").forEach((button) =>
+    button.addEventListener("click", () => {
+      input.value = button.dataset.tag;
+      render();
+      input.focus();
+      input.scrollIntoView({ block: "center" });
+    }),
+  );
 
-  filterPosts("");
+  render();
 });

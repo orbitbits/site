@@ -1,6 +1,14 @@
 search:
   not_found: No articles were found for this search.
 
+page:
+  kicker: OrbitBits Blog
+  title: [Engineering insights., Software updates., Practical knowledge.]
+  lead: Technical articles, product announcements, and practical insights from the people building OrbitBits software.
+  cta:
+    title: Built at OrbitBits. Shared with the community.
+    lead: See the products these articles are about, who builds them, and where the code lives.
+
 post:
   read_time:
     enable: true
