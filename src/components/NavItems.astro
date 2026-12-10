@@ -107,6 +107,7 @@ const subCount = (item: any) =>
           class={`nav-link d-inline-block text-dark${item['special-link'] ? '  special-link' : ''}`}
           href={item.external ? item.href : relativeUrl(item.href)}
           aria-label={item.aria_label ?? ''}
+          aria-current={item.href === Astro.url.pathname ? 'page' : undefined}
           title={item.title ?? ''}
           target={item.external ? '_blank' : undefined}
           rel={item.external ? 'noopener noreferrer' : undefined}
