@@ -40,7 +40,7 @@ export default defineConfig({
       description: 'Documentation of the OrbitBits products: Tildr, SeedCTL and Smog.',
       locales: { root: { label: 'English', lang: 'en-US' } },
       routeMiddleware: './src/starlightRouteData.ts',
-      customCss: ['./src/styles/starlight.css'],
+      customCss: ['./src/styles/starlight.css', './src/styles/argvus-wordmark.css'],
       favicon: '/assets/images/favicon.svg',
       disable404Route: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },

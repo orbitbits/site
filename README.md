@@ -55,6 +55,7 @@ The build downloads each product `LICENSE` from GitHub and fails if that is not 
 | `src/content/posts/`, `legal/`, `licenses/` | Blog, legal and license pages; translations in `<locale>/` folders |
 | `src/styles/` | Dart Sass, compiled to `/assets/css/styles.css` |
 | `src/styles/themes/` | Theme tokens and the light theme (see [Themes](#themes)) |
+| `src/fonts/` | Typeface of the ARGVUS name (`ARGVUS.woff2`, loaded by `src/styles/argvus-wordmark.css`) |
 | `src/scripts/` | Browser scripts that receive build-time values (`__NAME__`) |
 | `src/installers/<product>/` | Installers published at `/<product>/` |
 | `src/integrations.mjs` | Redirect pages, `sitemap.xml` and installers |
@@ -114,6 +115,8 @@ The translations are machine-produced and have not been reviewed by native speak
 **Translated:** the pages that exist in every language (`isLocalizedPage` in `src/i18n/locales.mjs`): home, About, Products, Contact, the product pages, the blog and the legal pages. Articles and legal texts are translated too.
 
 **English only:** product documentation (`/<product>/documentation/`), software licenses (`/<product>/license/`), the feed (`/feed.xml`) and the installer scripts (`src/installers/<product>/`). Links to them from translated pages are marked as English. The brand name `OrbitBits` is never translated (`src/lib/notranslate.mjs`).
+
+The name `ARGVUS` is also kept out of translation and set in its own typeface. Write it as plain text: the middleware wraps every visible occurrence inside `<body>` in `<span class="argvus-wordmark" translate="no">`, except in `svg`, `option`, `code`, `pre` and `kbd` elements. Do not add the span by hand, because it changes the message keys. The style is in `src/styles/argvus-wordmark.css`.
 
 **How it works:** templates, `src/data/*.yml` and the English Markdown stay in English. The middleware (`src/middleware.ts`) rewrites the rendered HTML of each localized page (`src/i18n/html.mjs`). Every English text is the key of a message in `src/i18n/messages/<locale>/*.json` (all files of the folder are read). Text without a translation stays English. Translated pages also get `lang`, `hreflang`, canonical and `og:locale` values. A message looks like this:
 

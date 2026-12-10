@@ -1,0 +1,19 @@
+/* Typeface of the ARGVUS name, shared by the site and the documentation. The
+   spans are added by src/lib/notranslate.mjs. The font has only the letters of
+   the name, in one weight. */
+
+@font-face {
+  font-family: 'ARGVUS';
+  src: url('../fonts/ARGVUS.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.argvus-wordmark {
+  font-family: 'ARGVUS', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-synthesis: none;
+  text-transform: none;
+}
