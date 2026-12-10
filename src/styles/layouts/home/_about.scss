@@ -1,0 +1,221 @@
+@use "../../abstracts" as *;
+
+.about {
+  &__hero {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3.5rem, 8vw, 6.5rem);
+
+    &__foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 2rem;
+
+      .ob-lead {
+        margin: 0;
+        padding-left: 1.5rem;
+        border-left: 2px solid var(--ob-cyan);
+      }
+
+      .ob-orbit { width: 320px; }
+
+      @media (max-width: 991.98px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  // Editorial two column layout: heading on the left, content on the right.
+  &__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+
+    & + & {
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+      padding-top: clamp(2.5rem, 5vw, 4rem);
+      border-top: 1px solid var(--ob-line);
+    }
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__statement {
+    max-width: 30ch;
+    margin: 0 0 1rem;
+    color: var(--ob-heading);
+    font-family: var(--font-family-secondary);
+    font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  &__areas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-block: 1px solid var(--ob-line);
+
+    li { padding: 2rem 2rem 1.25rem; }
+
+    li:first-child { padding-left: 0; }
+
+    li + li { border-left: 1px solid var(--ob-line); }
+
+    i {
+      display: block;
+      margin-bottom: 1.25rem;
+      color: var(--ob-cyan);
+      font-size: 1.9rem;
+    }
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      li,
+      li:first-child { padding: 1.75rem 0 0.75rem; }
+
+      li + li {
+        border-left: 0;
+        border-top: 1px solid var(--ob-line);
+      }
+    }
+  }
+
+  &__beliefs {
+    margin: 0;
+    padding: 0;
+    counter-reset: belief;
+
+    li {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      padding-block: 1.1rem;
+      color: var(--ob-body);
+      font-size: 1.12rem;
+      line-height: 1.6;
+      counter-increment: belief;
+
+      &::before {
+        content: counter(belief, decimal-leading-zero);
+        color: var(--ob-cyan);
+        font-family: var(--font-family-tertiary);
+        font-size: 0.85rem;
+        line-height: 2.1;
+      }
+    }
+
+    li:first-child { padding-top: 0; }
+
+    li + li { border-top: 1px solid var(--ob-line); }
+  }
+
+  // Parent organization on top, projects hanging from it.
+  &__tree {
+    &__root {
+      width: fit-content;
+      margin: 0 auto;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--ob-cyan);
+      border-radius: var(--ob-radius);
+      background: rgba(38, 199, 217, 0.12);
+      color: var(--ob-heading);
+      font-family: var(--font-family-baloo);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    &__branches {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0 0 1rem;
+      padding: 3rem 0 0;
+
+      // Trunk and horizontal bar
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        background: var(--ob-line-strong);
+      }
+
+      &::before { top: 0; left: 50%; width: 1px; height: 1.5rem; }
+
+      &::after { top: 1.5rem; left: 16.66%; right: 16.66%; height: 1px; }
+
+      li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        border: 1px solid var(--ob-line);
+        border-top: 2px solid var(--ob-accent);
+        border-radius: var(--ob-radius);
+        background: var(--ob-surface);
+
+        &::before {
+          content: "";
+          position: absolute;
+          bottom: 100%;
+          left: 50%;
+          width: 1px;
+          height: 1.5rem;
+          background: var(--ob-line-strong);
+        }
+
+        img {
+          margin-bottom: 1rem;
+          object-fit: contain;
+        }
+
+        .ob-link { margin-top: auto; }
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      &__root { margin-left: 0; }
+
+      &__branches {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 1rem;
+
+        &::before,
+        &::after,
+        li::before { display: none; }
+      }
+    }
+  }
+
+  &__contribute {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--ob-line);
+    border-radius: var(--ob-radius-large);
+    background: #080d13;
+
+    .ob-title { margin-bottom: 1rem; }
+
+    .ob-actions { margin-top: 1.75rem; }
+
+    .about__beliefs { align-self: center; }
+
+    @media (max-width: 991.98px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 575.98px) {
+      .ob-actions .btn { width: 100%; }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+---
+// One product of the home showcase. `product` is an entry of data/catalog.yml.
+import { productVersion } from '../lib/data';
+import { relativeUrl } from '../lib/page';
+
+const { product } = Astro.props;
+const version = productVersion(product.key);
+const url = `/${product.key}/`;
+---
+
+<article class="ob-product" data-product={product.key} data-reveal>
+  <div class="ob-product__mark">
+    <img src={relativeUrl(product.logo)} alt={`${product.title} logo`} width="168" height="168" loading="lazy" />
+  </div>
+
+  <div class="ob-product__body">
+    <header class="ob-product__head">
+      <h3 class="ob-product__name">{product.title}</h3>
+      <p class="ob-product__meta">
+        {version && <span>v{version}</span>}
+        {product.license && <span>{product.license}</span>}
+      </p>
+    </header>
+    <p class="ob-product__description">{product.description}</p>
+    <ul class="ob-tags">
+      {product.tags.slice(0, 4).map((tag: string) => <li>{tag}</li>)}
+    </ul>
+  </div>
+
+  <div class="ob-product__actions">
+    <a class="btn home__btn home__btn--secondary" href={relativeUrl(url)}>
+      Explore {product.title}
+    </a>
+    <a class="ob-link" href={relativeUrl(`${url}documentation/`)}>
+      Documentation<span class="visually-hidden"> of {product.title}</span>
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

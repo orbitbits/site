@@ -4,7 +4,7 @@ import { relativeUrl } from '../lib/page';
 const { executive } = Astro.props;
 ---
 
-<article class="page__card executive" id={executive.id} data-reveal>
+<article class="executive" id={executive.id} data-reveal>
   <img
     class="executive__image"
     src={relativeUrl(executive.image)}

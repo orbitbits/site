@@ -1,0 +1,47 @@
+// Navbar and footer refinements, limited to the home and about pages.
+@use "../../abstracts" as *;
+
+body[data-key="home"],
+body[data-key="about"] {
+  .navbar-default {
+    border-bottom-color: transparent;
+    background: transparent !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+
+    &.navbar-scrolled {
+      border-bottom-color: var(--ob-line);
+      background: rgba(10, 15, 20, 0.92) !important;
+    }
+
+    .navbar-default__nav-right {
+      font-size: 0.93rem;
+
+      > .nav-item > .nav-link:not([href*="github.com"]) > .menu-icons,
+      > .nav-item > .navbar-default__dropdown-toggle > .menu-icons {
+        display: none;
+      }
+
+      > .nav-item > a[aria-current="page"] {
+        color: var(--ob-cyan) !important;
+
+        &::after { width: 100%; }
+      }
+    }
+  }
+
+  .footer {
+    margin-top: var(--ob-section) !important;
+    border-top: 1px solid var(--ob-line-strong);
+  }
+
+  .home { margin-bottom: 0; }
+
+  @media (max-width: 991.98px) {
+    .navbar-default { background: rgba(10, 15, 20, 0.96) !important; }
+
+    .navbar-default__mobile__menu-btn {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}

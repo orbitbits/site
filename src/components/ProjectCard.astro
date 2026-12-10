@@ -2,7 +2,11 @@
 // `project` is an entry of data/projects.yml.
 import { relativeUrl } from '../lib/page';
 
-const { project, primaryClass, secondaryClass } = Astro.props;
+const {
+  project,
+  primaryClass = 'btn home__btn home__btn--primary',
+  secondaryClass = 'btn home__btn home__btn--secondary',
+} = Astro.props;
 ---
 
 <article class="project-card">

@@ -1,47 +1,51 @@
 @use "../abstracts" as *;
 
-// Card surface and text color come from `.home .page__card`; this file only lays out the profile.
+// Editorial profile: portrait beside name, role and biography.
 .executive {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
 
   &__image {
     display: block;
     width: 100%;
+    max-width: 300px;
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 1rem;
+    border: 1px solid rgba(156, 233, 242, 0.13);
+    border-radius: 0.9rem;
   }
 
   &__name {
     margin: 0 0 0.35rem;
     color: #f4faf9;
     font-family: var(--font-family-secondary);
-    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.02em;
   }
 
   &__role {
-    margin: 0 0 1rem;
-    color: #8fe7ec;
+    margin: 0 0 1.25rem;
+    color: #9ce9f2;
+    font-family: var(--font-family-tertiary);
     font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   &__bio {
-    max-width: 65ch;
+    max-width: 62ch;
     margin: 0;
+    color: #c4d2dc;
+    font-size: 1.08rem;
+    line-height: 1.85;
   }
 
   &__link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    min-height: 44px;
     margin-top: 0.85rem;
     color: #8fe7ec;
     font-weight: 600;
@@ -55,11 +59,9 @@
 
   @media (max-width: 767.98px) {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
 
     &__image {
-      max-width: 112px;
+      max-width: 160px;
     }
   }
 }

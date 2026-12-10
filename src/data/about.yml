@@ -1,4 +1,16 @@
 ---
+hero:
+  title: An ecosystem for people who do not trust chance.
+
+positioning:
+  title: Independent projects, shared standards.
+  statement: >-
+    Bits that orbit in sync: software that protects data, respects your intent, and keeps every step
+    understandable.
+  note: >-
+    That idea guides how OrbitBits ships software: less noise, more control, and no compromise on
+    clarity.
+
 vision: >-
   Software that people can inspect, understand, and stay in control of, from focused system
   utilities to complete desktop environments.

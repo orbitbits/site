@@ -2,10 +2,13 @@
 import ExecutiveProfile from '../../components/ExecutiveProfile.astro';
 import Footer from '../../components/Footer.astro';
 import Navbar from '../../components/Navbar.astro';
+import OrbitStage from '../../components/OrbitStage.astro';
 import Preloader from '../../components/Preloader.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import Base from '../../layouts/Base.astro';
-import { about, base, home, leadership, projects } from '../../lib/data';
+import { relativeUrl } from '../../lib/page';
+import { about, base, home, leadership, projects, publishedProducts } from '../../lib/data';
 
 const page = {
   url: '/about/',
@@ -14,8 +17,9 @@ const page = {
   seoTitle: 'About OrbitBits | Company, Mission & Vision',
   description: 'Learn about OrbitBits, its purpose, vision, and open-source projects, and meet its Founder and CEO.',
   image: '/assets/images/orbitbits-dark.png',
-  scripts: ['effects.js'],
+  scripts: ['effects.js', 'mouse.js'],
 };
+const argvus = { ...projects.argvus, description: projects.argvus.about, attribution: projects.argvus.statement };
 ---
 
 <Base page={page}>
@@ -25,106 +29,107 @@ const page = {
 
 <Navbar menu="default" class="sticky-top" brand={base.brand.light} />
 
+<div id="swarm-bits"></div>
+
 <main class="flex-shrink-0 container-fluid main">
-  <div class="home">
-    <section class="container page__section" data-reveal>
-      <div class="row g-4 align-items-stretch">
-        <div class="col-12 col-lg-7">
-          <div class="page__hero page__hero--inline text-center text-lg-start">
-            <p class="page__hero__badge">About OrbitBits</p>
-            <h1 class="page__hero__title">An ecosystem for people who do not trust chance.</h1>
-            <p class="page__hero__subtitle">
-              {home.about.intro}
-            </p>
+  <div class="home about">
+    <div class="home__bits-bg" aria-hidden="true"></div>
+
+    <section class="ob-wrap about__hero" aria-labelledby="about-title">
+      <p class="ob-kicker"><span>About OrbitBits</span></p>
+      <h1 id="about-title" class="ob-display ob-display--wide">{about.hero.title}</h1>
+      <div class="about__hero__foot">
+        <p class="ob-lead">{home.about.intro}</p>
+        <OrbitStage count={5} class="ob-orbit--compact" />
+      </div>
+    </section>
+
+    <section class="ob-wrap ob-section about__split" aria-labelledby="positioning-title" data-reveal>
+      <h2 id="positioning-title" class="ob-title">{about.positioning.title}</h2>
+      <div>
+        <p class="about__statement">{about.positioning.statement}</p>
+        <p class="ob-text">{about.positioning.note}</p>
+      </div>
+    </section>
+
+    <section class="ob-wrap ob-section" aria-labelledby="build-title">
+      <header class="ob-head" data-reveal>
+        <h2 id="build-title" class="ob-title">What we build</h2>
+      </header>
+      <ul class="about__areas">
+        {about.activities.map((activity: any) => (
+          <li data-reveal>
+            <i class={activity.icon} aria-hidden="true"></i>
+            <h3 class="ob-subtitle">{activity.title}</h3>
+            <p class="ob-text">{activity.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ob-wrap ob-section" aria-label="Mission, vision and philosophy">
+      <div class="about__split" data-reveal>
+        <h2 class="ob-title">Mission</h2>
+        <p class="about__statement">{home.about.mission}</p>
+      </div>
+      <div class="about__split" data-reveal>
+        <h2 class="ob-title">Vision</h2>
+        <p class="about__statement">{about.vision}</p>
+      </div>
+      <div class="about__split" data-reveal>
+        <h2 class="ob-title">Philosophy</h2>
+        <ol class="about__beliefs">
+          {home.about.philosophy.map((line: string) => <li>{line}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects" class="ob-wrap ob-section scroll-anchor" aria-labelledby="projects-title">
+      <header class="ob-head" data-reveal>
+        <h2 id="projects-title" class="ob-title">{projects.title}</h2>
+        <p class="ob-text">{projects.about.paragraphs.join(' ')}</p>
+      </header>
+
+      <div class="about__tree" data-reveal>
+        <p class="about__tree__root notranslate" translate="no">OrbitBits</p>
+        <ul class="about__tree__branches">
+          {publishedProducts.map((product) => (
+            <li data-product={product.key}>
+              <img src={relativeUrl(product.logo)} alt={`${product.title} logo`} width="56" height="56" loading="lazy" />
+              <h3 class="ob-subtitle">{product.title}</h3>
+              <p class="ob-text">{product.description}</p>
+              <a class="ob-link" href={relativeUrl(`/${product.key}/`)}>
+                Explore {product.title} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ProjectCard project={argvus} />
+      </div>
+    </section>
+
+    <section id="leadership" class="ob-wrap ob-section scroll-anchor" aria-labelledby="leadership-title">
+      <header class="ob-head" data-reveal>
+        <h2 id="leadership-title" class="ob-title">{leadership.title}</h2>
+      </header>
+      {leadership.executives.map((executive: any) => <ExecutiveProfile executive={executive} />)}
+    </section>
+
+    <section class="ob-wrap ob-section" aria-labelledby="contributing-title">
+      <div class="about__contribute" data-reveal>
+        <div>
+          <h2 id="contributing-title" class="ob-title">Contributing</h2>
+          <p class="ob-text">{home.about.collaboration.text}</p>
+          <div class="ob-actions">
+            <a class="btn home__btn home__btn--primary" href={base.github.organization.repositories} target="_blank" rel="noopener noreferrer">
+              Browse GitHub
+            </a>
+            <a class="btn home__btn home__btn--secondary" href={relativeUrl('/contact/')}>Contact Us</a>
           </div>
         </div>
-        <div class="col-12 col-lg-5">
-          <article class="page__card home__quote-card h-100" data-reveal>
-            <p class="home__quote-card__label">OrbitBits Positioning</p>
-            <blockquote class="home__quote-card__quote">
-              Bits that orbit in sync: independent projects, shared standards. Software that protects data, respects your intent, and keeps every step understandable.
-            </blockquote>
-            <p class="page__card__text mb-0">
-              That idea guides how OrbitBits ships software: less noise, more control, and no compromise on clarity.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="container page__section" data-reveal>
-      <div class="row g-4">
-        <div class="col-12">
-          <article class="page__card" data-reveal>
-            <h2 class="page__card__title">Vision</h2>
-            <p class="page__card__text mb-0">{about.vision}</p>
-          </article>
-        </div>
-        {about.activities.map((activity: any, index: number) => (<>
-        <div class="col-12 col-lg-4">
-          <article class="page__card h-100" data-reveal>
-            <i class={`${activity.icon} home__card__icon`} aria-hidden="true"></i>
-            <h2 class="page__card__title">{activity.title}</h2>
-            <p class="page__card__text mb-0">{activity.text}</p>
-          </article>
-        </div>
-        </>))}
-      </div>
-    </section>
-
-    <section class="container page__section" data-reveal>
-      <div class="row g-4">
-        <div class="col-12">
-          <article class="page__card" data-reveal>
-            <h2 class="page__card__title">{projects.title}</h2>
-            {projects.about.paragraphs.map((paragraph: any, index: number) => (<>
-            <p class="page__card__text">{paragraph}</p>
-            </>))}
-            <p class="page__card__text">{projects.argvus.about}</p>
-            <p class="page__card__text"><strong>{projects.argvus.statement}</strong></p>
-            <a class="home__card__link" href={projects.argvus.url} target="_blank" rel="noopener noreferrer">
-              Visit the ARGVUS website <span class="visually-hidden">(opens in a new tab)</span>
-            </a>
-          </article>
-        </div>
-        <div class="col-12">
-          <article class="page__card" data-reveal>
-            <h2 class="page__card__title">Mission</h2>
-            <p class="page__card__text">{home.about.mission}</p>
-          </article>
-        </div>
-        <div class="col-12 col-lg-6">
-          <article class="page__card h-100" data-reveal>
-            <h2 class="page__card__title">Philosophy</h2>
-            <ul class="page__list mb-0">
-              {home.about.philosophy.map((line: any, index: number) => (<>
-              <li>{line}</li>
-              </>))}
-            </ul>
-          </article>
-        </div>
-        <div class="col-12 col-lg-6">
-          <article class="page__card h-100" data-reveal>
-            <h2 class="page__card__title">Contributing</h2>
-            <p class="page__card__text">{home.about.collaboration.text}</p>
-            <ol class="page__steps mb-0">
-              {home.about.collaboration.steps.map((step: any, index: number) => (<>
-              <li>{step}</li>
-              </>))}
-            </ol>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="leadership" class="container page__section scroll-anchor" aria-labelledby="leadership-title" data-reveal>
-      <h2 id="leadership-title" class="page__section__title mb-4">{leadership.title}</h2>
-      <div class="row g-4">
-        {leadership.executives.map((executive: any, index: number) => (<>
-        <div class="col-12">
-          <ExecutiveProfile executive={executive} />
-        </div>
-        </>))}
+        <ol class="about__beliefs">
+          {home.about.collaboration.steps.map((step: string) => <li>{step}</li>)}
+        </ol>
       </div>
     </section>
   </div>

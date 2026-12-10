@@ -1,0 +1,14 @@
+---
+// Decorative composition: the OrbitBits cubes placed on orbit rings.
+import CubeCluster from './CubeCluster.astro';
+
+const { labels = [], count = 7, class: className = '' } = Astro.props;
+---
+
+<div class={`ob-orbit ${className}`} aria-hidden="true">
+  <span class="ob-orbit__ring ob-orbit__ring--outer"></span>
+  <span class="ob-orbit__ring ob-orbit__ring--middle"></span>
+  <span class="ob-orbit__ring ob-orbit__ring--inner"></span>
+  <CubeCluster count={count} />
+  {labels.map((label: string) => <span class="ob-orbit__label" translate="no">{label}</span>)}
+</div>

@@ -141,6 +141,18 @@ document.addEventListener("DOMContentLoaded", () => {
   //   });
   // }
 
+  // ================= NAVBAR STATE =================
+
+  const navbar = document.querySelector(".navbar-default");
+
+  if (navbar && ["home", "about"].includes(document.body.dataset.key)) {
+    const updateNavbar = () =>
+      navbar.classList.toggle("navbar-scrolled", window.scrollY > 24);
+
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+    updateNavbar();
+  }
+
   // ================= CUBE PARALLAX =================
 
   const cubeCluster = document.querySelector("[data-cube-cluster]");

@@ -1,16 +1,95 @@
-badge: "Built in Rust"
-subheadline: "Built for people who want to understand what runs on their machines: predictable behavior, clear output, and nothing hidden."
+hero:
+  kicker: "Software engineering for people who stay in control"
+  title: "Control your workflow."
+  title_accent: "Protect your data."
+  lead: "OrbitBits builds focused tools for security, privacy, and system control, plus a modular desktop for Linux."
+  summary: "Predictable behavior, clear output, and nothing hidden."
+  facts:
+    - "Built in Rust"
+    - "Linux first"
+    - "Signed DEB and RPM packages"
+  # Names shown next to the cubes of the hero illustration.
+  orbit: [tildr, smog, seedctl, argvus]
 
-cta_primary:
-  label: "Explore Products"
-  href: "/products/"
+products:
+  title: "Three tools, each with one job."
+  lead: "Sharp command-line software with versioned releases and documentation, made to fit the workflow you already have."
 
-cta_secondary:
-  label: "Contact Us"
-  href: "/contact/"
+ecosystem:
+  title: "Independent projects around one set of standards."
+  lead: "From focused command-line tools to a complete Linux desktop. Most of the ecosystem is open source, and every project keeps its own identity and release cycle."
+  tools:
+    title: "System Tools"
+    text: "Command-line utilities built in Rust for security, privacy, and system control."
+  desktop:
+    title: "Desktop Environments"
+    text: "A complete, modular Linux desktop. A project of its own, not a command-line utility."
+  distribution:
+    title: "Software Distribution"
+    text: "One central repository publishes signed .deb and .rpm packages for the official tools."
+
+principles:
+  title: "Every bit matters when trust is at stake."
+  lead: "The goal is not to look advanced. It is to behave well when a workflow is sensitive, repetitive, or hard to trust."
+  groups:
+    - title: "Trust"
+      items:
+        - name: "Security by design"
+          text: "Sensitive operations are the starting point of the design, not an afterthought."
+        - name: "Privacy"
+          text: "Your data stays under your control."
+    - title: "Control"
+      items:
+        - name: "Explicit behavior"
+          text: "Clear interfaces and predictable output. Nothing changes on your system without you knowing."
+        - name: "Operator control"
+          text: "You decide what runs, and you can inspect what it did."
+        - name: "Reproducibility"
+          text: "Rebuild environments and wallets from what you declared, not from memory."
+    - title: "Engineering"
+      items:
+        - name: "Native performance"
+          text: "Native binaries that start fast, use little memory, and behave the same on every supported system."
+        - name: "Unix-minded CLI"
+          text: "Scriptable commands with meaningful exit codes that fit into pipelines and automation."
+        - name: "Ecosystem compatibility"
+          text: "Works with the tools you already use: your shell, Git, and your package manager."
+  practices:
+    - title: "Open source first"
+      text: "Most projects are free software, developed in public under GPL and AGPL licenses."
+      icon: "bi bi-unlock"
+    - title: "Documented"
+      text: "Every product has versioned documentation, kept in step with its releases."
+      icon: "bi bi-journal-text"
+    - title: "Linux first"
+      text: "Built and tested on Linux, with macOS support where it makes sense."
+      icon: "bi bi-terminal"
+    - title: "Independent"
+      text: "Growth comes from quality and community, never from purchased stars or engagement."
+      icon: "bi bi-people"
+
+use_cases:
+  title: "For the moments where shortcuts are too expensive."
+  lead: "Each tool is shaped around a workflow where precision and repeatability have visible consequences."
+  items:
+    - title: "Data Sanitization"
+      problem: "Deleting a file only removes the reference to it."
+      text: "Overwrite files, free space, and entire devices instead."
+      product: smog
+    - title: "Wallet Generation"
+      problem: "A wallet is only as trustworthy as the way its seed was made."
+      text: "Generate multichain wallets offline from dice entropy, with derivation paths you can verify."
+      product: seedctl
+    - title: "Environment Control"
+      problem: "Dotfiles drift apart between machines and reinstalls."
+      text: "Keep them in a Git repository and apply them with symlinks you can inspect and repair."
+      product: tildr
+
+cta:
+  title: "Read the code. Run the tools."
+  text: "Track releases, report issues, and contribute to the OrbitBits projects."
 
 packages:
-  eyebrow: "Packages"
   title: "Official Linux Package Repositories"
   text: "OrbitBits publishes signed .deb and .rpm packages from one central repository, so you can install and update official tools with your system package manager."
 
@@ -18,47 +97,24 @@ packages:
     - label: "Open Packages"
       href: "https://packages.orbitbits.com/"
       style: "home__btn--primary"
-      external: true
 
     - label: "View DEB Repository"
       href: "https://packages.orbitbits.com/deb/"
       style: "home__btn--secondary"
-      external: true
 
     - label: "View RPM Repository"
       href: "https://packages.orbitbits.com/rpm/"
       style: "home__btn--secondary"
-      external: true
 
   facts:
     - label: "APT"
       text: "For Debian, Ubuntu, and their derivatives."
-      icon: "bi bi-box"
 
     - label: "RPM"
       text: "For Fedora and other dnf-based distributions."
-      icon: "bi bi-box-seam"
 
     - label: "Signed"
       text: "Packages and repository metadata signed by OrbitBits."
-      icon: "bi bi-key-fill"
-
-pillars:
-  - title: "Native performance"
-    text: "Native binaries that start fast, use little memory, and behave the same on every supported system."
-    icon: "bi bi-terminal"
-
-  - title: "Focused by design"
-    text: "Each tool solves one problem well, without feature bloat or hidden behavior."
-    icon: "bi bi-bullseye"
-
-  - title: "Explicit behavior"
-    text: "Clear interfaces and predictable output. Nothing changes on your system without you knowing."
-    icon: "bi bi-eye"
-
-  - title: "Composable"
-    text: "Scriptable commands with meaningful exit codes that fit into pipelines and automation."
-    icon: "bi bi-boxes"
 
 about:
   intro: "OrbitBits is a growing ecosystem of software, mostly open source, built for people who want clarity, control, and confidence in what runs on their systems."
