@@ -74,7 +74,7 @@ use_cases:
   items:
     - title: "Data Sanitization"
       problem: "Deleting a file only removes the reference to it."
-      text: "Overwrite files, free space, and entire devices instead."
+      text: "Overwrite files, directories, and entire devices instead."
       product: smog
     - title: "Wallet Generation"
       problem: "A wallet is only as trustworthy as the way its seed was made."
