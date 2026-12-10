@@ -1,0 +1,29 @@
+---
+// Starlight's theme select, without "auto" and backed by the site's preference.
+import { Icon } from '@astrojs/starlight/components';
+import Select from '@astrojs/starlight/components/Select.astro';
+---
+
+<div class="ob-theme-select" data-theme-select>
+  <Select
+    label={Astro.locals.t('themeSelect.accessibleLabel')}
+    options={[
+      { label: Astro.locals.t('themeSelect.dark'), selected: true, value: 'dark' },
+      { label: Astro.locals.t('themeSelect.light'), selected: false, value: 'light' },
+    ]}
+    width="6.25em"
+  >
+    <Fragment slot="icon">
+      <Icon name="moon" class="ob-theme-select__dark" />
+      <Icon name="sun" class="ob-theme-select__light" />
+    </Fragment>
+  </Select>
+</div>
+<script is:inline src="/assets/js/theme.js" defer></script>
+
+<style>
+  :global([data-theme='light'] .ob-theme-select__dark),
+  :global([data-theme='dark'] .ob-theme-select__light) {
+    display: none;
+  }
+</style>

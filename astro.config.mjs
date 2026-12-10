@@ -50,6 +50,8 @@ export default defineConfig({
         SiteTitle: override('SiteTitle'),
         Sidebar: override('Sidebar'),
         Footer: override('Footer'),
+        ThemeProvider: override('ThemeProvider'),
+        ThemeSelect: override('ThemeSelect'),
       },
     }),
     legacyOutputs(),
