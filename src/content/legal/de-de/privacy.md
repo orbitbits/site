@@ -2,7 +2,7 @@
 title: "Datenschutzerklärung"
 description: "Datenschutzerklärung, die beschreibt, wie OrbitBits Informationen erhebt, verwendet und schützt."
 intro: "Diese Datenschutzerklärung erläutert, wie OrbitBits Informationen erhebt, verwendet und schützt, wenn Sie die Website von OrbitBits besuchen oder mit ihr interagieren."
-source_hash: "5135b329ab34"
+source_hash: "b9592e42843c"
 ---
 
 {{ site_title }} erhebt so wenig wie möglich. Diese Erklärung beschreibt, was tatsächlich geschieht, wenn Sie diese Website besuchen oder uns kontaktieren.
@@ -32,6 +32,8 @@ Ihr Browser verbindet sich mit Drittanbietern, die nach ihren eigenen Datenschut
 - **Google:** Webschriften und die Verarbeitung des Kontaktformulars;
 - **jsDelivr:** Symbole und Skripte;
 - **giscus und GitHub Discussions:** Kommentare zu Blogbeiträgen. Um einen Kommentar zu schreiben, müssen Sie sich mit GitHub anmelden, und der Kommentar wird öffentlich auf GitHub gespeichert.
+
+Spendenlinks auf der Startseite führen zu PayPal. Die Website verarbeitet keine Zahlungen und lädt keinen PayPal-Code; wenn Sie einem Link folgen, verarbeitet PayPal Ihre Daten nach seiner eigenen Datenschutzerklärung.
 
 Einige dieser Anbieter verarbeiten Daten außerhalb Brasiliens.
 

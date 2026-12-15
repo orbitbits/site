@@ -2,7 +2,7 @@
 title: "隐私政策"
 description: "说明 OrbitBits 如何收集、使用和保护信息的隐私政策。"
 intro: "本隐私政策说明当您访问 OrbitBits 网站或与之互动时，OrbitBits 如何收集、使用和保护信息。"
-source_hash: "5135b329ab34"
+source_hash: "b9592e42843c"
 ---
 
 {{ site_title }} 尽可能少地收集数据。本政策说明当您访问本网站或联系我们时实际发生的情况。
@@ -32,6 +32,8 @@ source_hash: "5135b329ab34"
 - **Google**：网络字体和联系表单处理；
 - **jsDelivr**：图标和脚本；
 - **giscus 和 GitHub Discussions**：博客文章评论。撰写评论需要使用 GitHub 登录，评论公开存储在 GitHub 上。
+
+首页的捐赠链接指向 PayPal。本网站不处理付款，也不加载 PayPal 的代码；如果您点击链接，PayPal 将依据其自身的隐私政策处理您的数据。
 
 其中部分提供商在巴西境外处理数据。
 

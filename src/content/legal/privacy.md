@@ -37,6 +37,8 @@ Your browser connects to third-party providers that receive technical data, such
 - **jsDelivr:** icons and scripts;
 - **giscus and GitHub Discussions:** comments on blog posts. Writing a comment requires signing in with GitHub, and the comment is stored publicly on GitHub.
 
+Donation links on the home page lead to PayPal. The website does not process payments or load PayPal code; if you follow a link, PayPal handles your data under its own privacy policy.
+
 Some of these providers process data outside Brazil.
 
 ## 4. Storage in Your Browser

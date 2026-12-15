@@ -2,7 +2,7 @@
 title: "Política de privacidad"
 description: "Política de privacidad que describe cómo OrbitBits recoge, usa y protege la información."
 intro: "Esta Política de privacidad explica cómo OrbitBits recoge, usa y protege la información cuando visitas el sitio web de OrbitBits o interactúas con él."
-source_hash: "5135b329ab34"
+source_hash: "b9592e42843c"
 ---
 
 {{ site_title }} recoge lo menos posible. Esta política describe lo que ocurre realmente cuando visitas este sitio web o contactas con nosotros.
@@ -32,6 +32,8 @@ Tu navegador se conecta con proveedores externos que reciben datos técnicos, co
 - **Google:** fuentes web y procesamiento del formulario de contacto;
 - **jsDelivr:** iconos y scripts;
 - **giscus y GitHub Discussions:** comentarios en las entradas del blog. Para escribir un comentario es necesario iniciar sesión con GitHub, y el comentario se almacena públicamente en GitHub.
+
+Los enlaces de donación de la página de inicio dirigen a PayPal. El sitio web no procesa pagos ni carga código de PayPal; si sigues un enlace, PayPal trata tus datos conforme a su propia política de privacidad.
 
 Algunos de estos proveedores tratan datos fuera de Brasil.
 
