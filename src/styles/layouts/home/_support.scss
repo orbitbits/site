@@ -1,0 +1,197 @@
+@use "../../abstracts" as *;
+
+// ---- Support (donations) -------------------------------------------------------
+.home__star {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--ob-line);
+  border-radius: var(--ob-radius);
+  background: var(--ob-surface);
+
+  &__text {
+    min-width: 0;
+    margin: 0;
+    color: var(--ob-body);
+    font-size: 0.95rem;
+  }
+
+  &__btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--ob-line-strong);
+    border-radius: 0.4rem;
+    color: var(--ob-ice) !important;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    i { color: var(--ob-cyan); }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--ob-cyan);
+      color: #fff !important;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+
+    &__btn { justify-content: center; }
+  }
+}
+
+.home__support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ob-line);
+  border-radius: var(--ob-radius-large);
+  background:
+    linear-gradient(rgba(38, 199, 217, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(38, 199, 217, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    #080d13;
+
+  &--single { max-width: 260px; }
+
+  &__btn {
+    min-width: 200px;
+    text-align: center;
+
+    i { color: #ff6b6b; font-size: 0.9em; }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--ob-line);
+    border-radius: var(--ob-radius);
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  &__toggle-label {
+    color: var(--ob-muted);
+    font-family: var(--font-family-tertiary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  &__switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--ob-line-strong);
+    border-radius: 0.3rem;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+
+    &:hover { border-color: var(--ob-cyan); }
+  }
+
+  // Only the thumb moves; its fixed colors and the symbol inside it tell the currency.
+  &__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 0.2rem;
+    background: var(--ob-cyan);
+    color: #00110e;
+    font-family: var(--font-family-tertiary);
+    font-size: 0.6rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+
+  &__switch[aria-checked="true"] &__thumb { transform: translateX(24px); }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: var(--ob-muted);
+    font-size: 0.85rem;
+
+    i { color: var(--ob-cyan); }
+    strong { color: var(--ob-heading); font-weight: 600; }
+  }
+
+  &__amounts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    @media (max-width: 575.98px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  &__amount {
+    min-height: 48px;
+    padding: 0.8rem 0.5rem;
+    border: 1px solid var(--ob-line);
+    border-radius: var(--ob-radius);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ob-body);
+    font-family: var(--font-family-tertiary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    &:hover { border-color: var(--ob-cyan); color: var(--ob-heading); }
+
+    &.is-selected {
+      border-color: var(--ob-cyan);
+      background: var(--ob-cyan);
+      color: #00110e;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    &__toggle { gap: 0.5rem; padding: 0.5rem; }
+    &__toggle-label { font-size: 0.66rem; }
+    &__btn { width: 100%; }
+  }
+}

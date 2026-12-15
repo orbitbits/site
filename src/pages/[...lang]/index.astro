@@ -15,7 +15,8 @@ import { localePaths } from '../../i18n/locales.mjs';
 const page = { url: '/', key: 'home', layoutScripts: ['home.js', 'effects.js', 'mouse.js', 'announcement.js'] };
 const repositories = base.github.organization.repositories;
 const productTitle = (key: string) => publishedProducts.find((item) => item.key === key)?.title;
-const { hero, ecosystem, principles, use_cases: useCases, packages, cta } = home;
+const { hero, ecosystem, principles, use_cases: useCases, packages, support, cta } = home;
+const supportAmounts = Object.keys(support.stripe ?? {});
 
 export const getStaticPaths = localePaths;
 ---
@@ -190,6 +191,70 @@ export const getStaticPaths = localePaths;
         </dl>
       </div>
     </section>
+
+    {support.enable && (
+      <section id="support" class="ob-wrap ob-section scroll-anchor" aria-labelledby="support-title">
+        <header class="ob-head" data-reveal>
+          <h2 id="support-title" class="ob-title">{support.title}</h2>
+          <p class="ob-text">{support.lead}</p>
+        </header>
+
+        <figure class="home__star" role="group" aria-label={support.star.text} data-reveal>
+          <p class="home__star__text">{support.star.text}</p>
+          <a class="home__star__btn" href={support.star.href} target="_blank" rel="noopener noreferrer" aria-label={support.star.aria}>
+            <i class="bi bi-person-plus-fill" aria-hidden="true"></i><span>{support.star.label}</span>
+          </a>
+        </figure>
+
+        {support.mode === 'stripe' ? (
+          <div class="home__support" data-reveal>
+            <fieldset class="home__support__amounts" aria-label={support.amount_label}>
+              <legend class="visually-hidden">{support.amount_label}</legend>
+              {supportAmounts.map((amount) => (
+                <button type="button" class="home__support__amount" data-amount={amount} data-link={support.stripe[amount]} aria-pressed="false">
+                  US$ {amount}
+                </button>
+              ))}
+            </fieldset>
+            <button type="button" class="btn home__btn home__btn--primary home__support__btn" disabled data-support-btn>
+              {support.button} <i class="bi bi-heart-fill" aria-hidden="true"></i>
+            </button>
+          </div>
+        ) : support.mode === 'paypal' ? (
+          <div class="home__support" data-reveal>
+            <div class="home__support__toggle" role="group" aria-label={support.currency_label}>
+              <span class="home__support__toggle-label">{support.currency_usd}</span>
+              <button
+                type="button"
+                class="home__support__switch"
+                role="switch"
+                aria-checked="false"
+                aria-label={support.currency_label}
+                data-currency-toggle
+                data-usd={support.paypal.USD}
+                data-brl={support.paypal.BRL}
+              >
+                <span class="home__support__thumb" data-currency-symbol aria-hidden="true">$</span>
+              </button>
+              <span class="home__support__toggle-label">{support.currency_brl}</span>
+            </div>
+            <a class="btn home__btn home__btn--primary home__support__btn" href={support.paypal.USD} data-paypal-btn target="_blank" rel="noopener noreferrer">
+              {support.button} <i class="bi bi-heart-fill" aria-hidden="true"></i>
+            </a>
+            <p class="home__support__note">
+              <i class="bi bi-paypal" aria-hidden="true"></i>
+              <span>{support.paypal_note} <strong>{support.paypal_holder}</strong></span>
+            </p>
+          </div>
+        ) : (
+          <div class="home__support home__support--single" data-reveal>
+            <a class="btn home__btn home__btn--primary home__support__btn" href={support.single} target="_blank" rel="noopener noreferrer">
+              {support.button} <i class="bi bi-heart-fill" aria-hidden="true"></i>
+            </a>
+          </div>
+        )}
+      </section>
+    )}
 
     <section id="about" class="ob-wrap ob-section scroll-anchor" aria-labelledby="cta-title">
       <div class="home__cta" data-reveal>

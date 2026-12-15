@@ -97,6 +97,12 @@ default:
     title: Contact
     icon: bi bi-chat-square-text-fill
     enable: true
+  - label: Donate
+    href: "#support"
+    aria_label: Donate
+    title: Support OrbitBits development
+    icon: bi bi-heart-fill
+    enable: true
   - label: GitHub
     href: "https://github.com/orbitbits"
     aria_label: GitHub
