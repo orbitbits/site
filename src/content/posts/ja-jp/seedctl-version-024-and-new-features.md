@@ -41,10 +41,10 @@ SeedCTLに、既存のLinuxとWindows向けに加えて、公式のmacOS用イ�
 
 ```shell
 # Install
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh)
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh
 
 # Uninstall
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh -s -- --uninstall
 ```
 
 この追加により、SeedCTLは主要なデスクトッププラットフォーム3つすべてに対応し、より幅広い運用者が利用できるようになりました。

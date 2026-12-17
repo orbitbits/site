@@ -41,10 +41,10 @@ SeedCTL 0.2.4 уже доступен. Он приносит несколько 
 
 ```shell
 # Install
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh)
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh
 
 # Uninstall
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh -s -- --uninstall
 ```
 
 Благодаря этому SeedCTL доступен на всех трех основных настольных платформах и более широкому кругу пользователей.

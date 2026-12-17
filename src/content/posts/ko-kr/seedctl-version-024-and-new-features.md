@@ -41,10 +41,10 @@ SeedCTL은 이제 기존의 Linux 및 Windows 옵션과 함께 공식 macOS 설�
 
 ```shell
 # Install
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh)
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh
 
 # Uninstall
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh -s -- --uninstall
 ```
 
 이번 추가로 SeedCTL은 3대 주요 데스크톱 플랫폼을 모두 지원하게 되어 더 폭넓은 운영자가 사용할 수 있습니다.

@@ -41,10 +41,10 @@ SeedCTL wird jetzt mit einem offiziellen Installationsskript für macOS ausgelie
 
 ```shell
 # Install
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh)
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh
 
 # Uninstall
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh -s -- --uninstall
 ```
 
 Damit ist SeedCTL auf allen drei großen Desktop-Plattformen verfügbar und für einen größeren Kreis von Anwendern zugänglich.

@@ -41,10 +41,10 @@ SeedCTL 现在支持使用 `alloy` crate 为任何兼容 EVM 的链签署未签�
 
 ```shell
 # Install
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh)
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh
 
 # Uninstall
-bash <(curl -fsSL https://orbitbits.com/seedctl/macos.sh) --uninstall
+curl -fsSL https://orbitbits.com/seedctl/macos.sh | sh -s -- --uninstall
 ```
 
 这一新增让 SeedCTL 覆盖了全部三大主流桌面平台，使更广泛的操作者能够使用。
