@@ -82,9 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	/* ── OS Tab / Install ── */
 	const cmds = {
-		linux:     'bash &lt;(curl -fsSL __SITE_URL__/smog/linux.sh)',
+		linux:     'curl -fsSL __SITE_URL__/smog/linux.sh | sh',
 		source:    'git clone https://github.com/orbitbits/smog.git && cd smog && cargo build --release',
-		uninstall: 'bash &lt;(curl -fsSL __SITE_URL__/smog/linux.sh) --uninstall',
+		uninstall: 'curl -fsSL __SITE_URL__/smog/linux.sh | sh -s -- --uninstall',
 	};
 
 	function setOS(os, btn) {
