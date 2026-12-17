@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Author: William C. Canin <https://williamcanin.github.io>
@@ -7,7 +6,7 @@ set -euo pipefail
 
 NAME="seedctl"
 REPO="orbitbits/seedctl"
-API_URL="https://api.github.com/repos/${REPO}/releases/latest"
+RELEASES_URL="https://github.com/${REPO}/releases"
 BINARY_NAME="seedctl"
 ARCH="linux-x86_64"
 INSTALLATION_DIR="$HOME/.local/bin"
@@ -81,10 +80,15 @@ fi
 
 # ----- Download mode -----
 title "$NAME Installation"
-if command -v curl >/dev/null 2>&1; then
-		VERSION_TAG=$(curl -s "$API_URL" | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
-else
-		VERSION_TAG=$(wget -qO- "$API_URL" | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
+# Resolve the latest version from the github.com redirect (/releases/latest ->
+# /releases/tag/vX.Y.Z). Unlike api.github.com, it is not subject to the limit
+# of 60 unauthenticated requests per hour per IP.
+LATEST_URL=$(curl -fsSLI --retry 3 -o /dev/null -w '%{url_effective}' "$RELEASES_URL/latest") || LATEST_URL=""
+
+VERSION_TAG=""
+if [[ "$LATEST_URL" == */releases/tag/* ]]; then
+		VERSION_TAG="${LATEST_URL##*/}"
+		VERSION_TAG="${VERSION_TAG#v}"
 fi
 
 if [ -z "$VERSION_TAG" ]; then
