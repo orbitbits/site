@@ -24,6 +24,14 @@
       min-width: 0;
     }
 
+    @media (min-width: 769px) {
+      > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 10px);
+        justify-self: center;
+      }
+    }
+
     @media (max-width: 768px) {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -118,6 +126,7 @@
     display: flex;
     align-items: stretch;
     gap: 0;
+    min-width: 0;
     background: rgba(4, 9, 13, 0.9);
     border: 1px solid rgba(121, 247, 255, 0.15);
     border-radius: 8px;
@@ -126,6 +135,7 @@
 
   .command-block {
     flex: 1;
+    min-width: 0;
     display: block;
     font-family: var(--font-family-tertiary);
     font-size: 0.78rem;
@@ -133,9 +143,9 @@
     padding: 14px 16px;
     background: transparent;
     border: none;
-    white-space: pre-wrap;
+    white-space: nowrap;
     overflow-x: auto;
-    overflow-y: auto;
+    overflow-y: hidden;
     line-height: 1.5;
     user-select: all;
     min-height: 44px;

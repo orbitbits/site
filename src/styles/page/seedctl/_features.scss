@@ -5,7 +5,11 @@
     margin-top: 26px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
+
+    > * {
+      min-width: 0;
+    }
   }
 
   .feature-card {

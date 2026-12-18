@@ -5,20 +5,35 @@
     margin-top: 24px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
+
+    > * {
+      min-width: 0;
+    }
   }
 
   .coin-card {
     border: 1px solid rgba(161, 250, 255, 0.25);
     border-radius: 10px;
-    padding: 16px;
+    padding: 18px 16px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background: linear-gradient(135deg, rgba(20, 31, 40, 0.9) 0%, rgba(10, 16, 22, 0.95) 100%);
     backdrop-filter: blur(6px);
     transition: all 0.3s ease;
 
     h3 {
       padding-top: 12px;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     $icon-size: 64px;
@@ -36,8 +51,8 @@
       height: $icon-size;
       filter: drop-shadow(0 0 8px rgba(121, 247, 255, 0.4));
       background-color: rgb(255, 255, 255);
-      padding: 5px;
-      border-radius: 2px;
+      padding: 6px;
+      border-radius: 10px;
     }
 
     h4 { font-size: 0.9rem; margin: 0; color: #eef8fb; }
