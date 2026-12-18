@@ -91,7 +91,7 @@
         }
         &-menu {
           animation: fadeIn 0.3s ease-out;
-          background: rgba(10, 15, 20, 0.92);
+          background: rgba(10, 15, 20, 0.97);
           border: 1px solid rgba(38, 199, 217, 0.22) !important;
           border-radius: 8px;
           backdrop-filter: blur(16px);
@@ -336,6 +336,90 @@
 
       .navbar-default__dropdown-small {
         color: rgba(24, 24, 24, 0.5) !important;
+      }
+    }
+  }
+}
+
+[data-key="seedctl"] {
+  .navbar-default {
+    .navbar-default__dropdown-menu {
+      background: rgba(9, 16, 23, 0.97);
+      border-color: rgba(121, 247, 255, 0.25) !important;
+    }
+
+    .navbar-default__dropdown:hover > .navbar-default__dropdown-toggle {
+      color: #79f7ff !important;
+    }
+
+    .navbar-default__dropdown-item {
+      &__icon-box {
+        background: rgba(121, 247, 255, 0.1);
+
+        i {
+          color: #79f7ff !important;
+        }
+      }
+
+      &:hover {
+        background: rgba(121, 247, 255, 0.12);
+        border-color: rgba(121, 247, 255, 0.32);
+      }
+    }
+  }
+}
+
+[data-key="tildr"] {
+  .navbar-default {
+    .navbar-default__dropdown-menu {
+      background: rgba(15, 17, 21, 0.97);
+      border-color: rgba(145, 211, 79, 0.24) !important;
+    }
+
+    .navbar-default__dropdown:hover > .navbar-default__dropdown-toggle {
+      color: #91d34f !important;
+    }
+
+    .navbar-default__dropdown-item {
+      &__icon-box {
+        background: rgba(145, 211, 79, 0.1);
+
+        i {
+          color: #91d34f !important;
+        }
+      }
+
+      &:hover {
+        background: rgba(145, 211, 79, 0.12);
+        border-color: rgba(145, 211, 79, 0.32);
+      }
+    }
+  }
+}
+
+[data-key="smog"] {
+  .navbar-default {
+    .navbar-default__dropdown-menu {
+      background: rgba(10, 10, 12, 0.97);
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    .navbar-default__dropdown:hover > .navbar-default__dropdown-toggle {
+      color: #ebebeb !important;
+    }
+
+    .navbar-default__dropdown-item {
+      &__icon-box {
+        background: rgba(255, 255, 255, 0.08);
+
+        i {
+          color: #ebebeb !important;
+        }
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.24);
       }
     }
   }
