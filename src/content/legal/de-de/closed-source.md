@@ -2,7 +2,7 @@
 title: "Closed Source"
 description: "Rechtliche Informationen zu proprietärer (Closed-Source-)Software, die von OrbitBits gepflegt wird."
 intro: "Diese Richtlinie erläutert die Bedingungen, die für von OrbitBits veröffentlichte proprietäre Software gelten."
-source_hash: "0756bf3a4b1a"
+source_hash: 57fd8554291e
 ---
 
 ## Geltungsbereich
@@ -13,7 +13,7 @@ Diese Richtlinie gilt für von {{ site_title }} veröffentlichte Software, die n
 
 Jedes proprietäre Produkt hat eine eigene Lizenz, die festlegt, was Sie damit tun dürfen. Weichen diese Lizenz und diese Seite voneinander ab, hat die Produktlizenz Vorrang.
 
-So kann eine Produktlizenz beispielsweise jedem erlauben, die unveränderte Binärdatei herunterzuladen, zu verwenden und weiterzugeben, auch über Paket-Repositorys von Dritten, während der Quellcode privat bleibt. Die [Smog-Lizenz](/smog/license/) tut dies.
+So kann eine Produktlizenz beispielsweise jedem erlauben, die unveränderte Binärdatei herunterzuladen, zu verwenden und weiterzugeben, auch über Paket-Repositorys von Dritten, während der Quellcode privat bleibt.
 
 ## Eigentum
 

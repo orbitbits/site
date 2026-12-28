@@ -15,7 +15,7 @@
   order: 2
   banner: /assets/images/products/smog/banner.png
   title: Smog
-  license: Proprietary
+  license: GPL-3.0
   logo: https://raw.githubusercontent.com/orbitbits/smog/refs/heads/main/.github/logo/compact/smog-bg-black.svg
   description: Secure data destruction for Linux. Turn files, directories, and devices into unreadable noise.
   tags: [CLI, Rust, Data Destruction, Security, Privacy, Entropy, Secure Deletion]

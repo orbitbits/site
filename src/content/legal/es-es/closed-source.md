@@ -2,7 +2,7 @@
 title: "Código cerrado"
 description: "Información legal sobre el software propietario (de código cerrado) mantenido por OrbitBits."
 intro: "Esta política explica las condiciones que se aplican al software propietario publicado por OrbitBits."
-source_hash: "0756bf3a4b1a"
+source_hash: 57fd8554291e
 ---
 
 ## Alcance
@@ -13,7 +13,7 @@ Esta política se aplica al software publicado por {{ site_title }} que no se di
 
 Cada producto propietario tiene su propia licencia, que establece lo que puedes hacer con él. Cuando esa licencia y esta página difieran, prevalece la licencia del producto.
 
-Por ejemplo, la licencia de un producto puede permitir que cualquiera descargue, use y redistribuya el binario sin modificar, incluso a través de repositorios de paquetes de terceros, mientras el código fuente se mantiene privado. La [licencia de Smog](/smog/license/) lo hace.
+Por ejemplo, la licencia de un producto puede permitir que cualquiera descargue, use y redistribuya el binario sin modificar, incluso a través de repositorios de paquetes de terceros, mientras el código fuente se mantiene privado.
 
 ## Titularidad
 

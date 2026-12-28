@@ -6,7 +6,7 @@ Rules for every language of orbitbits.com. Read before translating or reviewing.
 
 - Names: OrbitBits, Tildr, Smog, SeedCTL, ARGVUS, ARGVUS Desktop, William C. Canin.
 - Third-party names: GitHub, GitLab, Linux, macOS, Windows, Arch Linux, AUR, Debian,
-  Ubuntu, Fedora, Zenity, Giscus, Disqus, YouTube, Facebook, LinkedIn, Bluesky, X,
+  Ubuntu, Fedora, Giscus, Disqus, YouTube, Facebook, LinkedIn, Bluesky, X,
   Bitcoin, Ethereum and the other network names.
 - Technical identifiers: CLI, APT, RPM, DEB, GPG, JSON, PSBT, BIP39 and other BIPs,
   EVM, RNG, license identifiers (GPL, AGPL, GPLv3), commands, flags, paths, file
@@ -24,7 +24,7 @@ Rules for every language of orbitbits.com. Read before translating or reviewing.
 | trash | the desktop trash folder |
 | seed, mnemonic, passphrase | wallet terms; use the established ones, do not confuse passphrase with password |
 | entropy, derivation path, cold signing, air-gapped | cryptography terms; use the established ones, keep English where practitioners do |
-| open source | the usual term of the language; Smog is **proprietary** and must never read as open source |
+| open source | the usual term of the language; Tildr, Smog and SeedCTL are open source |
 | package repository | a Linux software repository, not a source code repository |
 | release | a published version |
 

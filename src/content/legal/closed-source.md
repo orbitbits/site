@@ -3,7 +3,7 @@ layout: legal_page
 title: Closed Source
 description: Legal information regarding proprietary (closed-source) software maintained by OrbitBits.
 eyebrow: Closed Source
-updated_at: December 9, 2026
+updated_at: December 28, 2026
 intro: |
   This policy explains the terms that apply to proprietary software published by OrbitBits.
 published: true
@@ -18,7 +18,7 @@ This policy applies to software published by {{ site_title }} that is not releas
 
 Each proprietary product has its own license, which states what you may do with it. Where that license and this page differ, the product license prevails.
 
-For example, a product license may allow anyone to download, use and redistribute the unmodified binary, including through third-party package repositories, while keeping the source code private. The [Smog license](/smog/license/) does this.
+For example, a product license may allow anyone to download, use and redistribute the unmodified binary, including through third-party package repositories, while keeping the source code private.
 
 ## Ownership
 

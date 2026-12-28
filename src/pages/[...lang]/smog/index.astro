@@ -5,7 +5,9 @@ import Preloader from '../../../components/Preloader.astro';
 import ProductStars from '../../../components/ProductStars.astro';
 import ProgressBar from '../../../components/ProgressBar.astro';
 import ArchLinuxLogo from '../../../components/logos/ArchLinuxLogo.astro';
+import DebLogo from '../../../components/logos/DebLogo.astro';
 import LinuxLogo from '../../../components/logos/LinuxLogo.astro';
+import RpmLogo from '../../../components/logos/RpmLogo.astro';
 import Base from '../../../layouts/Base.astro';
 import { base, catalog, productVersion } from '../../../lib/data';
 import { localePaths } from '../../../i18n/locales.mjs';
@@ -19,6 +21,26 @@ const page = {
   description: product.description,
   scripts: ['smog.js', 'effects.js'],
 };
+
+const aptCommands = `# Import GPG key
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg \\
+  | sudo gpg --dearmor -o /usr/share/keyrings/orbitbits.gpg
+
+# Add repository
+echo "deb [signed-by=/usr/share/keyrings/orbitbits.gpg] https://packages.orbitbits.com/deb stable main" \\
+  | sudo tee /etc/apt/sources.list.d/orbitbits.list
+
+# Install
+sudo apt update && sudo apt install smog`;
+const rpmCommands = `# Import GPG key
+sudo rpm --import https://packages.orbitbits.com/keys/orbitbits.gpg
+
+# Add repository
+sudo dnf config-manager addrepo \\
+  --from-repofile=https://packages.orbitbits.com/rpm/orbitbits.repo
+
+# Install
+sudo dnf install smog`;
 
 export const getStaticPaths = localePaths;
 ---
@@ -87,7 +109,7 @@ export const getStaticPaths = localePaths;
                 <div class="card hero-point h-100">
                   <div class="card-body">
                     <span class="hero-point-label">Feedback</span>
-                    <span class="hero-point-value">Terminal progress or optional Zenity dialogs</span>
+                    <span class="hero-point-value">Terminal progress or an optional window</span>
                   </div>
                 </div>
               </div>
@@ -146,7 +168,7 @@ export const getStaticPaths = localePaths;
         <div class="col-6 col-xl-3">
           <div class="card stat-item h-100">
             <div class="card-body">
-              <span class="stat-val">Zenity</span>
+              <span class="stat-val">Iced</span>
               <span class="stat-label">Optional GUI</span>
             </div>
           </div>
@@ -251,7 +273,7 @@ export const getStaticPaths = localePaths;
                 <div class="step-num">03</div>
                 <div class="step-text">
                   <h3>Track the operation</h3>
-                  <p>Use the normal terminal output, a single aggregated progress bar with <code>SMOG_USE_PROGRESSBAR=1</code>, or Zenity dialogs with <code>SMOG_USE_ZENITY=1</code>.</p>
+                  <p>Use the normal terminal output, a single aggregated progress bar with <code>SMOG_USE_PROGRESSBAR=1</code>, or a window with <code>SMOG_USE_GUI=1</code>.</p>
                 </div>
               </div>
             </article>
@@ -361,8 +383,8 @@ export const getStaticPaths = localePaths;
           <article class="card feature-card h-100">
             <div class="card-body">
               <span class="feature-label">Signals</span>
-              <h3>Terminal, Zenity, or one progress bar</h3>
-              <p><code>SMOG_USE_ZENITY=1</code> enables dialogs. <code>SMOG_USE_PROGRESSBAR=1</code> collapses the terminal feedback into one aggregated bar.</p>
+              <h3>Terminal, window, or one progress bar</h3>
+              <p><code>SMOG_USE_GUI=1</code> opens a window. <code>SMOG_USE_PROGRESSBAR=1</code> collapses the terminal feedback into one aggregated bar.</p>
             </div>
           </article>
         </div>
@@ -385,7 +407,7 @@ export const getStaticPaths = localePaths;
         <div class="section-tag">Install</div>
         <h2 class="section-title">DEPLOY THE FOG, KEEP THE COMMAND SIMPLE.</h2>
         <p class="section-desc">
-          Install with the official script on any Linux distribution, or from the AUR on Arch Linux.
+          Install with the official script on any Linux distribution, or with a package for Debian, Ubuntu, Fedora and Arch Linux.
         </p>
       </div>
 
@@ -411,6 +433,22 @@ export const getStaticPaths = localePaths;
         <div class="install-cmd">
           <code id="installAUR">$&nbsp;<span class="command">yay -S smog-bin</span></code>
           <button class="copy-btn" data-target="installAUR">Copy</button>
+        </div>
+      </div>
+
+      <div class="logo-os mt-5 mb-2"><DebLogo /> <span>Debian and Ubuntu Installation</span></div>
+      <div class="install-cmd-wrap">
+        <div class="install-cmd install-cmd--script">
+          <pre id="installDEB"><code class="command" set:text={aptCommands} /></pre>
+          <button class="copy-btn" data-target="installDEB">Copy</button>
+        </div>
+      </div>
+
+      <div class="logo-os mt-5 mb-2"><RpmLogo /> <span>Fedora Installation</span></div>
+      <div class="install-cmd-wrap">
+        <div class="install-cmd install-cmd--script">
+          <pre id="installRPM"><code class="command" set:text={rpmCommands} /></pre>
+          <button class="copy-btn" data-target="installRPM">Copy</button>
         </div>
       </div>
 
@@ -481,7 +519,7 @@ export const getStaticPaths = localePaths;
               <p>Use the GitHub releases page for published builds, checksums, and release metadata.</p>
             </div>
             <div class="card-footer">
-              <a class="btn-secondary" href={`https://github.com/${base.github.user}/smog/tree/binaries`} target="_blank" rel="noopener noreferrer">View</a>
+              <a class="btn-secondary" href={`https://github.com/${base.github.user}/smog/releases`} target="_blank" rel="noopener noreferrer">View</a>
             </div>
           </div>
         </div>
@@ -490,7 +528,7 @@ export const getStaticPaths = localePaths;
             <div class="card-body release-content">
               <span class="release-label">Documentation</span>
               <h3>Review usage, environment variables, and examples</h3>
-              <p>The full reference includes examples for target paths, trash cleanup, Zenity, and progress-bar mode.</p>
+              <p>The full reference includes examples for target paths, trash cleanup, window mode, and progress-bar mode.</p>
             </div>
             <div class="card-footer">
               <a class="btn-secondary" href="/smog/documentation/" rel="noopener noreferrer">View</a>
@@ -530,7 +568,7 @@ export const getStaticPaths = localePaths;
               <h3>Reference commands</h3>
               <pre><code>
 $ gpg --keyserver keys.openpgp.org --recv-keys {base.gpg.fingerprint}
-$ gpg --verify SHA256SUMS.asc
+$ gpg --verify SHA256SUMS.sig SHA256SUMS
 $ sha256sum -c SHA256SUMS</code></pre>
             </div>
           </article>

@@ -797,6 +797,11 @@
     span {
       font-size: 1.3rem;
     }
+
+    svg:not(.distros-logo) {
+      width: 55px;
+      height: 48px;
+    }
   }
 
   .opts-commands {
@@ -966,6 +971,19 @@
     color: $ash;
     font-size: 0.8rem;
     line-height: 1.8;
+  }
+
+  .install-cmd--script {
+    align-items: start;
+
+    pre {
+      margin: 0;
+    }
+
+    code {
+      white-space: pre;
+      line-height: 1.7;
+    }
   }
 
   .integrity-card.code code, .install-cmd code {

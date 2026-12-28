@@ -2,7 +2,7 @@
 title: "Code propriétaire"
 description: "Informations juridiques relatives aux logiciels propriétaires (à code source fermé) maintenus par OrbitBits."
 intro: "La présente politique explique les conditions applicables aux logiciels propriétaires publiés par OrbitBits."
-source_hash: "0756bf3a4b1a"
+source_hash: 57fd8554291e
 ---
 
 ## Champ d’application
@@ -13,7 +13,7 @@ La présente politique s’applique aux logiciels publiés par {{ site_title }} 
 
 Chaque produit propriétaire possède sa propre licence, qui précise ce que vous pouvez en faire. En cas de divergence entre cette licence et la présente page, la licence du produit prévaut.
 
-Par exemple, la licence d’un produit peut autoriser toute personne à télécharger, utiliser et redistribuer le binaire non modifié, y compris via des dépôts de paquets tiers, tout en gardant le code source privé. C’est le cas de la [licence de Smog](/smog/license/).
+Par exemple, la licence d’un produit peut autoriser toute personne à télécharger, utiliser et redistribuer le binaire non modifié, y compris via des dépôts de paquets tiers, tout en gardant le code source privé.
 
 ## Propriété
 
