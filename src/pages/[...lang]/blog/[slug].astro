@@ -71,7 +71,8 @@ const page = {
   key: 'post',
   title: data.title,
   description: data.description,
-  image: data.image,
+  // Social networks show the banner unless the article sets its own share image.
+  image: data.image ?? banner,
   date: data.date,
   author: { name: author.name, url: author.name === base.author.name ? base.author.url : author.socials[0]?.url },
   tags: data.tags,
