@@ -442,6 +442,7 @@ export const getStaticPaths = localePaths;
               <div class="tab-pane fade" id="arch-panel" role="tabpanel" aria-labelledby="arch-tab">
                 <div class="tildr-install__tabs d-flex align-items-center gap-2 my-3">
                   <button class="os-tab active" data-os="arch-install" type="button">Install</button>
+                  <button class="os-tab" data-os="arch-aur" type="button">AUR</button>
                   <button class="os-tab" data-os="arch-uninstall" type="button">Uninstall</button>
                   <button class="copy-btn ms-auto" type="button">
                     <i class="bi bi-copy" aria-hidden="true"></i>
@@ -449,7 +450,17 @@ export const getStaticPaths = localePaths;
                   </button>
                 </div>
                 <div class="tildr-install__command">
-                  <pre class="install-code"><code>yay -S tildr-bin</code></pre>
+                  <pre class="install-code"><code># Import GPG key
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg -o /tmp/orbitbits.gpg
+sudo pacman-key --add /tmp/orbitbits.gpg
+sudo pacman-key --lsign-key DE28149E82A46E5182C42E716FC4906130203368
+
+# Add repository
+curl -fsSL https://packages.orbitbits.com/arch/orbitbits.conf | sudo tee -a /etc/pacman.conf
+
+# Install
+sudo pacman -Syu
+sudo pacman -S tildr</code></pre>
                 </div>
               </div>
 

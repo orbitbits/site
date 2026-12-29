@@ -32,6 +32,17 @@ echo "deb [signed-by=/usr/share/keyrings/orbitbits.gpg] https://packages.orbitbi
 
 # Install
 sudo apt update && sudo apt install smog`;
+const pacmanCommands = `# Import GPG key
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg -o /tmp/orbitbits.gpg
+sudo pacman-key --add /tmp/orbitbits.gpg
+sudo pacman-key --lsign-key DE28149E82A46E5182C42E716FC4906130203368
+
+# Add repository
+curl -fsSL https://packages.orbitbits.com/arch/orbitbits.conf | sudo tee -a /etc/pacman.conf
+
+# Install
+sudo pacman -Syu
+sudo pacman -S smog`;
 const rpmCommands = `# Import GPG key
 sudo rpm --import https://packages.orbitbits.com/keys/orbitbits.gpg
 
@@ -429,6 +440,13 @@ export const getStaticPaths = localePaths;
       </div>
 
       <div class="logo-os mt-5 mb-2"><ArchLinuxLogo /> <span>Arch Linux Installation</span></div>
+      <div class="install-cmd-wrap">
+        <div class="install-cmd install-cmd--script">
+          <pre id="installArch"><code class="command" set:text={pacmanCommands} /></pre>
+          <button class="copy-btn" data-target="installArch">Copy</button>
+        </div>
+      </div>
+      <p class="section-desc mt-4 mb-2">Also available in the AUR:</p>
       <div class="install-cmd-wrap">
         <div class="install-cmd">
           <code id="installAUR">$&nbsp;<span class="command">yay -S smog-bin</span></code>

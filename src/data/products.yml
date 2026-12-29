@@ -54,7 +54,7 @@ page:
       problem: Configurations drift between machines until nobody knows which version is the real one.
       platforms: [Linux, macOS]
       interface: CLI
-      install: Script, AUR, APT, and RPM
+      install: Script, pacman, AUR, APT, and RPM
       repository:
         label: Source code
         url: https://github.com/orbitbits/tildr
@@ -85,7 +85,7 @@ page:
       problem: Deleting a file removes the reference. The content can stay on disk until something overwrites it.
       platforms: [Linux]
       interface: CLI, optional window
-      install: Script, AUR, APT, and RPM
+      install: Script, pacman, AUR, APT, and RPM
       repository:
         label: Source code
         url: https://github.com/orbitbits/smog

@@ -43,8 +43,23 @@ document.addEventListener("DOMContentLoaded", () => {
     "linux-uninstall": "curl -fsSL https://orbitbits.com/tildr/linux.sh | sh -s -- --uninstall",
     "macos-install":   "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh",
     "macos-uninstall": "curl -fsSL https://orbitbits.com/tildr/macos.sh | sh -s -- --uninstall",
-    "arch-install":   "yay -S tildr-bin",
-    "arch-uninstall": "yay -Rdd tildr-bin",
+    "arch-install": `# Import GPG key
+curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg -o /tmp/orbitbits.gpg
+sudo pacman-key --add /tmp/orbitbits.gpg
+sudo pacman-key --lsign-key DE28149E82A46E5182C42E716FC4906130203368
+
+# Add repository
+curl -fsSL https://packages.orbitbits.com/arch/orbitbits.conf | sudo tee -a /etc/pacman.conf
+
+# Install
+sudo pacman -Syu
+sudo pacman -S tildr`,
+    "arch-aur": "yay -S tildr-bin",
+    "arch-uninstall": `# Installed from the OrbitBits repository
+sudo pacman -R tildr
+
+# Installed from the AUR
+sudo pacman -R tildr-bin`,
     "deb-install": `# Import GPG key
 curl -fsSL https://packages.orbitbits.com/keys/orbitbits.gpg \\
   | sudo gpg --dearmor -o /usr/share/keyrings/orbitbits.gpg
