@@ -1,7 +1,6 @@
 product:
   enabled: true
-  key: tildr
-  version: 0.3.3
+  key: tildr # The pop-up shows the latest version of this product
   image: https://raw.githubusercontent.com/orbitbits/tildr/refs/heads/main/.github/brand/logo/tildr-variation-4.svg
   eyebrow: NEW UPDATE # NEW PRODUCT | NEW UPDATE
   title: Tildr has a new version # ProductX is now available | ProductX has a new version

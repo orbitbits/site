@@ -1,5 +1,5 @@
 // Values injected into the scripts of src/scripts/ at build time.
-import { announcement, base, blog, contact, SITE_URL } from './data';
+import { announcement, base, blog, contact, productVersion, SITE_URL } from './data';
 
 const buildId = String(Date.now());
 
@@ -8,7 +8,7 @@ export function renderScript(source: string): string {
   const values: Record<string, unknown> = {
     ANNOUNCEMENT_ENABLED: announcement.product.enabled,
     ANNOUNCEMENT_KEY: announcement.product.key,
-    ANNOUNCEMENT_VERSION: String(announcement.product.version),
+    ANNOUNCEMENT_VERSION: productVersion(announcement.product.key),
     CONTACT_ENDPOINT: base.google.apps_script.app_web,
     CONTACT_MIN_CHARS: form.message.characters.min ?? 50,
     CONTACT_STATUS: form.message.status,

@@ -1,6 +1,6 @@
 ---
 import { relativeUrl } from '../lib/page';
-import { announcement } from '../lib/data';
+import { announcement, productVersion } from '../lib/data';
 ---
 
 <div id="orbitAnnouncementModal" class="modal fade" tabindex="-1" aria-labelledby="orbitAnnouncementModalLabel" aria-hidden="true">
@@ -45,7 +45,7 @@ import { announcement } from '../lib/data';
               </h2>
               <div class="home__announcement-modal__meta">
                 <span class="home__announcement-modal__version">
-                  Version: {announcement.product.version}
+                  Version: {productVersion(announcement.product.key)}
                 </span>
               </div>
               <p class="home__announcement-modal__text">
