@@ -14,13 +14,13 @@ build.
 
 | Caminho | O que controla |
 |---|---|
-| `src/data/` | Textos, menus, produtos, versões e configurações (YAML) |
+| `src/data/` | Textos, menus, produtos e configurações (YAML) |
 | `src/content/posts/` | Posts do blog |
 | `src/content/docs/<produto>/documentation/<versão>/` | Documentação versionada de cada produto |
 | `src/content/legal/` | Páginas legais (termos, privacidade, licenças de uso etc.) |
 | `src/content/licenses/` | Página de licença de cada produto |
 | `src/content.config.ts` | Coleções de conteúdo e esquema dos cabeçalhos |
-| `src/installers/<produto>/` | Scripts de instalação publicados em `/<produto>/` |
+| `src/installers/<produto>/` | Scripts de instalação copiados por `npm run docs` dos repositórios dos produtos (não versionados aqui) e publicados em `/<produto>/` |
 | `src/pages/` | Páginas que não vêm de Markdown (início, sobre, produtos, contato, 404, feeds) |
 | `src/components/`, `src/layouts/` | Estrutura visual reutilizada |
 | `src/styles/` | Sass, compilado para `/assets/css/styles.css` |
@@ -96,28 +96,35 @@ Cada produto aparece em três lugares, controlados por arquivos diferentes:
 | Arquivo | Controla |
 |---|---|
 | `src/data/catalog.yml` | Cartões na página inicial e no catálogo: `key`, `order`, `title`, `banner`, `logo`, `description`, `tags`, `carousel`, `published`, `stars` e `forks` |
-| `src/data/products.yml` | Versões atuais (`versions`), versão de documentação fixada (`doc_versions`), destaques (`highlights`) e roteiro (`roadmap`) |
+| `src/data/products.yml` | Textos da página de produtos (`page`) e roteiro (`roadmap`). As versões não são digitadas aqui: vêm das pastas de documentação |
 | `src/data/<produto>.yml` | Página do produto: `hero`, `cli`, `features`, `how_it_works`, `install`, `release_archive`, `footer` e demais seções (o Seedctl tem seções extras de segurança e moedas) |
 
 ### Publicar ou ocultar um produto
 
 - `published: false` em `catalog.yml` oculta o produto do catálogo **e** remove
   sua documentação e instaladores do build. Use `published: true` para voltar.
-- O item `key` precisa ser o mesmo nome da pasta do produto em
+- O item `key` precisa ser o mesmo nome do `product` correspondente em
+  `src/data/documentation.yml`. Esse nome também dá o nome das pastas em
   `src/content/docs/` e em `src/installers/`.
 
 ### Versões
 
-- `versions` (em `products.yml`) informa a versão exibida de cada produto.
-- `doc_versions.<produto>.current` fixa a versão da documentação publicada. Sem
-  essa chave, a versão mais alta da pasta de documentação vira a atual.
+- Não há versão digitada no site. A pasta de versão mais alta em
+  `src/content/docs/<produto>/documentation/` é a versão atual em todo o site:
+  páginas do produto, `{% include version name="tildr" %}` e os redirecionamentos
+  de `/<produto>/documentation/`.
+- No deploy (GitHub), só aparecem as versões cuja tag `v<versão>` existe. Um
+  checkout local mostra todas as versões, para visualização.
 
 ## Documentação
 
-Estrutura: `src/content/docs/<produto>/documentation/<versão>/<página>.md`.
+Os textos são escritos nos repositórios dos produtos, em `docs/site/<versão>/<página>.md`
+(no Tildr). `npm run docs` os copia para `src/content/docs/<produto>/documentation/<versão>/`,
+pasta gerada e não versionada aqui.
 
-- Para criar uma versão nova, copie a pasta da versão mais recente para uma
-  pasta com o novo número e ajuste `version` em todos os arquivos.
+- Para criar uma versão nova, copie a pasta da versão mais recente no repositório
+  do produto para uma pasta com o novo número e ajuste `version` em todos os
+  arquivos (no Tildr, `make docs-version`).
 - `part` define a ordem da página e `section` o grupo da barra lateral.
 - Versões publicadas são registros históricos; não reescreva as antigas.
 - As URLs `/<produto>/documentation/` redirecionam para a versão atual.
@@ -148,10 +155,15 @@ Cada post é um arquivo `src/content/posts/AAAA-MM-DD-slug.md`.
 
 ## Instaladores
 
-- Os arquivos de `src/installers/<produto>/` são copiados sem alteração para
-  `/<produto>/` no build (por exemplo `/tildr/linux.sh`).
-- Para criar um instalador de outro sistema, adicione o arquivo na pasta do
-  produto; o nome do arquivo vira a URL.
+- Os instaladores são escritos nos repositórios dos produtos, na branch `main`,
+  e listados na chave `installers` de `src/data/documentation.yml`. `npm run docs`
+  os copia sem alteração para `src/installers/<produto>/` e eles são publicados em
+  `/<produto>/<arquivo>` (por exemplo `/tildr/linux.sh`).
+- Para criar um instalador, crie o arquivo no repositório do produto e adicione o
+  caminho dele à lista `installers` do produto em `src/data/documentation.yml`.
+  O nome do arquivo vira a URL.
+- O build para se um instalador estiver faltando ou vazio, ou se um `.sh` tiver
+  erro de sintaxe.
 - Se o produto estiver oculto (`published: false`), a pasta não é publicada.
 
 ## Imagens e arquivos públicos

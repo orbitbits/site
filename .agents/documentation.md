@@ -69,7 +69,7 @@ Before considering a doc page complete:
 
 - Docs are stored in `src/content/docs/<product>/documentation/<semver>/`.
 - A new version directory is created for each release.
-- The version selector in the `doc` layout lists the version folders; `doc_versions` in `src/data/products.yml` may pin the current one.
+- The version selector in the `doc` layout lists the version folders. The highest version folder is the current one everywhere; there is no pin and no version typed in the site.
 - Always mark the latest version clearly. Keep old versions but do not modify them (they are historical records).
 
 ## Quick Reference
