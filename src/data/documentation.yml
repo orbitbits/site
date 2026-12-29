@@ -1,10 +1,15 @@
-# Where the product documentation comes from. Every product keeps its own
-# documentation in `<path>/<version>/*.md`; `npm run docs` copies it into
-# src/content/docs/<product>/documentation/<version>/ before dev, check and build.
+# What the site copies from the product repositories. `npm run docs` runs before
+# dev, check and build and copies:
+#   - `<path>/<version>/*.md` to src/content/docs/<product>/documentation/<version>/.
+#     The highest version is the current version of the product in the whole site.
+#   - `installers` to src/installers/<product>/, published at /<product>/<file>.
 #
-# DOCS_SOURCE=auto (default) reads `<local_root>/<repository>/<path>` when that
-# folder exists and downloads the branch from GitHub otherwise. DOCS_SOURCE=local
-# or DOCS_SOURCE=remote forces one of them. GITHUB_TOKEN is used when set.
+# DOCS_SOURCE=auto (default) reads `<local_root>/<repository>` when its `path`
+# exists and downloads the branch from GitHub otherwise. DOCS_SOURCE=local or
+# DOCS_SOURCE=remote forces one of them. GITHUB_TOKEN is used when set.
+#
+# From GitHub, a version is published only when its tag `v<version>` exists. A local
+# checkout shows every version, to preview the next one.
 owner: orbitbits
 local_root: ../../products
 projects:
@@ -12,11 +17,20 @@ projects:
     repository: tildr
     path: docs/site
     branch: main
+    installers:
+      - tools/installers/linux.sh
+      - tools/installers/macos.sh
   - product: seedctl
     repository: seedctl
     path: docs/site
     branch: main
+    installers:
+      - installer/linux.sh
+      - installer/macos.sh
+      - installer/windows.ps1
   - product: smog
     repository: smog
     path: docs/site
     branch: main
+    installers:
+      - tools/linux.sh

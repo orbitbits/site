@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { slugOf } from './i18n/content.mjs';
 import { isAvailable } from './i18n/html.mjs';
 import { basePath, isLocalizedPage, LOCALES } from './i18n/locales.mjs';
+import { versionsOf } from './lib/versions.mjs';
 
 const SITE_URL = 'https://orbitbits.com';
 const DOCS = 'src/content/docs';
@@ -21,21 +22,17 @@ function hiddenProducts() {
 }
 
 function documentation() {
-  const pinned = parse(readFileSync('src/data/products.yml', 'utf8')).doc_versions ?? {};
   const hidden = hiddenProducts();
   return readdirSync(DOCS).filter((product) => !hidden.has(product)).map((product) => {
     const root = join(DOCS, product, 'documentation');
-    const versions = readdirSync(root)
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
-      .reverse();
-    const current = versions.includes(pinned[product]?.current) ? pinned[product].current : versions[0];
+    const versions = versionsOf(product);
     const pages = Object.fromEntries(
       versions.map((version) => [
         version,
         markdownFiles(join(root, version)).map((name) => name.replace(/\.md$/, '')),
       ]),
     );
-    return { product, versions, current, pages, root };
+    return { product, versions, current: versions[0], pages, root };
   });
 }
 

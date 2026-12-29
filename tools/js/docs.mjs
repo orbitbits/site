@@ -1,27 +1,30 @@
-// Copies the documentation of every product into the Starlight collection.
+// Copies the documentation and the installers of every product into the site.
 //
 // Each product repository keeps all its documentation versions in
-// `<path>/<version>/*.md` (see src/data/documentation.yml). This script reads them
-// from the sibling checkout or from GitHub, checks the front matter and writes
-// src/content/docs/<product>/documentation/<version>/, which is not versioned
-// here. The files are copied unchanged; nothing in them is executed.
+// `<path>/<version>/*.md` and its installers (see src/data/documentation.yml). This
+// script reads them from the sibling checkout or from GitHub, checks them and writes
+// src/content/docs/<product>/documentation/<version>/ and src/installers/<product>/,
+// which are not versioned here. The files are copied unchanged; nothing in them is
+// executed.
 //
 //   node tools/js/docs.mjs                 # DOCS_SOURCE=auto
 //   DOCS_SOURCE=remote node tools/js/docs.mjs
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const CONFIG = join(ROOT, 'src/data/documentation.yml');
-const OUTPUT = join(ROOT, 'src/content/docs');
+const DOCS_OUTPUT = join(ROOT, 'src/content/docs');
+const INSTALLERS_OUTPUT = join(ROOT, 'src/installers');
 const VERSION = /^\d+\.\d+\.\d+$/;
 const SOURCES = new Set(['auto', 'local', 'remote']);
 
 class DocsError extends Error {}
 
-/** Markdown files below `dir`, as paths relative to it with `/` separators. */
+/** Files below `dir`, as paths relative to it with `/` separators. */
 function localFiles(dir) {
   const files = [];
   const walk = (current) => {
@@ -47,32 +50,71 @@ async function fetchOk(url, headers) {
   return response;
 }
 
-/** Reads the documentation of one project; returns [{ path, content }] relative to its docs path. */
-async function readProject(config, project, source) {
-  const localDir = resolve(ROOT, config.local_root, project.repository, project.path);
-  const useLocal = source === 'local' || (source === 'auto' && existsSync(localDir));
+/** Access to one product repository, in the sibling checkout or in GitHub. */
+function openRepository(config, project, source) {
+  const root = resolve(ROOT, config.local_root, project.repository);
+  const docsDir = join(root, project.path);
 
-  if (useLocal) {
-    if (!existsSync(localDir)) throw new DocsError(`${project.product}: ${localDir} does not exist`);
-    console.log(`[docs] ${project.product}: local ${relative(ROOT, localDir)}`);
-    return localFiles(localDir).map((path) => ({ path, content: readFileSync(join(localDir, path), 'utf8') }));
+  if (source === 'local' || (source === 'auto' && existsSync(docsDir))) {
+    if (!existsSync(docsDir)) throw new DocsError(`${project.product}: ${docsDir} does not exist`);
+    console.log(`[docs] ${project.product}: local ${relative(ROOT, root)}`);
+    return {
+      list: async () => localFiles(docsDir).map((path) => `${project.path}/${path}`),
+      read: async (path) => {
+        if (!existsSync(join(root, path))) throw new DocsError(`${project.product}: ${path} does not exist`);
+        return readFileSync(join(root, path), 'utf8');
+      },
+      releases: async () => () => true,
+    };
   }
 
   const repo = `${config.owner}/${project.repository}`;
-  console.log(`[docs] ${project.product}: github ${repo}@${project.branch}:${project.path}`);
-  const treeUrl = `https://api.github.com/repos/${repo}/git/trees/${encodeURIComponent(project.branch)}?recursive=1`;
-  const tree = await (await fetchOk(treeUrl, githubHeaders())).json();
-  if (tree.truncated) throw new DocsError(`${repo}: the file tree is truncated`);
+  const api = `https://api.github.com/repos/${repo}/git`;
+  const getJson = async (url) => (await fetchOk(url, githubHeaders())).json();
+  console.log(`[docs] ${project.product}: github ${repo}@${project.branch}`);
+  return {
+    list: async () => {
+      const tree = await getJson(`${api}/trees/${encodeURIComponent(project.branch)}?recursive=1`);
+      if (tree.truncated) throw new DocsError(`${repo}: the file tree is truncated`);
+      return tree.tree.filter((item) => item.type === 'blob').map((item) => item.path);
+    },
+    read: async (path) => {
+      const url = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(project.branch)}/${path}`;
+      return (await fetchOk(url, { 'User-Agent': 'orbitbits-site-docs' })).text();
+    },
+    /** Returns a function that tells whether a version was released. */
+    releases: async () => {
+      const refs = await getJson(`${api}/matching-refs/tags/v`);
+      const tags = new Set(refs.map((item) => item.ref));
+      return (version) => tags.has(`refs/tags/v${version}`);
+    },
+  };
+}
+
+/** Reads one project: its documentation, with paths relative to `path`, and its installers. */
+async function readProject(config, project, source) {
+  const repository = openRepository(config, project, source);
+  const [paths, isReleased] = await Promise.all([repository.list(), repository.releases()]);
 
   const prefix = `${project.path}/`;
-  const paths = tree.tree.filter((item) => item.type === 'blob' && item.path.startsWith(prefix)).map((item) => item.path);
-  return Promise.all(
-    paths.map(async (path) => {
-      const url = `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(project.branch)}/${path}`;
-      const content = await (await fetchOk(url, { 'User-Agent': 'orbitbits-site-docs' })).text();
-      return { path: path.slice(prefix.length), content };
-    }),
-  );
+  const unreleased = new Set();
+  const published = paths.filter((path) => {
+    if (!path.startsWith(prefix)) return false;
+    const [folder] = path.slice(prefix.length).split('/');
+    // Anything that is not a version folder is kept, so that check() reports it.
+    if (!VERSION.test(folder) || isReleased(folder)) return true;
+    unreleased.add(folder);
+    return false;
+  });
+  for (const version of unreleased) {
+    console.warn(`[docs] ${project.product}: ${version} is not published, there is no tag v${version} yet`);
+  }
+
+  const [files, installers] = await Promise.all([
+    Promise.all(published.map(async (path) => ({ path: path.slice(prefix.length), content: await repository.read(path) }))),
+    Promise.all((project.installers ?? []).map(async (path) => ({ path, content: await repository.read(path) }))),
+  ]);
+  return { product: project.product, files, installers };
 }
 
 function frontMatter(content) {
@@ -99,31 +141,49 @@ function check(product, file) {
   return problems;
 }
 
+/** Checks one installer without running it; returns the problems found. */
+function checkInstaller({ path, content }) {
+  if (!content.trim()) return [`${path}: is empty`];
+  if (!path.endsWith('.sh')) return [];
+  if (!content.startsWith('#!')) return [`${path}: does not start with "#!"`];
+  const { error, status, stderr } = spawnSync('sh', ['-n'], { input: content, encoding: 'utf8' });
+  if (error) return [`${path}: could not check the syntax: ${error.message}`];
+  return status === 0 ? [] : [`${path}: syntax error: ${stderr.trim()}`];
+}
+
+function write(target, content) {
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
+}
+
 async function main() {
   const source = process.env.DOCS_SOURCE || 'auto';
   if (!SOURCES.has(source)) throw new DocsError(`DOCS_SOURCE must be auto, local or remote (got "${source}")`);
 
   const config = parse(readFileSync(CONFIG, 'utf8'));
-  const projects = await Promise.all(config.projects.map(async (project) => [project, await readProject(config, project, source)]));
+  const projects = await Promise.all(config.projects.map((project) => readProject(config, project, source)));
 
   const problems = [];
-  for (const [project, files] of projects) {
-    if (!files.some((file) => file.path.endsWith('.md'))) problems.push(`${project.product}: no documentation found`);
-    for (const file of files) problems.push(...check(project.product, file).map((problem) => `${project.product}: ${problem}`));
+  for (const { product, files, installers } of projects) {
+    if (!files.some((file) => file.path.endsWith('.md'))) problems.push(`${product}: no documentation found`);
+    for (const file of files) problems.push(...check(product, file).map((problem) => `${product}: ${problem}`));
+    for (const file of installers) problems.push(...checkInstaller(file).map((problem) => `${product}: ${problem}`));
   }
-  if (problems.length) throw new DocsError(`invalid documentation:\n  ${problems.join('\n  ')}`);
+  if (problems.length) throw new DocsError(`invalid files:\n  ${problems.join('\n  ')}`);
 
-  rmSync(OUTPUT, { recursive: true, force: true });
-  for (const [project, files] of projects) {
+  // Nothing is replaced before every product was read and checked.
+  for (const folder of [DOCS_OUTPUT, INSTALLERS_OUTPUT]) rmSync(folder, { recursive: true, force: true });
+  for (const { product, files, installers } of projects) {
     const markdown = files.filter((file) => file.path.endsWith('.md'));
-    const skipped = files.length - markdown.length;
-    for (const file of markdown) {
-      const target = join(OUTPUT, project.product, 'documentation', file.path);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, file.content);
-    }
+    for (const file of markdown) write(join(DOCS_OUTPUT, product, 'documentation', file.path), file.content);
+    for (const file of installers) write(join(INSTALLERS_OUTPUT, product, basename(file.path)), file.content);
+
     const versions = new Set(markdown.map((file) => file.path.split('/')[0]));
-    console.log(`[docs] ${project.product}: ${markdown.length} pages in ${versions.size} versions${skipped ? `, ${skipped} non-Markdown files ignored` : ''}`);
+    const ignored = files.length - markdown.length;
+    console.log(
+      `[docs] ${product}: ${markdown.length} pages in ${versions.size} versions, ${installers.length} installers` +
+        (ignored ? `, ${ignored} non-Markdown files ignored` : ''),
+    );
   }
 }
 

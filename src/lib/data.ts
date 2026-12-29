@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { resolveUrl } from './resolve-url.mjs';
+import { versionsOf } from './versions.mjs';
 
 export const SITE_URL = 'https://orbitbits.com';
 
@@ -62,5 +63,5 @@ export const publishedProducts = [...catalog]
   .sort((a, b) => a.order - b.order);
 
 export function productVersion(name: string): string {
-  return products.versions.find((item: { name: string }) => item.name === name)?.version ?? '';
+  return versionsOf(name)[0] ?? '';
 }

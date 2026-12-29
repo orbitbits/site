@@ -1,7 +1,8 @@
 // Documentation versioning: every product has independent versions, discovered
 // from src/content/docs/<product>/documentation/<version>/.
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { catalog, products } from './data';
+import { catalog } from './data';
+import { compareVersions } from './versions.mjs';
 
 export type Doc = CollectionEntry<'docs'>;
 
@@ -22,18 +23,13 @@ export async function versionDocs(product: string, version: string): Promise<Doc
     .sort((a, b) => a.data.part - b.data.part);
 }
 
-const compare = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });
-
 export async function productVersions(product: string) {
   const docs = await allDocs();
   const all = [...new Set(docs.filter((d) => d.data.doc_product === product).map((d) => d.data.version))]
-    .sort(compare)
-    .reverse();
-  // data/products.yml may pin the current version; otherwise the highest one.
-  const pinned = products.doc_versions?.[product]?.current;
+    .sort(compareVersions);
   return {
     all,
-    current: all.includes(pinned) ? (pinned as string) : all[0],
+    current: all[0],
     basePath: `/${product}/documentation`,
   };
 }

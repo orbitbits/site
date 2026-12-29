@@ -10,6 +10,7 @@ import json from 'highlight.js/lib/languages/json';
 import { visit } from 'unist-util-visit';
 import { parse } from 'yaml';
 import { translate } from '../i18n/translate.mjs';
+import { versionsOf } from './versions.mjs';
 
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('dos', dos);
@@ -38,15 +39,14 @@ export function expandContent(source, path = '') {
   // Translated files live in a folder named after the language.
   const locale = /[\\/]content[\\/](?:posts|legal)[\\/]([a-z]{2}-[a-z]{2})[\\/]/.exec(path)?.[1] ?? 'en';
   const values = variables(locale);
-  const versions = data('products').versions;
   return source
     .replace(/\{%-?\s*include assign\.liquid\s*-?%\}/g, '')
     .replace(/\{%-?\s*assign site_title = base_data\.title\.text\s*-?%\}/g, '')
     .replace(/\{%-?\s*rawfile [^%]*%\}/g, '')
     .replace(/\{%-?\s*include version name="([\w-]+)"\s*-?%\}/g, (_, name) => {
-      const found = versions.find((item) => item.name === name);
-      if (!found) throw new Error(`Unknown product version: ${name}`);
-      return found.version;
+      const [current] = versionsOf(name);
+      if (!current) throw new Error(`Unknown product version: ${name}`);
+      return current;
     })
     .replace(/\{%-?\s*include markdown\/details(?:\s+summary="([^"]*)")?\s*-?%\}/g, (_, summary = '') =>
       `<div id="details-start" class="details-start" data-summary="${summary.replace(/&/g, '&amp;').replace(/</g, '&lt;')}"></div>`)
